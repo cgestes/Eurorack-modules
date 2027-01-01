@@ -20,8 +20,8 @@ function stereoReturns(p,levelF,levelG,[xa,xb,xc],[ga,gb,gc]){
   const sagG=levelG&&sagPair(p.sag,p.sagUs,link);
   function channel(){
     const ramp=p.fonderie?reanimate(p.ramp):null;
-    const heat=p.fonderie?biteDrive(p.ramp,p.profile):null;
-    const emphasis=p.fonderie?filter('bp',p.ramp[3],driveProfiles[p.profile][2]):filter('bp',hz,2.1);
+    const heat=p.fonderie?biteDrive(p.ramp):null;
+    const emphasis=p.fonderie?filter('bp',p.ramp[3],frenchcoreDrive.q):filter('bp',hz,2.1);
     const tone=filter('lp',6800),hp1=filter('hp',120),hp2=filter('hp',120);
     const grind=levelG&&(p.splitGrind?splitGrinder(p.split,levelG):grinder(p.grind));
     return {

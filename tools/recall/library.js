@@ -1,12 +1,12 @@
 // Shared by the two standalone players. The adapter exposes only digital
 // sound fields. No cable, panel position or favourite ever enters a slot.
-function soundLibrary({instrument,blocks,kits,defaults,protections,capture,apply,stage,cancel,hints,repaint}) {
+function soundLibrary({instrument,version=1,upgrade,blocks,kits,defaults,protections,capture,apply,stage,cancel,hints,repaint}) {
  const all=Object.values(blocks).flatMap(b=>b.keys);
  if(new Set(all).size!==all.length||Object.keys(defaults).length!==all.length||all.some(k=>!(k in defaults)))
   throw Error('Each digital field needs exactly one owner');
  const scopes=['All',...Object.keys(blocks)],guards=Object.keys(protections);
  const options=['Timing',...guards],locked=new Set(guards);
- const key='modularcore.'+instrument+'.library.1',slots=8;
+ const prefix='modularcore.'+instrument+'.library.',key=prefix+version,slots=8;
  const picks=Object.fromEntries(scopes.map(s=>[s,0]));
  const keys=s=>s==='All'?all:blocks[s].keys;
  const select=(obj,list)=>Object.fromEntries(list.map(k=>[k,structuredClone(obj[k])]));
@@ -26,7 +26,8 @@ function soundLibrary({instrument,blocks,kits,defaults,protections,capture,apply
   return typeof b==='number'?Number.isFinite(a):typeof b===typeof a;
  }
  try{
-  const saved=JSON.parse(localStorage.getItem(key));
+  const raw=localStorage.getItem(key);
+  const saved=raw===null&&upgrade?upgrade(JSON.parse(localStorage.getItem(prefix+(version-1)))):JSON.parse(raw);
   for(const s of scopes)for(let i=0;i<slots;i++){
    const v=saved?.[s]?.[i];
    if(v&&valid(v,select(defaults,keys(s))))memory[s][i]=v;

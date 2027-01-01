@@ -43,7 +43,7 @@ function voiceMap(i,state){
    c&&card('ctrl',src,'Variation '+get('vary'),'Each new hit can change strike level, pitch, noise grain, burst timing and decay. The clock stays fixed.',on&&!!number('2vary')),
    c&&card('ctrl',src,'Bend '+get('bend'),'Exponential pitch sweep into Ring at the strike. Tuned noise follows the sweep.',on&&!!number('2bend')),
    card('m',src,c?get('shape')+' resonators':'Wavetable per head',source,on&&!v.noiseOnly),
-   card('m',shape,'Stack '+get('stack')+' · Pre-fold '+get('fold'),(v.stack?get('count')+' heads at up to '+get('cents'):'Centre head only')+'. Pre-fold acts per head before summing.',on&&!v.noiseOnly));
+   card('m',shape,(v.stack?'Stack '+get('stack'):'Single voice')+' · Pre-fold '+get('fold'),(v.stack?get('count')+' heads at up to '+get('cents'):'Centre head only')+'. Pre-fold acts per head before summing.',on&&!v.noiseOnly));
  const noise=c&&series(card(air?'lr':'m',src,get('color')+' noise · '+param(1),'Seeded burst. This source is independent of the pitched Brown Noise table.',on&&!!number('c1')),
    card(air?'lr':'m',src,'Air side '+get('noiseSide'),'Two seeded noise streams form a centre and a difference. Air side also widens Comb and Burst.',on&&air),
    card('ctrl',shape,'Noise envelope','Attack '+value('2+attack')+' · Curve '+value('2+curve')+' · Tail '+value('2+tail')+' · Rattle '+value('2+rattle'),on&&!!number('c1')));
@@ -104,13 +104,13 @@ function effectMap(f,state){
  const controls='<div class="switches">'+lever(key,tabs[id],['Classic',f?'Fonderie':'Split'])+(f?lever('@sagRoute','SAG F',['Pre','Post','Band']):'')+'</div>';
  let chain,foot;
  if(f){
-   const [,boost,q,hz]=driveProfiles.find(([profile])=>profile===value('@profile'));
+   const {boost,q,hz}=frenchcoreDrive;
    const shape=alt?part('Fonderie · Fold '+knob(0)+' → ramp','Four alternating thresholds · Motion '+knob(2)+' · Slope '+knob(1)+'. The largest weighted envelope supplies pitch, age and level.'):
      part('Classic · Fold '+knob(0)+' → reflection','Bias '+knob(2)+' before folding, removed after. Motion '+knob(1)+' moves three threshold pairs.');
    const boostBranch=series(part((alt?'Bite ':'Focus ')+knob(3),'Band-pass · Q '+(alt?q:2.1)),position==='Band'?detector(true,active):'',
      part('Emphasis '+(alt?'+'+(boost*Math.min(1,number('r4')/6)).toFixed(1)+' dB':'× 3.6'),alt?'Band gain = linear boost − 1. Heat brings it in over 0–6 dB.':'Only the resonant component is boosted.'));
    const post=alt?series(part('Heat '+knob(4)+' → tanh','Clip the sum, then apply Bite Cut '+value('r5')+' with a second band-pass.'),
-     part('Second tanh · '+Math.round(Math.max(0,Math.min(1,(number('r4')-12)/6))*100)+'%','Crossfade from 12 to 18 dB Heat → '+value('@profile')+' low-pass '+hz+' Hz.')):
+     part('Second tanh · '+Math.round(Math.max(0,Math.min(1,(number('r4')-12)/6))*100)+'%','Crossfade from 12 to 18 dB Heat → Frenchcore low-pass '+hz+' Hz.')):
      part('Drive '+knob(4)+' → tanh','Soft clip → 6.8 kHz low-pass.');
    chain=series(input,position==='Pre'?detector(true,active):'',shape,position==='Post'?detector(true,active):'')+
      parallel([part('Broadband branch','Pass straight to the summing point.'),boostBranch])+

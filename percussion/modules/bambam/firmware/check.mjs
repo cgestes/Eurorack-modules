@@ -38,7 +38,8 @@ for (const rate of [44100,48000]) {
     variants.push({...p,fonderie:!!(i&1),splitGrind:!!(i&2),sagRoute:Math.floor(i/4)});
   }
   for(const [id,p] of [...bank(ref),...variants].entries()){
-    const {audio}=ref.strips.render(p);
+    // The historical circuit demos retain the bench's original drive profiles.
+    const {audio}=id<ref.strips.soundNames.length?ref.strips.render(p):ref.render(p);
     const n=audio.length;
     const pcm=stream.subarray(offset+n*8,offset+n*12);
     hits.push(pcm);

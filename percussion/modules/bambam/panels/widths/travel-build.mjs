@@ -43,14 +43,18 @@ ${read('../../travel/panel.js')}
    meta='TRAVEL  '+travel.selection().toUpperCase();
  }else if(dial&&!dial.dial&&!mapping){`);
  replace(' const repeated=previousPage===i;',` if(action==='travel'){travel.trigger();return}
- if(action==='page'&&i===4&&shifted&&!mapping&&travel.available()){travel.toggle();return}
+ if(action==='page'&&i===0&&travel.available()){
+   if(travel.open)openEncoderPage(setupPage);
+   else travel.toggle();
+   drawFace(index);inspect(c);return;
+ }
  const repeated=previousPage===i;`);
  replace('function nextView(index){','function nextView(index){\n travel.exit();');
  replace('function selectBank(n){','function selectBank(n){\n travel.exit();');
  replace('function finishTurn(index){','function finishTurn(index){\n if(travel.open)return;');
  replace('function scopeMarkup(interactive){', 'function scopeMarkup(interactive){\n if(travel.open&&interactive&&sound)return travel.display();');
  replace('function refreshCursor(root,t){',"function refreshCursor(root,t){\n if(root.classList.contains('travelTrace'))return;");
- replace("if(c.action==='page')return physicalPage(bank)===c.i;", "if(c.action==='page')return travel.open?c.i===4:physicalPage(bank)===c.i;");
+ replace("if(c.action==='page')return physicalPage(bank)===c.i;", "if(c.action==='page')return travel.open||library.open?c.i===0:physicalPage(bank)===c.i;");
  replace("     if(rotary){\n       const d=dialState(c);",`     if(action==='travel')a11y+='data-travel="'+travel.phase+'" aria-description="'+travel.keyLabel+'" ';
      if(rotary){
        const d=dialState(c);`);

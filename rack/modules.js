@@ -825,7 +825,7 @@ window.RACK_CATALOGUE = {
       "collection": "own",
       "stage": "panel",
       "desc": "A single percussion instrument with punch, bass, texture, two parallel distortion paths and stereo control.",
-      "rack": "One 64 HP front. The browser has 204 patches, a Mode encoder for 16 stereo moves and separate Mono and Travel keys. Find a preset for any control in the parameter map. The Teensy bank has 128 programs.",
+      "rack": "One 64 HP front. The browser has 204 patches and 16 stereo moves. Choose a move with Mode, edit it on Travel and launch it with Fire. Find a preset for any control in the parameter map. The Teensy bank has 128 programs.",
       "next": "Dry-fit the screen, illuminated keys and plugs on the full-size template.",
       "hardware": "BB64-FP P1.2 is a single 64 HP faceplate for mechanical fit. Physical samples remain untested.",
       "goesWith": "A trigger source and stereo mixer",

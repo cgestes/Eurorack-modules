@@ -18,7 +18,7 @@ function follow(keep){
 }
 const name=()=>phrases[mode][0];
 // The selector always edits the next launch. run.spec is the snapshot
-// taken on the Travel press, including the time waiting for the downbeat.
+// taken on the Fire press, including the time waiting for the downbeat.
 const nextMove=()=>run&&run.spec.mode!==mode;
 const selection=()=> (nextMove()?'Next · ':'')+name();
 const lead=half/rate;
@@ -284,7 +284,7 @@ function toggle(){
  drawFace();
 }
 const phase=()=>!run?'idle':now()<run.start?'queued':run.release||run.natural?'fading':'live';
-const keyLabels={idle:'Travel',queued:'Cancel',live:'Release',fading:'Fading'};
+const keyLabels={idle:'Fire',queued:'Cancel',live:'Release',fading:'Fading'};
 let timer,lastPhase='idle';
 function tick(){
  clearTimeout(timer);

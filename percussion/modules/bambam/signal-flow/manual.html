@@ -108,7 +108,7 @@ summary b{font-size:13px}summary span,.where{font-size:12px}.field summary div{f
 <div class="sheetFoot"><strong id="status"></strong><span>Gains after trim · Match the lettered arrows above and below</span></div>
 </section>
 <aside id="inspector" aria-label="Block inspector">
-<div class="search"><div class="overline">Control reference <span>137 settings</span></div>
+<div class="search"><div class="overline">Control reference <span>136 settings</span></div>
 <select id="jump" aria-label="Choose a block"></select><input id="find" type="search" placeholder="Find a control or jack…" aria-label="Find a control or jack" autocomplete="off">
 <div id="matches" hidden></div></div><button id="return">↑ Back to diagram</button><div id="detail"></div>
 </aside>
@@ -128,7 +128,7 @@ const nodes={};
 function define(id,title,part,text,keys,links,tip=''){
   nodes[id]={title,part,text,keys:keys.split(' ').filter(Boolean),links:links.split(' ').filter(Boolean),tip};
 }
-define('clock','Trigger & clock','01 / Timing','TRIG starts the three envelopes. VEL scales their levels together. CLOCK sets a quarter note. These jack functions are the hardware plan. B Gap follows the beat while C Delay is in milliseconds. V/OCT sets B pitch, including the clean sine.','@bpm b1 c2','src0 src1 src2','With no clock, tempo comes from Setup. Press Play twice on the panel or on the enlarged display.');
+define('clock','Trigger & clock','01 / Timing','TRIG starts the three envelopes. VEL scales their levels together. CLOCK sets a quarter note. These jack functions are the hardware plan. B Gap follows the beat while C Delay is in milliseconds. V/OCT sets B pitch, including the clean sine.','@bpm b1 c2','src0 src1 src2','With no clock, tempo comes from Setup. Press Travel twice on the panel or on the enlarged display.');
 for(let i=0;i<3;i++){
  const l=letters[i],v='abc'[i],keys=s=>s.split(' ').map(k=>i+k).join(' ');
  const gen=['Pitch sweeps down to the target note. Choose a wavetable and scan it through the attack. Stack adds symmetric detuned pairs around the centre oscillator.',
@@ -149,7 +149,7 @@ for(let i=0;i<3;i++){
 define('insert','A / B / C IN','03 / Audio inserts','Each mono input replaces only its corresponding internal source for Fold and Grind. Dry and the voice output keep the internal source. These are proposed switched sockets.','0mix 0balance 1mix 1balance 2mix 2balance','mix0 mix1 mix2 fold grind','Use an external mixer for a delay return. Patching into these inputs sends it through distortion again.');
 define('dry','Dry voices','04 / Direct','V carries three voice copies before dry gain. Each has its own Widen circuit. D carries the same voices after their individual dry gains to the centre mix. The voice jacks branch off earlier.','0mix 1mix 2mix 0levels.0 1levels.0 2levels.0','widen local sub mid','On B, Clean Sub replaces the lows of the dry source before Widen. The independent Sub Level adjustment is applied only in Mid.');
 define('sub','Clean sub','05 / Bass anchor','The B sine follows pitch, glide, attack, decay, Level and ON. With Clean Sub enabled, Mid uses the high-passed difference between B and the sine, plus the sine at Sub Level.','1subLevel 1anchor b0 b4 1voiceOn','src1 tap1 mix1 mid','Sub Level affects Mid alone. The extra sine correction bypasses Widen, the effects and B OUT. It remains available at 100% Dist.');
-define('fold','Fold · Reanimator','04 / Parallel effects','Voices feed one moving folder. Classic bends the signal at moving thresholds. Fonderie uses a pitch-tracking ramp, then Bite and Heat. A 120 Hz high-pass pair precedes the return Level.','@fonderie f0 f1 f3 f2 f4 f5 r0 r1 r2 r3 r4 r5 @profile','sag fjack wet grind','The two modes share five physical shafts and one return Level. Alternate labels are listed below the active circuit.');
+define('fold','Fold · Reanimator','04 / Parallel effects','Voices feed one moving folder. Classic bends the signal at moving thresholds. Fonderie uses a pitch-tracking ramp, then Bite and Heat with fixed Frenchcore drive. A 120 Hz high-pass pair precedes the return Level.','@fonderie f0 f1 f3 f2 f4 f5 r0 r1 r2 r3 r4 r5','sag fjack wet grind','The two modes share five physical shafts and one return Level. Alternate labels are listed below the active circuit.');
 define('grind','Grind','04 / Parallel effects','Classic uses rectification, resonant emphasis and clipping. Split separates Body from Teeth at the crossover. Both feed a 145 Hz high-pass pair before Grind Level.','@splitGrind g0 g1 g2 g3 g4 g5 h0 h1 h2 h3 h4','sagG gjack wet fold','Grind has its own SAG follower at the input. The Fold route lever does not move it.');
 define('sag','SAG · Fold','04 / Dynamics','SAG amount and time control two independent followers. Positive amounts sustain a tail into drive. Negative amounts choke it. Zero bypasses both.','0+sag 0+sagUs @sagRoute','fold grind','Pre acts before Fold. Post is after folding and before drive. Band treats only Focus or Bite. Grind always receives its own SAG at the input.');
 define('sagG','SAG · Grind','04 / Dynamics','Grind has a separate detector on the sum of its sends. It runs before Rectify in Classic and before the input high-pass in Split. The Pre / Post / Band switch only moves the Fold detector.','0+sag 0+sagUs','grind sag gjack','Time and amount are shared. Zero bypasses both detectors. A muted return cannot contribute to the output.');
@@ -224,12 +224,12 @@ function trace(state=paths()){
      '<button data-go="'+id+'" class="'+(j===3?(out?'end':'off'):'')+'">'+esc(t)+'</button>').join('<b>→</b>');
  }
  $('#chain').innerHTML=
-   row(['src'+i,l+' · '+(noiseOnly?'Noise only':'Stack '+value(i+'stack'))],['spread',state.voices[i].air?'Air side '+value('2noiseSide')+' · local Drive':'Spread '+value(i+'pan')+' · local Drive'],gain,spread)+
+   row(['src'+i,l+' · '+(noiseOnly?'Noise only':stack?'Stack '+value(i+'stack'):'Single voice')],['spread',state.voices[i].air?'Air side '+value('2noiseSide')+' · local Drive':'Spread '+value(i+'pan')+' · local Drive'],gain,spread)+
    row(['dry',l+' · Voice copy'],['widen','Side Drive '+value(i+'sideDrive')+' · Widen '+value(i+'widen')],gain,widen)+
    row(['wet','Shared FX'],['wet',state.f&&state.g?'Fold + Grind':state.f?'Fold':state.g?'Grind':'No return'],['detune','FX Detune '+value('s1')],state.wet);
  const reason=!r.on||!r.level?l+' is silent.':!dry?'Dry is zero. Both local paths are silent.':!width?'Width is zero. Both main outputs carry Mid.':
    state.voices[i].air?'C adds a second noise stream before Drive, independently of Stack and Widen.':
-   !stack?(noiseOnly?'Pure noise has no stacked resonators to pan.':'Stack is zero. Spread has no extra voices to pan.')+(widen?' Widen still works.':''):
+   !stack?(noiseOnly?'Pure noise has no stacked resonators to pan.':number(i+'count')===1?'One voice has no extra pairs to pan.':'Stack is zero. Spread has no extra voices to pan.')+(widen?' Widen still works.':''):
    spread&&widen?'Spread and Widen both feed Side.':spread?'Spread feeds Side even with Widen at zero.':widen?'Only Widen feeds local Side.':'Both local paths are idle.';
  $('#explain').textContent=reason+' '+l+' OUT stays mono. '+(state.wet?'The shared FX return has its own width path.':'Both FX returns are silent.');
 }
@@ -349,7 +349,7 @@ function select(id,key='',scroll=false,follow=true){
  let keys=n.keys,other=[];
  if(id==='fold'||id==='grind'){
    const fold=id==='fold',old=value(fold?'@fonderie':'@splitGrind')==='Classic';
-   const alt=old?(fold?/^(r|@profile)/:/^h/):(fold?/^f[0-4]/:/^g[0-4]/);
+   const alt=old?(fold?/^r/:/^h/):(fold?/^f[0-4]/:/^g[0-4]/);
    other=keys.filter(k=>alt.test(k));keys=keys.filter(k=>!alt.test(k));
  }
  const hasSliders=id.startsWith('mix');

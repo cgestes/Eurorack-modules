@@ -7,7 +7,7 @@ export function recallPlayer({replace,read}){
  after('function finishTurn(index){','if(library.open)return;');
  after('function activate(c,index,position){',
   "if(matrixActive()&&c.action==='page'&&c.i===0&&(shifted||library.open)&&!mapping){\n"+
-  '   if(!library.open)selectBank(0);\n'+
+  '   if(!library.open)selectBank(travel.available()?bank:0);\n'+
   '   shifted=false;previousPage=-1;cursor=hoverTime=null;library.toggle();return;\n }');
  after('function dialState(c){',"if(library.open&&c.dial==='slot')return library.control(c.slot);");
  after('function modify(c,v,index){',"if(library.open&&c.dial==='slot')return library.turn(c.slot,v);");
@@ -17,7 +17,7 @@ export function recallPlayer({replace,read}){
  replace('!travel.open&&drags.size===1','!travel.open&&!library.open&&drags.size===1');
  replace('!mapping&&!travel.open)startAssignment','!mapping&&!travel.open&&!library.open)startAssignment');
  replace("assigning?1:travel.dial(c)?travel.position(c):position(k)","assigning?1:library.open&&c.dial==='slot'?dialState(c).v/dialState(c).max:travel.dial(c)?travel.position(c):position(k)");
- after('initFullscreen();', "if(location.hash==='#recall'&&matrixActive()){selectBank(0);library.toggle()}\nfor(const host of [device,values])library.bindHold(host,el=>{\n const c=m.controls[el.closest('.control')?.dataset.n];\n return c?.dial==='slot'?c.slot:-1;\n});");
+ after('initFullscreen();', "if(location.hash==='#recall'&&matrixActive()){selectBank(travel.available()?bank:0);library.toggle()}\nfor(const host of [device,values])library.bindHold(host,el=>{\n const c=m.controls[el.closest('.control')?.dataset.n];\n return c?.dial==='slot'?c.slot:-1;\n});");
  // Use the same audio-clock grid as the C variation queue.
  replace('function play(master,left,right,loop,keep,fade=ramp){','function play(master,left,right,loop,keep,fade=ramp,onBeat=false){');
  replace('    const ctx=master.context,at=ctx.currentTime+.008;\n    const phase=keep?phaseAt(at):0;',

@@ -301,7 +301,7 @@ function drawEncoders(c){
 }
 function initStudy(){
  const params=new URLSearchParams(location.search);
- const lesson=$('#lesson p').textContent,assign=$('#assign p').textContent;
+ const lesson=$('#lesson p').textContent;
  $('#unmute').onclick=()=>{p.on.fill(true);drawFace();refresh()};
  bindMatrixShift();
  initFinishes(params);
@@ -352,7 +352,6 @@ function initStudy(){
    syncWeave();
    $('#strike').hidden=matrixActive();
    $('#lesson p').textContent=matrixActive()?'Hold an encoder, release it, then press 1–4 to assign M1–M4. Shift cancels. Follow the arrow on the screen to pick up the value.':lesson;
-   $('#assign p').textContent=matrixActive()?'Play has two rows of four favourites. Shift swaps rows while M1–M4 stay available. This browser saves all twelve assignments across patches.':assign;
    if(p)buildMapping();
    m=model(large,matrixActive());
    focusPanel=1;

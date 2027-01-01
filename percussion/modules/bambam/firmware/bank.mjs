@@ -18,14 +18,18 @@ export function editor(rate = 48000, os = 4) {
     .split('<script id="synth">')[1].split('</script>')[0];
   // The additional Texture programs require the browser's new C engine.
   api.strips = Function(panel.replace('rate=48000, os=4', 'rate='+rate+', os='+os)+
-    ';return {rate,os,patchAt,soundNames:soundNames.slice(0,firstTextureSound),render}')();
+    ';return {rate,os,patchAt,soundNames:soundNames.slice(0,firstTextureSound),render,frenchcoreDrive}')();
   assert.equal(api.strips.rate,rate);
   assert.equal(api.strips.os,os);
   return api;
 }
 
 export function bank(api) {
-  const patches = api.strips.soundNames.map((_, i) => api.strips.patchAt(i));
+  // Only the older BAMBAM+ bench has a profile selector. Its slot zero
+  // is the fixed Frenchcore drive used by the 64 HP factory programs.
+  const {boost,q,hz}=api.strips.frenchcoreDrive;
+  assert.deepEqual(api.driveProfiles[0],['Frenchcore',boost,q,hz]);
+  const patches = api.strips.soundNames.map((_, i) => ({...api.strips.patchAt(i),profile:0}));
   assert.deepEqual(api.strips.soundNames.slice(0,80),api.soundNames);
   assert.equal(patches.length, 128);
   // Same settings as check-plus.mjs. Put all three attacks together to stress the ISR.

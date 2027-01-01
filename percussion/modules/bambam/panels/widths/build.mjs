@@ -115,6 +115,19 @@ replace('const patch=patchAt(n);patch.mods=motionDefaults();','const patch=patch
 replace('function reset(){\n    example=0;\n    read().mods=motionDefaults();','function reset(mods=motionDefaults()){\n    example=0;\n    read().mods=mods;');
 replace('tools.reset();edit=', 'tools.reset(p.mods);edit=');
 
+// The bench has nine drive profiles. BAMBAM always uses the Frenchcore
+// emphasis and output filter, including the stereo and band-SAG paths.
+insert('const driveProfiles=', 'function processorDefaults()', 'const frenchcoreDrive={boost:12,q:1,hz:7000};\n');
+replace('heat,cut],profile,sagBand=null)', 'heat,cut],sagBand=null)');
+replace('const [,boost,q,hz]=driveProfiles[profile]', 'const {boost,q,hz}=frenchcoreDrive');
+replace('biteDrive(p.ramp,p.profile,sagBand)', 'biteDrive(p.ramp,sagBand)');
+html=html.replace(/,profile:\d\b/g,'');
+dropLine('  <label>Drive <select aria-label="Drive profile"');
+replace("const [examples,profile]=root.querySelectorAll('select')","const examples=root.querySelector('select')");
+replace('profile.value=p.profile;cut.value=', 'cut.value=');
+dropLine(' profile.onchange=');
+replace('Boost at Bite → clip', 'Frenchcore · Boost at Bite → clip');
+
 // Echo lives in BAMBAM+ and the original bench player. Omit its controls
 // and delay line from this instrument, including the library's renderer.
 function dropLine(start){
@@ -283,22 +296,28 @@ replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
    if(matrixStudy.voice==='mixer'){
      add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
      plate=0;
-     button(0,0,10,'Travel','travel',mint);
+     button(0,0,10,'Fire','travel',mint);
      add('encoder',0,0,10,'Mode',{dial:'mode',slot:'mode'});
    }
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
  return {controls,plates,width:wHP(hp+fhp),big};`);
-// Earlier panels keep five physical encoders. Matrix uses two banks of four.
+// Strips dedicates the first page key to Travel. Keep Play in the earlier
+// studies that have no movement selector or trigger.
+replace("names[i],'page',i?", "matrix?pageName(i):names[i],'page',i?");
+replace("action==='page'?['▶'", "action==='page'?[label==='Travel'?'↝':'▶'");
 replace("for(let slot=0;slot<pageSize;slot++){\n   add('encoder',",
   "for(let slot=0;slot<(matrix?4:pageSize);slot++){\n   add('encoder',");
 insert('function pageKeys(){', 'function assigned(c){', 'function pageKeys(){return encoderRowKeys(edit,bank,shifted)}\n');
 replace('Press Play twice for SAG and Time, plus the three dry trims.', 'Press Play twice for Setup.');
+replace('Release the silver encoder to return to Play.', 'Release the silver encoder to return to the home page.');
+replace("if(mode!=='once'||!bank||learning()", "if(mode!=='once'||!bank||(travel.available()&&bank===5)||learning()");
 replace('Change saturation, spread and dry trim.', 'Change saturation and spread.');
 replace('<button id="reset">Reset</button>', '<button id="reset" title="Reload the full simulation preset">Reload preset</button>');
 insert('function selectBank(n){','function finishTurn(index){',`function selectBank(n){
  resetMatrixShift();
  cancelEncoderEdit();
+ if(!n&&travel.available())n=5;
  bank=availablePage(edit,n)?n:physicalPage(n);
  pageDepth=encoderCycle(physicalPage(bank)).indexOf(bank);
 }
@@ -333,7 +352,7 @@ replace("sockets(9.2,plates[0].w-9.2,", "if(matrix)matrixParts(pot,button,socket
 
 replace('p=reference(n);m=model(large);','p=reference(n);m=model(large,matrixActive());if(matrixActive())recallWipers();');
 replace('lastDial=null;m=model(large);','lastDial=null;m=model(large,matrixActive());');
-replace("action==='route'&&!plate?'D':letters[i]", "action==='shift'?'⇧':action==='monitor'?'M':action==='travel'?'T':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i]");
+replace("action==='route'&&!plate?'D':letters[i]", "action==='shift'?'⇧':action==='monitor'?'M':action==='travel'?'F':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i]");
 replace('function lit(c){',"function lit(c){\n if(c.action==='travel')return !!travel.active();\n if(c.action==='monitor')return mono;\n if(c.action==='shift')return shifted;");
 replace('function description(c){',`function description(c){
  if(inactiveSlot(c))return {name:c.label+' · Inactive',value:idleReadout(c.slot)[1],help:''};
@@ -412,7 +431,17 @@ replace("function keyName(k){","function keyName(k){\n if(blendActive()&&k.endsW
 replace("function fieldInfo(k){",`function fieldInfo(k){
  if(blendActive()&&k.endsWith('levels.0'))return trimHelp;
  if(blendActive()&&/^[abc]4$/.test(k))return blendLevelHelp(k);`);
-replace('Edit → Voices chooses the stack size.', 'Voice encoder 2 sets the stack size.');
+// The engine already renders one centre oscillator when there are no pairs.
+// Keep the stored Stack and Detune ready when the player adds a pair.
+replace("choose('count','Voices',[3,5,7,9]", "choose('count','Voices',[1,3,5,7,9]");
+replace("if(k==='count')return (x-3)/2;", "if(k==='count')return (x-1)/2;");
+replace("if(k==='count')v=v*2+3;", "if(k==='count')v=v*2+1;");
+replace('Choose the total voices when Stack is raised. At zero Stack the center plays alone.', 'One plays the centre alone. Choose 3, 5, 7 or 9 and raise Stack to hear detuned pairs.');
+replace('Edit → Voices chooses the stack size.', 'Choose at least three Voices on encoder 2 to hear Stack and Detune.');
+dropLine(' patch.channels.forEach(q=>{if(q.count===1)');
+replace(' Preserve single-voice sounds with Stack at zero.', '');
+// Parentheses mark saved pair settings that currently have no audible effect.
+replace('function slotText(k){', "function slotText(k){\n if(parkedPair(k))return '('+format(k).replace(' ct','ct')+')';");
 replace('Dry and Master Width must be up.', 'Keep some dry signal and raise Width.');
 replace("pot(x,ys[2],i+'levels.'+j,tone,letters[i]+' send');",`if(matrix&&blendActive()){
        pot(x,ys[2],i+(j===1?'mix':'balance'),tone);

@@ -137,7 +137,7 @@ int main() {
     assert(current.mods.formant==94 && current.mods.reanim && current.mods.grind && current.mods.sub==92);
     send("sub 0");assert(!current.mods.sub);
     controlChange(1,95,127);assert(current.mods.sub==100);
-    send("p 127");assert(current.mods.formant==78 && current.mods.profile==3 && current.mods.sagRoute==2);
+    send("p 127");assert(current.mods.formant==78 && current.mods.profile==0 && current.mods.sagRoute==2);
     send("p 0");assert(current.mods.sub==-1 && !current.mods.formant && !current.mods.reanim);
     puts("Sketch controls, cache reuse and benchmark restore OK (host shim)");
 }

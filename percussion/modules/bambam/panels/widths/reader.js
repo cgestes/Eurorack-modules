@@ -5,7 +5,7 @@ function bindReader(){
  const pages=$('#readerPages'),voices=$('#readerVoices');
  pages.replaceChildren();voices.replaceChildren();
  // Use the physical control indices and order. The same activate() handles
- // consecutive presses, layer changes and Shift + Side on both surfaces.
+ // consecutive presses, layer changes and Travel on both surfaces.
  function addKey(c,parent,label,icon){
    const el=document.createElement('button');
    el.textContent=label;el.setAttribute('aria-label',label);
@@ -17,7 +17,7 @@ function bindReader(){
  }
  const keys=action=>m.controls.filter(c=>c.action===action);
  for(const c of keys('shift'))addKey(c,pages,c.label,'⇧');
- for(const c of keys('page'))addKey(c,pages,c.label,['▶︎','V','S','↗︎','↔︎','T'][c.i]);
+ for(const c of keys('page'))addKey(c,pages,c.label,[c.label==='Travel'?'↝':'▶︎','V','S','↗︎','↔︎','T'][c.i]);
  for(const c of keys('edit')){
    const key=addKey(c,voices,'Edit '+letters[c.i],letters[c.i]);
    key.style.setProperty('--led',tones[c.i]);
@@ -58,11 +58,11 @@ function showReader(){
 function readerHint(){
  const family=encoderCycle(physicalPage(bank));
  const trail=family.map(n=>n===bank?'['+pageTitle(n,edit)+']':pageTitle(n,edit)).join('  ·  ');
- $('#readerHelp').textContent=library.open?'Slide to browse · Press 2 to load · Hold 2 to audition · Play exits':travel.open?'Travel · Slide or tap the mode name':
+ $('#readerHelp').textContent=library.open?'Slide to browse · Press 2 to load · Hold 2 to audition · '+pageName(0)+' exits':travel.open?'Slide or tap the mode name · Travel again for Setup':
    learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to assign · Tap to save · Shift cancels':
    cursor!==null?'Drag to measure · Tap cursor to release':
-   trail+(travel.available()&&family.includes(4)?'   /   Shift + Side → Travel':
+   trail+(travel.available()&&bank===setupPage?'   /   Shift + Travel → Recall':
      matrixActive()&&shiftTarget()?'   /   ⇧4 '+slotName(shiftTarget()):'');
 }
 function openReader(){

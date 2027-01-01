@@ -3,7 +3,7 @@
 function stereoBanks(){
   const sag=(amount,us,link=100)=>({sag:amount,sagUs:us,sagRoute:0,sagLink:link});
   const image=(width,a,b,c,cents=0)=>({fxSide:[a,b,c],stereo:[width,cents]});
-  const ramp=(level,profile,...ramp)=>({ramp,profile,fx:[0,0,0,740,0,level]});
+  const ramp=(level,...ramp)=>({ramp,fx:[0,0,0,740,0,level]});
   const split=(level,...split)=>({split,grind:[0,0,920,0,7400,level]});
   return [
     ['Stereo','Frenchcore · Offbeats',[
@@ -15,7 +15,7 @@ function stereoBanks(){
       {name:'Volet',bpm:192,
        a:[46,279,13,135,86,'Pulse',{f:82,dry:51,widen:55}],
        b:[48,25,109,225,96,'Saw',{f:84,dry:0,voices:[7,76,43,100],scan:['return',213,'Vowel',7,94],widen:84,sideDrive:88}],sub:83,
-       ...sag(93,92,72),...image(91,74,100,0),...ramp(69,0,64,15,85,1100,12,-7),
+       ...sag(93,92,72),...image(91,74,100,0),...ramp(69,64,15,85,1100,12,-7),
        tip:'Reverse bass. Listen for the changing grain as the saw swells into a vowel and back.'},
       {name:'Foudre',bpm:221,
        a:[61,390,7,89,92,'Triangle',{g:68,dry:61}],
@@ -45,7 +45,7 @@ function stereoBanks(){
       {name:'Roulement',bpm:171,
        a:[44,226,23,318,100,'Hard sync',{dry:36,f:78,widen:100,sideDrive:78,scan:['return',271,'Triangle',5,89]}],
        c:[638,26,36,205,72,'Spring',{f:44,dry:0,widen:90}],tex:{comb:68,combDamp:34,burst:44,noiseSide:86},
-       ...sag(188,109,84),...image(82,100,0,84,8),...ramp(80,1,39,13,88,1740,11,-10),
+       ...sag(188,109,84),...image(82,100,0,84,8),...ramp(80,39,13,88,1740,11,-10),
        tip:'The chain rattles against a sliding hard-sync punch. Listen for teeth coming through the falling pitch.'},
       {name:'Barrage',bpm:196,
        a:[47,290,15,127,83,'Pulse',{g:77,dry:43,widen:47}],b:[48,9,2,274,94,'Sine',{f:86,dry:0,voices:[9,98,46,96],widen:82,sideDrive:96}],sub:78,
@@ -68,7 +68,7 @@ function stereoBanks(){
        b:[42,0,18,424,96,'Pulse',{f:89,dry:0,scan:['return',401,'Hard sync',4,97],widen:100,sideDrive:54}],sub:71,
        c:[721,34,36,291,79,'Plate',{color:'Brown',f:62,dry:0,voices:[3,76,43,100]}],
        tex:{comb:-72,combDamp:28,crush:44,noiseSide:90},
-       ...sag(94,103,72),...image(92,0,100,98,3),...ramp(67,3,68,23,73,920,9,-6),
+       ...sag(94,103,72),...image(92,0,100,98,3),...ramp(67,68,23,73,920,9,-6),
        tip:'A pulse turns into hard sync and returns. Listen for an 8× FM scrape above the mid-sweep accent.'},
       {name:'Eventail',bpm:147,
        a:[58,261,12,127,83,'Triangle',{dry:46,f:47}],
@@ -91,7 +91,7 @@ function stereoBanks(){
       {name:'Treuil',bpm:154,
        b:[57,0,125,373,93,'Hard sync',{dry:0,f:91,scan:['sweep',314,'Octave',5,89],widen:95,sideDrive:85}],sub:56,
        c:[1330,23,6,191,85,'Spring',{f:57,dry:0,voices:[3,78,38,100]}],tex:{comb:78,combDamp:34,bend:-16},
-       ...sag(173,170,84),...image(93,0,100,91),...ramp(77,1,71,9,83,2150,9,-3),
+       ...sag(173,170,84),...image(93,0,100,91),...ramp(77,71,9,83,2150,9,-3),
        tip:'The spring strikes first. A reversed hard-sync swell overtakes it and bends the remaining ring.'},
       {name:'Tenailles',bpm:174,
        a:[92,298,11,101,78,'Triangle',{g:81,dry:45}],
@@ -114,7 +114,7 @@ function stereoBanks(){
       {name:'Verriere',bpm:127,
        c:[710,14,0,296,100,'Bell',{dry:0,f:93,voices:[5,72,25,100],widen:97,sideDrive:73}],
        tex:{comb:84,combDamp:12,noiseSide:72},mods:{metal:146,tail:30},
-       ...sag(213,44),...image(64,0,0,100),...ramp(81,5,49,21,65,2780,9,-4),
+       ...sag(213,44),...image(64,0,0,100),...ramp(81,49,21,65,2780,9,-4),
        tip:'Five glass heads beat against each other. Listen for the thin ringing tail after the first clank.'},
       {name:'Ressort libre',bpm:155,
        c:[1180,72,0,280,99,'Spring',{dry:0,f:81,widen:100,sideDrive:87,color:'Tuned'}],

@@ -429,17 +429,48 @@ async function signalPaths(page){
 
 // Exercise the audio path for every assignment, including the alternate
 // circuits. A long Close At is indistinguishable from Off on a short hat.
+// Check actual L/R samples, including the side signal in stereo distortion.
+async function singleVoices(page){
+  const result=await page.evaluate(()=>{
+    const saved=p;
+    try{
+      return [0,1,2].map(i=>{
+        p=reference(0);
+        p.on=p.on.map((_,j)=>i===j);
+        p['abc'[i]][4]=85;
+        if(i===2)p.c[1]=0;
+        p.stereoFX=true;
+        p.stereo[0]=100;
+        const q=p.channels[i];
+        const same=(a,b)=>['left','right'].every(ch=>a[ch].every((v,j)=>v===b[ch][j]));
+        const render=()=>renderMix(p);
+        const initial=render();
+        set(i+'stack',90);set(i+'cents',45);set(i+'pan',100);
+        const single=render(),parked=slotText(i+'stack');
+        const counts=defs[i+'count'].options.map((_,n)=>{
+          set(i+'count',n);
+          return q.count;
+        });
+        set(i+'count',1);
+        const three=render(),active=slotText(i+'stack');
+        set(i+'count',0);
+        return [counts,same(initial,single),same(single,three),same(initial,render()),parked,active,q.cents,q.pan];
+      });
+    }finally{p=saved}
+  });
+  for(const row of result)assert.deepEqual(row,[[1,3,5,7,9],true,false,true,'(90%)','90%',45,100]);
+}
 async function audibleTargets(page){
   const failed=await page.evaluate(()=>{
     const saved=p,bad=[];
     try{
       for(const k of settings){
         p=reference(0);p.bpm=178;p.c=[1300,33,5,120,72];p.a[4]=68;p.b[4]=76;
-        p.fonderie=k.startsWith('r')||k==='@profile';p.splitGrind=k.startsWith('h');
+        p.fonderie=k.startsWith('r');p.splitGrind=k.startsWith('h');
         p.grind[5]=p.fx[5]=48;p.sag=100;p.sagUs=4300;
         for(const [j,c] of p.channels.entries()){
           p.send[j]=true;
-          Object.assign(c,{levels:[71,50,50],grind:true,clip:1,shape:1,stack:45,drive:32,widen:40,sideDrive:25});
+          Object.assign(c,{levels:[71,50,50],grind:true,clip:1,shape:1,count:5,stack:45,drive:32,widen:40,sideDrive:25});
           if(j!==2)c.scan={mode:'sweep',start:.2,end:.8,time:65,target:4};
         }
         if(k.endsWith('fxSide')||k==='@sagLink')p.stereoFX=true;
@@ -462,7 +493,7 @@ async function audibleTargets(page){
     return bad;
   });
   assert.deepEqual(failed,[]);
-  console.log('All 137 settings changed stereo samples on an active route, including the four switches');
+  console.log('All 136 settings changed stereo samples on an active route, including the four switches');
 }
 async function externalDelay(page,part){
   // Double Side opens the shared stereo sends, then returns to the selected voice.
@@ -479,7 +510,7 @@ async function externalDelay(page,part){
       assert.deepEqual(await page.evaluate(()=>pageKeys()),n===1?['0fxSide','1fxSide','2fxSide','@sagLink']:[i+'widen',i+'sideDrive',i+'pan',i===2?'2noiseSide':null]);
     }
   }
-  for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Play',null]]){
+  for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Travel',null]]){
     if(tab===0){
       await part('Edit B').click();
       assert.equal(await page.evaluate(()=>bank),6);
@@ -487,7 +518,7 @@ async function externalDelay(page,part){
     }
     await part(button).click();
     await part(button).click();
-    if(tab===null)assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','@profile','r5','1anchor']);
+    if(tab===null)assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm',null,'r5','1anchor']);
     else assert.equal(await page.getAttribute('#voiceTools [data-tab][aria-pressed=true]','data-tab'),String(tab));
   }
   await page.click('#voiceTools .vmore');
@@ -499,23 +530,23 @@ async function externalDelay(page,part){
       await part('Shape').click();
       assert.deepEqual(await page.evaluate(()=>pageKeys()),['2filterType','2cutoff','2qRes','2envAmt']);
     }
-    for(let i=0;i<2;i++)await part('Play').click();
-    assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','@profile','r5','1anchor']);
+    for(let i=0;i<2;i++)await part('Travel').click();
+    assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm',null,'r5','1anchor']);
     assert.match(await page.textContent('#device .screen'),/SETUP/);
   }
   const enc=page.locator('#device [data-type="encoder"]');
   await enc.nth(0).press('End');
   assert.equal(await page.textContent('#tempo'),'260 BPM');
-  await enc.nth(1).press('End');
+  assert.equal(await enc.nth(1).getAttribute('aria-disabled'),'true');
   await enc.nth(2).press('Home');
-  assert.deepEqual(await page.evaluate(()=>[p.profile,p.ramp[5]]),[8,-18]);
+  assert.deepEqual(await page.evaluate(()=>['profile' in p,p.ramp[5]]),[false,-18]);
   await part('Shift').click();
-  assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','@profile','r5','1anchor']);
+  assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm',null,'r5','1anchor']);
   // Echo could previously occupy any of the nine slots. Keep every other
   // favourite intact, including those imported from older player versions.
   assert(await page.evaluate(()=>{
     const retired=['0+sendA','1+sendB','2+sendC','0+division','0+feedback','0+highpass','0+lowpass','0+echo'];
-    if(targets.length!==76||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
+    if(targets.length!==75||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
     if([...levers].some(k=>targets.includes(k)))return false;
     const saved=['b0','a1','c2','1+glide','2+tail','0clip','1shape','2vary','2widen'];
     for(const key of [storeKey,'bambam.strips.v1','bambam.play.v2','bambam.play.v1']){
@@ -545,7 +576,7 @@ async function externalDelay(page,part){
   }
   await page.click('#sounds [data-sound="127"]');
   await page.click('#s-load');
-  assert.deepEqual(await page.evaluate(()=>[p.name,p.mods.formant,p.profile,p.sagRoute]),['Afterimage',78,3,2]);
+  assert.deepEqual(await page.evaluate(()=>[p.name,p.mods.formant,"profile" in p,p.sagRoute]),['Afterimage',78,false,2]);
   assert.deepEqual(await page.evaluate(()=>{
     const bad=[];
     for(let i=80;i<soundNames.length;i++){
@@ -591,7 +622,7 @@ async function subAndAssignments(page){
   await page.evaluate(()=>choose(0));
   await page.click('#parameters');
   await page.waitForSelector('#parameterRows tr');
-  assert.equal(await page.textContent('#mapCount'),'137 / 137');
+  assert.equal(await page.textContent('#mapCount'),'136 / 136');
   assert.deepEqual(await page.evaluate(()=>{
     const bad=[],rows=mapRows();
     if(new Set(rows.map(r=>r[2])).size!==settings.length)bad.push('ambiguous name');
@@ -616,7 +647,7 @@ async function subAndAssignments(page){
   // Cross-check the no-screen list against the actual 64 HP controls, including
   // the alternate functions on the ten shared processor shafts.
   await page.selectOption('#parameterAccess','panel');
-  assert.equal(await page.textContent('#mapCount'),'61 / 137');
+  assert.equal(await page.textContent('#mapCount'),'61 / 136');
   assert(await page.isHidden('#destination'));
   const keys=await page.locator('#parameterRows tr:visible').evaluateAll(rows=>rows.map(tr=>tr.dataset.key));
   assert.deepEqual([...keys].sort(),await page.evaluate(()=>{
@@ -633,10 +664,10 @@ async function subAndAssignments(page){
   const csv=fs.readFileSync(await file.path(),'utf8');
   assert.deepEqual(csv.split('\r\n').slice(1).map(line=>line.split('"')[1]),keys);
   await page.selectOption('#parameterSection','SAG');
-  assert.equal(await page.textContent('#mapCount'),'3 / 137');
+  assert.equal(await page.textContent('#mapCount'),'3 / 136');
   await page.selectOption('#parameterSection','');
   await page.fill('#findParameter','sub level');
-  assert.equal(await page.textContent('#mapCount'),'1 / 137');
+  assert.equal(await page.textContent('#mapCount'),'1 / 136');
   const row=page.locator('#parameterRows [data-key="1subLevel"]');
   assert.equal(await row.locator('button').count(),0);
   assert.match(await row.textContent(),/Panel only/);
@@ -645,7 +676,7 @@ async function subAndAssignments(page){
   await page.fill('#findParameter','no matching parameter');
   assert(await page.isDisabled('#exportMap'));
   await page.fill('#findParameter','');
-  assert.equal(await page.textContent('#mapCount'),'76 / 137');
+  assert.equal(await page.textContent('#mapCount'),'75 / 136');
   await page.selectOption('#parameterAccess','');
   await page.fill('#findParameter','widen');
   const digital=page.locator('#parameterRows [data-key="1widen"] button');
@@ -663,22 +694,14 @@ async function subAndAssignments(page){
   await knob.press('PageUp');
   await page.waitForFunction(()=>!queued);
   assert.equal(await row.locator('td').nth(3).textContent(),'10%');
-  await page.selectOption('#destination','4');
+  assert.deepEqual(await page.locator('#destination option').allTextContents(),['M1','M2','M3','M4']);
+  await page.selectOption('#destination','8');
   await digital.click();
   await page.reload();
   await page.waitForSelector('#device .trace');
-  assert.deepEqual(await page.evaluate(()=>slots.slice(4,6)),['1widen','1widen']);
-  assert.equal(await page.locator('#patches select').count(),8);
-  assert.deepEqual(await page.evaluate(()=>{
-    const saved=slots.slice(),changes=['a0','b0','c2'];
-    const selectors=document.querySelectorAll('#patches select');
-    changes.forEach((key,j)=>{
-      const el=selectors[j+4];el.value=key;el.onchange();
-    });
-    const result=[shifted,bank,loadSlots().slice(0,9).every((k,i)=>k===saved[i]),
-      m.controls.filter(c=>c.dial==='slot').map(assigned)];
-    return result;
-  }),[true,0,true,['a0','b0','c2','1widen']]);
+  assert.deepEqual(await page.evaluate(()=>[slots[5],slots[8]]),['1widen','1widen']);
+  assert.equal(await page.locator('#patches select, #device [aria-label="Play"]').count(),0);
+  assert.equal(await page.locator('#device [aria-label="Travel"]').count(),1);
   await page.evaluate(()=>{slots=home.slice();saveSlots()});
 }
 async function matrixShift(page,board,part){
@@ -725,9 +748,9 @@ async function matrixShift(page,board,part){
   const gap=await page.evaluate(()=>get('b1'));
   await shift.click();
   assert.equal(await shift.getAttribute('aria-pressed'),'true');
-  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['b0','b1','1stack','1cents']);
+  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['b0','b1',null,null]);
   await part('Edit C').click();
-  assert.deepEqual(await page.evaluate(()=>pageKeys()),['2vary','c2','2stack','2cents']);
+  assert.deepEqual(await page.evaluate(()=>pageKeys()),['2vary','c2',null,null]);
   await shift.click();
   assert.match(await board.locator('.encoderRow').textContent(),/C DELAY/);
   const delay=board.locator('[data-type=encoder]').nth(1);
@@ -748,6 +771,7 @@ async function matrixShift(page,board,part){
   await page.waitForTimeout(380);
   await page.mouse.up();
   assert(await page.evaluate(()=>!shifted));
+  await part('Voice').click();
   await four.press('Shift+Enter');
   await shift.click();
   assert(await page.evaluate(()=>!mapping&&!shifted&&slots[8]==='c2'));
@@ -882,6 +906,7 @@ async function matrixShift(page,board,part){
     return [t.e,t.f].map(v=>+v.toFixed(2));
   })),[[7.45,3],[7.45,125.5],[317.37,3],[317.37,125.5]]);
   await signalPaths(page);
+  await singleVoices(page);
   if(process.argv.includes('--sound'))await audibleTargets(page);
   // Init is independent of demo sound, switches, mixer positions and macro shafts.
   for(const n of [0,80,127]){

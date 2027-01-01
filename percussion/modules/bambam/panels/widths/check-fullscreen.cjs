@@ -34,26 +34,26 @@ async function screenControls(page){
   assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
  }
  assert.deepEqual(await page.locator('#reader button').allTextContents(),
-   ['×','Edit A','Edit B','Edit C','View','Shift','Play','Tune','Voice','Shape','Scan','Side']);
+   ['×','Edit A','Edit B','Edit C','View','Shift','Travel','Tune','Voice','Shape','Scan','Side']);
  if(touch){
-   // A thumb on Shift and a second finger on Side must act once, even
+   // A thumb on Shift and a second finger on Travel must act once, even
    // when the browser never synthesizes a click for the second finger.
    const chord=async(root,expected)=>{
      const point=async(name,id)=>{
        const {x,y,width,height}=await page.locator(root+' [aria-label="'+name+'"]').boundingBox();
        return {id,x:x+width/2,y:y+height/2};
      };
-     const thumb=await point('Shift',1),finger=await point('Side',2);
+     const thumb=await point('Shift',1),finger=await point('Travel',2);
      const send=(type,...touchPoints)=>touch.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints});
      await send('Start',thumb);await send('Start',thumb,finger);
-     assert.deepEqual(await page.evaluate(()=>[travel.open,shifted]),[expected,true]);
+     assert.deepEqual(await page.evaluate(()=>[library.open,shifted]),[expected,false]);
      await send('End',finger);await send('End');
-     assert.deepEqual(await page.evaluate(()=>[travel.open,shifted]),[expected,false]);
+     assert.deepEqual(await page.evaluate(()=>[library.open,shifted]),[expected,false]);
    };
    await chord('#reader',true);await page.tap('#shut');
    await chord('#device',false);await page.tap('#device .trace');
  }
- await key('Shift');await key('Side');
+ await key('Travel');
  const move=page.locator('#readerMode .control');
  await slide(move,26,0);
  assert.deepEqual(await page.evaluate(()=>[travel.name(),!!travel.active()]),['Alternate',false]);
@@ -63,12 +63,12 @@ async function screenControls(page){
  assert(await page.evaluate(()=>travel.open&&edit===0));
  await key('Tune');
  const row=()=>page.locator('#readerSlots .control').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label')));
- assert.deepEqual(await row(),['A PITCH','A SWEEP','A STACK','A DETUNE']);
+ assert.deepEqual((await row()).slice(0,2),['A PITCH','A SWEEP']);
  await slot(0).tap();await page.fill('#hz','74.5');await page.press('#hz','Enter');
  assert(await page.evaluate(()=>get('a0')===74.5&&$('#reader').open));
  await slide(slot(0),0,-60);assert(await page.evaluate(()=>get('a0')>74.5));
  await key('Edit B');
- assert.deepEqual(await row(),['B PITCH','B GAP','B STACK','B DETUNE']);
+ assert.deepEqual((await row()).slice(0,2),['B PITCH','B GAP']);
  await key('Tune');
  assert.deepEqual((await row()).slice(0,3),['B PITCH MODE','B INTVL','B GLIDE']);
  assert.equal(await slot(3).getAttribute('aria-disabled'),'true');
@@ -81,7 +81,7 @@ async function screenControls(page){
  assert(await page.evaluate(v=>get('1+glide')>defs['1+glide'].min&&get('a0')===v,pitch));
  await key('Edit C');
  assert.equal(await page.evaluate(()=>names[bank]),'Tune');
- assert.deepEqual(await row(),['C VARY','C DELAY','C STACK','C DETUNE']);
+ assert.deepEqual((await row()).slice(0,2),['C VARY','C DELAY']);
  const before=await page.evaluate(()=>get('c2'));
  await slide(slot(1),before>50?-70:70,0);
  assert(await page.evaluate(v=>get('c2')!==v,before));
@@ -96,12 +96,12 @@ async function screenControls(page){
    await key('Edit '+letter);
    assert.equal(await page.evaluate(()=>bank),n);
  }
- for(const [label,n] of [['Play',0],['Play',9],['Side',4],['Side',10]]){
+ for(const [label,n] of [['Travel',0],['Travel',9],['Side',4],['Side',10]]){
    await key(label);await key('Shift');
    const globalRow=await row();
    for(const letter of 'ABC'){
      await key('Edit '+letter);
-     assert.deepEqual(await page.evaluate(()=>[bank,shifted,letters[edit]]),[n,true,letter]);
+     assert.deepEqual(await page.evaluate(()=>[travel.open?0:bank,shifted,letters[edit]]),[n,true,letter]);
      if(n===4)assert.deepEqual((await row()).slice(0,3),['WIDEN','SIDE DRIVE','SPREAD'].map(k=>letter+' '+k));
      else assert.deepEqual(await row(),globalRow);
    }
@@ -116,16 +116,18 @@ async function screenControls(page){
  for(const layer of [0,1,2]){
    await key('Edit '+'ABC'[layer]);
    const families={
-     Play:[0,9],Tune:[[5],[5,7],[5]][layer],
+     Travel:[0,9],Tune:[[5],[5,7],[5]][layer],
      Voice:layer===2?[1,11]:[1],Shape:layer===2?[2,12]:[2],
      Scan:[[3],[3,6],[3,8]][layer],Side:[4,10]
    };
    for(const [label,pages] of Object.entries(families)){
      for(const n of pages){
        await key(label);
-       assert.deepEqual(await page.evaluate(()=>[edit,bank,shifted]),[layer,n,false]);
+       assert.deepEqual(await page.evaluate(()=>[edit,travel.open?0:bank,shifted]),[layer,n,false]);
        assert.equal(await page.textContent('#readerPages [data-action=page][aria-pressed=true]'),label);
        const normal=await row();
+       if(n===1)assert.deepEqual(normal,['SOURCE','VOICES','STACK','DETUNE'].map(s=>'ABC'[layer]+' '+s));
+       if(n===5)for(const i of [2,3])assert.equal(await slot(i).getAttribute('aria-disabled'),'true');
        await key('Shift');
        const alt=await row();
        const extra=n===6?['B FORMANT','1+formant']:n===12?['C ENV TIME','2envTime']:
@@ -143,7 +145,7 @@ async function screenControls(page){
        assert.deepEqual(await row(),normal);
      }
      await key(label);
-     assert.deepEqual(await page.evaluate(()=>[bank,shifted]),[pages[0],false]);
+     assert.deepEqual(await page.evaluate(()=>[travel.open?0:bank,shifted]),[pages[0],false]);
    }
  }
  for(const [width,height] of [[320,568],[375,667],[568,255],[844,390]]){
@@ -202,7 +204,7 @@ async function check(page){
     if(matrixStudy.voice==='mixer'){
       const local=panel.getScreenCTM().inverse();
       const output=[['Bass · sub level',227.4,76.9],['Stereo · fx detune',245.8,82.7],
-        ['Stereo · width',264.2,76.9],['Mono check',281.15,84.4],['Travel mode',298.1,76.9],['Travel',315.05,84.4]];
+        ['Stereo · width',264.2,76.9],['Mono check',281.15,84.4],['Travel mode',298.1,76.9],['Fire',315.05,84.4]];
       for(const [name,x,y] of output){
         const el=panel.querySelector('[aria-label="'+name+'"]');
         const {e,f}=local.multiply(el.getScreenCTM());
@@ -446,7 +448,7 @@ async function check(page){
     await page.goto(url+'#panel-only');
     await page.waitForSelector('#parameterMap[open] #parameterRows tr:visible');
     assert.equal(await stage(),0);
-    assert.equal(await page.textContent('#mapCount'),'61 / 137');
+    assert.equal(await page.textContent('#mapCount'),'61 / 136');
     assert.equal(await page.locator('#parameterRows tr:visible').count(),61);
     for(const [w,h] of [[390,844],[844,390]]){
       await size(w,h);
@@ -454,7 +456,7 @@ async function check(page){
         Math.abs($('#parameterMap').getBoundingClientRect().top)<3);
     }
     await page.goto(url+'#parameters');
-    await page.waitForFunction(()=>$('#mapCount').textContent==='137 / 137');
+    await page.waitForFunction(()=>$('#mapCount').textContent==='136 / 136');
     await page.goto(url+'?core=42');
     assert.equal(await stage(),0);
     assert.equal(await page.locator('#showStage').isVisible(),false);

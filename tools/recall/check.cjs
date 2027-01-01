@@ -65,7 +65,7 @@ async function check(browser,forge){
  await tap(1);assert(!await page.evaluate(()=>lib.open));
  await page.tap(forge?'#glass':'#device .trace');
  await page.tap(forge?'#scopeShift':'#reader [data-action=shift]');
- await page.tap(forge?'#scopeDock [data-key=pageVOICE]':'#readerPages [aria-label="Play"]');
+ await page.tap(forge?'#scopeDock [data-key=pageVOICE]':'#readerPages [aria-label="Travel"]');
  assert(await page.evaluate(()=>lib.open));
  await screen(1).press('ArrowUp');
  await hold(screen(1),async()=>assert.equal(await state(),'AUDITION'));
@@ -137,6 +137,28 @@ async function check(browser,forge){
   return [locked,recalled,pitch()];
  },forge);
  assert.deepEqual(tune,forge?[-5,7,7]:[45,62,62]);
+ if(!forge){
+  // v1 used indexes 0–3 for 3–9 voices and an extra profile in Space.
+  const legacy=await page.evaluate(()=>{
+   const key='modularcore.bambam.library.',saved=JSON.parse(localStorage.getItem(key+'2'));
+   Object.assign(saved.All[3],{'0count':0,'1count':1,'2count':3,'@profile':6});
+   localStorage.setItem(key+'1',JSON.stringify(saved));
+   localStorage.removeItem(key+'2');
+   return JSON.stringify(saved);
+  });
+  await page.reload();await init();await open();
+  const load=()=>page.evaluate(()=>{
+   lib.turn(1,lib.bank.All.length+3);lib.press(1);
+   return p.channels.map(q=>q.count);
+  });
+  assert.deepEqual(await load(),[3,5,9]);
+  await page.evaluate(()=>{
+   set('1count',0);lib.turn(3,3);lib.hold(3);lib.press(3);
+  });
+  await page.reload();await init();await open();
+  assert.deepEqual(await load(),[3,1,9]);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('modularcore.bambam.library.1')),legacy);
+ }
  if(forge){
   // The Fall template generates all four signed movements with empty CV ports.
   const moves=await page.evaluate(()=>{

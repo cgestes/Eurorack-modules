@@ -46,7 +46,7 @@ function checkSag(){
  src=change(src,'const sagG=grind?sagStage(p.sag,p.sagUs):null;', "const stageG=grind?sagStage(p.sag,p.sagUs):null,sagG=stageG?x=>stageG(recordSag('G',x)):null;");
  src=change(src,'const driven=sagDrive?', "recordSag('folded',folded);const driven=sagDrive?");
  src=change(src,'hot=heat(sagDrive?', "recordSag('folded',ramped);hot=heat(sagDrive?");
- const {patchAt,render,filter,driveProfiles,sagStage}=Function('recordSag',src+';return {patchAt,render,filter,driveProfiles,sagStage}')(recordSag);
+ const {patchAt,render,filter,frenchcoreDrive,sagStage}=Function('recordSag',src+';return {patchAt,render,filter,frenchcoreDrive,sagStage}')(recordSag);
  const p=patchAt(16);
  p.on=[false,true,false];p.send=[false,true,false];
  p.channels[1].grind=true;p.channels[1].levels=[0,80,80];
@@ -65,7 +65,7 @@ function checkSag(){
        const opts={splitGrind,fonderie,sagRoute};
        const both=run(opts);
        assert.deepEqual(taps.G,taps.raw);
-       const bp=fonderie?filter('bp',p.ramp[3],driveProfiles[p.profile][2]):filter('bp',p.fx[3],2.1);
+       const bp=fonderie?filter('bp',p.ramp[3],frenchcoreDrive.q):filter('bp',p.fx[3],2.1);
        assert.deepEqual(taps.F,[taps.raw,taps.folded,taps.folded.map(bp)][sagRoute]);
        const f=run({...opts,muteGrind:true});
        outputs.push(f);

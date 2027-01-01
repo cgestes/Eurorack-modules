@@ -11,16 +11,16 @@ const library=(()=>{
    ['Hammer','Tanh Body · diode snap',{'0shape':16,'0clip':1,'0scan.mode':2,'0scan.time':28,'0scan.end':440}],
    ['Snap','Chirp Fold · short return',{'0shape':11,'0scan.mode':2,'0scan.end':583,'0scan.time':17,'0clip':2}],
    ['Sweep','Sine to hard sync',{'0scan.mode':1,'0scan.target':6,'0scan.time':76,'0scan.end':520}],
-   ['Knock','Octave · three close voices',{'0shape':5,'0clip':3,'0count':0,'0stack':34,'0cents':7}],
+   ['Knock','Octave · three close voices',{'0shape':5,'0clip':3,'0count':1,'0stack':34,'0cents':7}],
    ['Laser','FM to pulse · fast return',{'0shape':7,'0scan.mode':2,'0scan.target':3,'0scan.time':36}],
    ['Crush','Kick Steps · fuzz',{'0shape':15,'0clip':2,'0scan.mode':1,'0scan.time':45}],
-   ['Hydraulic','Damped chain · wide stack',{'0shape':17,'0stack':58,'0cents':31,'0scan.mode':2,'0scan.time':110}]
+   ['Hydraulic','Damped chain · wide stack',{'0shape':17,'0count':2,'0stack':58,'0cents':31,'0scan.mode':2,'0scan.time':110}]
   ]},
   Bass:{keys:layer(1),items:[
    ['Round','Single sine · diode',{}],
    ['Rubber','Triangle to octave · soft return',{'1shape':1,'1scan.mode':2,'1scan.target':5,'1scan.time':120,'1clip':3}],
-   ['Zaag','Seven saw voices · fuzz',{'1shape':19,'1count':2,'1stack':81,'1cents':38,'1clip':2,'1scan.mode':1,'1scan.time':188}],
-   ['Reese','Slow detune around a saw',{'1shape':2,'1count':0,'1stack':88,'1cents':14,'1clip':3}],
+   ['Zaag','Seven saw voices · fuzz',{'1shape':19,'1count':3,'1stack':81,'1cents':38,'1clip':2,'1scan.mode':1,'1scan.time':188}],
+   ['Reese','Slow detune around a saw',{'1shape':2,'1count':1,'1stack':88,'1cents':14,'1clip':3}],
    ['Vowels','Saw through moving formants',{'1shape':2,'1+formant':85,'1+resonance':79,'1+vtime':229}],
    ['Glide','Pulse · rise a fifth over four hits',{'1shape':3,'1+slide':1,'1+interval':7,'1+glide':177}],
    ['Growl','Riddim sweep · resonant throat',{'1shape':18,'1scan.mode':2,'1scan.time':285,'1+formant':41,'1+vstart':73,'1+vend':10,'1+vtime':205}],
@@ -39,8 +39,8 @@ const library=(()=>{
   Space:{keys:Object.keys(defaults).filter(spatial),items:[
    ['Centre','Centre the layers · dry sides down',{'0pan':0,'1pan':0,'2pan':0,'0fxSide':0,'1fxSide':0,'2fxSide':0}],
    ['Wide','Clean width on all three layers',{'0widen':22,'1widen':57,'2widen':79,'2noiseSide':56}],
-   ['Side drive','Saturated bass sides · Zaag profile',{'1widen':78,'1sideDrive':89,'@profile':2,r5:-4}],
-   ['Dirty sides','Industrial profile · driven air',{'0widen':38,'0sideDrive':60,'2widen':92,'2sideDrive':82,'2noiseSide':78,'@profile':1}],
+   ['Side drive','Saturated bass sides · Bite cut',{'1widen':78,'1sideDrive':89,r5:-4}],
+   ['Dirty sides','Driven punch and air',{'0widen':38,'0sideDrive':60,'2widen':92,'2sideDrive':82,'2noiseSide':78}],
    ['Split','Keep punch centred · spread texture',{'0pan':0,'0fxSide':0,'1fxSide':24,'2widen':96,'2noiseSide':92}],
    ['Pump','Linked SAG · broad returns',{'@sagLink':100,'1widen':36,'2widen':49}],
    ['Unstable','Hot sides · unlinked SAG',{'0widen':72,'0sideDrive':86,'1widen':92,'1sideDrive':65,'2noiseSide':74}],
@@ -89,13 +89,26 @@ const library=(()=>{
   if(whole||scope==='Space'){
    if(mono)tips.push('Switch to stereo');
    else if(!p.stereo[0])tips.push('Raise Width');
-   if(v['@profile']&&!p.fonderie)tips.push('Enable Fonderie for profile');
+   if(v.r5&&!p.fonderie)tips.push('Enable Fonderie for Bite cut');
    if(v['@sagLink']&&!p.stereoFX)tips.push('Enable Stereo FX for link');
    else if(v['@sagLink']&&!p.sag)tips.push('Raise SAG');
   }
   return tips;
  }
- return soundLibrary({instrument:'bambam',blocks,defaults,capture,apply,stage,cancel:()=>clearTimeout(timer),hints,
+ // The previous selector started at three voices. Keep its saved
+ // positions sounding the same, including stacks parked at zero gain.
+ function upgrade(saved){
+  for(const scope of ['All',...Object.keys(blocks)]){
+   if(!Array.isArray(saved?.[scope]))continue;
+   for(const v of saved[scope]){
+    if(!v||typeof v!=='object')continue;
+    delete v['@profile'];
+    for(const k of ['0count','1count','2count'])if(Number.isInteger(v[k])&&v[k]>=0&&v[k]<4)v[k]++;
+   }
+  }
+  return saved;
+ }
+ return soundLibrary({instrument:'bambam',version:2,upgrade,blocks,defaults,capture,apply,stage,cancel:()=>clearTimeout(timer),hints,
   kits:[
    ['Piston','Sine pair · white air · centre',0,0,0,0],
    ['Glass jaw','Hammer · rubber · glass · wide',1,1,1,1],
@@ -116,6 +129,6 @@ function recallDisplay(){
   lineText(117,r.name,cream,54)+labelAt(736,110,r.marker,soft,24,'end')+
   lineText(161,r.detail,soft,25)+line(24,184,736,184,'#36534e',2)+
   lineText(223,r.guidance,r.blocked?amber:mint,25)+lineText(271,r.action,accent,26)+
-  lineText(319,'3 toggle   /   '+r.guide+'   /   PLAY exit',soft,22)+
+  lineText(319,'3 toggle   /   '+r.guide+'   /   '+pageName(0).toUpperCase()+' exit',soft,22)+
   matrixEncoderRow()+rect(0,0,760,432,'transparent')+'</g>';
 }

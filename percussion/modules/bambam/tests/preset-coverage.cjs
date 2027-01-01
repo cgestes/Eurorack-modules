@@ -14,7 +14,7 @@ async function coverage(){
    if(!process.argv.includes('--write')){
      await page.evaluate(()=>$('#parameterMap').open=true);
      await page.waitForSelector('#parameterRows .example');
-     assert.equal(await page.locator('#parameterRows .example').count(),137);
+     assert.equal(await page.locator('#parameterRows .example').count(),136);
      await page.locator('#parameterRows [data-key="2shape"] .example').selectOption('129');
      assert.deepEqual(await page.evaluate(()=>[p.name,get('2shape')]),['Guillotine',4]);
    }
@@ -75,7 +75,6 @@ async function coverage(){
            if(k==='2combDamp'&&!q.comb)continue;
            if((k==='2cutoff'||k==='2qRes'||k==='2envAmt'||k==='2envTime')&&!q.filterType)continue;
            if(k==='2envTime'&&!q.envAmt)continue;
-           if(k==='@profile'&&!patch.fonderie)continue;
            if((k==='@sagLink'||k.endsWith('fxSide'))&&!patch.stereoFX)continue;
            if(k.startsWith('r')&&!patch.fonderie||/^f[0-4]/.test(k)&&patch.fonderie)continue;
            if(k.startsWith('h')&&!patch.splitGrind||/^g[0-4]/.test(k)&&patch.splitGrind)continue;

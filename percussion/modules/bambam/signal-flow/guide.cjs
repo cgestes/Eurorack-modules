@@ -19,7 +19,7 @@ async function collect(page){
       p=reference(i);linkFracasPots(p);
       return {name,slug:soundId(i),compare:stereoPreset(i)||undefined,values:settings.map(format),routes:p.channels.map((_,j)=>({...blendState(p,j),on:p.on[j],level:p['abc'[j]][4]}))};
     });
-    return {fields,patches,driveProfiles,law:splitGain.toString()};
+    return {fields,patches,frenchcoreDrive,law:splitGain.toString()};
   });
 }
 (async()=>{
@@ -28,8 +28,8 @@ async function collect(page){
     const page=await browser.newPage({offline:true,viewport:{width:1540,height:970},deviceScaleFactor:1});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    const {fields,patches,driveProfiles,law}=await collect(page);
-    assert.equal(fields.length,137);
+    const {fields,patches,frenchcoreDrive,law}=await collect(page);
+    assert.equal(fields.length,136);
     assert.equal(patches.length,204);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
     checkSag();
@@ -42,8 +42,8 @@ async function collect(page){
       .replace('/*DEPTH_JS*/',()=>read(path.join(__dirname,'depth.js')))
       .replace('/*DEPTH_CSS*/',()=>read(path.join(__dirname,'depth.css')))
       .replace('/*PLAYER_DATA*/',()=>{
-        const data=JSON.stringify({fields,patches,driveProfiles,study}).replaceAll('<','\\u003c');
-        return law+'\nconst {fields,patches,driveProfiles,study}='+data+';';
+        const data=JSON.stringify({fields,patches,frenchcoreDrive,study}).replaceAll('<','\\u003c');
+        return law+'\nconst {fields,patches,frenchcoreDrive,study}='+data+';';
       });
     if(write)fs.writeFileSync(target,html);
     else assert(read(target)===html,'Stale 64 HP guide. Run guide.cjs --write.');
@@ -140,7 +140,7 @@ async function collect(page){
     if(errors.length)throw Error(errors.join('\n'));
     await page.waitForSelector('[data-id="widen"]',{timeout:3000});
     const counts=await page.evaluate(()=>[Object.keys(nodes).length,new Set(Object.values(nodes).flatMap(n=>n.keys)).size]);
-    assert.equal(counts[1],137);
+    assert.equal(counts[1],136);
     const links=page.locator('#drawing [data-id]');
     const ids=await links.evaluateAll(xs=>xs.map(n=>n.dataset.id));
     assert.deepEqual([...new Set(ids)].sort(),await page.evaluate(()=>Object.keys(nodes).sort()));

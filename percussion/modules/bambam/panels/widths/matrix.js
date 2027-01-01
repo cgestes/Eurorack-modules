@@ -316,8 +316,8 @@ function matrixEncoderRow(){
  let s=rect(0,346,760,86,'#0e2426',6)+line(0,346,760,346,'#436563',2);
  for(let i=0;i<4;i++){
    const [title,value,color]=displaySlot(i),x=190*i;
-   const fifth=!travel.open&&i===3&&shiftTarget();
-   const alt=shifted&&!learning()&&(travel.open||!bank||fifth);
+   const fifth=!library.open&&!travel.open&&i===3&&shiftTarget();
+   const alt=shifted&&!library.open&&!learning()&&(travel.open||!bank||fifth);
    if(i)s+=line(x,355,x,424,'#355251',2);
    if(!title){
      s+=line(x+82,389,x+108,389,'#425c58',3);
@@ -357,9 +357,11 @@ function matrixHelp(c){
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':travel.open?'Shift changes to the second row of Travel controls.':
      !bank?'Four more Play favourites. Hold or tap to latch.':
-     shiftTarget()?'Shift + 4 edits '+slotName(shiftTarget())+'.':'Shift + Side opens Travel. Play has four more favourites on Shift.'};
+     shiftTarget()?'Shift + 4 edits '+slotName(shiftTarget())+'.':'Press Shift with the first page key for Recall.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
  if(c.action==='page'){
+   if(!c.i&&travel.available())return {name:c.label,value:library.open?'Recall':travel.open?travel.name():bank===setupPage?'Setup':'Edit',
+     help:library.open?'Tap to leave Recall.':'Edit the movement without launching it. Press again for Setup. Shift + Travel opens Recall.'};
    const n=physicalPage(bank)===c.i?bank:c.i;
    const cycle=encoderCycle(c.i),next=cycle[cycle.indexOf(n)+1];
    const row=n?panelRow(edit,n):[];
@@ -369,8 +371,8 @@ function matrixHelp(c){
    const hint=next?' Press '+names[c.i]+' again for '+pageTitle(next,edit)+'.':'';
    return {name:names[c.i],value:pageTitle(n,edit),help:controls+extra+hint};
  }
- if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Press Mode to edit Travel.'};
- if(c.dial==='mode')return {name:'Travel mode',value:travel.selection(),help:'Turn to choose the next move. Press to open or close Travel. Only Travel launches the move.'};
+ if(c.action==='travel')return {name:'Fire',value:travel.name(),help:'Tap to launch, cancel or release. Press Travel to edit.'};
+ if(c.dial==='mode')return {name:'Travel mode',value:travel.selection(),help:'Turn to choose the next move. Press to open or close Travel. Press Fire to launch the move.'};
  if(travel.dial(c)){
    const d=travel.control(c.slot);
    return {name:d.title,value:d.text,help:d.help};

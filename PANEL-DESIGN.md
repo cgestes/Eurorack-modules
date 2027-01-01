@@ -45,7 +45,7 @@ The browser can offer complete listening examples with simulated positions, modu
 
 ### Shared four-encoder convention
 
-On BAMBAM and Forge, Shift + Play opens Recall. Use this convention where the existing controls allow it. Turn 1 for scope and 2 for sound. Hold 2 while playing to audition, release to restore or press to commit. Turn and press 3 to choose immediate or trigger timing and review protections. Press 4 to cancel a cue or compare with the previous state. Turn 4 for the local destination, hold and press again to save. A load should be reversible without rewinding a live performance.
+Shift plus the first page key opens Recall. That is Shift + Travel on BAMBAM 64 HP and Shift + Voice on Forge. Use this convention where the existing controls allow it. Turn 1 for scope and 2 for sound. Hold 2 while playing to audition, release to restore or press to commit. Turn and press 3 to choose immediate or trigger timing and review protections. Press 4 to cancel a cue or compare with the previous state. Turn 4 for the local destination, hold and press again to save. A load should be reversible without rewinding a live performance.
 
 Keep the gesture that makes a sound distinctive inside the synthesis block where possible. For example, Forge's Fall drives four destinations from one internal LFO. This leaves every jack available. Distinguish the base value protected at recall from the movement a player can apply to it. Keep detailed reproduction instructions, including any external modulation still needed, in the companion patch book.
 
