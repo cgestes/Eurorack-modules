@@ -63,7 +63,9 @@ A and B gain the same Pre-fold pot as C. Each of these pots owns its setting acr
 
 ### Parameter map
 
-[Open the live map](../../../prototypes/bambam-widths.html#parameters) to search by name, control, section or jack. Pick M1–M4 or a Play encoder and choose **Assign**. Download CSV includes the current patch values, ranges, suggested CV jacks and assignments. The map counts the parameters of both circuit versions separately. They share five physical pot positions per processor. Turning a mapped control for the alternate circuit also updates the corresponding setting in the active circuit.
+[Open the live map](../../../prototypes/bambam-widths.html#parameters) to search by name, control, section or jack. Choose **Screen encoders** for the settings you can assign to M1–M4 or Play. **Download CSV** exports the filtered list with current patch values, ranges, proposed CV jacks and assignments.
+
+[No screen mapping](../../../prototypes/bambam-widths.html#panel-only) lists the 61 settings on 41 pots, six ON/FX keys and four switches. The map counts both functions of the five shared Fold knobs and the five shared Grind knobs. Switching modes keeps each knob at its current position.
 
 | Section | Settings | Access |
 |---|---:|---|

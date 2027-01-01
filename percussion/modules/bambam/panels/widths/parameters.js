@@ -228,18 +228,25 @@ function mapRows(){
 }
 function initParameterMap(){
  const panel=$('#parameterMap'),rows=$('#parameterRows'),search=$('#findParameter'),dest=$('#destination');
- const sections=$('#parameterSection');
+ const sections=$('#parameterSection'),access=$('#parameterAccess');
  for(const [name] of parameterGroups)sections.add(new Option(name,name));
+ function matches(tr,q){
+   return (!access.value||shortcuts.has(tr.dataset.key)===(access.value==='screen'))&&
+     (!sections.value||tr.dataset.section===sections.value)&&tr.dataset.match.includes(q);
+ }
  function filter(){
    const q=search.value.trim().toLowerCase();
+   dest.closest('label').hidden=access.value==='panel';
    let count=0;
    for(const tr of rows.children){
-     tr.hidden=!!(sections.value&&tr.dataset.section!==sections.value||!tr.dataset.match.includes(q));
+     tr.hidden=!matches(tr,q);
      if(!tr.hidden)count++;
    }
    $('#mapCount').textContent=count+' / '+settings.length;
+   $('#exportMap').disabled=!count;
+   panel.querySelector('.mapScroll').scrollTop=0;
  }
- search.oninput=sections.onchange=filter;
+ search.oninput=sections.onchange=access.onchange=filter;
  dest.onchange=syncParameterMap;
  panel.ontoggle=()=>{
    if(!panel.open)return;
@@ -293,14 +300,21 @@ function initParameterMap(){
    filter();syncParameterMap();
  };
  $('#exportMap').onclick=()=>{
-   const data=[['ID','Section','Parameter','64 HP control','Range','Value','Description','Jack','Assigned to'],...mapRows()];
+   const visible=new Set([...rows.children].filter(tr=>!tr.hidden).map(tr=>tr.dataset.key));
+   const data=[['ID','Section','Parameter','64 HP control','Range','Value','Description','Jack','Assigned to'],
+     ...mapRows().filter(([key])=>visible.has(key))];
    const csv=data.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
    const a=document.createElement('a');
    a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
-   a.download='BAMBAM-parameters.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   a.download=access.value==='panel'?'BAMBAM-panel-only.csv':'BAMBAM-parameters.csv';
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  };
  function showMap(){
-   if(location.hash!=='#parameters')return;
+   if(!['#parameters','#panel-only'].includes(location.hash))return;
+   if(document.documentElement.classList.contains('stage'))$('#exitStage').click();
+   search.value=sections.value='';
+   access.value=location.hash==='#panel-only'?'panel':'';
+   if(panel.open)filter();
    panel.open=true;
    requestAnimationFrame(()=>panel.scrollIntoView());
  }

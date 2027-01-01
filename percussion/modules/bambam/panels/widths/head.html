@@ -43,7 +43,7 @@ h1 span{font-size:.77em;font-weight:600}
 #reachInfo{color:#99e5d3;font-weight:600;display:block}
 #parameterMap .mapTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
 .mapTools input,.mapTools select{padding:7px;min-width:0;max-width:100%;border:1px solid #aebfba;border-radius:6px;background:white;color:#142f30;font:inherit}
-.mapTools label{display:flex;align-items:center;gap:6px}
+.mapTools label:not([hidden]){display:flex;align-items:center;gap:6px}
 #mapCount{margin-left:auto;font:13px var(--mono)}
 .mapScroll{max-height:min(65vh,590px);overflow:auto;border:1px solid #c0cac5;border-radius:8px}
 .mapScroll table{border-spacing:0;width:100%;text-align:left;background:#fffdf6;font-size:14px;color:#183130}
@@ -55,7 +55,15 @@ h1 span{font-size:.77em;font-weight:600}
 .mapScroll td:nth-child(4){font:600 14px var(--mono);color:#106355}
 .mapScroll .example{display:block;width:100%;margin-top:5px;max-width:230px;font:inherit;color:#14514b;background:#eef7f2;border:1px solid #97c2b9;border-radius:6px;padding:5px}
 .mapScroll button:disabled{background:#146052;color:white;opacity:1}
+@media(pointer:coarse){
+ .mapTools :is(input,select,button),.mapScroll .example{height:40px;font-size:16px}
+}
 @media(max-width:680px){
+ #parameterMap .mapTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapTools input,.mapTools label{grid-column:1/-1}
+ .mapTools input{grid-row:2}
+ #mapCount{margin-left:0}
+ #exportMap{justify-self:end}
  .mapScroll thead{display:none}
  .mapScroll .example{min-height:42px;width:100%;max-width:none;font-size:16px}
  .mapScroll tr:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px;border-bottom:1px solid #b6c4bd}
@@ -63,6 +71,9 @@ h1 span{font-size:.77em;font-weight:600}
  .mapScroll td:nth-child(3){grid-column:1/-1;color:#54716d}
  .mapScroll td:nth-child(4){grid-column:2;grid-row:1;text-align:right}
  .mapScroll td:last-child{grid-column:2;grid-row:2;text-align:right}
+}
+@media(max-width:365px){
+ .mapTools>select{grid-column:1/-1}
 }
 
 #grip button{min-height:32px;font-size:13px}

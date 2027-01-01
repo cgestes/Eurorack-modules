@@ -614,10 +614,40 @@ async function subAndAssignments(page){
     choose(0);
     return bad;
   }),[]);
+  // Cross-check the no-screen list against the actual 64 HP controls, including
+  // the alternate functions on the ten shared processor shafts.
+  await page.selectOption('#parameterAccess','panel');
+  assert.equal(await page.textContent('#mapCount'),'61 / 139');
+  assert(await page.isHidden('#destination'));
+  const keys=await page.locator('#parameterRows tr:visible').evaluateAll(rows=>rows.map(tr=>tr.dataset.key));
+  assert.deepEqual([...keys].sort(),await page.evaluate(()=>{
+    const physical=new Set();
+    for(const c of m.controls){
+      if(c.key)physical.add(c.key);
+      if(c.action==='route')physical.add(c.i+(c.j?'fxOn':'voiceOn'));
+      if(c.type==='switch')physical.add('@'+selectors[c.i].field);
+    }
+    for(const [alt,base] of Object.entries(sharedShafts))if(physical.has(base))physical.add(alt);
+    return [...physical].sort();
+  }));
+  const [file]=await Promise.all([page.waitForEvent('download'),page.click('#exportMap')]);
+  const csv=fs.readFileSync(await file.path(),'utf8');
+  assert.deepEqual(csv.split('\r\n').slice(1).map(line=>line.split('"')[1]),keys);
+  await page.selectOption('#parameterSection','SAG');
+  assert.equal(await page.textContent('#mapCount'),'3 / 139');
+  await page.selectOption('#parameterSection','');
   await page.fill('#findParameter','sub level');
+  assert.equal(await page.textContent('#mapCount'),'1 / 139');
   const row=page.locator('#parameterRows [data-key="1subLevel"]');
   assert.equal(await row.locator('button').count(),0);
   assert.match(await row.textContent(),/Panel only/);
+  await page.selectOption('#parameterAccess','screen');
+  assert(await row.isHidden());
+  await page.fill('#findParameter','no matching parameter');
+  assert(await page.isDisabled('#exportMap'));
+  await page.fill('#findParameter','');
+  assert.equal(await page.textContent('#mapCount'),'78 / 139');
+  await page.selectOption('#parameterAccess','');
   await page.fill('#findParameter','widen');
   const digital=page.locator('#parameterRows [data-key="1widen"] button');
   await digital.click();

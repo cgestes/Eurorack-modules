@@ -439,6 +439,18 @@ async function check(page){
     assert(await page.isVisible('#device [aria-label="Encoder 2 · B Trim"]'));
     await page.goto(url+'?fullscreen=1');
     await screenControls(page);
+    await page.goto(url+'#panel-only');
+    await page.waitForSelector('#parameterMap[open] #parameterRows tr:visible');
+    assert.equal(await stage(),0);
+    assert.equal(await page.textContent('#mapCount'),'61 / 139');
+    assert.equal(await page.locator('#parameterRows tr:visible').count(),61);
+    for(const [w,h] of [[390,844],[844,390]]){
+      await size(w,h);
+      await page.waitForFunction(()=>!document.documentElement.classList.contains('stage')&&
+        Math.abs($('#parameterMap').getBoundingClientRect().top)<3);
+    }
+    await page.goto(url+'#parameters');
+    await page.waitForFunction(()=>$('#mapCount').textContent==='139 / 139');
     await page.goto(url+'?core=42');
     assert.equal(await stage(),0);
     assert.equal(await page.locator('#showStage').isVisible(),false);

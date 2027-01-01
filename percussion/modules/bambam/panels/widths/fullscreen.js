@@ -147,14 +147,19 @@ function initFullscreen(){
  $('#prevPatch').onclick=()=>choose((preset+soundNames.length-1)%soundNames.length);
  $('#nextPatch').onclick=()=>choose((preset+1)%soundNames.length);
  const param=new URLSearchParams(location.search).get('fullscreen');
- if(param==='1'||(installed&&param!=='0'))show(false);
+ const map=$('#parameterMap');
+ if(!map.open&&(param==='1'||(installed&&param!=='0')))show(false);
  else if(param!=='0'){
    const rotate=()=>{
-     if(landscape.matches)show(true);
+     // Keep a visible parameter list anchored after the panel above it resizes.
+     const box=map.getBoundingClientRect();
+     if(!active()&&map.open&&box.bottom>0&&box.top<innerHeight){
+       requestAnimationFrame(()=>map.scrollIntoView());
+     }else if(landscape.matches)show(true);
      else if(automatic)close();
    };
    landscape.addEventListener('change',rotate);
-   rotate();
+   if(!map.open)rotate();
  }
 }
 let feedbackTimer;
