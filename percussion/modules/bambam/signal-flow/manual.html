@@ -432,7 +432,9 @@ for(let i=0;i<3;i++)for(const suffix of ['mix','balance','levels.0','voiceOn','f
 function search(){
  const term=find.value.toLowerCase().trim();
  matches.hidden=!term;if(!term)return;
- const test=s=>term.split(/\s+/).every(t=>s.toLowerCase().includes(t));
+ // Match a voice letter as a word. The B in "(bank)" must not match B Spread.
+ const tokens=term.split(/\s+/);
+ const test=s=>tokens.every(t=>/^[abc]$/.test(t)?s.toLowerCase().split(/\W+/).includes(t):s.toLowerCase().includes(t));
  const result=(id,key,name,info)=>'<button data-node="'+id+'" data-key="'+key+'">'+esc(name)+'<small>'+esc(info)+'</small></button>';
  matches.innerHTML=Object.entries(nodes).filter(([,n])=>test(n.title)).map(([id,n])=>result(id,'',n.title,n.part)).join('')+
    fields.filter(f=>test([f.label,f.where,f.cv].join(' '))).map(f=>result(primary[f.id],f.id,f.label+' · '+value(f.id),nodes[primary[f.id]].title)).join('')||'<p>No matching block or control.</p>';

@@ -137,6 +137,7 @@ function openReader(){
  hoverTime=null;rebuild();bindReader();showReader();reader.showModal();updateCursor();
 }
 $('#openReader').onclick=openReader;
+$('#readerInit').onclick=$('#initEncoders').onclick=initEncoders;
 $('#readerPrev').onclick=()=>$('#prevPatch').click();
 $('#readerNext').onclick=()=>$('#nextPatch').click();
 $('#nextView').onclick=()=>nextView();

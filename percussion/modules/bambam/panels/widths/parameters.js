@@ -47,8 +47,19 @@ parameterGroups.push(
  ['Output & clock',['s1','s0','@bpm']]
 );
 const settings=parameterGroups.flatMap(([,keys])=>keys);
-const assignableGroups=parameterGroups.map(([name,keys])=>[name,keys.filter(k=>!levers.has(k))]);
-const targets=settings.filter(k=>!levers.has(k));
+// Comparison panels with three send columns use physical dry controls
+// and earlier fronts have a dedicated clean-sub button.
+let panelKeys=new Set(),targets=settings.filter(k=>!fixedControl(k));
+function updateTargets(){
+ panelKeys=new Set();
+ if(!blendActive())for(const i of [0,1,2])panelKeys.add(i+'levels.0');
+ if(!matrixActive()||matrixStudy.voice!=='mixer')panelKeys.add('1anchor');
+ targets=settings.filter(k=>!fixedControl(k));
+ slots=slots.map((k,i)=>targets.includes(k)?k:home[i]);
+ refreshShortcuts();
+ if($('#parameterMap').open&&$('#parameterMap').ontoggle)$('#parameterMap').ontoggle();
+ return parameterGroups.map(([name,keys])=>[name,keys.filter(k=>targets.includes(k))]).filter(([,keys])=>keys.length);
+}
 function mapLabel(k){
  if(k.startsWith('@'))return defs[k].label;
  if(k==='1+slide')return 'B Pitch mode';
@@ -68,6 +79,8 @@ function fixedControl(k){
  const fixed={'@stereoFX':'Stereo FX switch','1subLevel':'Output · Sub Level',s1:'Output · FX Detune',s0:'Output · Width',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
  if(fixed[k])return fixed[k];
+ if(panelKeys.has(k))return k==='1anchor'?'Sub button':'Dry pot';
+ if(/^(?:[ab][234]|c[0134]|[012](drive|mix|balance))$/.test(k))return 'Voice pot · '+defs[k].label;
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(k==='r5')return '';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
@@ -96,7 +109,7 @@ function syncDestinations(){
 }
 // The six physical keys cycle through their own family. The touchscreen
 // links to the very same pages directly. Keep saved Play slot IDs intact.
-const globalPages=[0,5,setupPage,sagPage,stereoPage];
+const globalPages=[0,5,setupPage,mixPage,stereoPage];
 const voicePages=[1,2,3,4,6,7,12,13,8,14];
 const availablePage=(layer,n)=>n===0||!!pages[layer].rows[n-1];
 function nextEncoderPage(i,repeated){
@@ -111,9 +124,9 @@ function openEncoderPage(n){
  const tab=toolPages.indexOf(bank);
  if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
 }
-const pageTitle=(n,i)=>n===3&&i===2?'Envelope':n===sagPage?'SAG':names[n];
+const pageTitle=(n,i)=>n===3&&i===2?'Envelope':names[n];
 // Eight controls per 64 HP page, in E1–4 order, then Shift + E1–4.
-// The earlier five-encoder panels still read their original rows.
+// The comparison layouts keep five encoders and reuse these digital targets.
 const encoderPages=pages.map(({rows},i)=>{
  const voice=(...keys)=>keys.map(k=>i+k);
  const map=[];
@@ -123,50 +136,70 @@ const encoderPages=pages.map(({rows},i)=>{
    const row=rows[n-1];
    if(row)map[n]=[...row.slice(0,4),...extra,row[4]];
  }
- extend(1,'abc'[i]+'4','abc'[i]+'3',i===2?'c0':i+'scan.start');
- extend(2,...voice('drive','mix','balance'));
- if(i===2)extend(3,'c0','c1','c3');
- else map[3]=voice('scan.mode','scan.start','scan.end','scan.time','shape','scan.target','fold','clip');
- extend(4,...voice('fxSide','cents',i===2?'stack':'count'));
- extend(5,'a2','a3','b2');
- extend(6,'1drive','1fold','1clip');
- extend(7,'b2','b3','1subLevel');
- extend(8,'c2','c3','2+rattle');
- map[sagPage]=['0levels.0','1levels.0','2levels.0',sagKeys[0],'0mix','1mix','2mix',sagKeys[1]];
- map[setupPage]=['@bpm','1subLevel','s0','s1','f5','g5','@profile','r5'];
- extend(stereoPage,'0widen','1widen','2widen');
- extend(12,'c0','c1','2color');
+ map[1]=voice('shape','count','stack','cents','pan','clip','widen','sideDrive');
+ map[2]=[...voice('clip',i===2?'color':'shape','pan','levels.0','count','stack','cents'),
+   i===2?'2shape':i===1?'1anchor':'0fxSide'];
+ if(i===2)extend(3,'2color','2clip','2noiseSide');
+ else map[3]=voice('scan.mode','scan.target','scan.end','scan.time','shape','stack','cents','clip');
+ map[4]=voice('widen','sideDrive','pan','levels.0','fxSide','cents','count',i===2?'noiseSide':'stack');
+ map[5]=['a0','a1','b0','b1','1+slide','1+interval','1+glide','c2'];
+ extend(6,'1shape','1clip','1stack');
+ extend(7,'1stack','1cents','1anchor');
+ extend(8,'c2','2+curve','2+rattle');
+ map[mixPage]=['0levels.0','1levels.0','2levels.0','1anchor','0fxSide','1fxSide','2fxSide','@sagLink'];
+ map[setupPage]=['@bpm','@profile','r5','1anchor','0clip','1clip','2clip','@sagLink'];
+ map[stereoPage]=['0fxSide','1fxSide','2fxSide','@sagLink','0widen','1widen','2widen','2noiseSide'];
+ extend(12,'2color','2+attack','2+tail');
  extend(13,'2color','2+attack','2+tail');
- extend(14,'c0','2inharm','2damping');
+ extend(14,'2vary','2inharm','2damping');
  return map;
 });
+function panelRow(layer,n){
+ const row=encoderPages[layer][n];
+ return row.map(k=>{
+   if(!panelKeys.has(k))return k;
+   if(k==='1anchor')return '1widen';
+   return k[0]+(n===2?'sideDrive':'shape');
+ });
+}
+// Preserve the original order of the five-encoder studies wherever possible.
+// Fill positions retired to the panel from the matching four-encoder page.
+function comparisonRow(layer,n){
+ const row=pages[layer].rows[n-1];
+ const extra=panelRow(layer,n).filter(k=>!row.includes(k));
+ return row.map(k=>targets.includes(k)?k:extra.shift());
+}
 function encoderRowKeys(layer,n,alt){
  if(!n)return (alt?shiftedPlay:[0,1,2,3]).map(id=>slots[id]);
- const offset=alt?4:0,row=encoderPages[layer][n].slice(offset,offset+4);
+ const offset=alt?4:0,row=panelRow(layer,n).slice(offset,offset+4);
  // A bank already owns all its frames. Target only works on two-wave morphs.
- if(n===3&&layer<2&&alt&&p.channels[layer].shape>=brownShape)row[1]=layer+'drive';
+ if(n===3&&layer<2&&!alt&&p.channels[layer].shape>=brownShape)row[1]=layer+'pan';
  return row;
 }
 // Generate the reference from the actual two rows, including voice-specific
 // pages. Global controls should appear only once in the reference.
 const shortcuts=new Map();
-encoderPages.forEach((map,i)=>map.forEach((row,n)=>{
- if(!row||i&&globalPages.includes(n))return;
- const key=pageFamilies.findIndex(f=>f.includes(n)),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
- const pos=cycle.indexOf(n)+1;
- const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
- function add(k,j,note=''){
-   if(!shortcuts.has(k))shortcuts.set(k,[]);
-   shortcuts.get(k).push(page+' '+(j<4?'E'+(j+1):'⇧'+(j-3))+note);
- }
- row.forEach((k,j)=>{
-   if(k.endsWith('scan.target')){
-     add(k,j,' (morph)');add(i+'drive',j,' (bank)');
-   }else add(k,j);
- });
-}));
-const controlLocation=k=>[fixedControl(k),...(shortcuts.get(k)||[])].filter(Boolean).join(' · ')||'Voice pot · '+defs[k].label;
-const mappedTo=key=>levers.has(key)?'Switch only':[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
+function refreshShortcuts(){
+ shortcuts.clear();
+ encoderPages.forEach((map,i)=>map.forEach((row,n)=>{
+  if(!row||i&&globalPages.includes(n))return;
+  const key=pageFamilies.findIndex(f=>f.includes(n)),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
+  const pos=cycle.indexOf(n)+1;
+  const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
+  function add(k,j,note=''){
+    if(!shortcuts.has(k))shortcuts.set(k,[]);
+    shortcuts.get(k).push(page+' '+(j<4?'E'+(j+1):'⇧'+(j-3))+note);
+  }
+  panelRow(i,n).forEach((k,j)=>{
+    if(k.endsWith('scan.target')){
+      add(k,j,' (morph)');add(i+'pan',j,' (bank)');
+    }else add(k,j);
+  });
+ }));
+}
+const controlLocation=k=>fixedControl(k)||(shortcuts.get(k)||[]).join(' · ');
+const panelOnly=key=>levers.has(key)?'Switch only':'Panel only';
+const mappedTo=key=>!targets.includes(key)?panelOnly(key):[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
 function mapRows(){
  return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),controlLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
 }
@@ -220,8 +253,8 @@ function initParameterMap(){
      };
      limits.append(pick);
      tr.insertCell();
-     if(levers.has(key)){
-       tr.insertCell().textContent='Switch only';
+     if(!targets.includes(key)){
+       tr.insertCell().textContent=panelOnly(key);
        continue;
      }
      const assign=document.createElement('button');
@@ -257,10 +290,42 @@ function syncParameterMap(){
  for(const row of $('#parameterRows').children){
    const key=row.dataset.key,cell=row.cells[3],text=format(key);
    if(cell.textContent!==text)cell.textContent=text;
-   if(levers.has(key))continue;
+   if(!targets.includes(key))continue;
    const button=row.cells[4].firstChild,active=target===key;
    const saved=row.cells[4].lastChild,bindings=mappedTo(key);
    if(saved.textContent!==bindings)saved.textContent=bindings;
    if(button.disabled!==active){button.disabled=active;button.textContent=active?'Mapped':'Assign'}
+ }
+}
+
+// Encoder defaults use the same units as get/set. Init never recalls a
+// demonstration patch, repositions a wiper or changes the running transport.
+function encoderDefaults(){
+ const values={a0:55,a1:200,b0:49,b1:43,c2:0,'1anchor':1,'2color':0,
+   '@bpm':200,'@profile':0,'@sagLink':0,r5:0};
+ for(let i=0;i<3;i++){
+   const voice={shape:0,count:1,stack:0,cents:12,pan:90,clip:0,'levels.0':100,
+     widen:0,sideDrive:0,fxSide:100};
+   if(i===2)Object.assign(voice,textureDefaults);
+   else Object.assign(voice,{'scan.mode':0,'scan.end':640,'scan.time':i?155:55,'scan.target':i?8:7});
+   for(const [k,v] of Object.entries(voice))values[i+k]=v;
+ }
+ for(const [k,v] of Object.entries(motionDefaults()))values[extraKey(k)]=v;
+ return values;
+}
+function initEncoders(){
+ const defaults=encoderDefaults();
+ for(const key of targets)set(key,defaults[key]);
+ tools.reset(p.mods);
+ $('#tempo').textContent=p.bpm+' BPM';
+ previousPage=-1;
+ travel.reset();
+ if(!travel.open)selectBank(bank);
+ updateCircuits(false);
+ for(const id of ['#readerInit','#initEncoders']){
+   const key=$(id);
+   key.textContent='Init ✓';
+   clearTimeout(key.feedback);
+   key.feedback=setTimeout(()=>key.textContent='Init',1200);
  }
 }

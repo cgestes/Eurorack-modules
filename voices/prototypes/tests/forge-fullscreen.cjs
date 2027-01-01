@@ -100,12 +100,15 @@ async function screenControls(page){
   await page.evaluate(()=>window.screenNode=playing.node);
  }
  await key('pagePATH');await key('pagePATH');
+ await field(3).press('Home');await field(3).press('ArrowUp');
+ assert.equal(await page.evaluate(()=>P.harmony.chord),1);
+ await field(3).tap();await page.waitForSelector('#chord');await page.tap('#close');
  await field(2).press('Home');assert.equal(await value(10),0);
  await slide(field(2),65,0);assert(await value(10)>0);
  assert.equal(await field(2).getAttribute('aria-valuenow'),await page.getAttribute('#enc2','aria-valuenow'));
  const row=()=>Promise.all([0,1,2,3].map(i=>field(i).getAttribute('aria-label')));
  await page.tap('#scopeShift');
- assert.deepEqual(await row(),['B RATIO','A LEVEL','B LEVEL','B path']);
+ assert.deepEqual(await row(),['TUNE','BEND','BEND TIME','B path']);
  const muted=await page.evaluate(()=>P.muted[0]);
  await field(3).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
  await field(3).tap();await page.tap('#scopeShift');
@@ -137,6 +140,14 @@ async function screenControls(page){
  const preset=await page.inputValue('#recipe');await page.tap('#scopeNext');
  assert.notEqual(await page.inputValue('#recipe'),preset);
  await page.tap('#scopePrev');
+ await key('envKey');await page.tap('#scopeShift');
+ await field(0).press('End');assert.equal(await page.evaluate(()=>P.motion.lfo[0].shape),5);
+ const panel=()=>page.evaluate(()=>[P.wiring,P.scene,P.knobs[38],P.knobs[3],P.knobs[0]]);
+ const positions=await panel();
+ await page.tap('#scopeInit');
+ assert.deepEqual(await panel(),positions);
+ assert(await page.evaluate(()=>P.motion.lfo[0].shape===patch().motion.lfo[0].shape));
+ if(!safari)assert(await page.evaluate(()=>running&&playing.node===window.screenNode));
  await page.tap('#scopeClose');await fit(page);
  if(!safari){
   assert(await page.evaluate(()=>running&&playing.node===window.screenNode));

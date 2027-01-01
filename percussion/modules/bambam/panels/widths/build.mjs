@@ -26,7 +26,7 @@ replace('<select id="preset"',`<div class="patchBar">
  <div class="patchName"><select id="preset"`);
 replace('<span id="tempo"></span>',`<span id="tempo"></span></div>
  <button class="stageOnly" id="nextPatch" aria-label="Next patch">›</button></div>`);
-replace('<button id="print">Print 1:1</button>',`<button id="print">Print 1:1</button>
+replace('<button id="print">Print 1:1</button>',`<button id="print">Print 1:1</button><button id="initEncoders" title="Reset encoder settings and keep the panel and assignments">Init</button>
  <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
  <button class="stageOnly" id="exitStage" aria-label="Exit fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/></svg>Exit</button>`);
 // Near the top and bottom of the phone a horizontal drag gives a full turn.
@@ -173,16 +173,16 @@ replace('if(!p.a[4]&&!p.b[4]){','if(!(p.on[0]&&p.a[4]||p.on[1]&&p.b[4])){');
 // Side edits one voice. Side twice opens the shared Stereo FX page.
 replace(",'sendB'].includes(k)", "].includes(k)");
 replace(",'sendC'].includes(k)", "].includes(k)");
-replace("'Choke','Sends','Echo','Sag'", "'Choke','Sag','Setup','Stereo FX'");
+replace("'Choke','Sends','Echo','Sag'", "'Choke','Mix','Setup','Stereo FX'");
 replace('const physicalPage=n=>[0,1,2,3,4,5,3,5,3,4,4,0][n];',
- "const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];\nconst pageFamilies=[[0,9,10],[1,12],[2,13],[3,6,8],[4,11],[5,7,14]];\nconst physicalPage=n=>!matrixActive()&&n===setupPage?2:pageFamilies.findIndex(f=>f.includes(n));");
+ "const mixPage=names.indexOf('Mix'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];\nconst pageFamilies=[[0,9,10],[1,12],[2,13],[3,6,8],[4,11],[5,7,14]];\nconst physicalPage=n=>!matrixActive()&&n===setupPage?2:pageFamilies.findIndex(f=>f.includes(n));");
 replace("[...sagKeys,'0levels.0','1levels.0','2levels.0']];","[...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1']];");
 dropLine('moreRows[4].push');
 replace(',moreRows[4],moreRows[5],',',');
 replace("highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',",'');
-replace("bank===11?'FX SAG'", "bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===sagPage?'FX SAG'");
-replace("bank>=9?'FX / '", "bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage?'':bank===sagPage?'FX / '");
-replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:sagPage)');
+replace("bank===11?'FX SAG'", "bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===mixPage?'MIX'");
+replace("bank>=9?'FX / '", "bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage||bank===mixPage?''");
+replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:mixPage)');
 insert('   const next=!repeated?', " if(action==='sub')set(",`   openEncoderPage(nextEncoderPage(i,repeated));
  }
 `);
@@ -254,7 +254,7 @@ replace("const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];",
  "const owner=k=>'abc'.includes(k[0])?'abc'.indexOf(k[0]):/^[012]/.test(k)?+k[0]:3;");
 insert("const slotName=k=>","function fieldInfo(k){",
  "const slotName=k=>mapLabel(k)||((sagKeys.includes(k)?'FX':letters[owner(k)])+' '+keyName(k));\n");
-replace("const options=groups.map((keys,i)=>'<optgroup label=\"'+layers[i]","const options=assignableGroups.map(([name,keys])=>'<optgroup label=\"'+name");
+replace("const options=groups.map((keys,i)=>'<optgroup label=\"'+layers[i]","const options=updateTargets().map(([name,keys])=>'<optgroup label=\"'+name");
 replace("if(k==='anchor')v=!!v;", "if(typeof o[k]==='boolean')v=!!v;");
 replace("const [o,k]=binding(obj,key),x=o[k];",`const [o,k]=binding(obj,key),x=o[k];
  if(key==='1subLevel')return subGain(o);`);
@@ -279,7 +279,10 @@ replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
 // Earlier panels keep five physical encoders. Matrix uses two banks of four.
 replace("for(let slot=0;slot<pageSize;slot++){\n   add('encoder',",
   "for(let slot=0;slot<(matrix?4:pageSize);slot++){\n   add('encoder',");
-replace('function pageKeys(){return bank?', 'function pageKeys(){return matrixActive()?encoderRowKeys(edit,bank,shifted):bank?');
+replace('function pageKeys(){return bank?pages[edit].rows[bank-1]', 'function pageKeys(){return matrixActive()?encoderRowKeys(edit,bank,shifted):bank?comparisonRow(edit,bank)');
+replace('Press Play twice for SAG and Time, plus the three dry trims.', 'Press Play twice for Mix.');
+replace('Change saturation, spread and dry trim.', 'Change saturation and spread.');
+replace('<button id="reset">Reset</button>', '<button id="reset" title="Reload the full simulation preset">Reload preset</button>');
 replace('function selectBank(n){','function selectBank(n){\n resetMatrixShift();');
 replace('const step=e.shiftKey?unit/14:', 'const step=(matrixActive()?e.altKey:e.shiftKey)?unit/14:');
 replace('#patches{grid-template-columns:repeat(5,', '#patches{grid-template-columns:repeat(4,');
@@ -302,7 +305,6 @@ replace("const slot=learning()?pageSize+c.slot:c.slot;", "const slot=learning()?
 replace("mapping={slot:c.slot,key:slots[c.slot]};", "mapping={slot:c.slot,key:slots[pageSlot(c.slot)]};");
 replace("lastDial=m.controls.find(d=>d.dial&&d.slot===slot);", "lastDial=macroSlots.includes(slot)?m.controls.find(d=>d.dial&&d.slot===slot):c;");
 replace("read(slotLabel(slot),slotName(slots[slot]),slot>=pageSize?", "read(destinationName(slot),slotName(slots[slot]),macroSlots.includes(slot)?");
-replace("else if(numeric.includes(assigned(c)))", "else if(numeric.includes(assigned(c))||bank===5&&shifted)");
 replace("read(slotName(mapping.key),'Assign','Press 1–4 for M1–M4 or 5 to cancel.');",
   "read(slotName(mapping.key),'Assign',matrixActive()?matrixAssignHelp:'Press 1–4 for M1–M4 or 5 to cancel.');");
 replace('function activate(c,index,position){', "function activate(c,index,position){\n if(c.action==='shift'){toggleMatrixShift(index);return}");

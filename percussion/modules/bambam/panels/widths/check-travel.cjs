@@ -28,6 +28,8 @@ async function controls(page){
   const slot=i=>page.locator('#readerSlots .control').nth(i);
   const readerKey=action=>page.tap('#reader [data-action="'+action+'"]');
   assert.deepEqual(await labels(),['MOVE','LENGTH','DEPTH','FADE']);
+  const travelSettings=()=>page.evaluate(()=>[false,true].flatMap(alt=>[0,1,2,3].map(i=>travel.control(i,alt).v)));
+  const initial=await travelSettings();
   await slot(0).press('ArrowUp');
   assert.equal(await page.evaluate(()=>travel.name()),'Pinball');
   await readerKey('shift');
@@ -35,6 +37,10 @@ async function controls(page){
   await slot(0).press('End');await slot(1).press('Home');await slot(3).press('Home');
   await readerKey('shift');
   assert.equal(await slot(3).getAttribute('aria-valuetext'),'RISE');
+  await page.tap('#readerInit');
+  assert.deepEqual(await travelSettings(),initial);
+  assert.deepEqual(await labels(),['MOVE','LENGTH','DEPTH','FADE']);
+  await readerKey('shift');await slot(3).press('Home');await readerKey('shift');
   await readerKey('monitor');
   assert(await page.evaluate(()=>mono&&!travel.active()));
   await page.tap('#shut');

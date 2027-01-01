@@ -478,9 +478,9 @@ async function externalDelay(page,part){
     await part(button).click();
     await part(button).click();
     if(tab===null){
-      assert.deepEqual(await page.evaluate(()=>pageKeys()),['0levels.0','1levels.0','2levels.0','0+sag']);
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),['0levels.0','1levels.0','2levels.0','1anchor']);
       await part('Shift').click();
-      assert.deepEqual(await page.evaluate(()=>pageKeys()),['0mix','1mix','2mix','0+sagUs']);
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),['0fxSide','1fxSide','2fxSide','@sagLink']);
       await part('Shift').click();
     }
     else assert.equal(await page.getAttribute('#voiceTools [data-tab][aria-pressed=true]','data-tab'),String(tab));
@@ -494,26 +494,26 @@ async function externalDelay(page,part){
       assert.deepEqual(await page.evaluate(()=>pageKeys()),['2filterType','2cutoff','2qRes','2envAmt']);
     }
     for(let i=0;i<3;i++)await part('Play').click();
-    assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','1subLevel','s0','s1']);
+    assert.deepEqual(await page.evaluate(()=>pageKeys()),['@bpm','@profile','r5','1anchor']);
     assert.match(await page.textContent('#device .screen'),/SETUP/);
   }
   const enc=page.locator('#device [data-type="encoder"]');
   await enc.nth(0).press('End');
   assert.equal(await page.textContent('#tempo'),'260 BPM');
-  await part('Shift').click();
-  assert.deepEqual(await page.evaluate(()=>pageKeys()),['f5','g5','@profile','r5']);
-  await enc.nth(2).press('End');
-  await enc.nth(3).press('Home');
+  await enc.nth(1).press('End');
+  await enc.nth(2).press('Home');
   assert.deepEqual(await page.evaluate(()=>[p.profile,p.ramp[5]]),[8,-18]);
+  await part('Shift').click();
+  assert.deepEqual(await page.evaluate(()=>pageKeys()),['0clip','1clip','2clip','@sagLink']);
   // Echo could previously occupy any of the nine slots. Keep every other
   // favourite intact, including those imported from older player versions.
   assert(await page.evaluate(()=>{
     const retired=['0+sendA','1+sendB','2+sendC','0+division','0+feedback','0+highpass','0+lowpass','0+echo'];
-    if(targets.length!==135||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
+    if(targets.length!==78||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
     if([...levers].some(k=>targets.includes(k)))return false;
-    const saved=['b0','a1','c2','1+glide','2+tail','1subLevel','s0','f0','g0'];
+    const saved=['b0','a1','c2','1+glide','2+tail','0clip','1shape','2vary','2widen'];
     for(const key of [storeKey,'bambam.strips.v1','bambam.play.v2','bambam.play.v1']){
-      for(const [n,retiredKey] of [...retired,...levers].entries()){
+      for(const [n,retiredKey] of [...retired,...settings.filter(k=>!targets.includes(k))].entries()){
         const i=n%saved.length;
         const map=saved.slice();
         map[i]=retiredKey;
@@ -591,13 +591,13 @@ async function subAndAssignments(page){
     if(new Set(rows.map(r=>r[2])).size!==settings.length)bad.push('ambiguous name');
     if(document.querySelectorAll('#parameterRows button').length!==targets.length)bad.push('lever assignment');
     const panel=m.controls.filter(c=>c.key).map(c=>c.key);
-    for(const k of [...panel,...pages.flatMap(pg=>pg.rows.flat()).filter(Boolean)]){
-      if(!targets.includes(k))bad.push(k);
-    }
+    for(const k of panel)if(targets.includes(k)||shortcuts.has(k))bad.push(k);
+    for(const k of targets)if(!shortcuts.has(k))bad.push(k);
+    for(const k of shortcuts.keys())if(!targets.includes(k))bad.push(k);
     for(const el of document.querySelectorAll('#assign select')){
       if([...el.options].some((o,i)=>o.value!==targets[i])||el.length!==targets.length)bad.push(el.id);
     }
-    for(const k of targets){
+    for(const k of settings.filter(k=>!levers.has(k))){
       const {min,max}=defs[k],old=get(k);
       for(const value of [min,max,old]){
         set(k,value);
@@ -609,30 +609,32 @@ async function subAndAssignments(page){
   }),[]);
   await page.fill('#findParameter','sub level');
   const row=page.locator('#parameterRows [data-key="1subLevel"]');
-  await row.locator('button').click();
-  assert.equal(await page.inputValue('#macros select[data-slot="5"]'),'1subLevel');
+  assert.equal(await row.locator('button').count(),0);
+  assert.match(await row.textContent(),/Panel only/);
+  await page.fill('#findParameter','widen');
+  const digital=page.locator('#parameterRows [data-key="1widen"] button');
+  await digital.click();
+  assert.equal(await page.inputValue('#macros select[data-slot="5"]'),'1widen');
   const knob=page.locator('#device [aria-label="Bass · sub level"]');
   const pointer=()=>knob.locator('.pointer').getAttribute('transform');
   const shaft=await pointer();
   const macro=page.locator('#device [aria-label^="M1 ·"]');
   await macro.press('End');
   await macro.press('Home');
-  assert.equal(await page.evaluate(()=>get('1subLevel')),0);
+  assert.equal(await page.evaluate(()=>get('1widen')),0);
   assert.equal(await pointer(),shaft);
-  await knob.press('ArrowDown');
-  assert.equal(await page.evaluate(()=>get('1subLevel')),0);
   await knob.press('Home');
   await knob.press('PageUp');
   await page.waitForFunction(()=>!queued);
   assert.equal(await row.locator('td').nth(3).textContent(),'10%');
   await page.selectOption('#destination','4');
-  await row.locator('button').click();
+  await digital.click();
   await page.reload();
   await page.waitForSelector('#device .trace');
-  assert.deepEqual(await page.evaluate(()=>slots.slice(4,6)),['1subLevel','1subLevel']);
+  assert.deepEqual(await page.evaluate(()=>slots.slice(4,6)),['1widen','1widen']);
   assert.equal(await page.locator('#patches select').count(),8);
   assert.deepEqual(await page.evaluate(()=>{
-    const saved=slots.slice(),changes=['a2','b2','c3'];
+    const saved=slots.slice(),changes=['a0','b0','c2'];
     const selectors=document.querySelectorAll('#patches select');
     changes.forEach((key,j)=>{
       const el=selectors[j+4];el.value=key;el.onchange();
@@ -640,7 +642,7 @@ async function subAndAssignments(page){
     const result=[shifted,bank,loadSlots().slice(0,9).every((k,i)=>k===saved[i]),
       m.controls.filter(c=>c.dial==='slot').map(assigned)];
     return result;
-  }),[true,0,true,['a2','b2','c3','1subLevel']]);
+  }),[true,0,true,['a0','b0','c2','1widen']]);
   await page.evaluate(()=>{slots=home.slice();saveSlots()});
 }
 async function matrixShift(page,board,part){
@@ -664,7 +666,7 @@ async function matrixShift(page,board,part){
     return bad;
   }),[]);
   // A physical keyboard must also switch all four controls while held.
-  for(const [i,[base,alt]] of [['a0','a2'],['a1','a3'],['b0','b2'],['b1','c2']].entries()){
+  for(const [i,[base,alt]] of [['a0','1+slide'],['a1','1+interval'],['b0','1+glide'],['b1','c2']].entries()){
     const enc=board.locator('[data-type=encoder]').nth(i);
     const [normal,start,min,max]=await page.evaluate(([a,b])=>[get(a),get(b),defs[b].min,defs[b].max],[base,alt]);
     const up=start===min;
@@ -675,7 +677,7 @@ async function matrixShift(page,board,part){
   const gap=await page.evaluate(()=>get('b1'));
   await shift.click();
   assert.equal(await shift.getAttribute('aria-pressed'),'true');
-  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['a2','a3','b2','c2']);
+  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['1+slide','1+interval','1+glide','c2']);
   assert.match(await board.locator('.encoderRow').textContent(),/C DELAY/);
   await four.click();
   await page.fill('#hz','37');
@@ -712,7 +714,7 @@ async function matrixShift(page,board,part){
   const touch=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints});
   const center=({x,y,width,height},id)=>({x:x+width/2,y:y+height/2,id});
   const thumb=center(box,1);
-  for(const [index,base,alt] of [[3,'b1','c2'],[0,'a0','a2'],[1,'a1','a3'],[2,'b0','b2']]){
+  for(const [index,base,alt] of [[3,'b1','c2'],[1,'a1','1+interval'],[2,'b0','1+glide']]){
     const finger=center(await board.locator('[data-type=encoder]').nth(index).boundingBox(),2);
     const [normal,start]=await page.evaluate(([base,alt])=>[get(base),get(alt)],[base,alt]);
     await touch('Start',thumb);
@@ -827,6 +829,20 @@ async function matrixShift(page,board,part){
   })),[[7.45,3],[7.45,125.5],[317.37,3],[317.37,125.5]]);
   await signalPaths(page);
   if(process.argv.includes('--sound'))await audibleTargets(page);
+  // Init is independent of demo sound, switches, mixer positions and macro shafts.
+  for(const n of [0,80,127]){
+    const before=await page.evaluate(n=>{
+      choose(n);
+      set('1subLevel',37);set('2voiceOn',0);set('0fxOn',0);set('0mix',73);
+      set('1balance',23);set('b3',170);set('0+sag',150);
+      for(const k of targets)set(k,encoderDefaults()[k]===defs[k].max?defs[k].min:defs[k].max);
+      return [settings.filter(k=>!targets.includes(k)).map(k=>get(k)),slots,shafts,preset];
+    },n);
+    await page.click('#initEncoders');
+    assert.deepEqual(await page.evaluate(()=>[settings.filter(k=>!targets.includes(k)).map(k=>get(k)),slots,shafts,preset]),before);
+    assert.deepEqual(await page.evaluate(()=>targets.filter(k=>get(k)!==encoderDefaults()[k])),[]);
+  }
+  await page.evaluate(()=>choose(0));
   await externalDelay(page,keyOnPanel);
   await subAndAssignments(page);
   await page.goto(url+'?core=0');
@@ -1208,12 +1224,12 @@ async function matrixShift(page,board,part){
   await board.locator('[data-type=encoder]').nth(1).press('End');
   assert.equal(await shaft(),angle);
   await a.press('ArrowUp');
-  assert.equal(await page.evaluate(()=>get('0fold')),100,'Ignore the wiper until it reaches the page value');
+  assert.equal(await page.evaluate(()=>get('0fold')),1,'The encoder has a separate target and cannot displace the pre-fold pot');
   const waiting=await shaft();
   for(const mode of ['grid','stagger']){
     await grip(mode);
-    assert.equal(await shaft(),waiting,'Grip comparison must preserve pickup');
-    assert.equal(await page.evaluate(()=>get('0fold')),100);
+    assert.equal(await shaft(),waiting,'Grip comparison must preserve the pot angle');
+    assert.equal(await page.evaluate(()=>get('0fold')),1);
   }
   await a.press('End');
   await a.press('ArrowDown');

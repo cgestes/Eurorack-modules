@@ -344,15 +344,15 @@ function matrixHelp(c){
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':'Shift · '+encoderRowKeys(edit,bank,true).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
- if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for A Pitch Decay, A Decay, B Attack and C Delay. Press an encoder for numeric entry.'};
- if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts FX Detune.'};
- if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for Spread.'};
+ if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for B pitch mode, interval, glide and C delay. Press a pitch or timing value for numeric entry.'};
+ if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts Air Side.'};
+ if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 1 for Spread.'};
  if(c.action==='page'&&c.i===0)return {name:'Play',value:physicalPage(bank)===0?pageTitle(bank,edit):'Favorites',
-   help:bank===setupPage?'Tempo, Sub Level, Width and FX Detune. Shift for the two FX levels, Profile and Bite Cut.':
-     bank===sagPage?'A, B and C trims, then SAG. Shift for each Dry / Dist balance and SAG Time. Press Play again for Setup.':
-     'Shift for four more favourites. Press Play twice for SAG and three times for Setup.'};
+   help:bank===setupPage?'Tempo, Profile and Bite Cut. Shift for A, B and C clip and SAG Link.':
+     bank===mixPage?'Shift for A, B and C FX Side and SAG Link. Press Play again for Setup.':
+     'Shift for four more favourites. Press Play twice for Mix and three times for Setup.'};
  if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
-   help:'Mode, Position, End and Time. Shift for Source, '+(p.channels[edit].shape>=brownShape?'Drive':'Target')+', Pre-fold and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
+   help:'Mode, '+(p.channels[edit].shape>=brownShape?'Spread':'Target')+', End and Time. Shift for Source, Stack, Detune and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
  if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Shift + Side opens Travel settings.'};
  if(travel.dial(c)){
    const d=travel.control(c.slot);

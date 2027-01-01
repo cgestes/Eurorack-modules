@@ -8,7 +8,7 @@ const write=process.argv.includes('--write');
 const fields=['id','type','title','model','x','y','w','h','cw','ch','rw','rh','dx','dy','action'];
 function parameterReference(groups){
  const settings=groups.flatMap(g=>g.rows);
- assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array(55).keys(),'mod','ring','drive','noise','ab','tone']));
+ assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array.from({length:56},(_,i)=>i).filter(i=>i!==52),'mod','ring','drive','noise','ab','tone']));
  assert.equal(settings.length,61);
  assert.equal(settings.filter(s=>s.cv!=='—').length,39);
  assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,9);
@@ -74,8 +74,8 @@ function checkMap(rows){
    if(o.type==='fader')action='20 mm travel';
    if(o.type==='encoder')action='push';
    if(o.type==='key')action=({SHIFT:'hold or tap to lock',PLAY:'hold to assign',CHOKE:'clear both tails',
-    ENV:'VCA then ENV 1 and 2',CV:'four destinations',VIEW:'cycle displays',WAVE:'again for Pitch',
-    BODY:'again for Tone',PATH:'again for Voice'})[o.title];
+    ENV:'VCA then ENV 1 and 2',CV:'four destinations',VIEW:'cycle displays',WAVE:'banks and shaping',
+    BODY:'noise and resonators',PATH:'again for Voice'})[o.title];
    if(el&&el.dataset.part){
     const t=el.transform.baseVal.getItem(0).matrix;
     if(Math.hypot(o.x-t.e,o.y-t.f)>.001)throw Error('Control centre '+o.id);

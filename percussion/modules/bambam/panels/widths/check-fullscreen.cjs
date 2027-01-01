@@ -40,10 +40,10 @@ async function screenControls(page){
  await key('Shift');
  assert(await page.evaluate(()=>shifted));
  const row=()=>page.locator('#readerSlots .control').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label')));
- assert.deepEqual(await row(),['A PITCH DECAY','A DECAY','B ATTACK','C DELAY']);
+ assert.deepEqual(await row(),['B PITCH MODE','B INTVL','B GLIDE','C DELAY']);
  const pitch=await page.evaluate(()=>get('a0'));
- await slot(0).press('Home');await slide(slot(0),55,0);
- assert(await page.evaluate(v=>get('a2')>defs.a2.min&&get('a0')===v,pitch));
+ await slot(2).press('Home');await slide(slot(2),55,0);
+ assert(await page.evaluate(v=>get('1+glide')>defs['1+glide'].min&&get('a0')===v,pitch));
  const before=await page.evaluate(()=>get('c2'));
  await slide(slot(3),before>50?-70:70,0);
  assert(await page.evaluate(v=>get('c2')!==v,before));
@@ -87,7 +87,13 @@ async function screenControls(page){
  assert.match(await page.textContent('#readerHelp'),/Slide a value/);
  const preset=await page.inputValue('#preset');
  await page.tap('#readerNext');assert.notEqual(await page.inputValue('#preset'),preset);
- await page.tap('#readerPrev');await page.tap('#scopeLoop');
+ await page.tap('#readerPrev');
+ const physical=()=>page.evaluate(()=>[...settings.filter(k=>!targets.includes(k)).map(k=>get(k)),...shafts,...slots,preset,mono]);
+ const positions=await physical();
+ await page.tap('#readerInit');
+ assert.deepEqual(await physical(),positions);
+ assert(await page.evaluate(()=>running&&targets.every(k=>get(k)===encoderDefaults()[k])));
+ await page.tap('#scopeLoop');
  const final=await state();
  await page.tap('#shut');await page.waitForSelector('#reader',{state:'hidden'});
  assert.equal(await state(),final);await check(page);

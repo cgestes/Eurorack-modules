@@ -60,7 +60,7 @@ function blendHelp(c){
      'Dry '+gains[0]+' · Fold '+gains[1]+' · Grind '+gains[2]+'. '+defs[key].tip};
  }
  if(key&&/^[abc]4$/.test(key))return {name:layers['abc'.indexOf(key[0])]+' · level',value:format(key),help:blendLevelHelp(key)};
- if(action==='page'&&i===2)return {name:'Shape',value:layers[edit],help:'Clip, '+(edit===2?'noise colour':'pre-fold')+', spread and route trim. Shift for Drive, Dry / Dist, Fold / Grind and '+(edit===1?'Clean sub.':'the source.')};
+ if(action==='page'&&i===2)return {name:'Shape',value:layers[edit],help:encoderRowKeys(edit,2,false).map(slotName).join(' · ')+'. Shift for '+encoderRowKeys(edit,2,true).map(slotName).join(' · ')+'.'};
 }
 function blendKey(i,j){
  if(!j)p.on[i]=!p.on[i];

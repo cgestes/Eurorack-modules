@@ -1,7 +1,11 @@
 const ids=stereoPages.flatMap(row=>row.ids);
 const fades=[[0,0,'Off'],[8,0,'Rise'],[0,8,'Fall'],[4,4,'Both'],[8,8,'Swell']];
 const routes=['Follow','Trail','Oppose'];
-let mode=19, len=3, amount=90, up=4, down=4, grid=2, route=1, reverse=false;
+let mode,len,amount,up,down,grid,route,reverse;
+function resetSettings(){
+ mode=19;len=3;amount=90;up=down=4;grid=2;route=1;reverse=false;
+}
+resetSettings();
 let editing=false,run=null,starting=false;
 const available=()=>matrixActive()&&matrixStudy.voice==='mixer';
 const isOpen=()=>editing&&available()&&!mapping;
@@ -303,6 +307,7 @@ function init(){
  button.dataset.state='idle';
 }
 return {active,available,change,choke,clear,control,display,exit,follow,init,name,press,slot,swap,toggle,trigger,
+ reset(){clear();resetSettings();tick()},
  get open(){return isOpen()},
  dial:c=>c?.dial==='slot'&&isOpen(),
  position:c=>{const d=control(c.slot);return d.v/d.max}

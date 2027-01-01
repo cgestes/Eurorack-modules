@@ -130,7 +130,8 @@ h3{margin:0 0 5px;font-size:16px}
 #readerDock{display:grid;min-width:0;gap:var(--gap);align-content:center}
 #readerPatch{font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b5cbc7}
 #reader .readerHead{display:flex;align-items:center;gap:5px}
-#reader .readerHead strong{flex:1;font:bold 16px var(--mono);letter-spacing:.13em;color:#ffca60}
+#reader .readerHead strong{flex:1;font:bold clamp(13px,1.8vw,16px) var(--mono);letter-spacing:.09em;color:#ffca60}
+#reader .readerHead #readerInit{width:50px;font-size:12px;color:#ffca60}
 #reader .readerHead button{width:38px;min-height:min(var(--key),36px);font:20px/1 var(--mono)}
 #reader #shut{margin-left:5px;color:#f6ddd1}
 .readerKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
@@ -873,7 +874,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  <button class="stageOnly" id="nextPatch" aria-label="Next patch">›</button></div>
 <button id="textureOpen" aria-haspopup="dialog">Texture</button><button id="strike">HIT</button><button id="repeat" aria-pressed="false">▶︎ Loop</button><label>VOL<input id="vol" type="range" min="0" max="100" value="28" aria-label="Monitor volume"></label>
 </div><div class="toolset">
-<button id="waves" aria-haspopup="dialog">Waves</button><button id="oneShot">↓ One shot</button><button id="mono" aria-pressed="false">Mono</button><button id="reset">Reset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button>
+<button id="waves" aria-haspopup="dialog">Waves</button><button id="oneShot">↓ One shot</button><button id="mono" aria-pressed="false">Mono</button><button id="reset" title="Reload the full simulation preset">Reload preset</button><button id="link" aria-pressed="true">Fracas linked</button><button id="plugs" aria-pressed="false">Plug test</button><button id="zoom" aria-pressed="false">Enlarge</button><button id="print">Print 1:1</button><button id="initEncoders" title="Reset encoder settings and keep the panel and assignments">Init</button>
  <button class="stageOnly" id="expandStage" aria-label="Hide browser controls" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
  <button class="stageOnly" id="exitStage" aria-label="Exit fullscreen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h5V2m6 0v5h5m0 6h-5v5m-6 0v-5H2"/></svg>Exit</button></div></div>
 <div class="studyOptions"><p id="scaleNote"></p>
@@ -922,7 +923,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
   <p id="hint"></p>
 </div>
 <details id="parameterMap"><summary id="parameters">Parameter map · 64 HP</summary>
-<p>Use <b>Load example</b> to recall a sound for a control or one of its modes. This replaces the current edits. Choose an M pot or Play encoder, then assign a parameter. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders. ⇧1–⇧4 are their Shift assignments. Open <b>Setup</b> on the touchscreen or press <b>Play three times</b> on the 64 HP panel. E1–E4 set Tempo, Sub Level, Width and FX Detune. ⇧1–⇧4 set Fold Level, Grind Level, Fonderie Profile and Bite Cut. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
+<p>Use <b>Load example</b> to recall a sound for a control or one of its modes. This replaces the current edits. Choose an M pot or Play encoder and assign one of the 78 digital settings on Strips. Dedicated pots, buttons and switches are marked as panel controls. Assignments follow you across patches. The Fold, Grind, SAG and Stereo FX switches always set their own modes. E1–E4 are the encoders. ⇧1–⇧4 are their Shift assignments. Open <b>Setup</b> on the touchscreen or press <b>Play three times</b> on the 64 HP panel. E1–E4 set Tempo, Sub Level, Width and FX Detune. ⇧1–⇧4 set Fold Level, Grind Level, Fonderie Profile and Bite Cut. Press <b>Side twice</b> for A, B and C FX Side and SAG Link. On this page ⇧4 adjusts FX Detune. Stereo FX off keeps these four values parked. Each effect shares five knob positions between its two versions. Jack labels show proposed inputs.</p>
 <div class="mapTools">
   <input id="findParameter" type="search" aria-label="Filter parameters" placeholder="Find a parameter">
   <select id="parameterSection" aria-label="Filter section"><option value="">All sections</option></select>
@@ -937,9 +938,10 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. Beside Width, tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap the three dots for the patch arrows, volume and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
 <p><b>Matrix · 64 HP</b> puts all voices, effects and controls on one faceplate. M1–M4 sit above their assignments and pickup arrows. Four silver encoders line up with the bottom row of the screen. Use Edit A, B or C to the right of the display to open Voice from any global page. On a voice page, switch layers without leaving the page.</p>
-<p>On Tune, start with A Pitch, A Sweep, B Pitch and B Gap. <b>Shift</b> turns all four readouts amber for A Pitch Decay, A Decay, B Attack and C Delay. Tap Shift again or change pages to return. On Play, both rows are assignable. Saved fifth assignments stay on ⇧4. Hold keyboard Shift to turn the alternate encoders with the mouse, wheel or arrow keys. Hold Alt for fine encoder drags.</p>
-<p><b>Scan on A and B.</b> Use the four encoders for Mode, Position, End and Time. Shift gives Source, Target, Pre-fold and Clip. A wavetable has its own frames, so Drive replaces Target.</p>
-<p><b>Global pages.</b> On the 64 HP panel, press Play twice for SAG and three times for Setup. SAG puts the three voice trims together. Shift changes them to Dry / Dist, with SAG Time on the fourth encoder. Setup groups Tempo, Sub Level, Width and FX Detune. Shift adjusts Fold Level, Grind Level, Profile and Bite Cut.</p>
+<p>On Tune, start with A Pitch, A Sweep, B Pitch and B Gap. <b>Shift</b> turns all four readouts amber for B Pitch mode, Interval, Glide and C Delay. Tap Shift again or change pages to return. On Play, both rows are assignable. Saved fifth assignments stay on ⇧4. Hold keyboard Shift to turn the alternate encoders with the mouse, wheel or arrow keys. Hold Alt for fine encoder drags.</p>
+<p><b>Scan on A and B.</b> Use the four encoders for Mode, Target, End and Time. A wavetable has its own frames, so Spread replaces Target. Shift gives Source, Stack, Detune and Clip. Use the Position and Pre-fold pots on the voice strip.</p>
+<p><b>Global pages.</b> On Strips, press Play twice for Mix and three times for Setup. Mix puts A, B and C trims beside Clean sub. Shift gives the three FX Side amounts and SAG Link. Setup groups Tempo, Profile, Bite Cut and Clean sub. Shift adjusts the three Clip modes and SAG Link.</p>
+<p><b>Init</b> resets the digital sound settings, internal tempo and Travel, leaving the panel, favourites, cables and loop in place. <b>Reload preset</b> recalls a complete sound for this simulation, including its panel positions.</p>
 <p>Press Loop to play or use the spacebar for one trigger. Switch between <b>Staggered · 10 mm</b> and <b>Grid · 11 mm</b> while a loop plays. On those nine-send layouts, try B Pre-fold, then reach across Dry C to Fold A. The staggered version opens the gap there from 6.64 to 9 mm. SAG and Time keep their 13 mm caps. Both layouts use 10 mm encoder caps. Print 1:1 follows your selection.</p>
 <p><b>Blend · two knobs per voice.</b> In Strips, all pots and encoders have 10 mm caps. The right column of each voice sits 4.5 mm higher. That leaves 9.1 mm between rows and 9.77 mm within each pair. Select a letter beside the screen to edit that voice. Follow the colour past Drive and Level to the two balances, then step right to the keys. ON switches the whole voice. FX beside it switches the processing. Turn Dry / Dist from dry through both to distortion only. Turn Fold / Grind from Fold through both to Grind. At noon both sides are full, which can get louder. These controls feed the shared processors. Tap FX for dry only and again to restore the mix. Press Play twice for the common trims in the former Dry slots. A mapped Dry trim controls the common trim in Blend.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot in the toolbar, or More → ↓ One shot on a phone. Step through the patches or turn any control, tap Hit, then Save WAV. You get the hit you last heard. Full level raises the peak to −1 dB. Use the ON keys to save one voice at a time.</p>
@@ -951,7 +953,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p><b>Try the three route layouts.</b> Arches puts the switches above each bank. Weave alternates the height of each key and gain knob. Keypad puts all three B switches side by side, with A above and C below. The nine sends have 8 mm caps. The compact two-row C option also uses smaller voice knobs.</p>
 <p><b>Weave · 20 combinations.</b> Compare voice and processor positions. Start with C below and Inline. C reads left to right, and each effect has its own row of send knobs and keys. Try C above or All rows during playback. The adjacent switches above the effects change Fold and Grind without moving their controls. The separate three-way switch sets SAG routing.</p>
 <p><b>Finger test</b> shows a circle over each route key. Choose 14–20 mm. Mint clears and orange touches a neighbouring control or a 10 mm plug. The count assumes all jacks are patched. Try the cutouts with real knobs and cables to judge reach from an angle.</p>
-<p>On the nine-send layouts, try B Level, then B Dry. Level feeds all three paths. The nine lower send pots set independent gains. Each letter switches only its own path. The Mono key checks the center sum. The two extra Pre-fold pots and three Dry pots have pickup. After an encoder edit, follow the arrow in the control readout to catch the new value.</p>
+<p>On the nine-send layouts, try B Level, then B Dry. Level feeds all three paths. The nine lower send pots set independent gains. Each letter switches only its own path. The Mono key checks the center sum. Pre-fold and Dry stay on their dedicated pots.</p>
 <p>In the effects section, white labels are Classic. Gold after a slash is Fonderie or Split. The Band switch position applies SAG to Focus or Bite alone. The proposed VEL input samples velocity on each trigger. C DEC controls texture decay in place of B Detune CV. SAG and TIME modulate both Fracas followers. Click a socket to inspect it. Plug test shows 10 mm heads. The player does not simulate external voltages.</p>
 <p><b>External delay.</b> In the rack, send A, B, C, Fold or Grind OUT to a delay set fully wet. Mix its return alongside L/M and R. For Dub Tail, mute C and send B OUT to a dotted eighth at 140 BPM (321 ms). C Delay on Tune sets the start of Texture. The <a href="bambam-plus.html#demo-6">BAMBAM+ playground</a> models the repeats.</p>
 <p>Choose a patch and press Loop. Use View to switch the scope. Print at 100% on A3 landscape for a full 64 HP face. Check the 50 mm scale. Enlarge lets you scroll a panel sideways.</p>
@@ -1010,6 +1012,7 @@ The browser shows a vector preview. Verify pixel legibility, wiring, FFC bends a
  <div id="readerDock">
   <div class="readerHead">
    <strong>BAMBAM</strong>
+   <button id="readerInit" title="Reset encoder settings and keep the panel and assignments">Init</button>
    <button id="readerPrev" aria-label="Previous patch">‹</button><button id="readerNext" aria-label="Next patch">›</button>
    <button id="shut" aria-label="Close screen" autofocus>×</button>
   </div>
@@ -4186,7 +4189,11 @@ function automation(spec, kit, phase) {
 const ids=stereoPages.flatMap(row=>row.ids);
 const fades=[[0,0,'Off'],[8,0,'Rise'],[0,8,'Fall'],[4,4,'Both'],[8,8,'Swell']];
 const routes=['Follow','Trail','Oppose'];
-let mode=19, len=3, amount=90, up=4, down=4, grid=2, route=1, reverse=false;
+let mode,len,amount,up,down,grid,route,reverse;
+function resetSettings(){
+ mode=19;len=3;amount=90;up=down=4;grid=2;route=1;reverse=false;
+}
+resetSettings();
 let editing=false,run=null,starting=false;
 const available=()=>matrixActive()&&matrixStudy.voice==='mixer';
 const isOpen=()=>editing&&available()&&!mapping;
@@ -4488,6 +4495,7 @@ function init(){
  button.dataset.state='idle';
 }
 return {active,available,change,choke,clear,control,display,exit,follow,init,name,press,slot,swap,toggle,trigger,
+ reset(){clear();resetSettings();tick()},
  get open(){return isOpen()},
  dial:c=>c?.dial==='slot'&&isOpen(),
  position:c=>{const d=control(c.slot);return d.v/d.max}
@@ -4600,8 +4608,8 @@ const numeric=['a0','a1','b0','b1','c2'];
 const pageSize=numeric.length;
 const home=['0stack','1stack','2stack','0cents','1cents','0stack','b1','1widen','2cents','0widen','1widen','2widen'];
 const slotLabel=i=>i<pageSize?'Encoder '+(i+1):'M'+(i-pageSize+1);
-const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Sag','Setup','Stereo FX','Material','Filter','Modulation'];
-const sagPage=names.indexOf('Sag'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
+const names=['Play','Voice','Shape','Scan','Side','Tune','Vowels','Glide','Choke','Mix','Setup','Stereo FX','Material','Filter','Modulation'];
+const mixPage=names.indexOf('Mix'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
 const pageFamilies=[[0,9,10],[1,12],[2,13],[3,6,8],[4,11],[5,7,14]];
 const physicalPage=n=>!matrixActive()&&n===setupPage?2:pageFamilies.findIndex(f=>f.includes(n));
 const moreRows=extensionPages.map(([,fields])=>fields.map(extraKey));
@@ -4847,8 +4855,19 @@ parameterGroups.push(
  ['Output & clock',['s1','s0','@bpm']]
 );
 const settings=parameterGroups.flatMap(([,keys])=>keys);
-const assignableGroups=parameterGroups.map(([name,keys])=>[name,keys.filter(k=>!levers.has(k))]);
-const targets=settings.filter(k=>!levers.has(k));
+// Comparison panels with three send columns use physical dry controls
+// and earlier fronts have a dedicated clean-sub button.
+let panelKeys=new Set(),targets=settings.filter(k=>!fixedControl(k));
+function updateTargets(){
+ panelKeys=new Set();
+ if(!blendActive())for(const i of [0,1,2])panelKeys.add(i+'levels.0');
+ if(!matrixActive()||matrixStudy.voice!=='mixer')panelKeys.add('1anchor');
+ targets=settings.filter(k=>!fixedControl(k));
+ slots=slots.map((k,i)=>targets.includes(k)?k:home[i]);
+ refreshShortcuts();
+ if($('#parameterMap').open&&$('#parameterMap').ontoggle)$('#parameterMap').ontoggle();
+ return parameterGroups.map(([name,keys])=>[name,keys.filter(k=>targets.includes(k))]).filter(([,keys])=>keys.length);
+}
 function mapLabel(k){
  if(k.startsWith('@'))return defs[k].label;
  if(k==='1+slide')return 'B Pitch mode';
@@ -4868,6 +4887,8 @@ function fixedControl(k){
  const fixed={'@stereoFX':'Stereo FX switch','1subLevel':'Output · Sub Level',s1:'Output · FX Detune',s0:'Output · Width',
    '@fonderie':'Fold switch','@splitGrind':'Grind switch','@sagRoute':'SAG switch'};
  if(fixed[k])return fixed[k];
+ if(panelKeys.has(k))return k==='1anchor'?'Sub button':'Dry pot';
+ if(/^(?:[ab][234]|c[0134]|[012](drive|mix|balance))$/.test(k))return 'Voice pot · '+defs[k].label;
  if(k==='f5'||k==='g5')return (k==='f5'?'Fold':'Grind')+' Level pot';
  if(k==='r5')return '';
  if(/^[frgh]/.test(k))return ({f:'Classic',r:'Fonderie',g:'Classic',h:'Split'})[k[0]]+' · '+defs[k].label+' pot';
@@ -4896,7 +4917,7 @@ function syncDestinations(){
 }
 // The six physical keys cycle through their own family. The touchscreen
 // links to the very same pages directly. Keep saved Play slot IDs intact.
-const globalPages=[0,5,setupPage,sagPage,stereoPage];
+const globalPages=[0,5,setupPage,mixPage,stereoPage];
 const voicePages=[1,2,3,4,6,7,12,13,8,14];
 const availablePage=(layer,n)=>n===0||!!pages[layer].rows[n-1];
 function nextEncoderPage(i,repeated){
@@ -4911,9 +4932,9 @@ function openEncoderPage(n){
  const tab=toolPages.indexOf(bank);
  if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
 }
-const pageTitle=(n,i)=>n===3&&i===2?'Envelope':n===sagPage?'SAG':names[n];
+const pageTitle=(n,i)=>n===3&&i===2?'Envelope':names[n];
 // Eight controls per 64 HP page, in E1–4 order, then Shift + E1–4.
-// The earlier five-encoder panels still read their original rows.
+// The comparison layouts keep five encoders and reuse these digital targets.
 const encoderPages=pages.map(({rows},i)=>{
  const voice=(...keys)=>keys.map(k=>i+k);
  const map=[];
@@ -4923,50 +4944,70 @@ const encoderPages=pages.map(({rows},i)=>{
    const row=rows[n-1];
    if(row)map[n]=[...row.slice(0,4),...extra,row[4]];
  }
- extend(1,'abc'[i]+'4','abc'[i]+'3',i===2?'c0':i+'scan.start');
- extend(2,...voice('drive','mix','balance'));
- if(i===2)extend(3,'c0','c1','c3');
- else map[3]=voice('scan.mode','scan.start','scan.end','scan.time','shape','scan.target','fold','clip');
- extend(4,...voice('fxSide','cents',i===2?'stack':'count'));
- extend(5,'a2','a3','b2');
- extend(6,'1drive','1fold','1clip');
- extend(7,'b2','b3','1subLevel');
- extend(8,'c2','c3','2+rattle');
- map[sagPage]=['0levels.0','1levels.0','2levels.0',sagKeys[0],'0mix','1mix','2mix',sagKeys[1]];
- map[setupPage]=['@bpm','1subLevel','s0','s1','f5','g5','@profile','r5'];
- extend(stereoPage,'0widen','1widen','2widen');
- extend(12,'c0','c1','2color');
+ map[1]=voice('shape','count','stack','cents','pan','clip','widen','sideDrive');
+ map[2]=[...voice('clip',i===2?'color':'shape','pan','levels.0','count','stack','cents'),
+   i===2?'2shape':i===1?'1anchor':'0fxSide'];
+ if(i===2)extend(3,'2color','2clip','2noiseSide');
+ else map[3]=voice('scan.mode','scan.target','scan.end','scan.time','shape','stack','cents','clip');
+ map[4]=voice('widen','sideDrive','pan','levels.0','fxSide','cents','count',i===2?'noiseSide':'stack');
+ map[5]=['a0','a1','b0','b1','1+slide','1+interval','1+glide','c2'];
+ extend(6,'1shape','1clip','1stack');
+ extend(7,'1stack','1cents','1anchor');
+ extend(8,'c2','2+curve','2+rattle');
+ map[mixPage]=['0levels.0','1levels.0','2levels.0','1anchor','0fxSide','1fxSide','2fxSide','@sagLink'];
+ map[setupPage]=['@bpm','@profile','r5','1anchor','0clip','1clip','2clip','@sagLink'];
+ map[stereoPage]=['0fxSide','1fxSide','2fxSide','@sagLink','0widen','1widen','2widen','2noiseSide'];
+ extend(12,'2color','2+attack','2+tail');
  extend(13,'2color','2+attack','2+tail');
- extend(14,'c0','2inharm','2damping');
+ extend(14,'2vary','2inharm','2damping');
  return map;
 });
+function panelRow(layer,n){
+ const row=encoderPages[layer][n];
+ return row.map(k=>{
+   if(!panelKeys.has(k))return k;
+   if(k==='1anchor')return '1widen';
+   return k[0]+(n===2?'sideDrive':'shape');
+ });
+}
+// Preserve the original order of the five-encoder studies wherever possible.
+// Fill positions retired to the panel from the matching four-encoder page.
+function comparisonRow(layer,n){
+ const row=pages[layer].rows[n-1];
+ const extra=panelRow(layer,n).filter(k=>!row.includes(k));
+ return row.map(k=>targets.includes(k)?k:extra.shift());
+}
 function encoderRowKeys(layer,n,alt){
  if(!n)return (alt?shiftedPlay:[0,1,2,3]).map(id=>slots[id]);
- const offset=alt?4:0,row=encoderPages[layer][n].slice(offset,offset+4);
+ const offset=alt?4:0,row=panelRow(layer,n).slice(offset,offset+4);
  // A bank already owns all its frames. Target only works on two-wave morphs.
- if(n===3&&layer<2&&alt&&p.channels[layer].shape>=brownShape)row[1]=layer+'drive';
+ if(n===3&&layer<2&&!alt&&p.channels[layer].shape>=brownShape)row[1]=layer+'pan';
  return row;
 }
 // Generate the reference from the actual two rows, including voice-specific
 // pages. Global controls should appear only once in the reference.
 const shortcuts=new Map();
-encoderPages.forEach((map,i)=>map.forEach((row,n)=>{
- if(!row||i&&globalPages.includes(n))return;
- const key=pageFamilies.findIndex(f=>f.includes(n)),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
- const pos=cycle.indexOf(n)+1;
- const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
- function add(k,j,note=''){
-   if(!shortcuts.has(k))shortcuts.set(k,[]);
-   shortcuts.get(k).push(page+' '+(j<4?'E'+(j+1):'⇧'+(j-3))+note);
- }
- row.forEach((k,j)=>{
-   if(k.endsWith('scan.target')){
-     add(k,j,' (morph)');add(i+'drive',j,' (bank)');
-   }else add(k,j);
- });
-}));
-const controlLocation=k=>[fixedControl(k),...(shortcuts.get(k)||[])].filter(Boolean).join(' · ')||'Voice pot · '+defs[k].label;
-const mappedTo=key=>levers.has(key)?'Switch only':[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
+function refreshShortcuts(){
+ shortcuts.clear();
+ encoderPages.forEach((map,i)=>map.forEach((row,n)=>{
+  if(!row||i&&globalPages.includes(n))return;
+  const key=pageFamilies.findIndex(f=>f.includes(n)),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
+  const pos=cycle.indexOf(n)+1;
+  const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
+  function add(k,j,note=''){
+    if(!shortcuts.has(k))shortcuts.set(k,[]);
+    shortcuts.get(k).push(page+' '+(j<4?'E'+(j+1):'⇧'+(j-3))+note);
+  }
+  panelRow(i,n).forEach((k,j)=>{
+    if(k.endsWith('scan.target')){
+      add(k,j,' (morph)');add(i+'pan',j,' (bank)');
+    }else add(k,j);
+  });
+ }));
+}
+const controlLocation=k=>fixedControl(k)||(shortcuts.get(k)||[]).join(' · ');
+const panelOnly=key=>levers.has(key)?'Switch only':'Panel only';
+const mappedTo=key=>!targets.includes(key)?panelOnly(key):[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
 function mapRows(){
  return parameterGroups.flatMap(([section,keys])=>keys.map(k=>[k,section,slotName(k),controlLocation(k),mapRange(k),format(k),fieldInfo(k),cvInputs[k]||'',mappedTo(k)]));
 }
@@ -5020,8 +5061,8 @@ function initParameterMap(){
      };
      limits.append(pick);
      tr.insertCell();
-     if(levers.has(key)){
-       tr.insertCell().textContent='Switch only';
+     if(!targets.includes(key)){
+       tr.insertCell().textContent=panelOnly(key);
        continue;
      }
      const assign=document.createElement('button');
@@ -5057,11 +5098,43 @@ function syncParameterMap(){
  for(const row of $('#parameterRows').children){
    const key=row.dataset.key,cell=row.cells[3],text=format(key);
    if(cell.textContent!==text)cell.textContent=text;
-   if(levers.has(key))continue;
+   if(!targets.includes(key))continue;
    const button=row.cells[4].firstChild,active=target===key;
    const saved=row.cells[4].lastChild,bindings=mappedTo(key);
    if(saved.textContent!==bindings)saved.textContent=bindings;
    if(button.disabled!==active){button.disabled=active;button.textContent=active?'Mapped':'Assign'}
+ }
+}
+
+// Encoder defaults use the same units as get/set. Init never recalls a
+// demonstration patch, repositions a wiper or changes the running transport.
+function encoderDefaults(){
+ const values={a0:55,a1:200,b0:49,b1:43,c2:0,'1anchor':1,'2color':0,
+   '@bpm':200,'@profile':0,'@sagLink':0,r5:0};
+ for(let i=0;i<3;i++){
+   const voice={shape:0,count:1,stack:0,cents:12,pan:90,clip:0,'levels.0':100,
+     widen:0,sideDrive:0,fxSide:100};
+   if(i===2)Object.assign(voice,textureDefaults);
+   else Object.assign(voice,{'scan.mode':0,'scan.end':640,'scan.time':i?155:55,'scan.target':i?8:7});
+   for(const [k,v] of Object.entries(voice))values[i+k]=v;
+ }
+ for(const [k,v] of Object.entries(motionDefaults()))values[extraKey(k)]=v;
+ return values;
+}
+function initEncoders(){
+ const defaults=encoderDefaults();
+ for(const key of targets)set(key,defaults[key]);
+ tools.reset(p.mods);
+ $('#tempo').textContent=p.bpm+' BPM';
+ previousPage=-1;
+ travel.reset();
+ if(!travel.open)selectBank(bank);
+ updateCircuits(false);
+ for(const id of ['#readerInit','#initEncoders']){
+   const key=$(id);
+   key.textContent='Init ✓';
+   clearTimeout(key.feedback);
+   key.feedback=setTimeout(()=>key.textContent='Init',1200);
  }
 }
 
@@ -5096,7 +5169,7 @@ let slots=loadSlots(),shafts;
 function saveSlots(){
  try{localStorage.setItem(storeKey,JSON.stringify(slots))}catch{}
 }
-function pageKeys(){return matrixActive()?encoderRowKeys(edit,bank,shifted):bank?pages[edit].rows[bank-1]:slots.slice(0,pageSize)}
+function pageKeys(){return matrixActive()?encoderRowKeys(edit,bank,shifted):bank?comparisonRow(edit,bank):slots.slice(0,pageSize)}
 function assigned(c){
  if(!c.dial)return c.key;
  if(c.dial==='slot'&&mapping?.slot===c.slot)return mapping.key;
@@ -5158,7 +5231,7 @@ function pickMode(next){
  drawFace();defaultHint();
 }
 function buildMapping(){
- const options=assignableGroups.map(([name,keys])=>'<optgroup label="'+name+'">'+keys.map(k=>'<option value="'+k+'">'+slotName(k)+'</option>').join('')+'</optgroup>').join('');
+ const options=updateTargets().map(([name,keys])=>'<optgroup label="'+name+'">'+keys.map(k=>'<option value="'+k+'">'+slotName(k)+'</option>').join('')+'</optgroup>').join('');
  function selector(i){
    const macro=macroSlots.includes(i),id=macro?slotLabel(i):playLabel(i);
    return '<label>'+(macro?'PERFORMANCE ':'PLAY ')+id+'<select data-slot="'+i+'" aria-label="Assign '+id+'">'+options+'</select></label>';
@@ -5397,7 +5470,7 @@ function encoderRow(){
 }
 function compactDisplay(){
  const pot=!mapping&&lastDial?.dial==='macro'?lastDial:null;
- const header=learning()?'ASSIGN':pot?pot.label:bank===5?'ABC TUNE':bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===sagPage?'FX SAG':(bank?letters[edit]+' ':'')+names[bank].toUpperCase();
+ const header=learning()?'ASSIGN':pot?pot.label:bank===5?'ABC TUNE':bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===mixPage?'MIX':(bank?letters[edit]+' ':'')+names[bank].toUpperCase();
  const sub=learning()?slotName(mapping.key):pot?slotName(assigned(pot))+' '+pickupArrow(pot)+slotText(assigned(pot)):'';
  let s=rect(-13.2,-27,26.4,54,'#060d0f',1,'stroke="#56706a" stroke-width=".25"');
  s+=txt(-12,-23.3,header,1.98,cool,'mark','start')+txt(12,-23.3,viewNames[view].toUpperCase(),1.77,cream,'mark','end');
@@ -5588,9 +5661,9 @@ function description(c){
    'Drag along the top trace. The six dots show the moving fold points at that time. The grey line is the final curve.'
  ][view]};
  if(action==='page')return {name:names[i],value:i===5?'A + B + C':i?layers[edit]:'Favorites',help:i===3&&edit===2?'Set independent metal and noise envelopes. Press Scan again for Choke.':[
-   'Press Play twice for SAG and Time, plus the three dry trims. Hold an encoder to assign it to M1–M4.',
+   'Press Play twice for Mix. Hold an encoder to assign it to M1–M4.',
   'Set the source, voice count and unison. The screen lists all five controls in order.',
-  'Change saturation, spread and dry trim. On C this includes noise color.',
+  'Change saturation and spread. On C this includes noise color.',
   'B opens Formants on a second press. C opens the envelope, then Choke.',
   'Widen a single voice or a stack. Side Drive saturates only this layer’s phase-shifted copy. Widen controls the amount afterward.',
   'A Pitch and Sweep, B Pitch and Gap, then C Delay. Press any of the five encoders to type a value.'
@@ -6633,15 +6706,15 @@ function matrixHelp(c){
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':'Shift · '+encoderRowKeys(edit,bank,true).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
- if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for A Pitch Decay, A Decay, B Attack and C Delay. Press an encoder for numeric entry.'};
- if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts FX Detune.'};
- if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 4 for Spread.'};
+ if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for B pitch mode, interval, glide and C delay. Press a pitch or timing value for numeric entry.'};
+ if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts Air Side.'};
+ if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 1 for Spread.'};
  if(c.action==='page'&&c.i===0)return {name:'Play',value:physicalPage(bank)===0?pageTitle(bank,edit):'Favorites',
-   help:bank===setupPage?'Tempo, Sub Level, Width and FX Detune. Shift for the two FX levels, Profile and Bite Cut.':
-     bank===sagPage?'A, B and C trims, then SAG. Shift for each Dry / Dist balance and SAG Time. Press Play again for Setup.':
-     'Shift for four more favourites. Press Play twice for SAG and three times for Setup.'};
+   help:bank===setupPage?'Tempo, Profile and Bite Cut. Shift for A, B and C clip and SAG Link.':
+     bank===mixPage?'Shift for A, B and C FX Side and SAG Link. Press Play again for Setup.':
+     'Shift for four more favourites. Press Play twice for Mix and three times for Setup.'};
  if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
-   help:'Mode, Position, End and Time. Shift for Source, '+(p.channels[edit].shape>=brownShape?'Drive':'Target')+', Pre-fold and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
+   help:'Mode, '+(p.channels[edit].shape>=brownShape?'Spread':'Target')+', End and Time. Shift for Source, Stack, Detune and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
  if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Shift + Side opens Travel settings.'};
  if(travel.dial(c)){
    const d=travel.control(c.slot);
@@ -7077,7 +7150,7 @@ function blendHelp(c){
      'Dry '+gains[0]+' · Fold '+gains[1]+' · Grind '+gains[2]+'. '+defs[key].tip};
  }
  if(key&&/^[abc]4$/.test(key))return {name:layers['abc'.indexOf(key[0])]+' · level',value:format(key),help:blendLevelHelp(key)};
- if(action==='page'&&i===2)return {name:'Shape',value:layers[edit],help:'Clip, '+(edit===2?'noise colour':'pre-fold')+', spread and route trim. Shift for Drive, Dry / Dist, Fold / Grind and '+(edit===1?'Clean sub.':'the source.')};
+ if(action==='page'&&i===2)return {name:'Shape',value:layers[edit],help:encoderRowKeys(edit,2,false).map(slotName).join(' · ')+'. Shift for '+encoderRowKeys(edit,2,true).map(slotName).join(' · ')+'.'};
 }
 function blendKey(i,j){
  if(!j)p.on[i]=!p.on[i];
@@ -7455,7 +7528,7 @@ function pressDial(c,index=m.controls.indexOf(c)){
  if(c.dial!=='slot')return;
  if(travel.dial(c))travel.press(c);
  else if(learning()||!bank)editSlot(c,index);
- else if(numeric.includes(assigned(c))||bank===5&&shifted)numberEntry(assigned(c),index);
+ else if(numeric.includes(assigned(c)))numberEntry(assigned(c),index);
 }
 device.onpointerup=device.onlostpointercapture=device.onpointercancel=e=>{
  const drag=drags.get(e.pointerId);if(!drag)return;
@@ -7606,7 +7679,7 @@ function scopeMarkup(interactive){
  const dial=learning()?null:mapping||(interactive&&lastDial);
  const key=dial&&(mapping?mapping.key:assigned(dial));
  const accent=key?slotColor(key):bank===5||!bank?cool:tones[edit];
- let meta=(bank===5?'ABC / ':bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage?'':bank===sagPage?'FX / ':bank?letters[edit]+' / ':'')+page+(bank&&mode==='once'?'  ONE TURN':'');
+ let meta=(bank===5?'ABC / ':bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage||bank===mixPage?'':bank?letters[edit]+' / ':'')+page+(bank&&mode==='once'?'  ONE TURN':'');
  if(learning())meta='ASSIGN '+slotName(mapping.key).toUpperCase()+' → M1–4';
  if(dial&&!dial.dial&&!mapping){
    meta=matrixActive()?panelReadout(dial):'F + G   '+dial.label.toUpperCase()+'  '+format(key);
@@ -7826,6 +7899,7 @@ function openReader(){
  hoverTime=null;rebuild();bindReader();showReader();reader.showModal();updateCursor();
 }
 $('#openReader').onclick=openReader;
+$('#readerInit').onclick=$('#initEncoders').onclick=initEncoders;
 $('#readerPrev').onclick=()=>$('#prevPatch').click();
 $('#readerNext').onclick=()=>$('#nextPatch').click();
 $('#nextView').onclick=()=>nextView();
@@ -8112,7 +8186,7 @@ function updateCircuits(sagOnly,focusIndex){
  for(const drag of drags.values())clearTimeout(drag.timer);
  drags.clear();lastDial=null;m=model(large,matrixActive());drawFace(focusIndex);defaultHint();refresh();
 }
-const circuits=processorUI({read:()=>p,load:choose,showSag:()=>selectBank(sagPots?0:sagPage),update:updateCircuits,trigger:()=>hit()});
+const circuits=processorUI({read:()=>p,load:choose,showSag:()=>selectBank(sagPots?0:mixPage),update:updateCircuits,trigger:()=>hit()});
 // Keep the rack in place when the drive editor switches to Classic.
 $('#circuits .shapeLine').insertAdjacentHTML('afterend',`
  <div id="classicInfo" class="circuitLine shapeLine">

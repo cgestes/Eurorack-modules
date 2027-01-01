@@ -293,22 +293,22 @@ Loading a sound moves the simulated knobs, faders and levers to the recalled val
 
 The manual link remembers digital settings on page hide in this browser. Absolute controls start at their initial positions. Sound banks and slots are browser audition tools.
 
-Four push encoders line up with the four readouts. Hold **SHIFT** to swap all four assignments, or tap to latch and tap again to release. Changing pages releases SHIFT. Press WAVE, BODY or PATH twice to open the ×2 page. The display previews the other row under each value.
+Each setting has one home. The 29 physical controls stay off the encoder pages and out of the PLAY assignment menu. The remaining 32 sound settings fit on WAVE, BODY and the two PATH pages. Hold **SHIFT** to change all four encoders or tap to latch. Changing pages releases SHIFT.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
-| PLAY defaults | PM Wave, PD A, PD B, Fold | PM 1, PM 2, Self PM, B Fine |
-| WAVE | Bank A, Bank B, PM Wave / Fold, PD A / B | Shape A, Shape B, PM 1, B Fine |
-| WAVE ×2 · Pitch | Tune, Bend, Bend time, Phase | B ratio, C ratio, PM 2, Sync |
-| BODY | Noise colour, Length, R1 sign, R2 tune | Noise level, R1 regen, R2 level, R2 regen |
-| BODY ×2 · Tone | Damp, EQ Q, EQ link, High gain | Focus, Gap, Bands, Upper trim |
-| PATH | Strike, Resonators, Tone, Drive switches | Strike level, Wet, Drive amount, Sub switch |
-| PATH ×2 · Voice | Unison, Spread, Osc bus, AB mix | B ratio, A level, B level, B switch |
-| ENV | A, B, AB, Sub VCA sources | A, B, AB, Sub levels |
+| PLAY defaults | PM Wave, PD A, PD B, Fold | Unison, Spread, Osc bus, B Fine |
+| WAVE | Bank A, Bank B, PM Wave, PD A | Sync, B Fine, Fold, PD B |
+| BODY | Noise colour, Length, R1 sign, R2 tune | EQ Q, EQ link, High gain, R2 regen |
+| PATH | Strike, Resonators, AB mix, Drive | Phase reset, Damp, Upper trim, Sub switch |
+| PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
+| ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 destinations | CV 1–4 signed depths |
 
-Press WAVE 3 to alternate PM Wave and Fold. Press WAVE 4 to alternate PD A and B. Hold PLAY to remap the eight favourites across sounds. Earlier assignments stay in place, including the fifth on SHIFT + 4. On PATH, hold SHIFT and press encoder 1 for Harmony. Noise length is on BODY 2 and PM Wave is on WAVE 3.
+Press WAVE 3 to swap PM Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. Hold PLAY to assign eight favourites. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
+
+**Init** in the toolbar or enlarged screen resets encoder values, bypass states, harmony, envelopes, LFOs, VCA assignments and four CV destinations and depths. It preserves panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
@@ -549,7 +549,7 @@ node voices/prototypes/tests/forge-expanded.cjs --write
 
 Omit `--write` from the tests to preserve their WAVs and screenshots. Pass `--check` to the listening study builder to verify the generated page without replacing the page or its six-take reel. The builder embeds Forge’s DSP, the three patches, scan traces and measured gain offsets. A worker renders the comparisons locally. After changes, [refresh the Rackapp catalogue and offline pages](../rack/README.md#player-pages).
 
-- **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 110 endpoints of the 48 parameters, upper trim and six switches, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
+- **Panel.** Chrome checks the drawing, plug spacing, print scale, momentary and latched SHIFT, the parameter search, all 110 endpoints of the 48 parameters, upper trim, five path switches and Chord, screen views, cursor, encoder assignments, patching, uninterrupted layout changes, WAV equality and twelve viewport widths. The DSP test compares the native-rate display buffers with the two output taps sample by sample.
 - **Fullscreen.** Chrome and WebKit check rotation, panel fit, round knobs, menu access, patch recall, Follow, SHIFT and the fallback when the native request fails. Both check Rastouille knob drags, jack colors, the expanded editor and the CV stream with the panel hidden. Chrome also checks the native fullscreen transition, touch drags and uninterrupted playback across rotation. Pass `--live` to compare the published player against the local file.
 - **Graph.** Chrome checks all 21 blocks and 39 CV destinations, pre-fader routes, kick sends, feedback polarity, bypasses, all six taps, continuous playback across layouts and ten viewport widths.
 - **Routing.** Across 729 combinations, held Split pulse produces 648 distinct Upper signals with identical Sub. Mid and Post Drive coincide when Tone is off. Tests also cover all four VCAs, B pitch, sync, PM substitution, operator isolation, independent resonator sends and raw taps.
