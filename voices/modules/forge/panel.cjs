@@ -71,10 +71,11 @@ function checkMap(rows){
    let action='';
    if(o.type==='route')action=wiringControls[o.id.slice(7)].caps.join(' / ');
    if(o.type==='jack')action=['RAW A','RAW B','RES OUT','UPPER','SUB','MIX'].includes(o.title)?'output':'input';
+   if(o.type==='jack'&&/^CV [1-4]$/.test(o.title))action='input / '+el.querySelector('tspan').textContent;
    if(o.type==='fader')action='20 mm travel';
    if(o.type==='encoder')action='push';
    if(o.type==='key')action=({SHIFT:'hold or tap to lock',PLAY:'hold to assign',CHOKE:'clear both tails',
-    ENV:'VCA then ENV 1 and 2',CV:'four destinations',VIEW:'cycle displays',WAVE:'banks and shaping',
+    ENV:'VCA then ENV 1 and 2',CV:'depth / Shift destination / push restore',VIEW:'cycle displays',WAVE:'banks and shaping',
     BODY:'noise and resonators',PATH:'again for Voice'})[o.title];
    if(el&&el.dataset.part){
     const t=el.transform.baseVal.getItem(0).matrix;
@@ -83,6 +84,8 @@ function checkMap(rows){
    return {...o,action};
   }));
   assert.deepEqual(rows.filter(o=>o.type==='jack'&&/^CV [1-4]$/.test(o.title)).map(o=>o.title),['CV 1','CV 2','CV 3','CV 4']);
+  assert.deepEqual(rows.filter(o=>o.action.startsWith('input / ')).map(o=>o.action),
+   ['input / PD A','input / PD B','input / FOLD','input / DRIVE']);
   checkMap(rows);
   parameterReference(await p.evaluate(()=>rackUI.parameterMap()));
   const csv=[fields.join(','),...rows.map(r=>fields.map(k=>{

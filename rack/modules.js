@@ -853,7 +853,8 @@ window.RACK_CATALOGUE = {
         "bambam-lab",
         "bambam-classic",
         "bambam-unison",
-        "bambam-signal-flow"
+        "bambam-signal-flow",
+        "patch-book"
       ]
     },
     {
@@ -1767,7 +1768,8 @@ window.RACK_CATALOGUE = {
       "subject": "voices",
       "prototypes": [
         "forge",
-        "forge-wavetables"
+        "forge-wavetables",
+        "patch-book"
       ]
     }
   ],
@@ -2283,6 +2285,16 @@ window.RACK_CATALOGUE = {
       "href": "prototypes/voices/index.html",
       "modules": [],
       "preview": "previews/beyond-the-kick.webp"
+    },
+    {
+      "id": "patch-book",
+      "title": "Digital Recall · BAMBAM and Forge patch book",
+      "subject": "voices",
+      "href": "prototypes/voices/patch-book.html",
+      "modules": [
+        "bambam",
+        "forge"
+      ]
     }
   ],
   "runs": [

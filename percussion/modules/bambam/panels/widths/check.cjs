@@ -754,7 +754,9 @@ async function matrixShift(page,board,part){
   assert(await page.evaluate(()=>!mapping&&!shifted&&slots[8]==='c2'));
   await shift.press('Enter');
   await part('Play').click();
-  assert(await page.evaluate(()=>!shifted&&bank===0));
+  assert(await page.evaluate(()=>library.open&&!shifted&&bank===0));
+  await part('Play').click();
+  assert(await page.evaluate(()=>!library.open&&!shifted&&bank===0));
   await shift.click();
   await four.press('Enter');
   await four.press('ArrowUp');

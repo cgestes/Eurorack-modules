@@ -347,10 +347,12 @@ function encoderDefaults(){
    else Object.assign(voice,{'scan.mode':0,'scan.end':640,'scan.time':i?155:55,'scan.target':i?8:7});
    for(const [k,v] of Object.entries(voice))values[i+k]=v;
  }
+ Object.assign(values,{'1cents':23,'2cents':17,'1clip':1,'2clip':2});
  for(const [k,v] of Object.entries(motionDefaults()))values[extraKey(k)]=v;
  return values;
 }
 function initEncoders(){
+ library.reset();
  const defaults=encoderDefaults();
  for(const key of targets)set(key,defaults[key]);
  tools.reset(p.mods);

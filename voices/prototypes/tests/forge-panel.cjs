@@ -169,9 +169,9 @@ async function layers(page){
  assert.deepEqual(await names(),['Attack','Decay','Sustain','Release']);
  await page.tap('#shiftKey');
  assert.deepEqual(await names(),['Trigger','Contour',before.motion.vca?'Noise env':'All env','Curve']);
- await page.tap('#cvKey');assert.deepEqual(await names(),['CV 1','CV 2','CV 3','CV 4']);
- await page.tap('#shiftKey');
+ await page.tap('#cvKey');
  assert.deepEqual(await names(),[1,2,3,4].map(i=>'CV '+i+' depth'));
+ await page.tap('#shiftKey');assert.deepEqual(await names(),['CV 1','CV 2','CV 3','CV 4']);
  await page.click('#guide');
  assert.equal(await page.locator('[data-setting]').count(),61);
  await page.fill('#findSetting','upper trim');
@@ -256,11 +256,11 @@ async function pickup(page){
  });
  const snapshot=await current();
  const expected=await page.evaluate(ids=>{
-  const expected=structuredClone(P),base=patch();
+  const expected=structuredClone(P),base=digitalInit();
   ids.filter(i=>i<48).forEach(i=>expected.knobs[i]=base.knobs[i]);
   for(const key of ['motion','trim','muted','harmony'])expected[key]=base[key];
   expected.muted[3]=P.muted[3];
-  P.motion.inputs.forEach(({src,volts},i)=>Object.assign(expected.motion.inputs[i],{src,volts}));
+  expected.motion.inputs=structuredClone(P.motion.inputs);
   return expected;
  },ids);
  await page.click('#initEncoders');

@@ -17,20 +17,38 @@ Each setting has one home. The 29 physical controls stay off the encoder pages a
 | PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
-| CV | CV 1–4 destinations | CV 1–4 signed depths |
+| CV | CV 1–4 signed depths | CV 1–4 destinations |
 
 Press WAVE 3 to swap PM Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
 
 **Tap the display** to enlarge it. Drag the four bottom values to turn the encoders and tap to press. Use SHIFT, VIEW, ENV, CV, PLAY, WAVE, BODY and PATH as on the panel. Press PATH again for Voice. Hold PLAY to assign eight favourites. On the Voice and Stages plots, drag to measure and tap again to release. Choke and the routing switches stay on the panel.
 
-**Init** in the toolbar (More in fullscreen) resets encoder values, bypass states, harmony, envelopes, LFOs, VCA assignments and four CV destinations and depths. It preserves panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
-Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
+Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
+
+## Shift + Play
+
+[Digital Recall](../README.md#digital-recall) has four controls. Select a scope on 1, browse or hold to audition on 2, set timing and protections on 3, and compare or save on 4. Press 2 to load. Press Play to exit. Loading a block preserves the other blocks and the live panel.
+
+**Internal gesture** is a Motion setting. To edit it, open Harmony & CV → Envelopes. Each amount below is a percentage of the destination range. Internal movement adds to the live inputs and the result is limited to the control range. Static and Split VCA select Off.
+
+| Gesture | Source | Destinations |
+|---|---|---|
+| Pluck | ENV 1 | PD A +32% |
+| Wobble | LFO 1 | Focus +29%, PM 1 +22% |
+| Growl | LFO 1 and LFO 2 respectively | Shape A +36%, PD B +23% |
+| Kick duck | Kick follower | Osc Bus −56% |
+| Rise | LFO 1 | Tune +32%, PM 1 +26%, PD A +24% |
+| Fall | LFO 1 | Tune −50%, Osc Bus −27%, Sub +24%, PD A −26% |
+
+Rise and Fall start with an eight-beat rising ramp. Fall uses the four signed amounts from Power cut. Its free-running LFO phase can differ from the browser demo. Clear the browser's four demonstration routes before using Fall there to avoid doubling the modulation. The level and tuning locks protect the stored base values. A gesture or voltage can still move them.
 
 ## What changes with a patch
 
 - **Module** recalls the 61 panel settings and Harmony. The simulated controls follow the loaded sound. Enable **Pickup** to test a panel with passive controls. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
-- **Modulation** recalls the source and signed depth for each of 39 destinations plus both envelope and LFO configurations, the amplitude source, four jack routes, the original LFO cycle and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
+- **Modulation** recalls the source and signed depth for each of 39 destinations plus both envelope and LFO configurations, the amplitude source, the original LFO cycle and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
+- **CV 1–4** belong to player configuration. The printed targets are PD A, PD B, Fold and Drive at +35%. The browser remembers edited targets and depths independently of sounds. Ordinary recall, Compare and Init leave the four jacks alone.
 - **Store A–D** saves module and modulation together. Tap a slot to recall both. Choose a slot in just one menu to recall that part independently with Follow off.
 - **Sequencer, connections and monitoring** stay separate. Matching the sound alone can still produce a different performance when those inputs differ.
 
@@ -56,7 +74,7 @@ Tap [Harmony & CV](../../../prototypes/forge.html#harmony) below the panel, pres
 | A, B, AB and Sub | Gate, ENV 1, ENV 2 or On per bus | Controls audible amplitude. PM, the raw outputs and the input to AB are pre-VCA. |
 | ENV 1 and 2 | Gate AD, gate ADSR or kick AD | Attack 0–4000 ms, decay 1–8000 ms, sustain 0–100%, release 1–8000 ms. Kick always completes the AD contour. Curve −100 to +100 changes the shape from fast-start to slow-start. |
 | LFO 1 and 2 | Sine, triangle, rise, fall, pulse or sample and hold | Free 0.01–40 Hz or ⅛–16 beats per cycle including triplets. Restart freely, on gates or on kicks. Phase 0–359°, skew 1–99%. |
-| External patch | Patch Rastouille 1–4, Edit Rastouille, Chord targets, Unplug all | OUT 1–4 feed CV 1–4 in order. Chord targets sets Chord, Inversion, Spread and B interval. Routing and depths are saved with modulation. Rastouille runs its own patch and clock outside the saved Forge sound. |
+| External patch | Patch Rastouille 1–4, Edit Rastouille, Chord targets, Reset CV 1–4, Unplug all | OUT 1–4 feed CV 1–4 in order. Chord targets sets Chord, Inversion, Spread and B interval. Reset CV 1–4 restores printed targets and +35% depths. Unplug all keeps assignments and depths. Rastouille runs its own patch and clock outside the saved Forge sound. |
 
 ## Modulation, inputs and monitoring
 

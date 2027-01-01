@@ -8,6 +8,14 @@ Press **Play loop** to hear **Neuro · Split pulse**. A starts as a triangle. B 
 
 Forge and the wavetable study request the browser’s [playback audio session](https://developer.mozilla.org/en-US/docs/Web/API/AudioSession/type) on Play to address [iOS muting Web Audio in Silent Mode](https://bugs.webkit.org/show_bug.cgi?id=237322). Stop returns to automatic routing. Live EXT IN also uses automatic routing so the browser can connect the microphone. Browsers without session selection keep their usual audio route.
 
+## Playing with digital blocks
+
+The [patch book](prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 384 browser examples.
+
+[Open Shift + Play](prototypes/forge.html#recall) for six whole-voice starters and independent Voice, Body, Harmony, Motion and Routing blocks. **Turn 1** for scope and **turn 2** for sound. **Hold 2** to audition over live gates or **press 2** to load. **Turn and press 3** for Next / Now and Tune, Levels or Paths protection. **Press 4** to cancel or compare. **Hold 4 then press again** to save. Press Play to return. See the [complete list](modules/forge/README.md#digital-recall) and [internal gestures](modules/forge/docs/parameters.md#shift--play).
+
+Each block keeps eight local slots. These leave physical positions and all cable assignments in place. The complete examples below are a separate browser audition bank.
+
 ## Sound bank
 
 [Browse all 180 sounds](prototypes/forge.html#sounds) · [Hear 12 examples in 33 seconds](prototypes/media/forge-128.wav) · [Play one shots](prototypes/forge.html?shot=1#detonator) · [Download one shots](prototypes/forge.html?download=1)
@@ -65,7 +73,11 @@ The [sampler](prototypes/media/forge-128.wav) uses the linked Voice examples at 
 
 The 20.31 s sampler plays Iron fifth at 0.00 s, Neon rain at 2.52 s, Double spring at 6.39 s, Relay chatter at 9.24 s, Four hands at 12.40 s and Stretch marks at 17.52 s. Each take uses Voice at −22 LUFS, with the original pattern and modulation.
 
-**Try the four jacks.** Play [Four hands](prototypes/forge.html#four-hands). One held root feeds the whole voice. LFO 1 chooses the chord, LFO 2 changes inversion and the two kick envelopes control Spread and B interval. Listen to Sub alone to hear the pitch that stays put. Switch back to Voice and tap a numbered CV jack. **Patch Rastouille 1–4** replaces the internal sources with the actual outputs of the embedded [Rastouille player](../modulation/prototypes/Rastouille.html). **Edit Rastouille** opens its Contours patch. Try Free run or CV lab. The two clocks are independent. Unplug all to hear the base chord or reload the sound with Follow on to restore its internal cables.
+**Patch without a preset.** Open [Forge with Rastouille](prototypes/forge.html?rastouille=1). CV 1–4 normally control PD A, PD B, Fold and Drive at +35%. Open A and B. For CV 3, set AB to Fold and raise its fader. On the CV page, turn for signed depth, SHIFT + turn to reassign, or press to go back to that jack’s printed target at the current depth. The screen shows the printed and active targets together when they differ.
+
+**Player setup.** Tap a CV jack or the corresponding screen row. **Chord targets** maps all four to Chord, Inversion, Spread and B interval. **Reset CV 1–4** restores the printed targets and +35% depths. Both keep the cables connected. **Unplug all** leaves the assignments and amounts intact. Changes to assignment and depth are remembered on this browser, independently of any sound. There is no assignment preset bank.
+
+**Try the four jacks.** Play [Four hands](prototypes/forge.html#four-hands). One held root feeds the whole voice. LFO 1 chooses the chord, LFO 2 changes inversion and the two kick envelopes control Spread and B interval. Listen to Sub alone to hear the pitch that stays put. Switch back to Voice and tap a numbered CV jack. **Patch Rastouille 1–4** replaces the internal sources with the actual outputs of the embedded [Rastouille player](../modulation/prototypes/Rastouille.html). **Edit Rastouille** opens its Contours patch. Try Free run or CV lab. The two clocks are independent. Unplug all to hear the base chord or open Four hands again to restore its example cables.
 
 Two other live patches use the same four outputs. [Inversion wheel](prototypes/forge.html?rastouille=1#inversion-wheel) starts at a minor seventh and gives the second output nearly two inversions of travel. [Scrap magnet](prototypes/forge.html?rastouille=1#scrap-magnet) routes the four outputs to B Fine, Spread, Gap and Bands.
 
@@ -81,7 +93,7 @@ Two other live patches use the same four outputs. [Inversion wheel](prototypes/f
 
 **Shape the movement.** Each ENV runs as a gate-triggered AD or ADSR, or a one-shot AD on each kick. Choose an envelope for Amplitude to hear release after a gate. For an independent, slower sweep, set an LFO to Hz, then change its phase and skew. The four generators remain available in **+ CV** even when all four jacks are busy. Each can drive several destinations at different signed depths. Inputs shows the source curves. The LCD CV view includes the four cable voltages.
 
-**Recall and export.** Harmony follows Module. The four assignments, signed depths, test voltages, amplitude source and generator settings follow Modulation. Store A–D and Compare include both groups. The embedded Rastouille patch and its live voltages remain external. Its four ±5 V outputs reach Forge at browser timer speed, roughly every 16 ms. Use the built-in generators for faster shapes. With a live route, start playback and use **Record 2 bars** or **Record hit**. The browser records what arrives. A standalone Forge file plays all 152 sounds without a connection. To patch the external player offline, keep the two prototype folders in their original relative locations.
+**Recall and export.** Harmony follows Module. The amplitude source, generator settings and virtual modulation follow Modulation. Module, Follow, Modulation, Store A–D, Compare and Init keep the four live jacks independent. Direct listening links and the browser’s **Example** option can demonstrate the cable layouts of 147–152 without saving those layouts as your own. The embedded Rastouille patch and its live voltages remain external. Its four ±5 V outputs reach Forge at browser timer speed, roughly every 16 ms. Use the built-in generators for faster shapes. With a live route, start playback and use **Record 2 bars** or **Record hit**. The browser records what arrives. A standalone Forge file plays all 180 sounds without a connection. To patch the external player offline, keep the two prototype folders in their original relative locations.
 
 ## Patterns and one shots
 
@@ -306,13 +318,13 @@ Each setting has one home. The 29 physical controls stay off the encoder pages a
 | PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
-| CV | CV 1–4 destinations | CV 1–4 signed depths |
+| CV | CV 1–4 signed depths | CV 1–4 destinations |
 
 Press WAVE 3 to swap PM Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. Hold PLAY to assign eight favourites. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
 
-**Init** in the toolbar (More in fullscreen) resets encoder values, bypass states, harmony, envelopes, LFOs, VCA assignments and four CV destinations and depths. It preserves panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
-Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
+Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
 ### Displays and performance keys
 
@@ -327,7 +339,7 @@ The note, gate, bar number and step follow playback. While stopped, the display 
 | Stages | Osc, Excite and Ring from top to bottom. Each trace uses 128 readings at one eighth of the audio rate. |
 | Levels | Nine channel meters from −54 to 0 dB relative to unity, with the current modulated fader percentages. The meters sample every eighth frame and can miss brief peaks. |
 | EQ | The two-band response from 40 Hz to 10 kHz before gain compensation, with the current band centres. |
-| CV | Patched destinations, sources and signed depths. Marks show the base and moving settings. When there are more than five, touch the control you want to inspect. |
+| CV | On the CV page, all four jack assignments and live voltages. On other pages, patched destinations, sources and signed depths. Marks show the base and moving settings. When there are more than five, touch the control you want to inspect. |
 | Routes | MOD shows the second phase send on the centre voice, relative to 5 radians. RES measures the wet return. AB shows operator contribution and TONE shows the change through EQ or VCF. DRIVE measures the change in the signal caused by saturation. NOISE measures the source before routing. The bars sample every eighth frame and show activity even when a downstream stage cuts the sound. |
 
 Tap the glass or **Expand screen** to play from the display. Slide a value up or right to increase it, down or left to decrease it. Tap it for its push action. Hold **PLAY** to assign favourites. Hold **SHIFT** for the alternate row of four or tap to latch it. Press ENV or PATH repeatedly to step through the same pages as on the panel. Choke and the routing switches stay on the panel.
@@ -439,7 +451,8 @@ Use the three menus independently by default. Try **Module → Metal**, **Modula
 | Selection | What it changes |
 |---|---|
 | Module | Harmony, 48 parameters, six routing switches, upper trim and the six mutes or bypasses |
-| Modulation | CV sources and signed depths, ENV and LFO settings, four assignable CV routes, common envelope and four VCA assignments, LFO cycle and the strike input source |
+| CV 1–4 | Live connections with their own persistent destinations and signed depths |
+| Modulation | Virtual CV sources and signed depths, ENV and LFO settings, common envelope and four VCA assignments, LFO cycle and the strike input source |
 | Sequencer | Notes, gates, slides, tempo, root, upper pitch register, kick hits, choke steps and kick voice for this two-bar pattern |
 
 **Follow module selection** immediately recalls the matching modulation and does the same on subsequent module loads. Selecting a different modulation turns Follow off. Hold, root-only pitch, gate overrides, backing mix and monitor stay shared. **Store** and a letter save the module and modulation in local browser storage when available. Tap the letter for both or select that slot in either menu to recall just one part.

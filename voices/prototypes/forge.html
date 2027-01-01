@@ -1082,7 +1082,7 @@ button.lane:focus-visible{outline-offset:-2px}
   <div id="rackHint"><a href="#sounds" id="findSound">Find a sound</a><a href="#harmony" id="motionRack">Harmony &amp; CV</a></div>
   <div class="toolKeys">
    <button id="goMix">Mixer</button><button id="goScreen">Screen</button><button id="goView">View ↻</button>
-   <button id="initEncoders" title="Reset encoder settings and keep the panel and patch cables">Init</button><button id="playMap">Map Play</button><label id="pickupLabel"><input type="checkbox" id="pickup">Pickup</label><button id="align" disabled>Aligned</button><button id="barePanel" aria-pressed="false">Bare panel</button><button id="plugTest" aria-pressed="false">Plug test</button>
+   <button id="initEncoders" title="Reset the digital sound and keep panel positions, CV assignments, depths and cables">Init</button><button id="playMap">Map Play</button><label id="pickupLabel"><input type="checkbox" id="pickup">Pickup</label><button id="align" disabled>Aligned</button><button id="barePanel" aria-pressed="false">Bare panel</button><button id="plugTest" aria-pressed="false">Plug test</button>
    <button id="scopeZoom">Expand screen</button><button id="rackZoom" aria-pressed="false">Enlarge ↗</button>
   </div>
  </div>
@@ -1768,9 +1768,12 @@ const envelopeDefaults=()=>({kind:0,trigger:0,attack:4,decay:180,sustain:45,rele
 const lfoDefaults=()=>({shape:0,sync:1,beats:1,hz:2,phase:0,reset:0,skew:50});
 // Unassigned VCAs follow the original common envelope, including in saved patches.
 const vcaSource=(m,i)=>m.vca?.[i]??m.amp;
-const motionDefaults=()=>({amp:0,vca:null,env:[envelopeDefaults(),{...envelopeDefaults(),kind:1,attack:60,decay:350}],
+const cvNormals=[PD_A,PD_B,FOLD,20]; // CV 4 controls Drive
+const cvDepth=35;
+const jackDefaults=()=>cvNormals.map(dest=>({src:0,dest,depth:cvDepth,volts:0}));
+const motionDefaults=()=>({gesture:0,amp:0,vca:null,env:[envelopeDefaults(),{...envelopeDefaults(),kind:1,attack:60,decay:350}],
  lfo:[lfoDefaults(),{...lfoDefaults(),shape:1,beats:4,hz:.35}],
- inputs:['chord','inversion',7,'interval'].map(dest=>({src:0,dest,depth:35,volts:0}))});
+ inputs:jackDefaults()});
 const pairCount=(p,id)=>id===10?p.harmony.count:id?chords[id][1].length:stack[p.knobs[6]];
 const bRatio=p=>p.harmony.musical?2**(intervals[p.knobs[1]]/12):ratios[p.knobs[1]];
 const cvRow=src=>src<6?3+src:6+src; // 9–11 hold the lower Strike and EXT peaks.
@@ -1845,6 +1848,7 @@ function backing(scene,s=scenes[scene],sample=null){
 // One bank of phase-linked A/B pairs. A is the audio carrier and sync master.
 // B is both an audible oscillator and the phase modulator for A.
 function engine(settings,bank,observe){
+ let cue=null,recallID=0;
  let p=settings,B=bank,s=B.score,at=0,total=0;
  const source=new Float64Array(10),ports=new Float64Array(4),externalCV=new Float64Array(4);
  const contours=[envelope(),envelope()],lfos=[slowOsc(7409),slowOsc(24681)];
@@ -1859,6 +1863,16 @@ function engine(settings,bank,observe){
   }
   kickEdge=false;
   aux.fill(0);
+  // Fixed internal gestures add to the cable voltages. These never occupy
+  // a jack or write through to the four assignment records.
+  switch(m.gesture){
+   case 1:aux[45]=.32*source[6];break;
+   case 2:aux[16]=.29*source[8];aux[3]=.22*source[8];break;
+   case 3:aux[0]=.36*source[8];aux[46]=.23*source[9];break;
+   case 4:aux[10]=-.56*source[5];break;
+   case 5:aux[8]=.32*source[8];aux[3]=.26*source[8];aux[45]=.24*source[8];break;
+   case 6:aux[8]=-.5*source[8];aux[10]=-.27*source[8];aux[21]=.24*source[8];aux[45]=-.26*source[8];break;
+  }
   let shape=h.chord,inv=h.inversion,shift=0,stretch=h.stretch;
   for(let i=0;i<4;i++){
    const {src,dest,depth,volts}=m.inputs[i];
@@ -1995,6 +2009,7 @@ function engine(settings,bank,observe){
   const oldGate=gate;
   gate=p.hold?1:p.gateMode?+(phase((p.gateMode===1?8:16)*u)<.58):+(idx>=0&&at<end);
   const rise=(gate&&!oldGate)||(!p.hold&&!p.gateMode&&idx>=0&&at-begin<12);
+  if(rise&&cue){update(cue.p);recallID=cue.token;cue=null}
   modulate(rise);
   for(let i=0;i<k.length;i++){
    if(i===BANK_A||i===BANK_B){k[i]=p.knobs[i];continue}
@@ -2218,10 +2233,10 @@ function engine(settings,bank,observe){
   routePeaks[3]=meters[3];
   const routing={peaks:routePeaks.slice(),sends:mix.slice(),moving};
   routePeaks.fill(0);
-  return {outputs:outputs.slice(),peak,meters,routing,chokeCount,ports:Array.from(ports),
+  return {recallID,outputs:outputs.slice(),peak,meters,routing,chokeCount,ports:Array.from(ports),
    chord,inversion,interval,ratio,notes:Array.from(notes.subarray(0,copies)),ended:at===B.n,pos:at/B.n,inputMidi,source:Array.from(source),freq,gate,total,f1,f2,scope:scope.slice(),ptr,k:Array.from(k)};
  }
- return {step,update,info,choke,setCV};
+ return {step,update,info,choke,setCV,arm:next=>{cue=next}};
 }
 // Capture the inputs to a fresh two-bar pass, before control smoothing and voice processing.
 // Keep strike peaks at audio rate and the first control sample for each screen column.
@@ -2798,7 +2813,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
 function applyRecipe(p,i){
  const [,values,mods,,wiring,{trim,rate=2,exciter=0,harmony,motion}]=recipes[i];
  p.harmony=harmony?structuredClone(harmony):harmonyDefaults();
- p.motion=motion?structuredClone(motion):motionDefaults();
+ p.motion=motion?structuredClone(motion):motionDefaults();p.motion.gesture??=0;
  p.wiring={...defaultWiring(),...wiring};p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
  p.exciter=exciter;p.rate=rate;p.trim=trim;
  for(const [id,src,d] of mods){p.cv[id]=src;p.depth[id]=d}
@@ -4035,11 +4050,52 @@ function edit(){edited=true;changed()}
 // the simulator. The cable assignments are stored separately from the sound.
 const portSources=['Off','ENV 1','ENV 2','LFO 1','LFO 2','Test voltage',...[1,2,3,4].map(n=>'Rastouille '+n)];
 const portTargets={chord:'Chord',inversion:'Inversion',stretch:'Stretch',interval:'B interval'};
+const jackTargets=[...Object.keys(portTargets),...cvDestinations];
+const chordTargets=['chord','inversion',7,'interval'];
+const jackKey='modularcore.forge.cv.1';
+// The engine reads the four jacks alongside motion. Sound storage and recall
+// deliberately exclude them. Only explicit assignment edits write this key.
+function soundMotion({inputs,...motion}){return motion}
+// Listening examples can temporarily use other destinations. Editing one
+// jack there must never copy the other three example assignments into setup.
+const jackMap=jackDefaults().map(({dest,depth})=>({dest,depth}));
+function saveJackMap(){
+ try{localStorage.setItem(jackKey,JSON.stringify(jackMap))}
+ catch{setHint('CV assignments will last for this session only.')}
+}
+function readJackMap(legacy){
+ let map;
+ try{map=JSON.parse(localStorage.getItem(jackKey))}catch{}
+ const valid=rows=>Array.isArray(rows)&&rows.length===4&&rows.every(r=>
+  jackTargets.includes(r?.dest)&&Number.isInteger(r.depth)&&Math.abs(r.depth)<=100);
+ // Old manual starts stored the entire cable simulation. Migrate custom
+ // assignments once, leaving the old untouched chord layout on the new normals.
+ const migrate=!map&&valid(legacy)&&legacy.some((r,i)=>r.dest!==chordTargets[i]||r.depth!==cvDepth);
+ if(migrate)map=legacy;
+ if(!valid(map))return;
+ map.forEach(({dest,depth},i)=>Object.assign(jackMap[i],{dest,depth}));
+ if(migrate)saveJackMap();
+}
+function restoreJackMap(){
+ jackMap.forEach((config,i)=>Object.assign(P.motion.inputs[i],config));
+}
+function changeJacks(index,field){
+ changed();
+ if(index===undefined)return; // Source and test voltage are session inputs.
+ for(const [j,config] of jackMap.entries()){
+  if(index!=='all'&&index!==j)continue;
+  const {dest,depth}=P.motion.inputs[j];
+  if(field!=='depth')config.dest=dest;
+  if(field!=='dest')config.depth=depth;
+ }
+ saveJackMap();
+}
 const portName=id=>portTargets[id]||controlName(id);
 const portLabel=r=>portSources[r.src]+' → '+portName(r.dest)+' '+unit(r.depth,'%');
 const chordNames=chords.map(c=>c[0]),layouts=['Close','Open','Wide'];
 const lfoBeats=[.125,.25,1/3,.5,2/3,.75,1,1.5,2,3,4,6,8,12,16];
 const lfoNames=['Sine','Triangle','Rise','Fall','Pulse','Sample & hold'];
+const gestures=['Off','Pluck','Wobble','Growl','Kick duck','Rise','Fall'];
 const ampNames=['Gate','ENV 1','ENV 2'],vcaNames=[...ampNames,'On'],vcaBuses=['A','B','AB','Sub'];
 const vcaLabel=m=>m.vca?m.vca.map(i=>vcaNames[i]).join(' / '):'Linked';
 function assignVca(i,value){
@@ -4207,7 +4263,7 @@ window.addEventListener('message',e=>{
 $('rastClose').onclick=()=>rastDialog.close();
 rastDialog.onclose=patchRast;
 function connectOutputs(){
- P.motion.inputs.forEach((r,i)=>r.src=i+6);editMod();
+ P.motion.inputs.forEach((r,i)=>r.src=i+6);changeJacks();
 }
 $('rastPatch').onclick=connectOutputs;
 function motionReadout(){
@@ -4262,7 +4318,9 @@ function expression(tab=0,focus=-1){
     o[key]=el.valueAsNumber;if(choices.slider)read.textContent=o[key]+(opts.unit||'');
    }
    opts.change?.();
-   if(tab===0)edit();else editMod();
+   if(tab===0)edit();
+   else if(tab===1)changeJacks(key==='dest'||key==='depth'?m.inputs.indexOf(o):undefined,key);
+   else editMod();
    if(opts.build){
     const y=$('modal').scrollTop;expression(tab);$('modal').scrollTop=y;
     $(id)?.focus({preventScroll:true});
@@ -4313,17 +4371,20 @@ function expression(tab=0,focus=-1){
   });
   const tools=tag(root,'div','auxTools');
   const act=(id,text,run)=>{const b=tag(tools,'button','',text);b.id=id;b.onclick=run};
-  function rewire(action){m.inputs.forEach(action);editMod();expression(1)}
+  function rewire(action,field){m.inputs.forEach(action);changeJacks(field?'all':undefined,field);expression(1)}
   act('connectRast','Patch Rastouille 1–4',()=>{connectOutputs();expression(1)});
   if(hasRast())act('editRast','Edit Rastouille ↗',openRast);
-  act('chordRoute','Chord targets',()=>rewire((r,i)=>r.dest=motionDefaults().inputs[i].dest));
+  act('chordRoute','Chord targets',()=>rewire((r,i)=>r.dest=chordTargets[i],'dest'));
+  act('resetCV','Reset CV 1–4',()=>rewire((r,i)=>Object.assign(r,{dest:cvNormals[i],depth:cvDepth}),'both'));
   act('disconnectCV','Unplug all',()=>rewire(r=>r.src=0));
   tag(tools,'output').id='signalCV';readPorts();
-  desc('±5 V at full depth spans 10 chord steps, four inversions, the full Spread range or ±24 semitones on B. Inputs add to the panel and virtual CV. Stretch changes distances inside the chord.');
+  desc('CV remembers destinations and signed depths across sounds and Init. Reset CV 1–4 restores PD A, PD B, Fold and Drive at +35% and keeps the cables connected.');
+  desc('Chord targets assigns Chord, Inversion, Spread and B interval. At full depth ±5 V spans 10 chord steps, four inversions, the full Spread range or ±24 semitones on B.');
   desc('Patch Rastouille connects its four outputs in order and keeps your destinations. Edit its clock and patch separately. Live voltages are sampled at browser speed.');
  }else{
   if(tab===2){
    const tools=tag(root,'div','auxTools');
+   field(tools,'gesture','Internal gesture',m,'gesture',gestures);
    field(tools,'ampEnv',m.vca?'Noise':'All voices',m,'amp',ampNames,{build:true});
    vcaBuses.forEach((name,i)=>{
     const selector={src:vcaSource(m,i)};
@@ -4447,8 +4508,8 @@ function findSound(e){
  mode.value=e?($('follow').checked?'sound':'module'):'demo';
  mode.onchange=()=>$('bankNote').textContent={
   module:'Keeps your modulation and inputs. Follow turns off.',
-  sound:'Loads the sound and its modulation. Keeps your current pattern, Hold and EXT IN.',
-  demo:'Loads modulation, pattern, Hold, Voice and example cables. File and live inputs stay connected.'
+  sound:'Loads the sound and its modulation. Keeps CV 1–4, pattern, Hold and EXT IN.',
+  demo:'Auditions the pattern, Hold, Voice and example cables. Programs 147–152 demonstrate four CV inputs. File and live inputs stay connected.'
  }[mode.value];
  mode.onchange();
  const rows=recipes.map(([name,knobs,routes,tip,wiring,opts],i)=>{
@@ -4480,7 +4541,7 @@ function findSound(e){
     P.inlets={...patch().inlets,...opts.inlets};
    }
    $('follow').checked=mode.value!=='module';
-   loadModule(String(i));
+   loadModule(String(i),$('follow').checked,example);
   };
   results.append(row);
   return {row,group,text:tags.join(' ').toLowerCase()};
@@ -4508,7 +4569,8 @@ $('guide').onclick=()=>{
 <p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has two rows of four favourites. It starts with PM Wave, PD A, PD B and Fold.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot, or More → ↓ One shot in landscape. It takes the first note of the pattern you were hearing. Step through the sounds, turn any control, set Note and Gate, then Save WAV. Full level raises the peak to −1 dB. Turn it off to keep the level you hear. Close it to return to your pattern.</p>
 <p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a gate from 10 ms to 8 seconds. WAV exports the first attack and decay. With live input, Record hit starts a new capture of 3.2 seconds or more.</p>
-<p><b>Modulation.</b> Each of the 39 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
+<p><b>CV 1–4.</b> Turn for depth, SHIFT + turn for destination. Press to restore the printed target. The browser remembers these settings separately from sounds. Tap a jack for Reset CV 1–4 or Chord targets.</p>
+<p><b>Modulation.</b> Each of the 39 virtual CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
 <p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press PATH to see the six connections. The panel switches set the routes. The meters show the second phase send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
@@ -4532,7 +4594,7 @@ $('guide').onclick=()=>{
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
 <p><b>EXT IN.</b> The external source and choke jack stay connected across patch loads. Load file plays a local loop from bar 1, using up to six seconds. Live input uses the browser’s audio device after you press Connect. Use headphones. Stop releases the input. Record 2 bars captures the monitor while it plays. To hear the external signal alone, choose Upper and zero Osc Bus, Noise and Strike. Set EXT Level and Wet to taste.</p>
 <p><b>Oscillators.</b> A carries the note. B adds a second pitch through the OSC B fader, and changes the phase of A through PM Index. B can do either job alone. Sync resets B to A. Unison repeats the same settings across one, three or five pairs.</p>
-<p><b>Three independent choices.</b> Module sets Harmony, faders, knobs, switches, trim and bypasses. Modulation sets the four CV inputs, virtual cables, envelopes, LFOs and strike source. Sequencer supplies notes and kick hits. Check Follow module selection to load the matching modulation now and with each module selection. Loading a modulation separately turns follow off.</p>
+<p><b>Three independent choices.</b> Module sets Harmony, faders, knobs, switches, trim and bypasses. Modulation sets virtual cables, envelopes, LFOs and strike source. CV 1–4 stay with the player. Sequencer supplies notes and kick hits. Check Follow module selection to load the matching modulation now and with each module selection. Loading a modulation separately turns follow off.</p>
 <p><b>Inputs.</b> Follow two bars before Tune and Bend. Pitch holds the last note between gates. Tap the pitch lane to edit a step or the kick lane to place a hit. Timing edits restart playback at bar one and stay with each pattern for this session. Restore pattern discards those edits.</p>
 <p><b>Start with Reese.</b> Hold a note. Take Bands from a cut to a boost. Set Unison to 1, Ratio to 3× and OSC B to zero, then turn up PM Index. The two peaks now shape the new harmonics into vowels.</p>
 <p><b>For metal,</b> load Rail yard. Turn Osc Bus down to zero, leave Strike up, then raise Regen. Wet sets the delay return. Strike can tap BAMBAM when the backing kick is muted. Strike’s Noise burst is separate from the Noise fader.</p>
@@ -4596,15 +4658,26 @@ function fillSounds(menu){
 }
 function applyPart(ref,keys){
  const sound=refSound(ref);
+ // Neither Follow nor a saved browser slot owns the four jack assignments.
+ if(keys===modKeys)sound.motion.inputs=P.motion.inputs;
  for(const key of keys)P[key]=sound[key];
  if(keys===moduleKeys){
   moduleRef=ref;activeRecipe=ref.startsWith('slot')?slots[+ref.slice(4)].index:+ref;edited=false;
  }else{modRef=ref;modEdited=false}
 }
-function loadModule(ref,both=$('follow').checked){
+function loadModule(ref,both=$('follow').checked,example=false){
+ rackUI.library.reset();
  rackUI.select(null);rackUI.holdPanel();
  applyPart(ref,moduleKeys);
  if(both)applyPart(ref,modKeys);
+ // Only explicit browser auditions can supply example cables. Never write
+ // these to the player's map or replace a connected Rastouille.
+ if(example&&!hasRast()){
+  P.motion.inputs=jackDefaults();
+  restoreJackMap();
+  const demo=recipes[activeRecipe][5].motion?.inputs;
+  if(demo?.some(r=>r.src))P.motion.inputs=structuredClone(demo);
+ }
  if(oneShot?.open)fitShot(activeRecipe);
  changed();
  const recipe=recipes[activeRecipe],scene=recipe[5].scene;
@@ -4618,6 +4691,7 @@ function loadModule(ref,both=$('follow').checked){
  if(oneShot?.open)playShot();
 }
 function loadMod(ref){
+ rackUI.library.reset();
  applyPart(ref,modKeys);changed();
  setHint('Loaded modulation and strike input. The module controls and pattern stayed in place.');
 }
@@ -4627,7 +4701,7 @@ $('revert').onclick=()=>loadModule(moduleRef);
 $('modRevert').onclick=()=>loadMod(modRef);
 $('modPreset').onchange=e=>{$('follow').checked=false;loadMod(e.target.value)};
 $('follow').onchange=e=>{if(e.target.checked)loadMod(moduleRef)};
-$('reset').onclick=()=>{priorInputs=null;loadID++;releaseInput();inputProblem='';rackUI.holdPanel();P=patch();$('follow').checked=false;loadModule('0',true)};
+$('reset').onclick=()=>{priorInputs=null;loadID++;releaseInput();inputProblem='';rackUI.holdPanel();P=patch();restoreJackMap();$('follow').checked=false;loadModule('0',true)};
 $('rate').onchange=e=>{P.rate=e.target.selectedIndex;editMod()};
 $('strike').onchange=e=>{P.exciter=e.target.selectedIndex;editMod()};
 $('trim').oninput=e=>{P.trim=+e.target.value;$('db').textContent=unit(P.trim,' dB');edited=true;changed(true)};
@@ -4641,7 +4715,7 @@ group('drums',['Off','Punch','Full'],i=>{
 });
 group('listen',['Rack','Voice','Upper','Sub'],i=>{P.monitor=[0,1,6,7][i];changed()});
 const memoryKey='modularcore.forge.sounds.4';
-const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,inlets,...sound})=>({sound:structuredClone(sound),index:activeRecipe});
+const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,inlets,motion,...sound})=>({sound:structuredClone({...sound,motion:soundMotion(motion)}),index:activeRecipe});
 let slots=[null,null,null,null],storing=false;
 try{
  const saved=JSON.parse(localStorage.getItem(memoryKey)??localStorage.getItem('modularcore.forge.sounds.3')??localStorage.getItem('modularcore.forge.sounds.2')??localStorage.getItem('modularcore.forge.sounds.1'));
@@ -4651,7 +4725,7 @@ try{
    const a=q.sound,n=a?.knobs?.length;
    if(![22,38,41,44,45,47,control.length].includes(n)||![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n)||a.muted?.length!==6)return null;
    upgradeSound(a);
-   a.harmony??=harmonyDefaults();a.motion??=motionDefaults();a.motion.vca??=null;
+   a.harmony??=harmonyDefaults();a.motion=soundMotion(a.motion??motionDefaults());a.motion.vca??=null;a.motion.gesture??=0;
    const wiring=defaultWiring();
    for(const id of Object.keys(wiring)){
     const value=a.wiring?.[id];
@@ -4742,9 +4816,7 @@ function renderComparison(){
  scalar('exciter','Strike in',v=>$('strike').options[v].text);
  const a=P.motion,b=target.motion;
  row('Modulation','A / B / AB / Sub',vcaLabel(a),vcaLabel(b),vcaLabel(a)===vcaLabel(b),()=>a.vca=b.vca?.slice()??null);
- compareFields('Modulation','',a,b,{amp:['Amp',v=>ampNames[v]]});
- a.inputs.forEach((r,i)=>compareFields('Modulation','CV '+(i+1)+' ',r,b.inputs[i],{
-  src:['source',v=>portSources[v]],dest:['target',portName],depth:'depth %',volts:'volts'}));
+ compareFields('Modulation','',a,b,{gesture:['Gesture',v=>gestures[v]],amp:['Amp',v=>ampNames[v]]});
  a.env.forEach((r,i)=>compareFields('Modulation','ENV '+(i+1)+' ',r,b.env[i],{
   kind:['shape',v=>v?'ADSR':'AD'],trigger:['trigger',v=>triggerNames[v]],attack:'attack',decay:'decay',sustain:'sustain',release:'release',curve:'curve'}));
  a.lfo.forEach((r,i)=>compareFields('Modulation','LFO '+(i+1)+' ',r,b.lfo[i],{
@@ -4776,7 +4848,8 @@ function renderComparison(){
 function player(){
  let active,queued=null,atten=1,take=null,written=0,fire=0;
  let cv=null;
- function message({p,b,choke,record,trigger,volts}){
+ function message({p,b,choke,record,trigger,volts,cue}){
+  if(cue!==undefined){active?.arm(cue);if(!p)return}
   if(volts){cv=volts;active?.setCV(cv);return}
   if(choke){active?.choke();return}
   if(record!==undefined){
@@ -4987,6 +5060,7 @@ function receive(data,id){
   if($('hint').textContent===startWarning)setHint(recipes[activeRecipe][3]);
  }
  info=data;
+ if(data.recallID)rackUI.library.commit(data.recallID);
  if(data.take&&recording){
   download(wav(data.take),inShot()?'Forge-Live-Hit.wav':'Forge-Live.wav');
   cancelRecording();setHint(inShot()?'Saved the live hit.':'Saved two bars of the live monitor.');
@@ -5000,6 +5074,11 @@ function sendPatch(retrigger=false){
  if(recording&&playing.scene!==P.scene)cancelRecording();
  const record=recording&&b?.score.once?b.n:undefined;
  playing.scene=P.scene;playing.bank=bank;playing.send({p:P,b,trigger,record});
+ const cue=rackUI.library.pending;
+ if(cue){
+  if(b||P.hold)rackUI.library.disarm();
+  else rackUI.armSound(cue);
+ }
 }
 function animate(t){
  if(!running)return;
@@ -5018,6 +5097,7 @@ function transport(){
  $('mobile').textContent=startTimer?'…':hit?'▶ Hit':running?'■ Stop':'▶ Play';
 }
 function stop(){
+ rackUI.library.disarm();
  clearTimeout(startTimer);startTimer=0;
  running=false;releaseInput();token++;transport();cancelAnimationFrame(frame);
  if(playing){
@@ -5391,6 +5471,209 @@ function drawLanes(){
  $('timeline').removeAttribute('aria-busy');updateCursor();
 }
 
+// Historic browser recipes explicitly retain their original v1 starting point.
+function digitalInit(){
+ const p=patch();
+ Object.assign(p.knobs,{43:1,44:1,42:100,10:70,14:42,33:55});
+ return p;
+}
+// BEGIN shared Recall (tools/recall/library.js)
+// Shared by the two standalone players. The adapter exposes only digital
+// sound fields. No cable, panel position or favourite ever enters a slot.
+function soundLibrary({instrument,blocks,kits,defaults,protections,capture,apply,stage,cancel,hints,repaint}) {
+ const all=Object.values(blocks).flatMap(b=>b.keys);
+ if(new Set(all).size!==all.length||Object.keys(defaults).length!==all.length||all.some(k=>!(k in defaults)))
+  throw Error('Each digital field needs exactly one owner');
+ const scopes=['All',...Object.keys(blocks)],guards=Object.keys(protections);
+ const options=['Timing',...guards],locked=new Set(guards);
+ const key='modularcore.'+instrument+'.library.1',slots=8;
+ const picks=Object.fromEntries(scopes.map(s=>[s,0]));
+ const keys=s=>s==='All'?all:blocks[s].keys;
+ const select=(obj,list)=>Object.fromEntries(list.map(k=>[k,structuredClone(obj[k])]));
+ const bank={All:kits.map(([name,detail,...mix])=>{
+  if(mix.length!==scopes.length-1)throw Error('Incomplete kit '+name);
+  return {name,detail,values:Object.assign({},...mix.map((index,j)=>blocks[scopes[j+1]].items[index][2]))};
+ })};
+ for(const s of scopes.slice(1))bank[s]=blocks[s].items.map(([name,detail,values])=>{
+  if(Object.keys(values).some(k=>!keys(s).includes(k)))throw Error('Wrong scope for '+name);
+  return {name,detail,values};
+ });
+ const memory=Object.fromEntries(scopes.map(s=>[s,Array(slots).fill(null)]));
+ // Accept only this version's complete block snapshots, never partial overlays.
+ function valid(a,b){
+  if(Array.isArray(b))return Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>valid(a[i],v));
+  if(b&&typeof b==='object')return a&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>valid(a[k],b[k]));
+  return typeof b==='number'?Number.isFinite(a):typeof b===typeof a;
+ }
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  for(const s of scopes)for(let i=0;i<slots;i++){
+   const v=saved?.[s]?.[i];
+   if(v&&valid(v,select(defaults,keys(s))))memory[s][i]=v;
+  }
+ }catch{}
+ let open=false,scope='All',option=0,slot=0,immediate=false,pending=null,preview=null,undo=null;
+ let notice='',confirm=false,active='',serial=0;
+ const num=i=>String(i+1).padStart(2,'0');
+ function choice(){
+  const bankIndex=picks[scope],i=bankIndex-bank[scope].length;
+  return i<0?bank[scope][bankIndex]:{name:'User '+num(i),detail:memory[scope][i]?'Saved '+scope+' settings':'Empty slot',values:memory[scope][i]};
+ }
+ function excluded(){return new Set([...locked].flatMap(k=>protections[k]))}
+ function pick(){
+  const item=choice();
+  if(!item.values)return null;
+  const skip=excluded();
+  const values={};
+  for(const k of keys(scope))if(!skip.has(k))values[k]=item.values[k]??defaults[k];
+  return {values,name:scope+' / '+item.name};
+ }
+ function save(){
+  const previous=memory[scope][slot];
+  memory[scope][slot]=select(capture(),keys(scope));
+  try{localStorage.setItem(key,JSON.stringify(memory))}
+  catch{memory[scope][slot]=previous;notice='Save failed · storage unavailable';return}
+  picks[scope]=bank[scope].length+slot;
+  notice='Saved '+scope+' · User '+num(slot);
+ }
+ function restore(){
+  if(!preview)return;
+  const original=preview;preview=null;apply(original);
+ }
+ function disarm(){
+  if(pending){pending=null;cancel()}
+ }
+ function commit(token){
+  if(!pending||pending.token!==token)return;
+  const change=pending;pending=null;
+  undo={name:active,values:select(capture(),Object.keys(change.values))};
+  active=change.name;notice='Loaded '+active;
+  apply(change.values);repaint();
+ }
+ function turn(i,value){
+  if(!open||preview)return;
+  const range=control(i).range;
+  const n=Math.max(0,Math.min(range[1],Math.round(value)));
+  if(n===control(i).v)return;
+  notice='';confirm=false;
+  if(i===0){scope=scopes[n];if(picks[scope]>=bank[scope].length)slot=picks[scope]-bank[scope].length}
+  if(i===1){
+   picks[scope]=n;
+   if(n>=bank[scope].length)slot=n-bank[scope].length;
+  }
+  if(i===2)option=n;
+  if(i===3)slot=n;
+  repaint();
+ }
+ function press(i){
+  if(!open||preview)return;
+  const yes=confirm;confirm=false;notice='';
+  if(yes&&i!==3){notice='Save cancelled';repaint();return}
+  if(i===0)return turn(0,scope==='All'?1:0);
+  if(i===1){
+   disarm();
+   const change=pick();
+   if(!change)notice='Empty slot · hold 4 to save';
+   else{
+    pending={...change,token:++serial};
+    if(immediate||!stage(pending))return commit(pending.token);
+   }
+  }
+  if(i===2){
+   if(!option)immediate=!immediate;
+   else{
+    const g=options[option];
+    if(locked.has(g))locked.delete(g);else locked.add(g);
+   }
+   if(pending){disarm();notice='Cue cancelled · press 2 to requeue'}
+  }
+  if(i===3){
+   if(yes)save();
+   else if(pending){disarm();notice='Cue cancelled'}
+   else if(undo){
+    // A protection re-enabled after loading also applies on the way back.
+    const other=undo,skip=excluded();
+    const fields=Object.keys(other.values).filter(k=>!skip.has(k));
+    undo={name:active,values:select(capture(),fields)};
+    active=other.name;notice='A/B · '+(active||'Previous sound');apply(select(other.values,fields));
+   }else notice='Load a sound first';
+  }
+  repaint();
+ }
+ function hold(i){
+  if(!open||preview)return;
+  confirm=false;
+  if(pending){notice='Cancel cue first with 4';repaint();return}
+  if(i===1){
+   const change=pick();
+   if(!change)notice='Empty slot';
+   else{
+    preview=select(capture(),Object.keys(change.values));
+    apply(change.values,true);
+   }
+  }
+  if(i===3){confirm=true;notice=(memory[scope][slot]?'Overwrite ':'Save ')+scope+' · User '+num(slot)+'?'}
+  repaint();
+ }
+ function release(){
+  if(preview){restore();notice='Audition ended';repaint()}
+ }
+ function close(){
+  open=false;confirm=false;restore();disarm();notice='';
+ }
+ function reset(){close();undo=null;active=''}
+ function toggle(){if(open)close();else open=true;repaint()}
+ function control(i){
+  const guard=options[option],entry=choice();
+  const labels=['Scope','Sound',option?'Protect':'Timing','User slot'];
+  const texts=[scope,entry.name,option?guard+(locked.has(guard)?' on':' off'):immediate?'Now':'Next',num(slot)+(memory[scope][slot]?' used':' free')];
+  const v=[scopes.indexOf(scope),picks[scope],option,slot][i];
+  const max=[scopes.length,bank[scope].length+slots,options.length,slots][i]-1;
+  return {name:labels[i],text:texts[i],v,min:0,max,unit:1,range:[0,max],set:x=>turn(i,x)};
+ }
+ function screen(){
+  const item=choice(),entry=pick(),blocked=entry?hints(scope,entry.values):[];
+  const state=confirm?'CONFIRM':preview?'AUDITION':pending?'CUED':entry?.name===active?'LOADED':'BROWSE';
+  const action=confirm?'Press 4 to save · any other key cancels':preview?'Release 2 to return':pending?'Next trigger · 4 cancels':notice||'Press 2 to load · hold to audition';
+  return {state,scope,name:item.name,detail:item.detail,action,
+   marker:num(picks[scope])+' / '+(bank[scope].length+slots),
+   guidance:pending?pending.name:blocked.slice(0,2).join(' · ')||('Protected  '+(guards.filter(g=>locked.has(g)).join(' / ')||'none')),
+   blocked:blocked.length>0,guide:confirm?'4 confirm':pending?'4 cancel':'4 A/B · hold to save',
+   fields:[0,1,2,3].map(control)};
+ }
+ // Timed presses share the existing physical and expanded-screen hit areas.
+ function bindHold(host,index){
+  let holdTimer,point;
+  host.addEventListener('pointerdown',e=>{
+   if(!open||point||e.button!==0)return;
+   const i=index(e.target);
+   if(i!==1&&i!==3)return;
+   point={id:e.pointerId,x:e.clientX,y:e.clientY,held:false};
+   holdTimer=setTimeout(()=>{if(point&&open){point.held=true;hold(i)}},480);
+  },true);
+  host.addEventListener('pointermove',e=>{
+   if(point?.id!==e.pointerId)return;
+   if(point.held)e.stopImmediatePropagation();
+   else if(Math.hypot(e.clientX-point.x,e.clientY-point.y)>=3)clearTimeout(holdTimer);
+  },true);
+  const end=e=>{
+   if(point?.id!==e.pointerId)return;
+   clearTimeout(holdTimer);const held=point.held;point=null;
+   if(!held)return;
+   if(e.type==='pointerup'){
+    // Let the normal cancel handler clear the drag without also tapping.
+    e.stopImmediatePropagation();
+    e.target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerId:e.pointerId}));
+   }
+   release();
+  };
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(name,end,true);
+  window.addEventListener('blur',()=>{clearTimeout(holdTimer);point=null;release()});
+ }
+ return {get open(){return open},get pending(){return pending},get scope(){return scope},get preview(){return !!preview},
+  control,screen,bindHold,toggle,close,reset,commit,press,turn,hold,release,disarm,bank,scopes};
+}
+// END shared Recall
 const rackUI=(()=>{
 
  // Positions are in millimetres from the upper left. Cap and plug sizes are for a front-view fit check.
@@ -5416,11 +5699,13 @@ const rackUI=(()=>{
  const playKey='modularcore.forge.play.6',defaults=pages.PLAY.main.slice();
  let page=panelDemo||wiringDemo?'PATH':demoIndex>=152?'PLAY':'WAVE',shifted=false,second=false;
  // Keep stable IDs during drags, even when the page changes under another finger.
- const VCA=CHORD+1,CV=VCA+4,ENV=CV+4,targets=[...Object.keys(portTargets),...cvDestinations];
+ const VCA=CHORD+1,CV=VCA+4,ENV=CV+4;
  const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],
   ['Trigger',0,1,triggerNames],['Contour',0,1,['AD','ADSR']],['Amp',0,2,ampNames],['Curve',-100,100]];
  const LFO=ENV+contours.length*2,DEPTH=LFO+4,depthRows=[];
+ const jackIndex=id=>id>=CV&&id<ENV?id-CV:id>=DEPTH&&id<DEPTH+4?id-DEPTH:-1;
  function special(id){
+  if(id>=RCL)return library.control(id-RCL);
   if(id===CHORD)return {name:'Chord',v:P.harmony.chord,text:chordNames[P.harmony.chord],
    range:[0,chordNames.length-1],set:x=>P.harmony.chord=x};
   // The first four depths belong to patch jacks. The rest are virtual CVs.
@@ -5444,7 +5729,7 @@ const rackUI=(()=>{
   }
   if(id<ENV){
    const j=id-CV,r=P.motion.inputs[j];
-   return {name:'CV '+(j+1),v:targets.indexOf(r.dest),text:portName(r.dest),range:[0,targets.length-1],set:x=>r.dest=targets[x]};
+   return {name:'CV '+(j+1),v:jackTargets.indexOf(r.dest),text:portName(r.dest),range:[0,jackTargets.length-1],set:x=>r.dest=jackTargets[x]};
   }
   const j=id-ENV,env=P.motion.env[Math.floor(j/contours.length)];
   const [name,lo,hi,labels]=contours[j%contours.length];
@@ -5454,10 +5739,11 @@ const rackUI=(()=>{
  }
  const extraPages={
   ENV:[VCA,VCA+1,VCA+2,VCA+3, LFO,LFO+1,LFO+2,LFO+3],
-  CV:[CV,CV+1,CV+2,CV+3, DEPTH,DEPTH+1,DEPTH+2,DEPTH+3],
+  CV:[DEPTH,DEPTH+1,DEPTH+2,DEPTH+3, CV,CV+1,CV+2,CV+3],
   E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+contours.length+j)
  };
  const encRow=(alt=shifted)=>{
+  if(library.open)return [RCL,RCL+1,RCL+2,RCL+3];
   const row=extraPages[page]||(second?pages[page].again:pages[page].main);
   return alt?row.slice(4):row.slice(0,4);
  };
@@ -5614,8 +5900,11 @@ const rackUI=(()=>{
   const color=out?amber:mint;
   const x=j<20?10.1+(j%10)*16:173.7+(j-20)*12.98;
   const y=j<20?97.65+14.65*Math.floor(j/10):111.6;
+  const port=patchIDs.indexOf(id);
+  const legend=port<0?ink(0,8.68,title,3.10,out?'#161419':ivory):
+   label(0,8.68,'CV'+(port+1)+' <tspan fill="'+amber+'">'+control[cvNormals[port]][0]+'</tspan>',2.76,ivory,.04);
   const html=disk(5.8,'transparent')+(out?box(-5.96,5.84,11.92,3.55,.45,amber)+disk(5.38,'none',amber,.25)+disk(4.91,'none',amber,.23):'')
-   +ink(0,8.68,title,3.10,out?'#161419':ivory)
+   +legend
    +hardware(`<use href="#rackJack" transform="rotate(${j*17%60})"/>
    <g class="plug" color="${color}"><use href="#rackPlug"/></g>
    <circle r="5.49" fill="none" class="halo" stroke="${color}" stroke-width=".32"/>`);
@@ -5626,11 +5915,131 @@ const rackUI=(()=>{
  const fixed=[...pots.flat(),...channelIds];
  const digital=control.map((_,i)=>i).filter(i=>!fixed.includes(i));
  const encoderIds=[...digital,TRIM,...pathIds,CHORD];
+ // Only these fields can travel with a sound. Inputs, depth, cable sources,
+ // panel levers, faders, pots and the browser score stay with the instrument.
+ const RCL=200;
+ function soundFields(p){
+  const m=p.motion;
+  return { ...Object.fromEntries(digital.map(i=>[i,p.knobs[i]])),
+   trim:p.trim,paths:pathIds.map(id=>!!p.muted[id-MUTE]),harmony:p.harmony,
+   env:m.env,lfo:m.lfo,amp:m.amp,vca:m.vca||[-1,-1,-1,-1],gesture:m.gesture||0};
+ }
+ function putFields(p,values){
+  for(const [k,v] of Object.entries(structuredClone(values))){
+   if(k==='paths')pathIds.forEach((id,j)=>p.muted[id-MUTE]=v[j]);
+   else if(k==='harmony'||k==='trim')p[k]=v;
+   else if(k==='vca')p.motion.vca=v[0]===-1?null:v;
+   else if(k in p.motion)p.motion[k]=v;
+   else p.knobs[k]=v;
+  }
+  return p;
+ }
+ const chordSet=(chord,voicing=0,inversion=0)=>({harmony:{...harmonyDefaults(),chord,voicing,inversion}});
+ const motionSet=(gesture,env1={},env2={},lfo1={},extra={})=>{
+  const {env,lfo}=motionDefaults();
+  Object.assign(env[0],env1);Object.assign(env[1],env2);Object.assign(lfo[0],lfo1);
+  return {gesture,env,lfo,...extra};
+ };
+ const wav=name=>waveNames.indexOf(name);
+ const library=soundLibrary({
+  instrument:'forge',defaults:soundFields(digitalInit()),
+  protections:{Tune:['8'],Levels:['10','trim'],Paths:['paths']},
+  blocks:{
+   Voice:{keys:'43 44 42 45 5 2 47 46 6 7 29 8 9 30'.split(' '),items:[
+    ['Classic','Two classic banks · clean phase',{}],
+    ['Reese','Three pairs · slow beating',{6:1,7:41,2:-9,29:0,45:-26,46:31}],
+    ['Phase','Push A to saw and B to square',{45:81,46:-77,42:72,29:1}],
+    ['Growl','Riddim A · resonant B',{43:wav('Riddim Growl II'),44:wav('CZ Resonance'),46:24,42:83}],
+    ['Formants','Talk Formants · hollow modulator',{43:wav('Talk Formants'),44:3,45:-19}],
+    ['Sync','Hard sync · Saw Teeth into A',{5:1,44:wav('Saw Teeth'),43:4,42:82,29:1}],
+    ['Hoover','Five pairs · falling attack',{6:2,7:68,9:7,30:128,43:wav('Saw Teeth'),44:4,29:1}],
+    ['Fold','Tanh Body · folded sum',{43:wav('Tanh Body'),44:3,47:90,46:54}]
+   ]},
+   Body:{keys:'23 24 31 32 19 35 36 33 14'.split(' '),items:[
+    ['Clean','Neutral damping · linked EQ',{}],
+    ['Wood','Short dust · dark fifth',{23:32,24:18,32:702,33:34,14:79,19:22}],
+    ['Steel','Inverted feedback · close detune',{31:1,32:47,33:-77,14:25,19:72}],
+    ['Glass','Bright transient · ringing octave',{23:89,24:22,32:1193,33:78,14:12,19:58}],
+    ['Pipe','Hollow fourth · narrow peaks',{32:498,33:71,14:58,19:87}],
+    ['Scream','Split EQ · upper peak boost',{23:76,24:69,32:611,33:-72,14:31,19:91,35:1,36:9}],
+    ['Spring','Reversed first loop · flat second',{31:1,32:-377,33:69,14:48,19:66}],
+    ['Abyss','Long dark grain · sub octave',{23:24,24:88,32:-1200,33:-85,14:74,19:33}]
+   ]},
+   Harmony:{keys:['harmony'],items:[
+    ['Off','Unison follows Voice',{}],['Power','Root · fifth · octave',chordSet(1)],
+    ['Minor','Open minor triad',chordSet(2,1)],['Major','First inversion',chordSet(3,0,1)],
+    ['Suspended','Wide sus2',chordSet(4,1)],['Diminished','Tight diminished triad',chordSet(5)],
+    ['Tritone','Root · flat fifth · octave',chordSet(6)],['Minor 7','Second inversion',chordSet(7,0,2)],
+    ['Minor 9','Five voices · spread',chordSet(8,1)],['Cluster','Five close neighbours',chordSet(9)],
+    ['Custom','Minor seventh · edit in Harmony',chordSet(10)]
+   ]},
+   Motion:{keys:['env','lfo','amp','vca','gesture'],items:[
+    ['Static','Gate VCAs · no internal gesture',{}],
+    ['Pluck','ENV 1 opens the voice and bends phase',motionSet(1,{attack:2,decay:144,sustain:16,release:88},{},{},{amp:1})],
+    ['Wobble','Half-beat LFO 1 to Focus and PM',motionSet(2,{},{},{beats:.5,shape:1})],
+    ['Growl','Two LFOs sweep Shape A and PD B',motionSet(3,{},{},{beats:2,skew:24})],
+    ['Kick duck','Kick follower pulls down Osc Bus',motionSet(4)],
+    ['Rise','Two bars · pitch, PM and phase rise',motionSet(5,{},{},{beats:8,shape:2})],
+    ['Fall','Two bars · pitch, bus, sub and PD A',motionSet(6,{},{},{beats:8,shape:2})],
+    ['Split VCA','Short A and AB · swelling B · gated Sub',motionSet(0,{attack:1,decay:90,sustain:9,release:65},{attack:92,decay:310},{},{vca:[1,2,1,0]})]
+   ]},
+   Routing:{keys:['10','trim','39','paths'],items:[
+    ['Parallel','Add AB alongside the pair',{}],
+    ['Crossfade','AB fades out the direct pair',{39:1}],
+    ['Dry','Bypass the resonators',{paths:[false,false,true,false,false]}],
+    ['Bare','Bypass resonators and drive',{paths:[false,false,true,true,false]}],
+    ['Upper','Mute the Sub path',{paths:[false,false,false,false,true]}],
+    ['Carrier','Mute the B path',{paths:[true,false,false,false,false]}]
+   ]}
+  },
+  kits:[
+   ['Neutral','Classic pair · clean body · gate',0,0,0,0,0],
+   ['Foundry','Growl · steel · tritone · pluck',3,2,6,1,0],
+   ['Undertow','Reese · abyss · kick duck',1,7,0,4,0],
+   ['Cathedral','Vowels · glass · minor 9 · split',4,3,8,7,0],
+   ['Hoist','Hoover · pipe · power · rise',6,4,1,5,0],
+   ['Blackout','Phase · spring · two-bar fall',2,6,0,6,1]
+  ],
+  capture:()=>soundFields(P),
+  apply:values=>{putFields(P,values);edited=modEdited=true;changed()},
+  stage:cue=>{
+   if(!running||!playing||P.hold||inShot()||!P.gateMode&&!scores[P.scene].notes.length)return false;
+   armSound(cue);return true;
+  },
+  // A cancellation can land between the audio edge and its meter reply.
+  cancel:()=>playing?.send({cue:null,p:P}),
+  hints:(scope,values)=>{
+   const tips=[],k=P.knobs,whole=scope==='All',body=scope==='Body';
+   if(P.monitor>1)tips.push('Choose Voice monitor');
+   if(scope==='Routing'&&!values.paths&&library.control(1).v>=2)tips.push('Unlock Paths on 3 for mutes');
+   if(body||whole&&values[32]){
+    if(P.muted[2]&&!values.paths)tips.push('Enable Res path');
+    if(!k[15])tips.push('Raise Wet');
+    if(!k[34]&&!k[40])tips.push('Raise R1 or R2');
+    else if(!k[34]&&values[32])tips.push('Raise R2');
+    if(!k[11]&&!k[37]&&!k[22]&&!k[38]&&!k[4]&&!k[27])tips.push('Raise Strike');
+   }
+   if(!body){
+    if(P.muted[0]&&!values.paths&&!k[38]&&k[4])tips.push('Enable B path');
+    if(!(values[10]??k[10]))tips.push('Raise Osc Bus');
+    if(!k[38]&&!k[4]&&!k[27])tips.push('Raise A or B');
+    if(values[47]===90&&P.wiring.ab!==2)tips.push('Switch AB to Fold');
+    if(values[47]===90&&!k[27])tips.push('Raise AB');
+    if(values.gesture===4&&!scores[P.scene].kick.length)tips.push('Use a kick pattern');
+    if(values.gesture===2&&P.wiring.tone===1)tips.push('Enable Tone');
+   }
+   return tips;
+  },
+  repaint:()=>{select(null);refresh()}
+ });
+ function armSound({token,values}){
+  playing.send({cue:{token,p:putFields(structuredClone(P),values)}});
+ }
  function initEncoders(){
-  const base=patch();
+  library.reset();
+  const base=digitalInit();
   for(const id of digital)P.knobs[id]=base.knobs[id];
-  // Patch cables and incoming voltages belong to the rack. Destinations and amounts are local.
-  P.motion.inputs.forEach(({src,volts},j)=>Object.assign(base.motion.inputs[j],{src,volts}));
+  base.motion.inputs=P.motion.inputs;
   for(const id of pathIds)P.muted[id-MUTE]=base.muted[id-MUTE];
   for(const field of ['trim','harmony','motion'])P[field]=base[field];
   edited=modEdited=true;
@@ -5649,18 +6058,21 @@ const rackUI=(()=>{
  // positions in this simulation. Only the hidden controls are retained on this link.
  function instrumentStartup(){
   const key='modularcore.forge.instrument.1';
-  P=patch();activeRecipe=0;moduleRef=modRef='0';edited=modEdited=true;
+  P=digitalInit();activeRecipe=0;moduleRef=modRef='0';edited=modEdited=true;
   try{
    const saved=JSON.parse(localStorage.getItem(key));
    if(saved?.values?.length===digital.length){
     digital.forEach((id,j)=>P.knobs[id]=saved.values[j]);
-    for(const field of ['muted','trim','harmony','motion','exciter','rate'])P[field]=saved[field];
+    for(const field of ['muted','trim','harmony','exciter','rate'])P[field]=saved[field];
+    Object.assign(P.motion,soundMotion(saved.motion));
    }
-  }catch{}
+   readJackMap(saved?.motion?.inputs);
+  }catch{readJackMap()}
+  restoreJackMap();
   const persist=()=>{
    const {muted,trim,harmony,motion,exciter,rate}=P;
    const values=digital.map(i=>P.knobs[i]);
-   try{localStorage.setItem(key,JSON.stringify({values,muted,trim,harmony,motion,exciter,rate}))}catch{}
+   try{localStorage.setItem(key,JSON.stringify({values,muted,trim,harmony,motion:soundMotion(motion),exciter,rate}))}catch{}
   };
   window.addEventListener('pagehide',persist);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
@@ -5748,10 +6160,13 @@ const rackUI=(()=>{
   showPanelValue(i);
  }
  function setParam(i,v,fromEncoder=false){
+  if(i>=RCL)return library.turn(i-RCL,v);
   const [lo,hi]=range(i);v=clip(v,lo,hi);
   if(i>=CHORD){
    special(i).set(Math.round(v));select(i);
-   if(i===CHORD)edit();else editMod();
+   if(i===CHORD)edit();
+   else if(jackIndex(i)>=0)changeJacks(jackIndex(i),i>=DEPTH?'depth':'dest');
+   else editMod();
    return;
   }
   if(i<TRIM){
@@ -5767,6 +6182,14 @@ const rackUI=(()=>{
   setHint(fullName(i)+' · '+format(i));
  }
  function tap(i){
+  if(i>=RCL)return library.press(i-RCL);
+  const j=jackIndex(i);
+  if(page==='CV'&&j>=0){
+   P.motion.inputs[j].dest=cvNormals[j];
+   select(i);changeJacks(j,'dest');
+   setHint('CV '+(j+1)+' → '+portName(cvNormals[j])+' · depth and cable unchanged');
+   return;
+  }
   if(i>=DEPTH)return i<DEPTH+4?expression(1,i-DEPTH):modDialog(i-DEPTH-4);
   if(i>=LFO)return expression(3);
   if(i>=ENV)return expression(2);
@@ -5797,6 +6220,7 @@ const rackUI=(()=>{
  }
  function wire(node,id,screen=false,pressValue=tap){
   const fader=node.dataset.part==='fader',knob=()=>typeof id==='function'?id():id;
+  if(typeof id==="function")library.bindHold(node,()=>knob()-RCL);
   const absolute=!screen&&node.dataset.part!=='encoder';
   const physical=i=>absolute?position(i):valueOf(i);
   const turn=(i,v)=>absolute?moveControl(i,v):setParam(i,v,true);
@@ -5814,6 +6238,7 @@ const rackUI=(()=>{
    if(screen)node.classList.add('editing');
    // Finish a turn on its original assignment even if SHIFT is released first.
    drag={pointer:e.pointerId,i,start:physical(i),x:e.clientX,y:e.clientY,moved:false,mm};
+   if(i>=RCL)return;
    select(i);drawDisplay();
    setHint(fullName(i)+' · '+format(i)+'  /  '+(idleHint(i)||functionHint(i)||'Drag to edit. Tap to change.'));
   };
@@ -5988,7 +6413,7 @@ const rackUI=(()=>{
   const {harmony:h,motion:m}=P;
   const editors=[
    ['Harmony','SHIFT + PATH 1','Choose a harmonic ratio or musical interval. Edit chord, inversion, voicing, Stretch and custom offsets.',chordNames[h.chord],chordNames.join(' ')],
-   ['Four CV inputs','Tap CV 1–4','Patch Rastouille or test a voltage. Each input has a source, destination and signed depth.',m.inputs.filter(r=>r.src).length+' / 4','CV 1 CV 2 CV 3 CV 4 Spread B interval Chord'],
+   ['Four CV inputs','Tap CV 1–4','PD A, PD B, Fold and Drive start at +35%. CV assignments and depths stay through recall and Init. Patch Rastouille or test a voltage.',m.inputs.filter(r=>r.src).length+' / 4','CV 1 CV 2 CV 3 CV 4 Spread B interval Chord'],
    ['Envelopes','ENV 1 and 2','Set gate or kick trigger, attack, decay, sustain, release and curve. Choose which source controls amplitude.','Amp '+ampNames[m.amp],'AD ADSR ENV 2'],
    ['LFOs','LFO 1 and 2','Set wave, tempo sync or free Hz, restart, phase and skew. Each LFO has its own clock.',m.lfo.map(l=>l.sync?l.beats===1/3?'⅓ beat':l.beats===2/3?'⅔ beat':l.beats+' bt':l.hz+' Hz').join(' / '),lfoNames.join(' ')+' LFO 2']
   ];
@@ -5997,10 +6422,11 @@ const rackUI=(()=>{
    '<div><a href="#harmony">'+name+' ↗</a><small>'+where+'</small></div><div>'+detail+'</div><output>'+now+'</output></div>').join('');
   return `<div id="parameterMap">
    <p><a id="guideSounds" href="#sounds">Browse all ${recipes.length} sounds</a> · Search by instrument, number, waveform or CV route.</p>
-   <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. Press PATH twice for Voice. Init resets encoder settings and leaves the physical panel, inputs and favourites in place.</p>
+   <p><b>Shift + Play opens Recall.</b> Use 1 for a scope, 2 to browse, 3 for timing and protections, 4 for your slot. Hold 2 to audition and release to return. Press 2 to load. Press 4 to cancel or compare. Hold 4 and press again to save. Play exits. Inputs and physical positions stay live.</p>
+   <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. Press PATH twice for Voice. Init resets the digital sound and keeps the physical panel, CV assignments, depths, cables and favourites.</p>
    <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span></div>${head}</div>
    <p>Press <b>WAVE 3</b> to swap PM Wave and Fold or <b>WAVE 4</b> to swap PD A and B between rows. Hold PLAY to assign favourites. Use PATH ×2 encoder 4 for Chord. Press for Harmony. Set the TONE lever to OFF to bypass it.</p>
-   <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. SHIFT selects wave and rate for both LFOs or the trigger, contour, amp source and curve. The amp source controls noise when VCAs are independent, otherwise all voices. Kick always uses AD. <b>CV</b> assigns four destinations. SHIFT adjusts their depths. Press to patch a source. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
+   <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. SHIFT selects wave and rate for both LFOs or the trigger, contour, amp source and curve. The amp source controls noise when VCAs are independent, otherwise all voices. Kick always uses AD. <b>CV</b> adjusts four signed depths. Hold SHIFT to assign destinations. Press to restore one printed target at the current depth. Tap a jack or screen row for sources and Reset CV 1–4. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
    <div class="guideFind"><input type="search" id="findSetting" aria-label="Find a sound setting" placeholder="Find a setting, key or CV jack"><span id="foundSettings" role="status"> ${groups.reduce((n,g)=>n+g.rows.length,editors.length)} entries</span></div>
    <p class="guideLegend">Panel positions run left to right. Values show the current patch before CV. SHIFT only changes the encoders. <a href="#guideNotes">Inputs, recall and playing tips ↓</a></p>
    <div id="guideGroups"><section><h3>Harmony &amp; CV</h3>${extra}</section>${rows}</div>
@@ -6014,11 +6440,16 @@ const rackUI=(()=>{
   $('cvKey').setAttribute('aria-pressed',page==='CV');
   const tip=shifted?(page==='PATH'?'Press 1 for Harmony':page==='ENV'?'Press for LFO settings':'SHIFT · Alternate row'):page==='WAVE'&&!second?'Press 3 for PM / Fold, 4 for PD A / B':
    page==='PATH'?'SHIFT + press 1 for Harmony':page==='ENV'?'Press ENV for the first contour':
-   page==='CV'?'Press an encoder to patch a source':'SHIFT for the second row';
-  setHint(rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
+   page==='CV'?'Turn for depth · SHIFT to assign · Press to restore the printed target':'SHIFT for the second row';
+  setHint(library.open?'Recall · Turn 1 for scope · Hold 2 to audition · Press PLAY to exit':rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
   refresh();
  }
  function choosePage(name){
+  if(name==='PLAY'&&(shifted||library.open)){
+   shifted=false;pressShift=null;second=false;page='PLAY';frozen=null;
+   library.toggle();showRow();return;
+  }
+  library.close();
   second=!!pages[name]?.again&&page===name&&!second;
   page=name;shifted=false;
   if(name==='CV')setView(4);
@@ -6065,6 +6496,7 @@ const rackUI=(()=>{
   window.addEventListener('blur',()=>releaseShift(true));
  }
  function mapPlay(){
+  library.close();shifted=false;refresh();
   modal('Play encoders','<p>Hold or tap SHIFT for the gold row. These assignments apply to every patch in this browser.</p>');
   const selects=pages.PLAY.main.map((id,j)=>{
    const label=document.createElement('label'),el=document.createElement('select');
@@ -6077,7 +6509,7 @@ const rackUI=(()=>{
   group('options',['Apply','Restore defaults'],j=>{
    if(j){selects.forEach((el,k)=>el.value=defaults[k]);return}
    pages.PLAY.main=selects.map(el=>+el.value);
-   $('modal').close();choosePage('PLAY');
+   $('modal').close();shifted=false;choosePage('PLAY');
    try{localStorage.setItem(playKey,JSON.stringify(pages.PLAY.main))}catch{setHint('Play assignments are active for this session.')}
   });
  }
@@ -6086,7 +6518,7 @@ const rackUI=(()=>{
   play.onpointerdown=e=>{
    if(e.button)return;
    play.setPointerCapture(e.pointerId);
-   mapTimer=setTimeout(mapPlay,550);
+   if(!library.open)mapTimer=setTimeout(mapPlay,550);
   };
   play.oncontextmenu=e=>e.preventDefault();
   play.onlostpointercapture=()=>clearTimeout(mapTimer);
@@ -6142,7 +6574,7 @@ const rackUI=(()=>{
    key.querySelector('title').textContent=p.again?name+' · Press again for '+p.alternate:name;
   }
   const play=$('pagePLAY');
-  play.querySelector('title').textContent='Play · Hold to assign encoders';
+  play.querySelector('title').textContent='Play · Shift + tap for Recall · Hold to assign encoders';
   bindPlayHold(play);
   jackOrder.forEach(id=>{
    const el=$('socket'+id);ports.push(el);button(el,()=>connect(id));
@@ -6172,7 +6604,7 @@ const rackUI=(()=>{
   const value=hand||thumb?position(i):valueOf(i);
   const dual=page==='WAVE'&&pdPair.includes(i);
   const block=signalBlock(i),hint=idleHint(i,block);
-  const state=[i,value,valueOf(i),i>=LFO&&i<DEPTH?format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical,!!P.motion.vca].join('/');
+  const state=[i,value,valueOf(i),(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical,!!P.motion.vca].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
@@ -6294,6 +6726,24 @@ const rackUI=(()=>{
  }
  function modLCD(m){
   depthRows.length=0;
+  if(page==='CV'){
+   // Keep all four rows visible, including unpatched jacks. The printed
+   // destination stays visible when the player has overridden it.
+   P.motion.inputs.forEach((r,i)=>{
+    depthRows.push(DEPTH+i);
+    const y=95+i*61,normal=cvNormals[i],v=r.src?(m.ports?.[i]||0):0;
+    textLCD(24,y,'CV '+(i+1),amber,26);
+    textLCD(119,y,portName(normal),r.dest===normal?ivory:'#97acb5',24,'left',125);
+    if(r.dest!==normal)textLCD(254,y,'→ '+portName(r.dest),amber,25,'left',205);
+    textLCD(475,y,r.src?portSources[r.src]:'Unpatched',r.src?ivory:'#97acb5',23,'left',185);
+    textLCD(688,y,r.src?voltsText(5*v):'—',mint,24,'left',112);
+    textLCD(922,y,unit(r.depth,'%'),ivory,28,'right');
+    fill(24,y+12,900,4,'#243b3d');
+    fill(473,y+9,2,10,ivory);
+    fill(474+Math.min(0,v)*450,y+12,Math.abs(v)*450,4,mint);
+   });
+   return;
+  }
   const ids=cvDestinations.filter(i=>P.cv[i]);
   let n=0;
   P.motion.inputs.forEach((r,i)=>{
@@ -6369,7 +6819,7 @@ const rackUI=(()=>{
  }
  function drawDisplay(){
   if(!active)return;
-  const m=frozen||info,wave=view<2;
+  const m=frozen||info,wave=view<2&&!library.open;
   fill(0,0,950,540,'#061214');fill(0,0,950,56,'#0d2021');
   textLCD(23,39,view===3&&P.wiring.tone?(P.wiring.tone===1?'OFF':'VCF'):views[view],ivory,32);
   if(view===WAVES)textLCD(168,38,'A '+format(BANK_A)+'  /  B '+format(BANK_B),mint,24,'left',470);
@@ -6378,7 +6828,7 @@ const rackUI=(()=>{
   if(view===1){textLCD(182,38,'● Osc',amber);textLCD(302,38,'● Excite',mint);textLCD(467,38,'● Ring',red)}
   if(view===2)textLCD(199,38,'−54 … 0 dB',mint);
   if(view===3)textLCD(125,38,'40 Hz — 10 kHz',mint);
-  if(view===4)textLCD(119,38,(cvDestinations.filter(i=>P.cv[i]).length+P.motion.inputs.filter(r=>r.src).length)+' routes',mint);
+  if(view===4)textLCD(119,38,page==='CV'?'Jack assignments':(cvDestinations.filter(i=>P.cv[i]).length+P.motion.inputs.filter(r=>r.src).length)+' routes',mint);
   textLCD(927,39,shifted?rowTitle():(frozen?'HOLD':running?'LIVE':'PREVIEW')+' / '+rowTitle(),shifted?amber:frozen?red:mint,26,'right',226);
   if(wave)scope(m);
   if(view===2)levelsLCD(m);
@@ -6405,7 +6855,8 @@ const rackUI=(()=>{
   const block=signalBlock(last);
   const guide=blockedByBus()&&(last===null||last===10||oscFaders.includes(last)||(last===22&&P.wiring.noise===1));
   $('metal').classList.toggle('busGuide',guide&&encId(2)!==10);
-  const warning=block||(guide?busTip():'')||waiting||idleHint(last,block)||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds PM 2':
+  const jack=page==='CV'?P.motion.inputs[jackIndex(last)]:null;
+  const warning=block||(guide?busTip():'')||waiting||(jack?idleHint(jack.dest):idleHint(last,block))||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds PM 2':
    last==='ab'&&P.wiring.ab===2?'Fold depth · PLAY 4 or WAVE 3':
    last==='tone'&&P.wiring.tone===2?'Freq · Q · LP / BP / HP':'');
   if(guide||block){
@@ -6432,11 +6883,26 @@ const rackUI=(()=>{
    fill(x-74,478,148,5,shifted?'#564630':'#213e40');
    fill(x-74,478,148*amount(id),5,c);
    if(cvActive(id))fill(x-76+148*fraction(id,info.k[id]),471,5,18,mint);
-   const other=(shifted?'↩ ':'⇧ ')+nameOf(encRow(!shifted)[j]);
+   const alt=encRow(!shifted)[j];
+   const other=library.open?['Choose block','Press / hold','Press to toggle','A/B · hold save'][j]:(shifted?'↩ ':'⇧ ')+(page==='CV'?format(alt):nameOf(alt));
    textLCD(x,522,other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
   }
   const routeText=view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
-  $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText+(warning?' · '+warning:''));
+  const jackText=page==='CV'?' · '+P.motion.inputs.map((r,i)=>'CV '+(i+1)+' '+portLabel(r)).join(' · '):'';
+  $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText+jackText+(warning?' · '+warning:''));
+  if(library.open){
+   const r=library.screen(),accent=r.state==='BROWSE'?mint:amber;
+   fill(0,0,950,389,'#061214');fill(0,0,950,65,'#10302e');
+   textLCD(29,44,'RECALL   /   '+r.scope.toUpperCase(),mint,31);
+   textLCD(916,44,r.state,accent,29,'right');
+   textLCD(29,151,r.name,ivory,70,'left',690);
+   textLCD(917,146,r.marker,ice,29,'right');
+   textLCD(31,205,r.detail,ice,31,'left',885);
+   fill(29,235,892,2,'#34504c');
+   textLCD(31,286,r.guidance,r.blocked?amber:mint,29,'left',883);
+   textLCD(31,354,r.action,accent,31,'left',883);
+   $('lcd').setAttribute('aria-label',['Recall',r.scope,r.name,r.state,r.guidance,r.action].join(' · '));
+  }
   if($('scopeDialog').open){
    large.drawImage($('lcd'),0,0);
    $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a trace to freeze or release. Drag or use arrows to measure.':''));
@@ -6447,7 +6913,7 @@ const rackUI=(()=>{
   view=index;frozen=null;
   $('view').setAttribute('aria-label','View · '+views[view]);
  }
- function nextView(){inspectView((view+1)%views.length)}
+ function nextView(){library.close();inspectView((view+1)%views.length)}
  function inspectView(index){
   setView(index);
   setHint(['Upper and Sub · 21.33 ms, shared vertical scale','Osc, Excite, Ring · 21.33 ms, top to bottom','Nine source and return meters','EQ response before compensation','CV sources and signed depths · Select a control to bring its route into view','Signal activity for the four routes. Tap the glass to change any position.','A, B and the PM source. Faint traces show zero PD. Press WAVE 4 to switch between PD A and PD B.'][view]);
@@ -6457,7 +6923,7 @@ const rackUI=(()=>{
   $('scopeDialog').showModal();drawDisplay();
  }
  function freeze(index){
-  if(view>=2)return;
+  if(library.open||view>=2)return;
   frozen??=info;cursor=clip(Math.round(index),0,view===0?1023:127);drawDisplay();
  }
  // A screen value uses the same relative motion, pickup and press action
@@ -6473,7 +6939,7 @@ const rackUI=(()=>{
  }
  function syncScreen(){
   for(const {ui,target,visible} of touchFields){
-   const show=visible();
+   const show=visible()&&(!library.open||target()>=RCL);
    if(ui.node.hidden===show)ui.node.hidden=!show;
    if(show)syncControl(ui,target());
   }
@@ -6481,7 +6947,8 @@ const rackUI=(()=>{
    const on=$(key.dataset.key).getAttribute('aria-pressed');
    if(on!==null)key.setAttribute('aria-pressed',on);
   }
-  if(!frozen)$('measure').textContent=[
+  if(library.open)$('measure').textContent='Slide to browse · Hold 2 to audition · PLAY to exit';
+  else if(!frozen)$('measure').textContent=[
    'Drag the trace to measure · Tap to release',
    'Drag a trace to measure · Tap to release',
    'Drag a meter or a value · Tap for options',
@@ -6497,7 +6964,8 @@ const rackUI=(()=>{
   [0,SHAPE_B,PM_WAVE].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES,i=>precise(i)));
   screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
   for(let j=0;j<6;j++)screenField(()=>routeValues[j],20,60+43*j,910,43,()=>view===ROUTES,i=>precise(i));
-  for(let j=0;j<5;j++)screenField(()=>depthRows[j],20,62+j*50,910,50,()=>view===4&&j<depthRows.length);
+  for(let j=0;j<5;j++)screenField(()=>depthRows[j],20,62+j*50,910,50,()=>view===4&&page!=='CV'&&j<depthRows.length);
+  for(let j=0;j<4;j++)screenField(DEPTH+j,20,57+j*61,910,61,()=>view===4&&page==='CV',()=>expression(1,j));
   // Preserve panel order and use the panel handlers, including repeated
   // ENV / PATH presses, momentary Shift and long-press PLAY assignments.
   for(const [id,label] of panelKeys){
@@ -6717,6 +7185,10 @@ const rackUI=(()=>{
  }
  function init(){
   if(location.hash==='#instrument')instrumentStartup();
+  else{
+   readJackMap();
+   if(!P.motion.inputs.some(r=>r.src))restoreJackMap();
+  }
   createPanel();setupScreen();setView(view);
   for(const [selector,to] of [['#play','rackTransport'],['#hold','rackTransport'],['#scene','rackScene'],['#recipe','rackRecipe'],
    ['.follow','rackFollow'],['#levelText','rackLevel'],['#hint','rackHint'],['.xPatch','rackIO'],['.xFoot','rackIO']]){
@@ -6744,11 +7216,12 @@ const rackUI=(()=>{
   if(inShot())setHint('Tap Hit to trigger a single note. Play other pitches under Inputs or change Gate to set the length.');
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(location.hash==='#instrument')setHint('Manual start · physical controls at initial positions. Digital controls resume in this browser.');
+  if(location.hash==='#recall'){page='PLAY';library.toggle();showRow()}
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
   initFullscreen();
  }
- return {busTip,muteTip,get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
+ return {library,armSound,busTip,muteTip,get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
 
 })();
 

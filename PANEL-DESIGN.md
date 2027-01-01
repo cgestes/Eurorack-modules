@@ -19,6 +19,50 @@ Control openings depend on the fitted part. These examples come from the [Hypste
 
 Check the [selected hardware](hardware/README.md), nut and washer sizes, shaft height and PCB spacing before copying a hole pattern. For a replacement panel, measure the original centres and apertures. For a moving control, draw its full travel. [Rastouille J](modulation/modules/rastouille-j/hardware/README.md#mechanical-stack) has a Ø41 routed opening, four separate stick fixings and a grip that can extend beyond the panel at full tilt. Try the [J1 fit sheet](modulation/modules/rastouille-j/hardware/review/Rastouille-J-build.pdf) between two patched modules.
 
+## Playing, patching and recall
+
+Design every module so a player can patch it and play a whole set without opening a preset browser. Before laying out pages, give each control one owner. A setting reached with an encoder can belong to the player's setup or to the sound.
+
+| What the player changes | Examples | What sound recall and Init do |
+|---|---|---|
+| Physical panel and patch | Pots, faders, maintained switches, plugged cables and incoming signals | Read the panel and keep the connections. A moved control acts immediately. Never restore a hidden value behind a fixed control. |
+| Player configuration | Assignable jack destinations, signed depths, macro assignments and favourite encoder layouts | Leave these alone. Remember explicit edits across power cycles. Give each group its own deliberate reset. Never save a sampled voltage as configuration. |
+| Digital sound | Wave banks, synthesis parameters, contour shapes and internal processing | Recall or initialise only the selected sound or block. Leave unrelated layers and their settings alone. |
+
+### Assignable inputs
+
+- Give each jack a useful default and print it beside the jack number. Reserve the shifted action for reassignment. Make the everyday adjustment, usually signed depth, available on the first row.
+- Show the actual destination, polarity and signal even when a jack is reassigned. Give a direct way to restore one printed destination while keeping the amount and cable. Only an explicit setup reset should restore all assignments and depths.
+- A jack keeps its job across a sound change. For example, a Rastouille cable controlling Forge Drive keeps controlling Drive. An internal LFO in a sound must not silently take over a physical input. Keep internal routing simple and leave the external jacks available.
+
+### Sound libraries and performance
+
+Prefer a few playable starting points per independent block. For example, changing BAMBAM's C material should leave the punch, bass and groove intact. Author these on a neutral starting sound. Protect live tuning, timing, level and routing when loading a timbre. Distinguish pitch bend from transposing the instrument. Keep personal sounds as self-contained, versioned digital settings with a clear scope.
+
+Where recall is offered, let the player browse without changing audio, audition, commit at an appropriate musical boundary and return to the previous sound. Provide an immediate option for a sustained gate or an absent clock. Keep saving deliberate. Use existing keys and encoders. When a block is silent, show the one or two relevant actions, such as raising C Level or opening Wet and a return.
+
+The browser can offer complete listening examples with simulated positions, modulation and sequences. Label that action explicitly. Keep detailed reproduction recipes there. A large demonstration library need not become a hardware program list.
+
+### Shared four-encoder convention
+
+On BAMBAM and Forge, Shift + Play opens Recall. Use this convention where the existing controls allow it. Turn 1 for scope and 2 for sound. Hold 2 while playing to audition, release to restore or press to commit. Turn and press 3 to choose immediate or trigger timing and review protections. Press 4 to cancel a cue or compare with the previous state. Turn 4 for the local destination, hold and press again to save. A load should be reversible without rewinding a live performance.
+
+Keep the gesture that makes a sound distinctive inside the synthesis block where possible. For example, Forge's Fall drives four destinations from one internal LFO. This leaves every jack available. Distinguish the base value protected at recall from the movement a player can apply to it. Keep detailed reproduction instructions, including any external modulation still needed, in the companion patch book.
+
+### How to check it
+
+Try the same digital sound on several panels, including muted layers and fully dry effects. Check for sudden level changes and for useful hints when a path is inaudible. Patch a moving voltage, set a negative depth, reassign another jack, then recall a sound, initialise and power-cycle. Verify each assignment and depth, the live cable response and the independent reset. Test a saved custom macro layout too.
+
+When comparing starter banks, exclude the starters themselves from every baseline. Compare against one good starting sound, count active settings separately and report repeated non-default settings separately from untouched defaults. Confirm the results by listening with different panel positions.
+
+### Lessons from BAMBAM and Forge
+
+The January 2027 study of the banks at `193f7fb3` compared 204 BAMBAM and 180 Forge examples. After excluding all eight candidate starters from each test set, the median number of different stored fields was the same with one starter and with the nearest of eight. BAMBAM needed 14 and Forge needed 8. The comparison counted even inactive fields. Judging audible similarity requires a listening test. On Forge, 134 examples shared the default Motion settings and the other 46 each had a distinct configuration. A common default alone gives little evidence for reusable presets.
+
+The follow-up compared the current Init with independent blocks on the same 196 and 172 targets. With protected fields and likely inactive controls excluded, both strategies gave medians of nine BAMBAM edits and five Forge edits. The number needing four or fewer changes rose from 35 to 37 and 68 to 75 respectively. These estimates omit controls such as detune on a single voice or settings on an unused envelope. They use target panel settings and cannot predict every live CV or tail. A useful test for a new block is whether the player can change one musical part without disrupting the rest of the patch.
+
+For exact reproduction, keep three separate lists in the companion guide. Record digital settings, physical positions and the performance inputs that make the patch work. For instance, Forge's Power Cut uses one two-bar ramp at four signed depths. One internal LFO can supply that movement in the simulator, but using the four assignable inputs for it would displace four live cables. Check where each signal comes from and how many destinations it needs before allocating jacks.
+
 ## Lettering and control marks
 
 Place the title, [bottom mark](PANEL-STYLE.md#bottom-mark) and functional legends before drawing the illustration. Use DIN Condensed Bold capitals. New active modules omit taglines. On a narrow face, a two-line title can preserve legibility, as on [Valmorification](NLC/modules/valmorification/preview/panel-assembled.png).

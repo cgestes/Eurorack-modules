@@ -25,6 +25,8 @@ In the exported Gerbers, check twelve separate glyphs and six open counters in O
 
 ## Reading the panel
 
+For [assignable inputs](PANEL-DESIGN.md#assignable-inputs), pair the jack number with its default function. Use the display for overrides. Leave both parts of the legend visible with a plug inserted.
+
 - Give the module name a line of its own. Centre it in white uppercase DIN Condensed Bold between or below the rail screws. Leave clear black space before the first control labels. Omit taglines on active MODUL.ARCORE modules. All three Doseur titles share a baseline 6.55 mm from the top edge.
 - Put the function where it remains visible with a plug inserted. Give repeated rows one set of column headings and large channel numbers. Label toggle positions by lever action. Pair related controls with an icon when they share one function.
 - Make outputs easy to find in a patch. Doseur follows Toil’s Gargler with black lettering inside a gold tab above the jack. Two gold rings surround the nut. Check the lettering after plotting, especially the diagonal in **N** and the openings in **P**, **O** and **R**.

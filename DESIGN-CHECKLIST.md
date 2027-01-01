@@ -17,6 +17,7 @@ These are the owner's defaults. If a module departs from one, write the reason i
 - [ ] For JLCPCB Economic assembly, give **Basic** and **Extended (Preferred)** parts equal priority. Both avoid the [feeder loading fee](https://jlcpcb.com/help/article/pcb-assembly-faqs). Check stock and specifications before choosing a part.
 - [ ] **No ESD protection on the jacks.** It is not common in Eurorack. Reverse-polarity protection is still [required](PCB-DESIGN.md#power-polarity-protection).
 - [ ] **When layouts compete, audio quality decides.** Then apply the cost savings to the winner.
+- [ ] **Panel and recall.** Follow [Playing, patching and recall](PANEL-DESIGN.md#playing-patching-and-recall). Print the normal function of each assignable input. Check that sound recall and Init preserve physical controls, cables, CV destinations and amounts, macro mappings and favourites.
 
 ## 2. Before routing: schematic and parts
 

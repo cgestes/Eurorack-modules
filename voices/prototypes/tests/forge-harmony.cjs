@@ -36,7 +36,15 @@ function dsp(){
  }
  p.knobs[1]=2;p.knobs[4]=64;
  Object.assign(p.harmony,{inversion:0,voicing:0,chord:2});
- p.motion.inputs.forEach((r,i)=>Object.assign(r,{src:i+6,depth:100}));
+ assert.deepEqual(p.motion.inputs.map(r=>r.dest),[45,46,47,20]);
+ p.motion.inputs.forEach((r,i)=>Object.assign(r,{src:i+6,depth:35}));
+ const normal=run(p,[5,-5,5,-5]);
+ for(const [j,{dest}]of p.motion.inputs.entries()){
+  const min=j<2?-100:0,max=100;
+  const target=Math.min(max,Math.max(min,p.knobs[dest]+(j%2?-1:1)*.35*(max-min)));
+  assert(Math.abs(normal.k[dest]-target)<.001,'default drive from CV '+(j+1));
+ }
+ p.motion.inputs.forEach((r,i)=>Object.assign(r,{dest:['chord','inversion',7,'interval'][i],depth:100}));
  const a=run(p,[1,1.25,2.5,-2.5]);
  assert.deepEqual(a.ports,[.2,.25,.5,-.5]);
  assert.equal(a.chord,4);assert.deepEqual(a.notes,[2,7,12]);
@@ -73,6 +81,11 @@ async function browserTest(){
   const response=await page.goto(url.href);if(live)assert.equal(await response.text()===html,true,'deployed Forge differs');
   const click=id=>page.click('#'+id),select=(id,i)=>page.selectOption('#'+id,{value:String(i)});
   await page.waitForFunction(()=>activeRecipe===146&&info.ports?.length===4);
+  // An explicit audition demonstrates a different patch. Editing just one
+  // amount must not install the rest of that patch as a personal CV map.
+  await click('socket4');await page.fill('#amount0','-61');await click('close');
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem(jackKey))),
+   [45,46,47,20].map((dest,i)=>({dest,depth:i?35:-61})));
   const checkPositions=()=>page.evaluate(()=>[...document.querySelectorAll('#metal [data-part=pot],#metal [data-part=fader],#metal [data-part=route]')].filter(e=>{
    const v=+e.getAttribute('aria-valuenow');
    return e.dataset.part==='route'?v!==2-P.wiring[e.id.slice(7)]:v!==P.knobs[Number(e.id.replace(/\D/g,''))];
@@ -108,6 +121,7 @@ async function browserTest(){
   await page.waitForFunction(()=>signalLive&&incoming.some(v=>Math.abs(v)>.2));
   const first=await page.evaluate(()=>incoming);
   await page.waitForFunction(v=>v.some((x,i)=>Math.abs(incoming[i]-x)>.1),first);
+  const cables=await page.evaluate(()=>P.motion.inputs);
   await click('editRast');
   const child=page.frameLocator('#rastBox iframe');
   assert.equal(await child.locator('#presets').inputValue(),'6');
@@ -137,7 +151,9 @@ async function browserTest(){
    }
   }
   await page.setViewportSize({width:1310,height:940});
-  await click('exprTab1');await click('disconnectCV');await click('close');
+  await click('close');await select('recipe',147);await click('initEncoders');
+  assert.deepEqual(await page.evaluate(()=>P.motion.inputs),cables);
+  await click('socket4');await click('disconnectCV');await click('close');
   assert(await page.evaluate(()=>!signalLive&&!rastFrame&&P.motion.inputs.every(r=>r.src===0)));
   if(!safari)await click('play');
   await select('recipe',152);
@@ -148,9 +164,13 @@ async function browserTest(){
   await click('envKey');await page.locator('#enc0').press('Home');
   await click('shiftKey');await page.locator('#enc3').press('End');
   assert(await page.evaluate(()=>P.motion.env[0].attack===0&&P.motion.env[0].curve===100));
-  await click('cvKey');await page.locator('#enc1').press('End');
+  await click('cvKey');await page.locator('#enc1').press('Home');
+  assert.equal(await page.evaluate(()=>P.motion.inputs[1].depth),-100);
+  await click('shiftKey');await page.locator('#enc1').press('End');
   assert(await page.evaluate(()=>P.motion.inputs[1].dest===FOLD));
-  await click('enc1');await click('exprTab2');await select('vca2',2);
+  await click('enc1');
+  assert(await page.evaluate(()=>P.motion.inputs[1].dest===PD_B&&P.motion.inputs[1].depth===-100));
+  await click('socket5');await click('exprTab2');await select('vca2',2);
   assert.equal(await page.evaluate(()=>P.motion.vca[2]),2);await click('close');
   for(const [id,m] of [['rawA',8],['rawB',9],['resOut',10]]){
    await click('socket'+id);assert.equal(await page.evaluate(()=>P.monitor),m);
@@ -168,8 +188,56 @@ async function browserTest(){
   await page.locator('#pot3').press('End');await page.locator('#switch-ab').press('Home');
   await page.reload();await page.waitForFunction(()=>info.outputs);
   assert(await page.evaluate(()=>P.knobs[FOLD]===100&&P.knobs[3]===init[3]&&P.wiring.ab===0));
+  await checkJackMemory(page);
   assert.deepEqual(errors,[]);
   console.log((live?'Live ':'')+(safari?'WebKit':'Chrome')+' · panel recall, four sockets, saved motion, CV stream, embedded Rastouille controls and phone layouts passed');
  }finally{await browser.close()}
+}
+async function checkJackMemory(page){
+ const read=()=>page.evaluate(()=>P.motion.inputs);
+ const click=id=>page.click('#'+id);
+ await click('socket4');await click('resetCV');
+ assert.deepEqual((await read()).map(r=>[r.dest,r.depth]),[[45,35],[46,35],[47,35],[20,35]]);
+ await click('chordRoute');await page.fill('#amount1','-73');
+ await page.selectOption('#cable0','5');await page.fill('#volts0','1.75');await click('close');
+ const live=await read();
+ assert.deepEqual(live.map(r=>r.dest),['chord','inversion',7,'interval']);
+ await click('store');await page.locator('#slots button').last().click();
+ assert(await page.evaluate(()=>!('inputs' in slots[3].sound.motion)));
+ await click('cvKey');await click('enc0');
+ const target=await read();
+ assert.deepEqual(target,[{...live[0],dest:45},...live.slice(1)]);
+ await page.check('#follow');
+ await page.selectOption('#recipe','147');await page.selectOption('#modPreset','151');
+ await click('revert');await click('modRevert');
+ assert.deepEqual(await read(),target);
+ await click('initEncoders');
+ assert.deepEqual(await read(),target);
+ await page.locator('#slots button').last().click();
+ assert.deepEqual(await read(),target);
+ assert.deepEqual(await page.evaluate(()=>{
+  const before=JSON.stringify(P.motion.inputs),changed=[];
+  for(let i=0;i<recipes.length;i++){
+   const ref=String(i);
+   applyPart(ref,moduleKeys);applyPart(ref,modKeys);
+   if(JSON.stringify(P.motion.inputs)!==before)changed.push(programNumber(i));
+  }
+  return changed;
+ }),[]);
+ await page.reload();await page.waitForFunction(()=>info.outputs);
+ assert.deepEqual(await read(),target.map(r=>({...r,src:0,volts:0})));
+ await click('socket4');await click('resetCV');await click('close');
+ await page.reload();await page.waitForFunction(()=>info.outputs);
+ assert.deepEqual((await read()).map(r=>[r.dest,r.depth]),[[45,35],[46,35],[47,35],[20,35]]);
+ // A pre-upgrade manual start may contain cables. Only import destinations and depths.
+ await page.addInitScript(rows=>{
+  localStorage.removeItem('modularcore.forge.cv.1');
+  const legacy=JSON.parse(localStorage.getItem('modularcore.forge.instrument.1'));
+  legacy.motion.inputs=rows;
+  localStorage.setItem('modularcore.forge.instrument.1',JSON.stringify(legacy));
+ },live);
+ await page.reload();await page.waitForFunction(()=>info.outputs);
+ assert.deepEqual(await read(),live.map(r=>({...r,src:0,volts:0})));
+ console.log('Jack normals, independent assignments, Init, A–D and power cycle passed');
 }
 dsp();browserTest().catch(e=>{console.error(e);process.exitCode=1});

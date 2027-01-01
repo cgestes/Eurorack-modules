@@ -23,15 +23,15 @@ Each setting has one home. The 29 physical controls stay off the encoder pages a
 | PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
-| CV | CV 1–4 destinations | CV 1–4 signed depths |
+| CV | CV 1–4 signed depths | CV 1–4 destinations |
 
 Press WAVE 3 to swap PM Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
 
 **Tap the display** to enlarge it. Drag the four bottom values to turn the encoders and tap to press. Use SHIFT, VIEW, ENV, CV, PLAY, WAVE, BODY and PATH as on the panel. Press PATH again for Voice. Hold PLAY to assign eight favourites. On the Voice and Stages plots, drag to measure and tap again to release. Choke and the routing switches stay on the panel.
 
-**Init** in the toolbar (More in fullscreen) resets encoder values, bypass states, harmony, envelopes, LFOs, VCA assignments and four CV destinations and depths. It preserves panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence, favourites and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
-Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. Press a CV encoder to patch its source and set signed depth. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
+Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
 ## Signal switches
 
@@ -44,6 +44,19 @@ Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edi
 Use the [Dailywell DW2 drawing](https://www.thonk.co.uk/wp-content/uploads/2017/05/DW2-SPDT-ON-OFF-ON-2MS3T1B1M2QES.pdf) with pin 1 toward the top in front view. Orient the shared DW9 land pattern 180° for that pad order. DW9 has a momentary end. Specify DW2 for three maintained positions. Confirm the table on a loose part with a meter. Read both throws with pull-ups and common to ground. Debounce in the controller before changing the DSP route. Reject both contacts active. Check centre dwell during a fast throw and test the 5 ms audio crossfade separately.
 
 ## Patch bay
+
+CV 1–4 follow the [shared recall rules](../../../PANEL-DESIGN.md#playing-patching-and-recall). The printed assignments work at power-up with no menu or preset required.
+
+| Jack | Printed target | How to hear it |
+|---|---|---|
+| CV 1 | PD A | Open A and start from a sine |
+| CV 2 | PD B | Open B, or let its shaped waveform modulate A |
+| CV 3 | Fold | Set AB to Fold and raise AB |
+| CV 4 | Drive | Enable the Drive path and feed it a signal |
+
+The four attenuverters start at +35%. The CV screen shows each printed target, any override, the source, voltage and signed depth. **Reset CV 1–4** in the jack editor restores all four printed destinations and depths without disconnecting the cables. **Chord targets** puts Chord, Inversion, Spread and B interval on the four jacks while keeping the current amounts.
+
+The browser remembers assignments and depths separately from sounds. Module, Modulation, Follow, slot recall and Init leave the four jacks alone. Only explicit browser auditions can supply the example patch. Test voltages and live cable connections are session inputs.
 
 The 28 sockets provide 22 inputs and six outputs. The nine dedicated CV destinations share their ranges with the panel. Tap **CV 1–4** to connect [Rastouille](../../prototypes/forge.html?rastouille=1#four-hands). The ±5 V range models its outputs. Analog front ends, pitch calibration and jack detection remain to be designed.
 
@@ -61,7 +74,37 @@ SYNC, EXT PM and RES IN each accept a dedicated test signal, BAMBAM Punch or the
 
 **Manual power-up study.** [Start without a preset](../../prototypes/forge.html#instrument). The simulation starts its physical controls at initial positions and remembers hidden encoder settings, harmony, motion, strike choice and LFO cycle when this page is hidden. File, live audio, incoming pitch and the other external connections stay out of that memory. The hardware concept has no program selector. Browser examples and A–D storage remain available for testing.
 
-**Recall** moves the simulated controls to the patch. Enable **Pickup** to leave physical positions unchanged. A stored patch immediately controls the audio. Move a pot or fader through its saved value to take over. The display shows the direction during pickup. A star beside a route means the lever differs from the patch. The next change of detent takes over. The player’s Align button simulates matching the remaining controls by hand. Direct entry and the browser’s position selectors simulate manual adjustments. The nine channel meters live on the Levels screen.
+**Browser example recall** moves the simulated controls to the patch. Enable **Pickup** to leave physical positions unchanged. A stored patch immediately controls the audio. Move a pot or fader through its saved value to take over. The display shows the direction during pickup. A star beside a route means the lever differs from the patch. The next change of detent takes over. The player’s Align button simulates matching the remaining controls by hand. Direct entry and the browser’s position selectors simulate manual adjustments. The nine channel meters live on the Levels screen.
+
+## Digital Recall
+
+The [patch book](../../prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 384 browser examples.
+
+[Open Recall](../../prototypes/forge.html#recall). Try **Motion → Wobble** with A up and Tone on. Patch a CV into Drive and hold encoder 2 while a loop plays. Release to compare. The cable continues controlling Drive.
+
+Hold or latch **Shift** and tap **Play** to open Recall. Tap Play again to leave. On the enlarged screen, slide or press the four bottom fields. No additional panel key is needed.
+
+| Encoder | Turn | Press |
+|---|---|---|
+| 1 · Scope | Choose All or one block | Switch between All and the first block |
+| 2 · Sound | Browse without changing the sound | Press to load. Hold to audition with the live inputs and release to restore. |
+| 3 · Timing / Protect | Choose timing or one protection group | Toggle Next / Now or switch that protection on or off |
+| 4 · User slot | Choose one of eight slots for this scope | Cancel a cue, otherwise swap the last change back and forth. Hold then press again to save or overwrite. |
+
+Each scope has its own eight browser-local user slots after the starters. A slot contains a complete digital snapshot of its scope. Protections apply when reading it. Turn 3 to review the protections before recalling exact values. A different encoder cancels save confirmation. Leaving Recall cancels an outstanding cue. The screen suggests up to two actions if a layer or effect needs attention.
+
+| Scope | Digital settings | Starters |
+|---|---|---|
+| All | One choice per block | Neutral, Foundry, Undertow, Cathedral, Hoist, Blackout |
+| Voice | Banks, phase, PD, PM Wave, Fold, B Fine, Sync, unison, spread and bend | Classic, Reese, Phase, Growl, Formants, Sync, Hoover, Fold |
+| Body | Noise colour and length, resonator sign, damping and detune, R2 Regen, Q and band linking | Clean, Wood, Steel, Glass, Pipe, Scream, Spring, Abyss |
+| Harmony | Ratio scale, chord, inversion, voicing, stretch and custom intervals | Off, Power, Minor, Major, Suspended, Diminished, Tritone, Minor 7, Minor 9, Cluster, Custom |
+| Motion | ENV 1–2, LFO 1–2, VCA sources and a fixed internal gesture | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA |
+| Routing | AB mix and digital path switches | Parallel, Crossfade, Dry, Bare, Upper, Carrier |
+
+**Tune** preserves transpose. **Levels** preserves Upper trim and Osc Bus. **Paths** preserves the B, Strike, resonator, Drive and Sub enables. All start on. To load the bypasses in Dry or Bare, select Paths on encoder 3 and press to unlock it. The six physical levers, faders, pots, monitor taps, pattern, test signals, cable sources, assignments and depths stay live. Next applies at the rising gate in the audio engine. Stopped, held and one-shot voices load immediately.
+
+The **Init** button uses Classic on A and B, PM Wave at 100%, Osc Bus at 70%, Damp at 42% and R2 Regen at 55%. Browser example 001 keeps its original values for reproduction. The 180 examples and browser slots A–D remain separate from this page.
 
 ## Parts for a first fit
 

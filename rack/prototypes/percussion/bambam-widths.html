@@ -922,6 +922,8 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p>E1–E4 are the screen encoders. ⇧4 means Shift + encoder 4. Press <b>Play twice</b> for Setup or <b>Side twice</b> for Stereo FX. Assign a screen setting to Play or M1–M4 to use it across patches. <b>Load example</b> replaces the current edits. Jack labels show proposed inputs. The CSV includes the visible rows.</p>
 </details>
 <details id="guide"><summary>How to try these panels</summary>
+<p><b>Shift + Play opens Recall.</b> Use encoder 1 for All, Punch, Bass, Texture or Space. Browse on 2, hold to audition, release to restore or press to load. Use 3 to toggle Next / Now and protect Tune, Time or Levels. Press 4 to cancel a cue or compare, hold and press again to save to one of eight slots per scope. Tap Play to exit. Try Texture → Glass over a bass loop. Leave the C level up and turn Noise toward metal.</p>
+
 <p><b>Touchscreen.</b> Tap the display to play on the enlarged screen. Slide any value up or right to increase it, down or left to decrease it. Tap a bottom value for its press action or hold to assign it to M1–M4. Tap Shift to latch the second row of four or hold it for a temporary change. Use Edit A, B or C to select a voice. Press the same page key again to step through its pages, just as on the panel. View changes the plot without changing the encoders. Drag the waveform to measure time. Tap the cursor to release it.</p>
 <p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. In landscape, Loop and More sit above M1–M4. Tap the mint corners between them to hide browser controls. On iPhone, use Safari’s page menu → Hide Toolbar or launch from the Home Screen as a web app. Tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap More for the patch arrows, volume, Init and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
@@ -3865,10 +3867,11 @@ function createPlayer(ramp){
     gain.linearRampToValueAtTime(0,at+fade);
     source.stop(at+fade+.002);
   }
-  function play(master,left,right,loop,keep,fade=ramp){
+  function play(master,left,right,loop,keep,fade=ramp,onBeat=false){
     if(keep&&!current)return;
-    const ctx=master.context,at=ctx.currentTime+.008;
-    const phase=keep?phaseAt(at):0;
+    const ctx=master.context,min=ctx.currentTime+.008;
+    const at=onBeat&&current?.source.loop?current.origin+Math.ceil((min-current.origin)/current.period)*current.period:min;
+    const phase=keep&&!onBeat?phaseAt(at):0;
     if(phase===1)return;
     const data=ctx.createBuffer(2,left.length,rate);
     data.copyToChannel(left,0);data.copyToChannel(right,1);
@@ -5127,10 +5130,12 @@ function encoderDefaults(){
    else Object.assign(voice,{'scan.mode':0,'scan.end':640,'scan.time':i?155:55,'scan.target':i?8:7});
    for(const [k,v] of Object.entries(voice))values[i+k]=v;
  }
+ Object.assign(values,{'1cents':23,'2cents':17,'1clip':1,'2clip':2});
  for(const [k,v] of Object.entries(motionDefaults()))values[extraKey(k)]=v;
  return values;
 }
 function initEncoders(){
+ library.reset();
  const defaults=encoderDefaults();
  for(const key of targets)set(key,defaults[key]);
  tools.reset(p.mods);
@@ -5214,6 +5219,7 @@ function pickupHelp(slot){
 const potRotation=slot=>'rotate('+(shafts[slot-pageSize]*282-141)+')';
 const learning=()=>mapping?.source!==undefined;
 function selectBank(n){
+ library.close();
  travel.exit();
  resetMatrixShift();
  cancelEncoderEdit();
@@ -5221,6 +5227,7 @@ function selectBank(n){
  pageDepth=encoderCycle(physicalPage(bank)).indexOf(bank);
 }
 function finishTurn(index){
+ if(library.open)return;
  if(travel.open)return;
  if(mode!=='once'||!bank||learning()||[...drags.values()].some(d=>d.c.dial==='slot'))return;
  // A hand on a fixed pot can keep playing as the encoder row returns.
@@ -5430,6 +5437,7 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const spin=(deg,inner)=>'<g transform="rotate('+deg+')">'+inner+'</g>';
 const rotation=key=>'rotate('+(physicalPosition(key)*282-141)+')';
 function dialState(c){
+ if(library.open&&c.dial==='slot')return library.control(c.slot);
  if(travel.dial(c))return travel.control(c.slot);
  if(wiper(c))return {...defs[c.key],v:wiperValue(c.key),unit:resolution(c.key),text:wiperText(c.key)};
  const k=assigned(c);
@@ -5454,6 +5462,7 @@ function lit(c){
  return true;
 }
 function displaySlot(slot){
+ if(library.open){const d=library.control(slot);return [d.name.toUpperCase(),d.text,mint]}
  if(travel.open)return travel.slot(slot);
  if(learning()){
    if(slot===4)return ['EXIT','CANCEL',cream];
@@ -5617,7 +5626,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
      svg+='</g>'+(c.dial==='mode'?
        txt(0,1.06,'↻',3.65,color)+txt(0,c.legendY,'MODE',2.62,MA.white):txt(0,1.06,c.slot+1,3.15,color));
      const arc=(v,t,cls)=>circ(0,0,R,'none','class="'+cls+'" stroke="'+t+'" stroke-width=".61" transform="rotate(129)" stroke-dasharray="'+v*R*4.92+' 500"');
-     svg+=arc(1,'#476064','track')+arc(assigning?1:travel.dial(c)?travel.position(c):position(k),assigning?cream:color,'amount');
+     svg+=arc(1,'#476064','track')+arc(assigning?1:library.open&&c.dial==='slot'?dialState(c).v/dialState(c).max:travel.dial(c)?travel.position(c):position(k),assigning?cream:color,'amount');
      svg+=circ(0,0,R+.88,'none','class="halo" stroke="#fefee0" stroke-width=".42"');
    }else if(type==='jack'){
      svg+=use('socket')+(m.config?.flow==='matrix'?jackMark(label):'')+MA.socket(label,c.output,m.hp===36||c.sideways||m.config?.pattern)+circ(0,0,5.22,'none','class="halo" stroke="#fe602e" stroke-width=".5"');
@@ -6726,6 +6735,10 @@ function panelReadout(dial){
  return name.toUpperCase()+'  '+(wiper(dial)?wiperText(k):format(k));
 }
 function matrixHelp(c){
+ if(library.open&&c.dial==='slot'){
+   const d=library.control(c.slot);
+   return {name:d.name,value:d.text,help:['Choose one layer or All.','Press to load, hold to audition.','Press to toggle timing or protection.','Press for A/B, hold then press to save.'][c.slot]};
+ }
  if(c.type==='jack'&&c.label==='MOTION'&&p.fonderie)return {name:'Motion',value:'Input',help:'Modulate Fonderie’s threshold movement from 0 to 100%. The Motion control shares a knob with Classic Focus.'};
  if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
  if(blendActive()){const info=blendHelp(c);if(info)return info}
@@ -6739,7 +6752,7 @@ function matrixHelp(c){
    const cycle=encoderCycle(c.i),next=cycle[cycle.indexOf(n)+1];
    const row=n?panelRow(edit,n):[];
    const controls=n?encoderRowKeys(edit,n,false).filter(Boolean).map(slotName).join(' · ')+'.':
-     'Shift for four more favourites.';
+     'Shift for four more favourites. Shift + Play opens Recall.';
    const extra=row[4]?' Shift + 4 sets '+slotName(row[4])+'.':'';
    const hint=next?' Press '+names[c.i]+' again for '+pageTitle(next,edit)+'.':'';
    return {name:names[c.i],value:pageTitle(n,edit),help:controls+extra+hint};
@@ -7422,7 +7435,326 @@ function processorArt(geom){
  }
  return s;
 }
+// Shared by the two standalone players. The adapter exposes only digital
+// sound fields. No cable, panel position or favourite ever enters a slot.
+function soundLibrary({instrument,blocks,kits,defaults,protections,capture,apply,stage,cancel,hints,repaint}) {
+ const all=Object.values(blocks).flatMap(b=>b.keys);
+ if(new Set(all).size!==all.length||Object.keys(defaults).length!==all.length||all.some(k=>!(k in defaults)))
+  throw Error('Each digital field needs exactly one owner');
+ const scopes=['All',...Object.keys(blocks)],guards=Object.keys(protections);
+ const options=['Timing',...guards],locked=new Set(guards);
+ const key='modularcore.'+instrument+'.library.1',slots=8;
+ const picks=Object.fromEntries(scopes.map(s=>[s,0]));
+ const keys=s=>s==='All'?all:blocks[s].keys;
+ const select=(obj,list)=>Object.fromEntries(list.map(k=>[k,structuredClone(obj[k])]));
+ const bank={All:kits.map(([name,detail,...mix])=>{
+  if(mix.length!==scopes.length-1)throw Error('Incomplete kit '+name);
+  return {name,detail,values:Object.assign({},...mix.map((index,j)=>blocks[scopes[j+1]].items[index][2]))};
+ })};
+ for(const s of scopes.slice(1))bank[s]=blocks[s].items.map(([name,detail,values])=>{
+  if(Object.keys(values).some(k=>!keys(s).includes(k)))throw Error('Wrong scope for '+name);
+  return {name,detail,values};
+ });
+ const memory=Object.fromEntries(scopes.map(s=>[s,Array(slots).fill(null)]));
+ // Accept only this version's complete block snapshots, never partial overlays.
+ function valid(a,b){
+  if(Array.isArray(b))return Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>valid(a[i],v));
+  if(b&&typeof b==='object')return a&&Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>valid(a[k],b[k]));
+  return typeof b==='number'?Number.isFinite(a):typeof b===typeof a;
+ }
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  for(const s of scopes)for(let i=0;i<slots;i++){
+   const v=saved?.[s]?.[i];
+   if(v&&valid(v,select(defaults,keys(s))))memory[s][i]=v;
+  }
+ }catch{}
+ let open=false,scope='All',option=0,slot=0,immediate=false,pending=null,preview=null,undo=null;
+ let notice='',confirm=false,active='',serial=0;
+ const num=i=>String(i+1).padStart(2,'0');
+ function choice(){
+  const bankIndex=picks[scope],i=bankIndex-bank[scope].length;
+  return i<0?bank[scope][bankIndex]:{name:'User '+num(i),detail:memory[scope][i]?'Saved '+scope+' settings':'Empty slot',values:memory[scope][i]};
+ }
+ function excluded(){return new Set([...locked].flatMap(k=>protections[k]))}
+ function pick(){
+  const item=choice();
+  if(!item.values)return null;
+  const skip=excluded();
+  const values={};
+  for(const k of keys(scope))if(!skip.has(k))values[k]=item.values[k]??defaults[k];
+  return {values,name:scope+' / '+item.name};
+ }
+ function save(){
+  const previous=memory[scope][slot];
+  memory[scope][slot]=select(capture(),keys(scope));
+  try{localStorage.setItem(key,JSON.stringify(memory))}
+  catch{memory[scope][slot]=previous;notice='Save failed · storage unavailable';return}
+  picks[scope]=bank[scope].length+slot;
+  notice='Saved '+scope+' · User '+num(slot);
+ }
+ function restore(){
+  if(!preview)return;
+  const original=preview;preview=null;apply(original);
+ }
+ function disarm(){
+  if(pending){pending=null;cancel()}
+ }
+ function commit(token){
+  if(!pending||pending.token!==token)return;
+  const change=pending;pending=null;
+  undo={name:active,values:select(capture(),Object.keys(change.values))};
+  active=change.name;notice='Loaded '+active;
+  apply(change.values);repaint();
+ }
+ function turn(i,value){
+  if(!open||preview)return;
+  const range=control(i).range;
+  const n=Math.max(0,Math.min(range[1],Math.round(value)));
+  if(n===control(i).v)return;
+  notice='';confirm=false;
+  if(i===0){scope=scopes[n];if(picks[scope]>=bank[scope].length)slot=picks[scope]-bank[scope].length}
+  if(i===1){
+   picks[scope]=n;
+   if(n>=bank[scope].length)slot=n-bank[scope].length;
+  }
+  if(i===2)option=n;
+  if(i===3)slot=n;
+  repaint();
+ }
+ function press(i){
+  if(!open||preview)return;
+  const yes=confirm;confirm=false;notice='';
+  if(yes&&i!==3){notice='Save cancelled';repaint();return}
+  if(i===0)return turn(0,scope==='All'?1:0);
+  if(i===1){
+   disarm();
+   const change=pick();
+   if(!change)notice='Empty slot · hold 4 to save';
+   else{
+    pending={...change,token:++serial};
+    if(immediate||!stage(pending))return commit(pending.token);
+   }
+  }
+  if(i===2){
+   if(!option)immediate=!immediate;
+   else{
+    const g=options[option];
+    if(locked.has(g))locked.delete(g);else locked.add(g);
+   }
+   if(pending){disarm();notice='Cue cancelled · press 2 to requeue'}
+  }
+  if(i===3){
+   if(yes)save();
+   else if(pending){disarm();notice='Cue cancelled'}
+   else if(undo){
+    // A protection re-enabled after loading also applies on the way back.
+    const other=undo,skip=excluded();
+    const fields=Object.keys(other.values).filter(k=>!skip.has(k));
+    undo={name:active,values:select(capture(),fields)};
+    active=other.name;notice='A/B · '+(active||'Previous sound');apply(select(other.values,fields));
+   }else notice='Load a sound first';
+  }
+  repaint();
+ }
+ function hold(i){
+  if(!open||preview)return;
+  confirm=false;
+  if(pending){notice='Cancel cue first with 4';repaint();return}
+  if(i===1){
+   const change=pick();
+   if(!change)notice='Empty slot';
+   else{
+    preview=select(capture(),Object.keys(change.values));
+    apply(change.values,true);
+   }
+  }
+  if(i===3){confirm=true;notice=(memory[scope][slot]?'Overwrite ':'Save ')+scope+' · User '+num(slot)+'?'}
+  repaint();
+ }
+ function release(){
+  if(preview){restore();notice='Audition ended';repaint()}
+ }
+ function close(){
+  open=false;confirm=false;restore();disarm();notice='';
+ }
+ function reset(){close();undo=null;active=''}
+ function toggle(){if(open)close();else open=true;repaint()}
+ function control(i){
+  const guard=options[option],entry=choice();
+  const labels=['Scope','Sound',option?'Protect':'Timing','User slot'];
+  const texts=[scope,entry.name,option?guard+(locked.has(guard)?' on':' off'):immediate?'Now':'Next',num(slot)+(memory[scope][slot]?' used':' free')];
+  const v=[scopes.indexOf(scope),picks[scope],option,slot][i];
+  const max=[scopes.length,bank[scope].length+slots,options.length,slots][i]-1;
+  return {name:labels[i],text:texts[i],v,min:0,max,unit:1,range:[0,max],set:x=>turn(i,x)};
+ }
+ function screen(){
+  const item=choice(),entry=pick(),blocked=entry?hints(scope,entry.values):[];
+  const state=confirm?'CONFIRM':preview?'AUDITION':pending?'CUED':entry?.name===active?'LOADED':'BROWSE';
+  const action=confirm?'Press 4 to save · any other key cancels':preview?'Release 2 to return':pending?'Next trigger · 4 cancels':notice||'Press 2 to load · hold to audition';
+  return {state,scope,name:item.name,detail:item.detail,action,
+   marker:num(picks[scope])+' / '+(bank[scope].length+slots),
+   guidance:pending?pending.name:blocked.slice(0,2).join(' · ')||('Protected  '+(guards.filter(g=>locked.has(g)).join(' / ')||'none')),
+   blocked:blocked.length>0,guide:confirm?'4 confirm':pending?'4 cancel':'4 A/B · hold to save',
+   fields:[0,1,2,3].map(control)};
+ }
+ // Timed presses share the existing physical and expanded-screen hit areas.
+ function bindHold(host,index){
+  let holdTimer,point;
+  host.addEventListener('pointerdown',e=>{
+   if(!open||point||e.button!==0)return;
+   const i=index(e.target);
+   if(i!==1&&i!==3)return;
+   point={id:e.pointerId,x:e.clientX,y:e.clientY,held:false};
+   holdTimer=setTimeout(()=>{if(point&&open){point.held=true;hold(i)}},480);
+  },true);
+  host.addEventListener('pointermove',e=>{
+   if(point?.id!==e.pointerId)return;
+   if(point.held)e.stopImmediatePropagation();
+   else if(Math.hypot(e.clientX-point.x,e.clientY-point.y)>=3)clearTimeout(holdTimer);
+  },true);
+  const end=e=>{
+   if(point?.id!==e.pointerId)return;
+   clearTimeout(holdTimer);const held=point.held;point=null;
+   if(!held)return;
+   if(e.type==='pointerup'){
+    // Let the normal cancel handler clear the drag without also tapping.
+    e.stopImmediatePropagation();
+    e.target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerId:e.pointerId}));
+   }
+   release();
+  };
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(name,end,true);
+  window.addEventListener('blur',()=>{clearTimeout(holdTimer);point=null;release()});
+ }
+ return {get open(){return open},get pending(){return pending},get scope(){return scope},get preview(){return !!preview},
+  control,screen,bindHold,toggle,close,reset,commit,press,turn,hold,release,disarm,bank,scopes};
+}
+
+// The 64 HP front owns its wipers, EDIT/ON/FX buttons, macros, Travel and
+// clock. A sound owns only encoder targets in the selected block.
+const library=(()=>{
+ const defaults=encoderDefaults();
+ delete defaults['@bpm'];
+ const spatial=k=>k.startsWith('@')||k==='r5'||/pan|widen|sideDrive|fxSide|noiseSide/.test(k);
+ const layer=i=>Object.keys(defaults).filter(k=>!spatial(k)&&(k[0]===String(i)||k[0]==='abc'[i]));
+ const blocks={
+  Punch:{keys:layer(0),items:[
+   ['Classic','Single sine · clean clip',{}],
+   ['Hammer','Tanh Body · diode snap',{'0shape':16,'0clip':1,'0scan.mode':2,'0scan.time':28,'0scan.end':440}],
+   ['Snap','Chirp Fold · short return',{'0shape':11,'0scan.mode':2,'0scan.end':583,'0scan.time':17,'0clip':2}],
+   ['Sweep','Sine to hard sync',{'0scan.mode':1,'0scan.target':6,'0scan.time':76,'0scan.end':520}],
+   ['Knock','Octave · three close voices',{'0shape':5,'0clip':3,'0count':0,'0stack':34,'0cents':7}],
+   ['Laser','FM to pulse · fast return',{'0shape':7,'0scan.mode':2,'0scan.target':3,'0scan.time':36}],
+   ['Crush','Kick Steps · fuzz',{'0shape':15,'0clip':2,'0scan.mode':1,'0scan.time':45}],
+   ['Hydraulic','Damped chain · wide stack',{'0shape':17,'0stack':58,'0cents':31,'0scan.mode':2,'0scan.time':110}]
+  ]},
+  Bass:{keys:layer(1),items:[
+   ['Round','Single sine · diode',{}],
+   ['Rubber','Triangle to octave · soft return',{'1shape':1,'1scan.mode':2,'1scan.target':5,'1scan.time':120,'1clip':3}],
+   ['Zaag','Seven saw voices · fuzz',{'1shape':19,'1count':2,'1stack':81,'1cents':38,'1clip':2,'1scan.mode':1,'1scan.time':188}],
+   ['Reese','Slow detune around a saw',{'1shape':2,'1count':0,'1stack':88,'1cents':14,'1clip':3}],
+   ['Vowels','Saw through moving formants',{'1shape':2,'1+formant':85,'1+resonance':79,'1+vtime':229}],
+   ['Glide','Pulse · rise a fifth over four hits',{'1shape':3,'1+slide':1,'1+interval':7,'1+glide':177}],
+   ['Growl','Riddim sweep · resonant throat',{'1shape':18,'1scan.mode':2,'1scan.time':285,'1+formant':41,'1+vstart':73,'1+vend':10,'1+vtime':205}],
+   ['Reverse','Climbing Band · falling legato',{'1shape':10,'1scan.mode':1,'1scan.time':288,'1+slide':2,'1+interval':-12,'1+glide':256}]
+  ]},
+  Texture:{keys:layer(2),items:[
+   ['Air','White hiss · high pass',{'2color':1,'2filterType':3,'2cutoff':4800,'2+tail':155,'2+metal':32}],
+   ['Glass','Bright bell · slow metal decay',{'2shape':1,'2material':2,'2damping':19,'2inharm':32,'2+metal':184,'2+tail':19}],
+   ['Scrap','Dented plate · scattered impacts',{'2shape':2,'2material':7,'2vary':31,'2+rattle':72,'2color':3}],
+   ['Spring','Elastic modes · long decay',{'2shape':3,'2material':4,'2damping':23,'2inharm':76,'2+metal':210}],
+   ['Chain','Chain links · timed choke',{'2material':3,'2+rattle':89,'2vary':55,'2+closeat':144,'2+choke':27}],
+   ['Cross','Steel · cross-modulated by A',{'2material':1,'2modType':2,'2modSource':1,'2modDepth':84}],
+   ['Rattle','Pink noise · falling band pass',{'2color':2,'2+rattle':92,'2filterType':2,'2cutoff':1750,'2qRes':67,'2envAmt':63,'2envTime':140}],
+   ['Steam','Slow white swell · high pass',{'2color':1,'2+attack':85,'2+curve':2,'2+tail':250,'2filterType':3,'2cutoff':2700}]
+  ]},
+  Space:{keys:Object.keys(defaults).filter(spatial),items:[
+   ['Centre','Centre the layers · dry sides down',{'0pan':0,'1pan':0,'2pan':0,'0fxSide':0,'1fxSide':0,'2fxSide':0}],
+   ['Wide','Clean width on all three layers',{'0widen':22,'1widen':57,'2widen':79,'2noiseSide':56}],
+   ['Side drive','Saturated bass sides · Zaag profile',{'1widen':78,'1sideDrive':89,'@profile':2,r5:-4}],
+   ['Dirty sides','Industrial profile · driven air',{'0widen':38,'0sideDrive':60,'2widen':92,'2sideDrive':82,'2noiseSide':78,'@profile':1}],
+   ['Split','Keep punch centred · spread texture',{'0pan':0,'0fxSide':0,'1fxSide':24,'2widen':96,'2noiseSide':92}],
+   ['Pump','Linked SAG · broad returns',{'@sagLink':100,'1widen':36,'2widen':49}],
+   ['Unstable','Hot sides · unlinked SAG',{'0widen':72,'0sideDrive':86,'1widen':92,'1sideDrive':65,'2noiseSide':74}],
+   ['Cinema','Narrow bass · broad air',{'0widen':17,'1pan':20,'1fxSide':14,'2widen':87,'2noiseSide':100}]
+  ]}
+ };
+ function capture(){
+  return Object.fromEntries(Object.keys(defaults).map(k=>[k,k.endsWith('scan.end')?p.channels[+k[0]].scan.end*640:get(k)]));
+ }
+ function apply(values){
+  for(const [k,v] of Object.entries(values)){
+   if(!targets.includes(k))continue;
+   if(k.endsWith('scan.end'))p.channels[+k[0]].scan.end=v/640;
+   else if(v!==get(k))set(k,v);
+  }
+  tools.reset(p.mods);refresh();
+  if(onBeat){rebuild(false);begin(true,true)}
+ }
+ // The engine renders complete hits. Give it a short render lead, then
+ // schedule the replacement buffer from the audio clock, on the grid.
+ let timer,onBeat=false;
+ function stage({token}){
+  if(!running||!player.current?.source.loop)return false;
+  const {origin,period}=player.current;
+  const now=audioCtx.currentTime,at=origin+Math.ceil((now+.012-origin)/period)*period;
+  function launch(){
+   const wait=at-audioCtx.currentTime-.065;
+   if(wait>0){timer=setTimeout(launch,Math.max(4,wait*1000));return}
+   onBeat=running;
+   try{library.commit(token)}finally{onBeat=false}
+  }
+  timer=setTimeout(launch,Math.max(0,(at-now-.065)*1000));
+  return true;
+ }
+ function hints(scope,v){
+  const tips=[],whole=scope==='All';
+  for(const [i,s] of ['Punch','Bass','Texture'].entries()){
+   if(!whole&&scope!==s)continue;
+   const name='ABC'[i];
+   if(!p.on[i])tips.push('Enable '+name);
+   else if(!p['abc'[i]][4])tips.push('Raise '+name+' Level');
+   else if(!p.channels[i].levels.some(Boolean))tips.push('Raise '+name+' trim');
+   else if(i===2&&v['2color']===1&&!p.c[1])tips.push('Turn C toward noise');
+   else if(i===2&&v['2material']&&p.c[1]===100)tips.push('Turn C toward metal');
+  }
+  if(whole||scope==='Space'){
+   if(mono)tips.push('Switch to stereo');
+   else if(!p.stereo[0])tips.push('Raise Width');
+   if(v['@profile']&&!p.fonderie)tips.push('Enable Fonderie for profile');
+   if(v['@sagLink']&&!p.stereoFX)tips.push('Enable Stereo FX for link');
+   else if(v['@sagLink']&&!p.sag)tips.push('Raise SAG');
+  }
+  return tips;
+ }
+ return soundLibrary({instrument:'bambam',blocks,defaults,capture,apply,stage,cancel:()=>clearTimeout(timer),hints,
+  kits:[
+   ['Piston','Sine pair · white air · centre',0,0,0,0],
+   ['Glass jaw','Hammer · rubber · glass · wide',1,1,1,1],
+   ['Saw mill','Crush · zaag · chain · side drive',6,2,4,2],
+   ['Scrapyard','Hydraulic · growl · scrap · dirty',7,6,2,3],
+   ['Tunnel','Knock · reese · steam · cinema',4,3,7,7],
+   ['Cross talk','Laser · vowels · cross · split',5,4,5,4]
+  ],protections:{Tune:['a0','b0'],Time:['a1','b1','c2'],Levels:['0levels.0','1levels.0','2levels.0','1anchor']},
+  repaint:()=>{const el=document.activeElement;drawFace(el?.closest('#device .control')?.dataset.n)}
+ });
+})();
+function recallDisplay(){
+ const r=library.screen(),accent=r.state==='BROWSE'?mint:amber;
+ const lineText=(y,s,c,size)=>labelAt(24,y,s,c,Math.min(size,710/(.59*s.length)));
+ return '<g class="trace travelTrace" tabindex="0" role="button" aria-label="Recall · '+r.scope+' · '+r.name+' · '+r.state+'">'+
+  rect(0,0,760,432,glass,8)+rect(0,0,760,51,'#10302e',7)+
+  lineText(36,'RECALL   /   '+r.scope.toUpperCase(),mint,26)+labelAt(736,36,r.state,accent,25,'end')+
+  lineText(117,r.name,cream,54)+labelAt(736,110,r.marker,soft,24,'end')+
+  lineText(161,r.detail,soft,25)+line(24,184,736,184,'#36534e',2)+
+  lineText(223,r.guidance,r.blocked?amber:mint,25)+lineText(271,r.action,accent,26)+
+  lineText(319,'3 toggle   /   '+r.guide+'   /   PLAY exit',soft,22)+
+  matrixEncoderRow()+rect(0,0,760,432,'transparent')+'</g>';
+}
+
 function choose(n){
+ library.reset();
  travel.clear();
  textureUI?.reset(n);
  previousPage=-1;drags.clear();cursor=hoverTime=null;preset=n;p=reference(n);m=model(large,matrixActive());if(matrixActive())recallWipers();tools.reset(p.mods);edit=n<20||p.b[4]?1:p.a[4]?0:2;
@@ -7440,6 +7772,10 @@ function choose(n){
 }
 let previousPage=-1;
 function activate(c,index,position){
+ if(matrixActive()&&c.action==='page'&&c.i===0&&(shifted||library.open)&&!mapping){
+   if(!library.open)selectBank(0);
+   shifted=false;previousPage=-1;cursor=hoverTime=null;library.toggle();return;
+ }
  if(c.action==='shift'){toggleMatrixShift(index);return}
  const {action,i,j}=c;
  if(action==='travel'){travel.trigger();return}
@@ -7469,6 +7805,7 @@ function activate(c,index,position){
  inspect(c);
 }
 function modify(c,v,index){
+ if(library.open&&c.dial==='slot')return library.turn(c.slot,v);
  if(travel.dial(c)){travel.change(c,v);return}
  if(c.dial==='slot'&&learning())return;
  if(c.dial==='slot'&&c.slot===mapping?.slot){
@@ -7517,7 +7854,7 @@ device.onpointerdown=e=>{
  const pos=c.dial==='macro'?(c.screen?position(assigned(c)):shafts[c.slot-pageSize]):c.dial?d.v:physicalPosition(c.key);
  const drag={c,key:assigned(c),pos,x:e.clientX,y:e.clientY,moved:false,sideways:false};
  drags.set(e.pointerId,drag);
- if(c.dial==='slot'&&!mapping&&!travel.open&&drags.size===1){
+ if(c.dial==='slot'&&!mapping&&!travel.open&&!library.open&&drags.size===1){
    clearTimeout(returnTimer);
    drag.timer=setTimeout(()=>{
      if(drags.get(e.pointerId)!==drag||drag.moved||drags.size!==1||mapping)return;
@@ -7557,6 +7894,7 @@ device.onpointermove=e=>{
  }
 };
 function pressDial(c,index=m.controls.indexOf(c)){
+ if(library.open&&c.dial==='slot')return library.press(c.slot);
  if(c.type!=='encoder')return;
  if(travel.dial(c))travel.press(c);
  else if(learning()||!bank)editSlot(c,index);
@@ -7598,7 +7936,7 @@ device.onkeydown=e=>{
  if(['Enter',' '].includes(e.key)){
    e.preventDefault();
    if(!e.repeat){
-     if(c.dial==='slot'&&e.shiftKey&&!mapping&&!travel.open)startAssignment(c,index);
+     if(c.dial==='slot'&&e.shiftKey&&!mapping&&!travel.open&&!library.open)startAssignment(c,index);
      else if(c.dial)pressDial(c,index);
      else if(!c.key)activate(c,index);
    }
@@ -7705,6 +8043,7 @@ function transfer(m,now){
    (now?knots.map(x=>circ(...xy(x),5.4,mint)).join(''):'');
 }
 function scopeMarkup(interactive){
+ if(interactive&&library.open)return recallDisplay();
  if(travel.open&&interactive&&sound)return travel.display();
  if(!sound)return '';
  const name=viewNames[view].toUpperCase(),page=bank===3&&edit===2?'ENVELOPE':names[bank].toUpperCase();
@@ -7788,6 +8127,7 @@ function paintScreen(){
  updateCursor();
 }
 function nextView(index){
+ library.close();
  travel.exit();
  lastDial=hoverTime=null;view=(view+1)%viewNames.length;
  if(view===1&&cursor>.05)cursor=null;
@@ -7854,7 +8194,7 @@ function showReader(){
 function readerHint(){
  const family=encoderCycle(physicalPage(bank));
  const trail=family.map(n=>n===bank?'['+pageTitle(n,edit)+']':pageTitle(n,edit)).join('  ·  ');
- $('#readerHelp').textContent=travel.open?'Travel · Slide or tap the mode name':
+ $('#readerHelp').textContent=library.open?'Slide to browse · Press 2 to load · Hold 2 to audition · Play exits':travel.open?'Travel · Slide or tap the mode name':
    learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to assign · Tap to save · Shift cancels':
    cursor!==null?'Drag to measure · Tap cursor to release':
@@ -8025,9 +8365,9 @@ self.onmessage=({data:{job,patch}})=>{
   prepare();
 }
 
-function begin(keep){
+function begin(keep,onBeat=false){
  const {audio,left,right}=sound;
- player.play(master,mono?audio:left,mono?audio:right,running,keep);
+ player.play(master,mono?audio:left,mono?audio:right,running,keep,undefined,onBeat);
  if(running&&player.current){
    travel.follow(keep);
    const active=p;
@@ -8047,7 +8387,7 @@ function syncTransport(){
  $('#repeat').setAttribute('aria-pressed',String(running));
  $('#repeat').textContent=running?'■ Stop':'▶︎ Loop';
 }
-function stop(){travel.clear();running=false;if(audioCtx)player.stop(audioCtx.currentTime);syncTransport();refresh()}
+function stop(){library.disarm();travel.clear();running=false;if(audioCtx)player.stop(audioCtx.currentTime);syncTransport();refresh()}
 // Request media playback on a user gesture, before play(), AudioContext or resume().
 // A restored WebKit tab can still report "playback" after losing its audio
 // category. Send a new transition on first use and after leaving the page.
@@ -8074,6 +8414,7 @@ function connectAudio(){
  return master;
 }
 async function hit(loop=false){
+ if(!loop&&library.pending)library.commit(library.pending.token);
  if(!loop)travel.clear();
  if(loop&&running){stop();return}
  try{
@@ -8555,6 +8896,11 @@ function initTextureLab(){
 }
 
 initFullscreen();
+ if(location.hash==='#recall'&&matrixActive()){selectBank(0);library.toggle()}
+for(const host of [device,values])library.bindHold(host,el=>{
+ const c=m.controls[el.closest('.control')?.dataset.n];
+ return c?.dial==='slot'?c.slot:-1;
+});
 travel.init();
 textureUI=initTextureLab();
 // Download mode, shared by BAMBAM and Forge. The page renders the sound.

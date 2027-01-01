@@ -58,7 +58,7 @@ function showReader(){
 function readerHint(){
  const family=encoderCycle(physicalPage(bank));
  const trail=family.map(n=>n===bank?'['+pageTitle(n,edit)+']':pageTitle(n,edit)).join('  ·  ');
- $('#readerHelp').textContent=travel.open?'Travel · Slide or tap the mode name':
+ $('#readerHelp').textContent=library.open?'Slide to browse · Press 2 to load · Hold 2 to audition · Play exits':travel.open?'Travel · Slide or tap the mode name':
    learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to assign · Tap to save · Shift cancels':
    cursor!==null?'Drag to measure · Tap cursor to release':

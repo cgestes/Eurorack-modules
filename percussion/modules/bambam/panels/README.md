@@ -84,6 +84,8 @@ A and B gain the same Pre-fold pot as C. Each of these pots owns its setting acr
 | Grind and Split | 12 | Grind row and version switch |
 | Output and clock | 3 | FX Detune and Width pots, Tempo on Setup |
 
+**Player configuration.** Following the [shared recall rules](../../../PANEL-DESIGN.md#playing-patching-and-recall), the M1–M4 and Play assignments belong to the player. Keep them through sound changes and Init. For example, loading a texture on C should leave a macro assigned to B Drive in place. The physical macro position and its assignment are separate from the digital value it edits.
+
 **78 of the 139 settings can be assigned** on the Strips layout. The remaining 61 belong to dedicated controls, including shared processor pots in both switch positions. Older assignments to these settings fall back to their slot defaults. Valid favourites stay in place, including the former fifth favourite on Shift + 4. On comparison panels with Dry pots or a Sub button, those settings also stay on the panel.
 
 **Init** in the toolbar (More in fullscreen) restores digital defaults, including the internal 200 BPM clock, trims, Clean sub and Travel settings. It cancels any current stereo move and keeps the loop running. It leaves knobs, switches, ON and FX keys, patching, macro shafts, assignments and the selected example in place. **Reload preset** and the full-panel examples belong to the simulation.
@@ -101,6 +103,35 @@ A and B gain the same Pre-fold pot as C. Each of these pots owns its setting acr
 - **Variation** changes pitch, decay, strike, noise and the modal frequencies for each trigger. A worker prepares the next C strike during a loop. The buffer switches at the next available audio boundary. Slow devices may repeat a hit while waiting. The waveform display follows playback. Turn Variation down to zero to repeat the original strike.
 
 **Press Side twice for Stereo FX.** [Open Chromium with B fully wet](../../../prototypes/bambam-widths.html?stereo=1&wet=B#chromium). Flip the fourth lever between SAG and Time to compare mono and stereo distortion at the same knob positions. E1, E2 and E3 adjust A, B and C FX Side independently. They scale the existing Spread and Widen in the sends only. E4 adjusts SAG Link from independent L/R gains to the same gain for both channels of a bus. The common detector follows the larger absolute input at the active SAG point. Intermediate values blend the gains. The controls can be assigned to M1–M4. Presets 1–140 recall Mono FX, FX Side 100% on each voice and SAG Link 0%. Try [Broyage](../../../prototypes/bambam-widths.html#broyage) for stereo sends with 76% SAG Link.
+
+### Digital Recall on the 64 HP front
+
+The [patch book](../../../../voices/prototypes/patch-book.html) lists the digital edits, physical positions and performance inputs for all 384 browser examples.
+
+[Open Recall](../../../prototypes/bambam-widths.html#recall). Try **Texture → Glass** over a running bass. Turn C toward metal, hold encoder 2 and listen, then let go. A and B keep playing.
+
+Hold or latch **Shift** and tap **Play** to open Recall. Tap Play again to leave. On the enlarged screen, slide or press the four bottom fields. No additional panel key is needed.
+
+| Encoder | Turn | Press |
+|---|---|---|
+| 1 · Scope | Choose All or one block | Switch between All and the first block |
+| 2 · Sound | Browse without changing the sound | Press to load. Hold to audition with the live inputs and release to restore. |
+| 3 · Timing / Protect | Choose timing or one protection group | Toggle Next / Now or switch that protection on or off |
+| 4 · User slot | Choose one of eight slots for this scope | Cancel a cue, otherwise swap the last change back and forth. Hold then press again to save or overwrite. |
+
+Each scope has its own eight browser-local user slots after the starters. A slot contains a complete digital snapshot of its scope. Protections apply when reading it. Turn 3 to review the protections before recalling exact values. A different encoder cancels save confirmation. Leaving Recall cancels an outstanding cue. The screen suggests up to two actions if a layer or effect needs attention.
+
+| Scope | Digital settings | Starters |
+|---|---|---|
+| All | One choice per block | Piston, Glass jaw, Saw mill, Scrapyard, Tunnel, Cross talk |
+| Punch | A oscillator, scan, stack and clip | Classic, Hammer, Snap, Sweep, Knock, Laser, Crush, Hydraulic |
+| Bass | B oscillator, scan, stack, clip, formants and glide | Round, Rubber, Zaag, Reese, Vowels, Glide, Growl, Reverse |
+| Texture | C source, stack, material, excitation, filter, modulation and decay | Air, Glass, Scrap, Spring, Chain, Cross, Rattle, Steam |
+| Space | Pan, widening, side drive, noise side, FX sides, SAG link, Fonderie profile and Bite Cut | Centre, Wide, Side drive, Dirty sides, Split, Pump, Unstable, Cinema |
+
+**Tune** keeps A and B pitch. **Time** keeps A Sweep, B Gap and C Delay. **Levels** keeps all three trims and Clean sub. These protections start on. Tempo, macro and Play assignments, Travel and physical controls always stay live. The 77 sound values exclude the internal clock. Next schedules on the kick grid with a short rendering lead. A manual hit takes a pending change. With the loop stopped, a press loads immediately. A slow render can defer a swap to a later beat.
+
+Init now starts B and C at 23 and 17 cents of detune with diode and fuzz clipping respectively. The 204 browser examples still set up whole demonstrations, including panel positions.
 
 ### Jack choices
 

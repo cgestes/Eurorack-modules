@@ -129,9 +129,8 @@ async function screenControls(page){
  assert.notEqual(await value(38),a);
  await key('envKey');await field(1).press('End');
  assert.equal(await page.evaluate(()=>P.motion.env[0].decay),8000);
- await key('cvKey');await field(1).tap();await page.waitForSelector('#expression');
+ await key('cvKey');await page.locator('#scopePane .touchValue:visible').nth(5).tap();await page.waitForSelector('#expression');
  await page.tap('#close');assert(await page.isVisible('#scopeDialog'));
- await page.tap('#scopeShift');
  assert.deepEqual(await row(),[1,2,3,4].map(i=>'CV '+i+' depth'));
  const destinations=await page.evaluate(()=>P.motion.inputs.map(r=>r.dest));
  for(let i=0;i<4;i++){
@@ -139,6 +138,14 @@ async function screenControls(page){
   assert(await page.evaluate(i=>P.motion.inputs[i].depth>-100,i));
  }
  assert.deepEqual(await page.evaluate(()=>P.motion.inputs.map(r=>r.dest)),destinations);
+ await page.tap('#scopeShift');
+ assert.deepEqual(await row(),['CV 1','CV 2','CV 3','CV 4']);
+ for(let i=0;i<4;i++){
+  await field(i).press('Home');
+  assert.equal(await page.evaluate(i=>P.motion.inputs[i].dest,i),'chord');
+  await field(i).tap();
+  assert.equal(await page.evaluate(i=>P.motion.inputs[i].dest,i),[45,46,47,20][i]);
+ }
  await key('pageWAVE');await field(3).tap();
  assert.equal(await field(3).getAttribute('aria-label'),'PD B');
  await slide(field(3),0,-62);assert(await value(46)>0);

@@ -347,6 +347,10 @@ function panelReadout(dial){
  return name.toUpperCase()+'  '+(wiper(dial)?wiperText(k):format(k));
 }
 function matrixHelp(c){
+ if(library.open&&c.dial==='slot'){
+   const d=library.control(c.slot);
+   return {name:d.name,value:d.text,help:['Choose one layer or All.','Press to load, hold to audition.','Press to toggle timing or protection.','Press for A/B, hold then press to save.'][c.slot]};
+ }
  if(c.type==='jack'&&c.label==='MOTION'&&p.fonderie)return {name:'Motion',value:'Input',help:'Modulate Fonderie’s threshold movement from 0 to 100%. The Motion control shares a knob with Classic Focus.'};
  if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
  if(blendActive()){const info=blendHelp(c);if(info)return info}
@@ -360,7 +364,7 @@ function matrixHelp(c){
    const cycle=encoderCycle(c.i),next=cycle[cycle.indexOf(n)+1];
    const row=n?panelRow(edit,n):[];
    const controls=n?encoderRowKeys(edit,n,false).filter(Boolean).map(slotName).join(' · ')+'.':
-     'Shift for four more favourites.';
+     'Shift for four more favourites. Shift + Play opens Recall.';
    const extra=row[4]?' Shift + 4 sets '+slotName(row[4])+'.':'';
    const hint=next?' Press '+names[c.i]+' again for '+pageTitle(next,edit)+'.':'';
    return {name:names[c.i],value:pageTitle(n,edit),help:controls+extra+hint};

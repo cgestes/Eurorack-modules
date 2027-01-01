@@ -22,3 +22,9 @@ id = "beyond-the-kick"
 title = "Beyond the kick · Voice comparison"
 file = "index.html"
 modules = []
+
+[[pages]]
+id = "patch-book"
+title = "Digital Recall · BAMBAM and Forge patch book"
+file = "patch-book.html"
+modules = ["bambam", "forge"]

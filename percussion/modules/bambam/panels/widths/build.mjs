@@ -1,6 +1,7 @@
 // Bundle the actual instrument, including its scope, editor and assignment system.
 // The original two-plate player and BAMBAM+ remain separate experiments.
 import { banks as wavetableSource } from '../../../../../tools/wavetables/banks.mjs';
+import { recallPlayer } from './recall-build.mjs';
 import { travelPlayer } from './travel-build.mjs';
 import { texturePlayer } from './texture-build.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -642,6 +643,7 @@ replace('<dialog id="number"',read('waves.html')+'<dialog id="number"');
 replace('initParameterMap();','initParameterMap();\n'+read('waves.js'));
 
 travelPlayer({replace,read});
+recallPlayer({replace,read});
 
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');
