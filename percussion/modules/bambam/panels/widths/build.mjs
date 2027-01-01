@@ -66,10 +66,6 @@ insert('<div id="voiceTools"></div>','<aside>',`<div class="studyOptions"><p id=
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
     <span>Loop</span>
    </button>
-   <button id="stageTravel" aria-label="Travel" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4-4v3h3c6 0 4 10 8 10v-3l4 4-4 4v-3C11 18 14 8 10 8H7v3zM3 16h4c4 0 3-10 11-10V3l4 4-4 4V8c-5 0-5 10-11 10H3z"/></svg>
-    <span>Travel</span>
-   </button>
    <button id="stageMore" aria-label="More controls" aria-expanded="false" aria-controls="transportBar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
     <span>More</span>
@@ -319,7 +315,7 @@ replace("action==='route'&&!plate?'D':letters[i]", "action==='shift'?'⇧':actio
 replace('function lit(c){',"function lit(c){\n if(c.action==='travel')return !!travel.active();\n if(c.action==='monitor')return mono;\n if(c.action==='shift')return shifted;");
 replace('function description(c){','function description(c){\n if(matrixActive()){const info=matrixHelp(c);if(info)return info}');
 replace('const t=description(c);read(t.name,t.value,t.help);','const t=description(c);inspectWiper(c,t);read(t.name,t.value,t.help);showPanelValue(t);');
-replace(`'<g transform="'+translate(cx,cy)+'">'+rect(-3.2`,`'<g class="mount" transform="'+translate(cx,cy)+'">'+rect(-3.2`);
+replace(`'<g transform="'+translate(cx,cy)+'">'+rect(-3.2`,`'<g class="mount'+(cy===3?' topMount':'')+'" transform="'+translate(cx,cy)+'">'+rect(-3.2`);
 replace("if(action==='hit'){hit();return}", "if(action==='hit'){hit();return}\n if(action==='monitor'){$('#mono').click();inspect(c);return}");
 replace("mono=!mono;e.currentTarget.setAttribute", "mono=!mono;if(matrixActive())drawFace();e.currentTarget.setAttribute");
 replace('else {edit=i;selectBank(bank)}','else {edit=i;selectBank(matrixActive()&&globalPages.includes(bank)?1:bank)}');

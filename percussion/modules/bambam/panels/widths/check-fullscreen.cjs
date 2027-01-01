@@ -121,26 +121,38 @@ async function check(page){
        Math.abs(d*plate.height-fullHeight)>1||(phone&&Math.abs(box(panel).top)>1))errors.push('panel fit');
     const pot=$('#device [data-type=pot]').getScreenCTM();
     if(Math.abs(pot.a-pot.d)>.002)errors.push('oval knob');
-    const strips=phone&&!$('#stageKeys').classList.contains('alt');
-    if(strips){
-      for(const name of ['Stereo · width','Travel mode']){
-        const knob=$('#device [aria-label="'+name+'"] > rect[fill="transparent"]');
-        const b=box(knob);
-        if(b.right>box($('#stageTravel')).x+.5)errors.push('Travel overlaps '+name);
-        if(!knob.parentNode.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))errors.push('Covered '+name);
+    const landscape=innerWidth>innerHeight;
+    const buttons=document.querySelectorAll('.stagePair button');
+    if([...buttons].map(b=>b.id).join()!=='stagePlay,stageMore')errors.push('unexpected transport');
+    const macros=[...panel.querySelectorAll('.control')].filter(el=>m.controls[el.dataset.n].dial==='macro');
+    const hit=el=>box(el.querySelector(':scope > rect[fill="transparent"]')||el);
+    const firstRow=Math.min(...macros.map(el=>hit(el).top));
+    if(matrixStudy.voice==='mixer'){
+      const local=panel.getScreenCTM().inverse();
+      const output=[['Bass · sub level',227.4,76.9],['Stereo · fx detune',245.8,82.7],
+        ['Stereo · width',264.2,76.9],['Mono check',281.15,84.4],['Travel mode',298.1,76.9],['Travel',315.05,84.4]];
+      for(const [name,x,y] of output){
+        const el=panel.querySelector('[aria-label="'+name+'"]');
+        const {e,f}=local.multiply(el.getScreenCTM());
+        if(Math.hypot(e-x,f-y)>.01)errors.push('moved '+name);
+        const b=hit(el);
+        if(getComputedStyle(el).visibility!=='visible'||(!document.documentElement.classList.contains('stageMenu')&&
+           !el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))))errors.push('covered '+name);
       }
     }
-    for(const key of document.querySelectorAll('.stagePair button')){
-      if(!strips&&key.id==='stageTravel'&&!key.getClientRects().length)continue;
-      const {x,y,width,height}=box(key);
-      if(!key.contains(document.elementFromPoint(x+width/2,y+height/2)))errors.push('covered '+key.id);
-      if(strips&&box(panel).width>=710&&innerHeight>=280&&(width<44||height<44))errors.push('small '+key.id);
+    for(const key of buttons){
+      const {bottom,width,height}=box(key);
+      if(landscape&&bottom>firstRow)errors.push('overlaps macro row '+key.id);
+      if(phone&&box(panel).width>=710&&innerHeight>=280&&(width<44||height<44))errors.push('small '+key.id);
+      for(const part of [key,...key.children]){
+        const b=box(part);
+        if(!key.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))errors.push('covered '+key.id);
+      }
     }
     for(const el of document.querySelectorAll('.toolbar button,#preset,#vol,#device .control,.stagePair button')){
       // Rotated pointers have oversized SVG bounds. Check the actual hit rectangle.
-      const {x,y,right,bottom,width,height}=box(el.querySelector(':scope > rect[fill="transparent"]')||el);
-      if(!width&&!height&&(el.closest('.toolbar')||el.id==='stageTravel'&&$('#stageKeys').classList.contains('alt')))continue;
-      if(getComputedStyle(el).visibility==='hidden')continue;
+      const {x,y,right,bottom,width,height}=hit(el);
+      if(!width&&!height&&el.closest('.toolbar'))continue;
       if(x<-.5||y<-.5||right>innerWidth+.5||bottom>innerHeight+.5||!width||!height)errors.push(el.id||el.getAttribute('aria-label'));
     }
     if(document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight)errors.push('overflow');
@@ -183,6 +195,13 @@ async function check(page){
     await selector.tap();
     assert(await page.evaluate(()=>!travel.open&&!travel.active()));
     if(!safari)assert(await page.evaluate(()=>running&&player.current.source===window.firstSource));
+    // Switching the monitor intentionally replaces the audio source.
+    // Check continuity through rotation and Mode before doing that.
+    const panelKey=name=>page.locator('#device [aria-label="'+name+'"]');
+    await panelKey('Mono check').tap();
+    assert(await page.evaluate(()=>mono&&!travel.active()));
+    await panelKey('Mono check').tap();
+    assert(await page.evaluate(()=>!mono&&!travel.active()));
     assert.equal(await page.getAttribute('#stagePlay','aria-pressed'),String(!safari));
     const face=page.locator('#device svg.face'),before=await face.boundingBox();
     assert(await page.isHidden('#transportBar'));
@@ -190,8 +209,8 @@ async function check(page){
     assert(await page.isVisible('#vol'));
     assert(await page.isVisible('#exitStage'));
     assert(await page.isVisible('#mono'));
-    assert(await page.isVisible('#stageTravel'));
-    assert(await page.isHidden('#device [aria-label="Mono check"]'));
+    assert(await panelKey('Travel').isVisible());
+    assert(await panelKey('Mono check').isVisible());
     assert.deepEqual(await face.boundingBox(),before);
     await check(page);
     const first=await page.inputValue('#preset');

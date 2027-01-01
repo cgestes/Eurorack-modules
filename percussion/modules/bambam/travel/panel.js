@@ -16,7 +16,6 @@ function follow(keep){
     epoch={ctx:audioCtx,tempo:p.bpm,start:player.current.origin};
   swap(sound,player.current.start);
 }
-const button=$('#stageTravel');
 const name=()=>phrases[mode][0];
 // The selector always edits the next launch. run.spec is the snapshot
 // taken on the Travel press, including the time waiting for the downbeat.
@@ -284,21 +283,17 @@ function toggle(){
  editing=next;previousPage=-1;cursor=hoverTime=null;
  drawFace();
 }
-let timer;
+const phase=()=>!run?'idle':now()<run.start?'queued':run.release||run.natural?'fading':'live';
+const keyLabels={idle:'Travel',queued:'Cancel',live:'Release',fading:'Fading'};
+let timer,lastPhase='idle';
 function tick(){
  clearTimeout(timer);
  if(!active())clear();
- const state=!run?'idle':now()<run.start?'queued':'live';
- const label=!run?'Travel':state==='queued'?'Cancel':run.release||run.natural?'Fading':'Release';
- if(button.dataset.state!==state){
-   button.dataset.state=state;
-   button.setAttribute('aria-pressed',!!run);
+ const state=phase();
+ if(lastPhase!==state){
+   lastPhase=state;
    if(available())drawFace();
  }
- button.lastElementChild.textContent=label;
- button.setAttribute('aria-label',label);
- const key=$('#reader [data-action=travel]');
- if(key)key.textContent=label;
  if(!run)return;
  if(isOpen()){
    const plot=graph();
@@ -316,9 +311,10 @@ function init(){
    if(shape)[up,down]=shape;
    toggle();
  }
- button.dataset.state='idle';
 }
 return {active,available,change,choke,clear,control,display,exit,follow,init,name,selection,press,slot,swap,toggle,trigger,
+ get phase(){return phase()},
+ get keyLabel(){return keyLabels[phase()]},
  reset(){clear();resetSettings();tick()},
  get open(){return isOpen()},
  dial:c=>c?.dial==='mode'||c?.dial==='slot'&&isOpen(),

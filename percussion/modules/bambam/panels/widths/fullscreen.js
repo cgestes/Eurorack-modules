@@ -5,32 +5,29 @@ function fitStage(){
  const face=$('#device svg.face');
  if(!face)return;
  const active=document.documentElement.classList.contains('stage');
- const mixer=matrixStudy.voice==='mixer';
- $('#stageKeys').classList.toggle('alt',!mixer);
  if(active)face.setAttribute('preserveAspectRatio','none');
  else face.removeAttribute('preserveAspectRatio');
  const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
  if(!box.width||!box.height)return;
- const sx=box.width/panel.width,sy=box.height/panel.height;
+ // Use the decorative rail over the macros for the two app controls.
+ // On short screens extend just that rail until their hit boxes clear M1–4.
+ // All 102 hardware positions keep a common coordinate system.
+ const rail=active&&innerWidth>innerHeight?$('.stagePair').getBoundingClientRect().height:0;
+ // The first 8 mm are above the macro touch targets on every 64 HP layout.
+ const sy=Math.min(box.height/H,(box.height-rail)/(H-8));
+ const extra=Math.max(0,box.height/sy-H);
+ panel.y=-extra;panel.height=H+extra;
+ const sx=box.width/panel.width;
  const scale=Math.min(sx*1.08,sy);
- // Leave room for the transport without moving the physical drawing.
- const compact=active&&mixer&&innerWidth>innerHeight;
- // Keep Mode beside Travel. Fit all four dials to the left of the
- // transport, with a little extra clearance on the narrowest screens.
- const first=225.6;
- const end=compact?($('.stagePair').getBoundingClientRect().left-box.left)/sx:0;
- const pitch=Math.min(15.6,(end-first-8)/3);
- const rowScale=Math.min(scale,sx*Math.max(.96,pitch/12.5));
+ face.style.setProperty('--trim',(-extra/2)+'px');
+ const background=face.querySelector(':scope > g > rect:first-child');
+ background.setAttribute('y',-extra);
+ background.setAttribute('height',H+extra);
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
-     const c=m.controls[part.dataset.n];
-     const i=c?.dial==='mode'?3:['1subLevel','s1','s0'].indexOf(c?.key);
-     const row=compact&&i>=0;
-     const offset=row?translate(first+i*pitch-outputX(i===3?4:i),i===3?82.7-outputY(4):0):'';
-     const size=row?rowScale:scale;
-     part.setAttribute('transform',base+' '+offset+' scale('+size/sx+' '+size/sy+')');
+     part.setAttribute('transform',base+' scale('+scale/sx+' '+scale/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
      delete part.dataset.mountAt;
@@ -119,7 +116,6 @@ function initFullscreen(){
  expand.onclick=maximize;
  leave.onclick=close;
  $('#stagePlay').onclick=startStageLoop;
- $('#stageTravel').onclick=travel.trigger;
  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
  document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);

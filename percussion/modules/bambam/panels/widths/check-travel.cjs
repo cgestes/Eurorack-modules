@@ -85,18 +85,18 @@ async function controls(page){
   await page.waitForTimeout(380);
   await page.evaluate(()=>{p.fx[0]=34;refresh()});
   await page.waitForFunction(()=>!queued);
-  await page.tap('#stageTravel');
-  await page.waitForSelector('#stageTravel[data-state=queued]');
+  await key('Travel');
+  await page.waitForSelector('#device [data-travel=queued]');
   const beats=await page.evaluate(t=>(travel.active().start-t)*rate/travel.active().beat,anchor);
   assert(Math.abs(beats/4-Math.round(beats/4))<1e-6);
   await selector.press('ArrowUp');
   assert(await page.evaluate(()=>travel.name()==='Pinball'&&travel.active().spec.mode===19));
-  await page.tap('#stageTravel');
-  await page.waitForSelector('#stageTravel[data-state=idle]');
+  await key('Travel');
+  await page.waitForSelector('#device [data-travel=idle]');
   assert.equal(await page.evaluate(()=>travel.name()),'Pinball');
   await selector.press('ArrowDown');
-  await page.tap('#stageTravel');
-  await page.waitForSelector('#stageTravel[data-state=live]');
+  await key('Travel');
+  await page.waitForSelector('#device [data-travel=live]');
   const start=await page.evaluate(()=>travel.active().start);
   await selector.press('Home');
   assert(await page.evaluate(()=>travel.name()==='Kickback'&&travel.active().spec.mode===19));
@@ -109,10 +109,10 @@ async function controls(page){
   await page.evaluate(()=>{p.fx[0]=58;refresh()});
   await page.waitForFunction(()=>!queued);
   assert.equal(await page.evaluate(()=>travel.active().start),start);
-  await page.tap('#stageTravel');
-  await page.waitForSelector('#stageTravel[data-state=idle]');
+  await key('Travel');
+  await page.waitForSelector('#device [data-travel=idle]');
   assert(await page.evaluate(()=>running));
-  await page.tap('#stageTravel');
+  await key('Travel');
   assert(await page.evaluate(()=>travel.active().spec.mode===0));
   await page.tap('#stagePlay');
 }

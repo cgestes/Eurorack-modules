@@ -51,6 +51,9 @@ ${read('../../travel/panel.js')}
  replace('function scopeMarkup(interactive){', 'function scopeMarkup(interactive){\n if(travel.open&&interactive&&sound)return travel.display();');
  replace('function refreshCursor(root,t){',"function refreshCursor(root,t){\n if(root.classList.contains('travelTrace'))return;");
  replace("if(c.action==='page')return physicalPage(bank)===c.i;", "if(c.action==='page')return travel.open?c.i===4:physicalPage(bank)===c.i;");
+ replace("     if(rotary){\n       const d=dialState(c);",`     if(action==='travel')a11y+='data-travel="'+travel.phase+'" aria-description="'+travel.keyLabel+'" ';
+     if(rotary){
+       const d=dialState(c);`);
  replace('function displaySlot(slot){','function displaySlot(slot){\n if(travel.open)return travel.slot(slot);');
  replace('function dialState(c){','function dialState(c){\n if(travel.dial(c))return travel.control(c.slot);');
  replace("const k=assigned(c),color=slotColor(k),R=5.68;", "const k=assigned(c),color=travel.dial(c)?mint:slotColor(k),R=5.68;");

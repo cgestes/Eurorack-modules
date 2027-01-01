@@ -81,7 +81,7 @@ function showReader(){
  for(const key of $('#readerDock').querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
-   if(c.action==='travel')key.textContent=$('#stageTravel span').textContent;
+   if(c.action==='travel')key.textContent=travel.keyLabel;
    if(c.action==='shift'){
      key.textContent=mapping?'Cancel':'Shift';
      key.setAttribute('aria-label',key.textContent);

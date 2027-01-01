@@ -637,22 +637,20 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage #device,.stage #stageKeys{grid-area:1/1;width:100%;height:100%;width:min(100%,295cqh);height:min(100%,54cqw);display:block}
  .stage #device :is(article.paired,.well,.pair,svg.face){width:100%;height:100%;min-width:0;display:block;padding:0;overflow:hidden;box-shadow:none;background:none;border-radius:0}
  .stage #device .control[role=slider]{touch-action:none}
- .stage #device :is([aria-label="Mono check"],[aria-label="Travel"]){visibility:hidden;pointer-events:none}
+ .stage #device .identity > :not(:last-child),.stage #device .topMount{translate:0 var(--trim)}
+ .stage #device :is([aria-label="Mono check"],[data-travel]) > rect[fill="transparent"]{transform:scale(1.48)}
+ .stage #device [data-travel=queued] .keycap{fill:#f8cc6f}
+ .stage #device [data-travel=live] .keycap{fill:#fa865f}
+ .stage #device [data-travel=fading] .keycap{fill:#92e9ca}
  .stage #stageKeys{position:relative;z-index:2;pointer-events:none;container-type:size}
- .stagePair{display:flex;position:absolute;right:.4%;top:56.2%;width:13%;height:15.4%}
+ .stagePair{display:flex;position:absolute;left:4.15%;top:0;width:23.5%;height:clamp(7%,44px,16%);background:#101112}
  .stagePair button{
-   display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.65cqh;
+   display:flex;justify-content:center;align-items:center;gap:.7cqw;
    flex:1;padding:0;min-width:0;min-height:0;pointer-events:auto;touch-action:manipulation;
-   border:0;background:transparent;color:#ffe7b0;font:700 clamp(7px,1.08cqw,14px)/1 Arial,sans-serif;
+   border:0;background:transparent;color:#f8eaca;font:700 clamp(9px,1.5cqw,17px)/1 Arial,sans-serif;
    text-transform:uppercase;letter-spacing:.03em;
  }
- .stagePair svg{display:block;width:min(3.75cqw,9.5cqh);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
- .stage #stageKeys.alt #stageTravel{display:none}
- .stage #stageTravel span{color:#92e9ca}
- .stage #stageTravel[data-state=live] span{color:#ff9a76}
- #stageTravel svg{padding:.37em;background:#83dfc2;fill:#0c2721}
- #stageTravel[data-state=live] svg{background:#fa865f;fill:#231612}
- #stageTravel[data-state=queued] svg{background:#f8cc6f}
+ .stagePair svg{display:block;width:min(4.5cqw,10cqh,36px);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
  .stage .toolset>#mono{display:block;padding-inline:6px}
  .stage .toolset>#mono[aria-pressed=true]{background:#92e9ca;color:#122724}
  #stageMore svg{background:#282828;fill:#f4efe4;border:1px solid #b0aca1}
@@ -661,16 +659,6 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  #stagePlay[aria-pressed=false] rect,#stagePlay[aria-pressed=true] path{display:none}
  .stagePair button:focus-visible{outline-color:#f2c168}
  .stagePair button:active svg{transform:scale(.91)}
- @media(orientation:landscape){
-   .stage #stageKeys:not(.alt) .stagePair{width:clamp(14.5%,132px,18.6%);right:0;top:55.8%;height:16.1%}
-   .stage #stageKeys:not(.alt) button{font-size:clamp(8px,1.19cqw,14px)}
-   .stage #stageKeys:not(.alt) #stageTravel{order:-1}
-   .stage #stageKeys:not(.alt) svg{width:min(4.7cqw,10cqh)}
- }
- /* Earlier 64 HP layouts leave a column between the screen and jacks. */
- @media(orientation:landscape){.stage:has(#stageKeys.alt) .row.toolbar{width:min(69%,196dvh,760px);transform:translateX(20%)}}
- .stage #stageKeys.alt .stagePair{left:24.7%;right:auto;top:73%;width:4%;height:26%;flex-direction:column}
- .alt .stagePair svg{width:min(3.5cqw,8cqh)}
  /* Landscape phones can draw the lower rail behind the home indicator.
     Keep the cutout clear on either side and the floating controls above it. */
  @media(orientation:landscape) and (max-height:540px){
@@ -696,8 +684,8 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
    .stage #turnHint{display:block;grid-row:1;align-self:end;text-align:center;padding:12px 4px 18px;color:#e3c18a}
    .stage .rack{grid-row:2;width:100%;aspect-ratio:2/1;overflow:visible}
    .stage .row.toolbar{grid-row:3;align-self:start;margin:58px 0 0;transform:none;width:96%;flex-wrap:wrap;justify-content:center}
-   .stage #stageKeys .stagePair,.stage #stageKeys.alt .stagePair{top:100%;left:auto;width:80%;right:10%;height:56px;flex-direction:row}
-   .stage #stageKeys .stagePair button{flex-direction:row;gap:6px;font-size:11px}
+   .stage #stageKeys .stagePair{top:100%;left:18%;width:64%;height:56px}
+   .stage #stageKeys .stagePair button{gap:6px;font-size:11px}
    .stage #stageKeys .stagePair svg{width:30px}
    .stage .patchBar{order:-2;flex:1 0 100%;max-width:none}
    .stage #vol{width:22vw}
@@ -901,10 +889,6 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
     <span>Loop</span>
    </button>
-   <button id="stageTravel" aria-label="Travel" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4-4v3h3c6 0 4 10 8 10v-3l4 4-4 4v-3C11 18 14 8 10 8H7v3zM3 16h4c4 0 3-10 11-10V3l4 4-4 4V8c-5 0-5 10-11 10H3z"/></svg>
-    <span>Travel</span>
-   </button>
    <button id="stageMore" aria-label="More controls" aria-expanded="false" aria-controls="transportBar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
     <span>More</span>
@@ -938,7 +922,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 </details>
 <details id="guide"><summary>How to try these panels</summary>
 <p><b>Touchscreen.</b> Tap the display to play on the enlarged screen. Slide any value up or right to increase it, down or left to decrease it. Tap a bottom value for its press action or hold to assign it to M1–M4. Tap Shift to latch the second row of four or hold it for a temporary change. The strip below the values previews the other four assignments. Tap it to swap rows. Choose a global page directly or use Edit A, B or C to see that voice’s pages. Drag the waveform to measure time. Tap the cursor to release it.</p>
-<p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. Beside Width, tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap the three dots for the patch arrows, volume and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
+<p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. In landscape, Loop and More sit above M1–M4. Tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap More for the patch arrows, volume and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
 <p><b>Matrix · 64 HP</b> puts all voices, effects and controls on one faceplate. M1–M4 sit above their assignments and pickup arrows. Four silver encoders line up with the bottom row of the screen. Use Edit A, B or C to the right of the display to open Voice from any global page. On a voice page, switch layers without leaving the page.</p>
 <p>On Tune, start with A Pitch, A Sweep, B Pitch and B Gap. <b>Shift</b> turns all four readouts amber for B Pitch mode, Interval, Glide and C Delay. Tap Shift again or change pages to return. On Play, both rows are assignable. Saved fifth assignments stay on ⇧4. Hold keyboard Shift to turn the alternate encoders with the mouse, wheel or arrow keys. Hold Alt for fine encoder drags.</p>
@@ -951,7 +935,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p><b>Texture.</b> Use Texture in the toolbar, or More → Texture on a phone. Choose one of <a href="?texture=1#guillotine">32 studies</a>, then tap Loop. A bypasses all five new stages at once. B restores your edits. Each On key toggles a single stage. Panel keeps your edited sound. Recall reloads the factory patch.</p>
 <p>Select C and press <b>Voice twice</b> for Material, Damping, Inharm and Vary. Press <b>Shape twice</b> for the noise filter, and use Shift + 4 for its sweep time. Press <b>Tune twice</b> for cross-modulation. On C’s <b>Side</b> page, Shift + 4 sets Air side. The two sine sources follow pitch. A audio and B audio use the actual voices at their own pitch.</p>
 <p><b>Travel.</b> Turn <b>Mode</b> between Mono and Travel to choose any of 16 moves from any page. Press Mode to open or close the editor. Tap Travel to launch on the next bar. Tap again to cancel or release. While a move is queued or playing, turn Mode to prepare the next one. It waits for another Travel press.</p>
-<p>The four screen encoders set Sync, Length, Depth and Fade. Shift selects Fade In, Fade Out, FX Pan for Balance moves and Flip for directional moves. Ride Depth while playing. Width scales the whole stereo image and the low end stays centred. On the enlarged screen, choose <b>Moves</b> and slide the mode name or tap to step. In fullscreen, tap More for Mono.</p>
+<p>The four screen encoders set Sync, Length, Depth and Fade. Shift selects Fade In, Fade Out, FX Pan for Balance moves and Flip for directional moves. Ride Depth while playing. Width scales the whole stereo image and the low end stays centred. On the enlarged screen, choose <b>Moves</b> and slide the mode name or tap to step. In fullscreen, tap Mono beside Mode to check the sum.</p>
 <p><b>Stereo FX.</b> Use the fourth lever between SAG and Time, or the button below the panel. Press Side twice to set how much of each voice’s Spread and Widen reaches both distortion buses. SAG Link blends independent left and right gains toward a shared gain driven by the louder input on each bus. Try <a href="?stereo=1#chromium">Chromium</a> and sweep Link from 0 to 100%. Mono monitors the resulting centre. Presets 1–140 recall mono sends. New presets can also recall Stereo FX, FX Side and SAG Link.</p>
 <p><b>Sub Level.</b> Try Frenchcore with B Dry / Dist fully clockwise. The first pot under Output controls the clean mono sine independently of the distortion. It follows B pitch, glide, envelope, Level and ON. Turn it to zero to hear the processing alone. For the uncorrected B signal on Dry, choose B → Shape → Shift + 4 and turn Clean sub off. Raising Sub Level turns it back on. Width affects the stereo image above the bass. Tap Mono to check the sum.</p>
 <p><b>Try the three route layouts.</b> Arches puts the switches above each bank. Weave alternates the height of each key and gain knob. Keypad puts all three B switches side by side, with A above and C below. The nine sends have 8 mm caps. The compact two-row C option also uses smaller voice knobs.</p>
@@ -4208,7 +4192,6 @@ function follow(keep){
     epoch={ctx:audioCtx,tempo:p.bpm,start:player.current.origin};
   swap(sound,player.current.start);
 }
-const button=$('#stageTravel');
 const name=()=>phrases[mode][0];
 // The selector always edits the next launch. run.spec is the snapshot
 // taken on the Travel press, including the time waiting for the downbeat.
@@ -4476,21 +4459,17 @@ function toggle(){
  editing=next;previousPage=-1;cursor=hoverTime=null;
  drawFace();
 }
-let timer;
+const phase=()=>!run?'idle':now()<run.start?'queued':run.release||run.natural?'fading':'live';
+const keyLabels={idle:'Travel',queued:'Cancel',live:'Release',fading:'Fading'};
+let timer,lastPhase='idle';
 function tick(){
  clearTimeout(timer);
  if(!active())clear();
- const state=!run?'idle':now()<run.start?'queued':'live';
- const label=!run?'Travel':state==='queued'?'Cancel':run.release||run.natural?'Fading':'Release';
- if(button.dataset.state!==state){
-   button.dataset.state=state;
-   button.setAttribute('aria-pressed',!!run);
+ const state=phase();
+ if(lastPhase!==state){
+   lastPhase=state;
    if(available())drawFace();
  }
- button.lastElementChild.textContent=label;
- button.setAttribute('aria-label',label);
- const key=$('#reader [data-action=travel]');
- if(key)key.textContent=label;
  if(!run)return;
  if(isOpen()){
    const plot=graph();
@@ -4508,9 +4487,10 @@ function init(){
    if(shape)[up,down]=shape;
    toggle();
  }
- button.dataset.state='idle';
 }
 return {active,available,change,choke,clear,control,display,exit,follow,init,name,selection,press,slot,swap,toggle,trigger,
+ get phase(){return phase()},
+ get keyLabel(){return keyLabels[phase()]},
  reset(){clear();resetSettings();tick()},
  get open(){return isOpen()},
  dial:c=>c?.dial==='mode'||c?.dial==='slot'&&isOpen(),
@@ -5552,7 +5532,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
      if(hp===28)for(const d of [-10.2,10.2])svg+=MA.path('M'+(w/2+d)+' 10v87',.24);
    }
    for(const cx of hp===64?[7.45,w-7.45]:[7.5,7.5+(hp-3)*5.08])for(const cy of [3,125.5]){
-     svg+='<g class="mount" transform="'+translate(cx,cy)+'">'+rect(-3.2,-1.62,6.4,3.24,'#070807',1.62)+spin(cx*2+cy,use('bolt'))+'</g>';
+     svg+='<g class="mount'+(cy===3?' topMount':'')+'" transform="'+translate(cx,cy)+'">'+rect(-3.2,-1.62,6.4,3.24,'#070807',1.62)+spin(cx*2+cy,use('bolt'))+'</g>';
    }
    svg+='</g>';
  });
@@ -5568,6 +5548,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
    if(interactive&&type!=='display'&&(!plate||linked)){
      const name=type==='jack'?label+' jack':description(c).name;
      a11y=' class="control" data-n="'+n+'" data-type="'+type+'" data-d="'+d+'" tabindex="0" aria-label="'+name+'" role="'+(rotary||three?'slider':type==='switch'?'switch':'button')+'" ';
+     if(action==='travel')a11y+='data-travel="'+travel.phase+'" aria-description="'+travel.keyLabel+'" ';
      if(rotary){
        const d=dialState(c);
        a11y+='aria-valuemin="'+d.min+'" aria-valuemax="'+d.max+'" aria-valuenow="'+d.v+'" aria-valuetext="'+d.text+'" ';
@@ -7870,7 +7851,7 @@ function showReader(){
  for(const key of $('#readerDock').querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
-   if(c.action==='travel')key.textContent=$('#stageTravel span').textContent;
+   if(c.action==='travel')key.textContent=travel.keyLabel;
    if(c.action==='shift'){
      key.textContent=mapping?'Cancel':'Shift';
      key.setAttribute('aria-label',key.textContent);
@@ -8289,32 +8270,29 @@ function fitStage(){
  const face=$('#device svg.face');
  if(!face)return;
  const active=document.documentElement.classList.contains('stage');
- const mixer=matrixStudy.voice==='mixer';
- $('#stageKeys').classList.toggle('alt',!mixer);
  if(active)face.setAttribute('preserveAspectRatio','none');
  else face.removeAttribute('preserveAspectRatio');
  const box=face.getBoundingClientRect(),panel=face.viewBox.baseVal;
  if(!box.width||!box.height)return;
- const sx=box.width/panel.width,sy=box.height/panel.height;
+ // Use the decorative rail over the macros for the two app controls.
+ // On short screens extend just that rail until their hit boxes clear M1–4.
+ // All 102 hardware positions keep a common coordinate system.
+ const rail=active&&innerWidth>innerHeight?$('.stagePair').getBoundingClientRect().height:0;
+ // The first 8 mm are above the macro touch targets on every 64 HP layout.
+ const sy=Math.min(box.height/H,(box.height-rail)/(H-8));
+ const extra=Math.max(0,box.height/sy-H);
+ panel.y=-extra;panel.height=H+extra;
+ const sx=box.width/panel.width;
  const scale=Math.min(sx*1.08,sy);
- // Leave room for the transport without moving the physical drawing.
- const compact=active&&mixer&&innerWidth>innerHeight;
- // Keep Mode beside Travel. Fit all four dials to the left of the
- // transport, with a little extra clearance on the narrowest screens.
- const first=225.6;
- const end=compact?($('.stagePair').getBoundingClientRect().left-box.left)/sx:0;
- const pitch=Math.min(15.6,(end-first-8)/3);
- const rowScale=Math.min(scale,sx*Math.max(.96,pitch/12.5));
+ face.style.setProperty('--trim',(-extra/2)+'px');
+ const background=face.querySelector(':scope > g > rect:first-child');
+ background.setAttribute('y',-extra);
+ background.setAttribute('height',H+extra);
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
-     const c=m.controls[part.dataset.n];
-     const i=c?.dial==='mode'?3:['1subLevel','s1','s0'].indexOf(c?.key);
-     const row=compact&&i>=0;
-     const offset=row?translate(first+i*pitch-outputX(i===3?4:i),i===3?82.7-outputY(4):0):'';
-     const size=row?rowScale:scale;
-     part.setAttribute('transform',base+' '+offset+' scale('+size/sx+' '+size/sy+')');
+     part.setAttribute('transform',base+' scale('+scale/sx+' '+scale/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
      delete part.dataset.mountAt;
@@ -8403,7 +8381,6 @@ function initFullscreen(){
  expand.onclick=maximize;
  leave.onclick=close;
  $('#stagePlay').onclick=startStageLoop;
- $('#stageTravel').onclick=travel.trigger;
  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
  document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);
