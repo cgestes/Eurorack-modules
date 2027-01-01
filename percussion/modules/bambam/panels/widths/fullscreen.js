@@ -15,18 +15,22 @@ function fitStage(){
  const scale=Math.min(sx*1.08,sy);
  // Leave room for the transport without moving the physical drawing.
  const compact=active&&mixer&&innerWidth>innerHeight;
- const first=outputX(0)-3.1;
- const end=compact?($('#stagePlay').getBoundingClientRect().left-box.left)/sx:0;
- const pitchChange=compact?Math.min(17.25,(end-first-9.05)/2)-(outputX(1)-outputX(0)):0;
- const link=face.querySelector('.outputLink');
- if(link)link.setAttribute('transform',translate(compact?1.5*pitchChange-3.1:0,0));
+ // Keep Mode beside Travel. Fit all four dials to the left of the
+ // transport, with a little extra clearance on the narrowest screens.
+ const first=225.6;
+ const end=compact?($('.stagePair').getBoundingClientRect().left-box.left)/sx:0;
+ const pitch=Math.min(15.6,(end-first-8)/3);
+ const rowScale=Math.min(scale,sx*Math.max(.96,pitch/12.5));
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
-     const key=pitchChange&&m.controls[part.dataset.n]?.key;
-     const shift=key==='s0'?2*pitchChange-3.1:key==='s1'?pitchChange-3.1:key==='1subLevel'?-3.1:0;
-     part.setAttribute('transform',base+(shift?' '+translate(shift,0):'')+' scale('+scale/sx+' '+scale/sy+')');
+     const c=m.controls[part.dataset.n];
+     const i=c?.dial==='mode'?3:['1subLevel','s1','s0'].indexOf(c?.key);
+     const row=compact&&i>=0;
+     const offset=row?translate(first+i*pitch-outputX(i===3?4:i),i===3?82.7-outputY(4):0):'';
+     const size=row?rowScale:scale;
+     part.setAttribute('transform',base+' '+offset+' scale('+size/sx+' '+size/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
      delete part.dataset.mountAt;

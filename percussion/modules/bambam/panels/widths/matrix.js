@@ -224,7 +224,7 @@ function arrangeMatrix(q,find,place,control){
      place(d,stepX(89,204.5,col,patchRow.length),cv<0?113.5:100.7,10);
      d.sideways=true;
    }
-   if(d.type==='encoder')place(d,matrixDialX(d.slot,screen),d.y,s.encoderCap);
+   if(d.dial==='slot')place(d,matrixDialX(d.slot,screen),d.y,s.encoderCap);
    if(d.action==='page')place(d,screen.x+11.3*([0,5,1,2,3,4].indexOf(d.i)-2),113.5,6.8);
    if(d.action==='edit')place(d,s.editX??keyX,32.8+11*d.i,8.2);
    if(d.action==='route')place(d,matrixX(3+d.i,s),s.keyY,7.5);
@@ -234,7 +234,7 @@ function arrangeMatrix(q,find,place,control){
  if(s.voice!=='mixer')place(control('sub'),keyX,77,7.6);
  place(control('monitor'),keyX,88.3,7.6);
  if(s.pattern)routeCore(q,find,control);
- if(s.voice==='mixer')mixerControls(s,find,control);
+ if(s.voice==='mixer')mixerControls(s,find,control,q.controls.find(c=>c.dial==='mode'));
  else if(s.voice&&s.voice!=='columns')weaveCore(q,find,control,rows);
  matrixJacks(q);
 }
@@ -353,7 +353,8 @@ function matrixHelp(c){
      'Shift for four more favourites. Press Play twice for Mix and three times for Setup.'};
  if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
    help:'Mode, '+(p.channels[edit].shape>=brownShape?'Spread':'Target')+', End and Time. Shift for Source, Stack, Detune and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
- if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Shift + Side opens Travel settings.'};
+ if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Press Mode to edit Travel.'};
+ if(c.dial==='mode')return {name:'Travel mode',value:travel.selection(),help:'Turn to choose the next move. Press to open or close Travel. Only Travel launches the move.'};
  if(travel.dial(c)){
    const d=travel.control(c.slot);
    return {name:d.title,value:d.text,help:d.help};

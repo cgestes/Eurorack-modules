@@ -33,6 +33,12 @@ async function screenControls(page){
   assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
  }
  await page.tap('#scopeLoop');await page.waitForFunction(()=>running&&player.current);
+ await key('Moves');
+ const move=page.locator('#readerMode .control');
+ await slide(move,26,0);
+ assert.deepEqual(await page.evaluate(()=>[travel.name(),!!travel.active()]),['Alternate',false]);
+ await slide(move,-26,0);
+ assert.deepEqual(await page.evaluate(()=>[travel.name(),!!travel.active()]),['Ping Pong',false]);
  await key('Edit B');await key('Tune');
  await slot(0).tap();await page.fill('#hz','74.5');await page.press('#hz','Enter');
  assert(await page.evaluate(()=>get('a0')===74.5&&$('#reader').open));
@@ -117,8 +123,12 @@ async function check(page){
     if(Math.abs(pot.a-pot.d)>.002)errors.push('oval knob');
     const strips=phone&&!$('#stageKeys').classList.contains('alt');
     if(strips){
-      const knob=$('#device [aria-label="Stereo · width"] > rect[fill="transparent"]');
-      if(box(knob).right>box($('#stagePlay')).x+.5)errors.push('Loop overlaps Width');
+      for(const name of ['Stereo · width','Travel mode']){
+        const knob=$('#device [aria-label="'+name+'"] > rect[fill="transparent"]');
+        const b=box(knob);
+        if(b.right>box($('#stageTravel')).x+.5)errors.push('Travel overlaps '+name);
+        if(!knob.parentNode.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)))errors.push('Covered '+name);
+      }
     }
     for(const key of document.querySelectorAll('.stagePair button')){
       if(!strips&&key.id==='stageTravel'&&!key.getClientRects().length)continue;
@@ -156,6 +166,22 @@ async function check(page){
     }
     await size(844,390);
     await check(page);
+    const selector=page.locator('#device [aria-label="Travel mode"]');
+    if(!safari){
+      const {x,y,width,height}=await selector.boundingBox();
+      const touch=await page.context().newCDPSession(page);
+      for(const [type,dy] of [['Start',0],['Move',-40],['End',0]]){
+        await touch.send('Input.dispatchTouchEvent',{type:'touch'+type,
+          touchPoints:type==='End'?[]:[{x:x+width/2,y:y+height/2+dy,id:1}]});
+      }
+      await touch.detach();
+      assert(await page.evaluate(()=>travel.name()==='Bloom'&&!travel.open&&!travel.active()));
+      for(let i=0;i<3;i++)await selector.press('ArrowDown');
+    }
+    await selector.tap();
+    assert(await page.evaluate(()=>travel.open&&!travel.active()));
+    await selector.tap();
+    assert(await page.evaluate(()=>!travel.open&&!travel.active()));
     if(!safari)assert(await page.evaluate(()=>running&&player.current.source===window.firstSource));
     assert.equal(await page.getAttribute('#stagePlay','aria-pressed'),String(!safari));
     const face=page.locator('#device svg.face'),before=await face.boundingBox();

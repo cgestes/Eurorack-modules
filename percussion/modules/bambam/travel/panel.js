@@ -18,6 +18,10 @@ function follow(keep){
 }
 const button=$('#stageTravel');
 const name=()=>phrases[mode][0];
+// The selector always edits the next launch. run.spec is the snapshot
+// taken on the Travel press, including the time waiting for the downbeat.
+const nextMove=()=>run&&run.spec.mode!==mode;
+const selection=()=> (nextMove()?'Next · ':'')+name();
 const lead=half/rate;
 const impulse=Float32Array.from([...highPass.slice(1).reverse(),...highPass]);
 const now=()=>audioCtx?.currentTime||0;
@@ -164,21 +168,24 @@ const bars=lengths.map(x=>x===.5?'½ bar':x===1?'1 bar':x+' bars');
 const depths=Array.from({length:101},(_,i)=>i+'%');
 const steps=Array.from({length:9},(_,i)=>i?i+'/16':'Off');
 const shapes=fades.map(f=>f[2]);
-const pans=[...routes,...routes.map(x=>x+' ↔')];
 function control(slot,alternate=shifted){
  function field(title,choices,v,change,help){
    return {title,choices,min:0,max:choices.length-1,unit:1,v,text:choices[v],change,help};
  }
+ if(slot==='mode')return field('MODE',moves,ids.indexOf(mode),v=>mode=ids[v],phrases[mode][2]);
+ const current=run?.spec.mode??mode;
  if(alternate)switch(slot){
    case 0:return field('FADE IN',steps,up,v=>up=v,'Rise time in sixteenths of the phrase.');
    case 1:return field('FADE OUT',steps,down,v=>down=v,'Return time, also used for early release.');
-   case 2:return isBalance(mode)?
-     field('FX PAN',pans,route+3*reverse,v=>{route=v%3;reverse=v>=3},'Follow the kick, trail it or go the other way. ↔ flips both paths.'):
+   case 2:return isBalance(current)?
+     field('FX PAN',routes,route,v=>route=v,'Follow the kick, trail it or go the other way.'):
+     field('FX PAN',['—'],0,()=>{},'Only Balance moves steer the dry kick and FX independently.');
+   case 3:return widthMove(current)?
+     field('FLIP',['—'],0,()=>{},'This move changes width symmetrically.'):
      field('FLIP',['Normal','Reverse'],+reverse,v=>reverse=!!v,'Swap the direction of movement.');
-   case 3:return field('SYNC',rates,grid,v=>grid=v,'Launch now, on the next beat or on the next bar.');
  }
  switch(slot){
-   case 0:return field('MOVE',moves,ids.indexOf(mode),v=>mode=ids[v],phrases[mode][2]);
+   case 0:return field('SYNC',rates,grid,v=>grid=v,'Launch now, on the next beat or on the next bar.');
    case 1:return field('LENGTH',bars,len,v=>len=v,'Duration in bars of 4/4.');
    case 2:return field('DEPTH',depths,amount,v=>{amount=v;setLevel()},'Ride the movement while the original kick keeps playing.');
    case 3:{
@@ -190,21 +197,24 @@ function control(slot,alternate=shifted){
 }
 function slot(i){
  const d=control(i);
- return [d.title,d.text.toUpperCase(),active()&&d.title!=='DEPTH'?soft:mint];
+ return [d.title,d.text.toUpperCase(),!d.max||active()&&d.title!=='DEPTH'?soft:mint];
 }
 function change(c,value){
  const d=control(c.slot);
- if(active()&&d.title!=='DEPTH'){
-   showPanelValue({name:'Travel',value:'Only Depth is live'});
+ if(active()&&c.dial!=='mode'&&d.title!=='DEPTH'){
+   showPanelValue({name:'Travel',value:'Ride Depth or pick next Mode'});
    return;
  }
- d.change(Math.max(d.min,Math.min(d.max,Math.round(value))));
+ if(!d.max)return;
+ const step=Math.round(value);
+ d.change(c.dial==='mode'?(step%d.choices.length+d.choices.length)%d.choices.length:Math.max(d.min,Math.min(d.max,step)));
  drawEncoders(c);paintScreen();inspect(c);
 }
 function press(c){
  const d=control(c.slot);
- if(d.title==='MOVE'){
-   if(!active()&&!widthMove(mode)){reverse=!reverse;paintScreen()}
+ if(c.dial==='mode'){
+   if(reader.open)change(c,d.v+1);
+   else if(!mapping)toggle();
  }else if(d.title==='DEPTH')change(c,d.v===100?0:Math.min(100,d.v+10));
  else change(c,(d.v+1)%(d.max+1));
 }
@@ -221,10 +231,10 @@ function graph(){
  const beats=spec.bars*4;
  const kit={n:Math.round(rate*60/p.bpm),bpm:p.bpm,gap:p.b[1]/100,trim:sound?.trim??1};
  const X=x=>50+x*682,Y=y=>218+y*54;
- const isPan=isBalance(mode);
+ const isPan=isBalance(spec.mode),wide=widthMove(spec.mode);
  const beat=Math.min(beats-1,Math.floor(Math.max(u,0)*beats));
  const status=mono?'MONO':!p.stereo[0]?'WIDTH 0':label;
- let s=labelAt(18,119,'TRAVEL',mint,35)+labelAt(184,119,name().toUpperCase(),cream,35);
+ let s=labelAt(18,118,'MODE',mint,31)+labelAt(128,118,phrases[spec.mode][0].toUpperCase(),cream,32);
  s+=labelAt(735,119,status,run?'#ff9873':amber,32,'end');
  s+=line(14,132,746,132,'#36534e',2);
  for(let i=0;i<=beats;i++){
@@ -241,11 +251,10 @@ function graph(){
    const rel=run?.release;
    const at=run&&run.start+v*run.duration;
    const env=(rel&&at>rel.time?rel.current*(1-ease(at,rel.time,rel.time+rel.seconds)):fadeAt(spec,v))*amount*.01;
-   const mix=env*m.amount*(1-m.collapse)*(reverse?-1:1);
+   const mix=env*m.amount*(1-m.collapse)*(spec.reverse&&!wide?-1:1);
    const pos=X(v).toFixed(1)+',';
-   const wide=widthMove(mode);
-   a.push(pos+Y(wide?-(mode===4?kit.trim:m.width)*.5*mix:m.f*mix).toFixed(1));
-   b.push(pos+Y(wide?(mode===4?kit.trim:m.width)*.5*mix:m.g*mix).toFixed(1));
+   a.push(pos+Y(wide?-(spec.mode===4?kit.trim:m.width)*.5*mix:m.f*mix).toFixed(1));
+   b.push(pos+Y(wide?(spec.mode===4?kit.trim:m.width)*.5*mix:m.g*mix).toFixed(1));
    e.push(pos+(284-138*env).toFixed(1));
  }
  s+='<polygon points="50,284 '+e.join(' ')+' 732,284" fill="#204540" opacity=".54"/>';
@@ -253,9 +262,12 @@ function graph(){
  s+=path(e,'#547974',2.8)+path(a,amber,5.6);
  if(a.join(' ')!==b.join(' '))s+=path(b,mint,4);
  if(u>=0)s+=line(X(u),143,X(u),286,cream,3.8)+circ(X(u),146,6,cream);
- const info=isPan?['DRY', 'FX '+routes[route].toUpperCase()]:widthMove(mode)?['WIDTH','']:splitMove(mode)?['FOLD','GRIND']:['FX',''];
- s+=labelAt(16,325,info[0],amber,28)+labelAt(126,325,info[1],mint,28);
- s+=labelAt(461,325,(reverse&&!widthMove(mode)?'↔  ':'')+rates[grid].toUpperCase()+' SYNC',soft,26,'middle');
+ const info=isPan?['DRY', 'FX '+routes[spec.route].toUpperCase()]:wide?['WIDTH','']:splitMove(spec.mode)?['FOLD','GRIND']:['FX',''];
+ if(nextMove())s+=labelAt(16,325,'NEXT   '+name().toUpperCase(),mint,28);
+ else{
+   s+=labelAt(16,325,info[0],amber,28)+labelAt(126,325,info[1],mint,28);
+   s+=labelAt(461,325,(spec.reverse&&!wide?'↔  ':'')+rates[spec.sync].toUpperCase()+' SYNC',soft,26,'middle');
+ }
  s+=labelAt(739,325,u<0?p.bpm+' BPM':'BAR '+(1+Math.floor(beat/4))+' • '+(beat%4+1),cream,28,'end');
  return s;
 }
@@ -306,9 +318,9 @@ function init(){
  }
  button.dataset.state='idle';
 }
-return {active,available,change,choke,clear,control,display,exit,follow,init,name,press,slot,swap,toggle,trigger,
+return {active,available,change,choke,clear,control,display,exit,follow,init,name,selection,press,slot,swap,toggle,trigger,
  reset(){clear();resetSettings();tick()},
  get open(){return isOpen()},
- dial:c=>c?.dial==='slot'&&isOpen(),
- position:c=>{const d=control(c.slot);return d.v/d.max}
+ dial:c=>c?.dial==='mode'||c?.dial==='slot'&&isOpen(),
+ position:c=>{const d=control(c.slot);return d.max?d.v/d.max:0}
 };

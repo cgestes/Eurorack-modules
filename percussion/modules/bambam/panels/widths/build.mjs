@@ -272,6 +272,7 @@ replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
      add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
      plate=0;
      button(0,0,10,'Travel','travel',mint);
+     add('encoder',0,0,10,'Mode',{dial:'mode',slot:'mode'});
    }
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
@@ -342,7 +343,8 @@ replace('MA.socket(label,c.output,m.hp===36)', 'MA.socket(label,c.output,m.hp===
 replace(`data-type="'+type+'" tabindex=`, `data-type="'+type+'" data-d="'+d+'" tabindex=`);
 // Leave the value ring at the same radius around either encoder cap.
 replace("svg+=circ(.3,.6,5.3,", "svg+='<g transform=\"scale('+(d/10)+')\">'+circ(.3,.6,5.3,");
-replace("svg+=txt(0,1.06,c.slot+1,3.15,color);", "svg+='</g>'+txt(0,1.06,c.slot+1,3.15,color);");
+replace("svg+=txt(0,1.06,c.slot+1,3.15,color);", `svg+='</g>'+(c.dial==='mode'?
+       txt(0,1.06,'↻',3.65,color)+txt(0,c.legendY,'MODE',2.62,MA.white):txt(0,1.06,c.slot+1,3.15,color));`);
 // Make the top assignment strip and the gaps between labels tappable.
 replace('if(interactive)s+=rect(0,0,760,432,', `if(interactive&&matrixActive())s+=rect(0,0,760,macroHeight,'transparent');
  if(interactive&&!matrixActive())s+=rect(0,0,760,432,`);

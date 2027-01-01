@@ -13,7 +13,7 @@ function geometry(q,ref,extra=[]){
  const matrix=q.config.flow==='matrix';
  if(!matrix)assert.deepEqual(axes(controls),axes(ref.controls),'Check control order on '+hp);
  const strips=q.config.voice==='mixer';
- const counts=matrix?{pot:strips?25:q.config.pattern==='blend'?24:27,encoder:4,key:16,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
+ const counts=matrix?{pot:strips?25:q.config.pattern==='blend'?24:27,encoder:strips?5:4,key:16,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
  for(const [type,n] of Object.entries(counts)){
   assert.equal(controls.filter(c=>c.type===type).length,n);
  }
@@ -185,16 +185,18 @@ async function matrixGeometry(page,stagger=true){
        }
        const sub=core.find(c=>c.key==='1subLevel'),mono=q.controls.find(c=>c.action==='monitor');
        const caps=await page.locator('#device [data-type=pot],#device [data-type=encoder]').evaluateAll(nodes=>nodes.map(el=>Number(el.dataset.d)));
-       assert.equal(caps.length,41+4+4);
+       assert.equal(caps.length,41+4+4+1);
        assert(caps.every(d=>d===10));
-       assert(minimum([sub],hardware)>10.72);
-       const output=[sub,core.find(c=>c.key==='s1'),core.find(c=>c.key==='s0'),mono,q.controls.find(c=>c.action==='travel')];
+       const mode=q.controls.find(c=>c.dial==='mode');
+       const output=[sub,core.find(c=>c.key==='s1'),core.find(c=>c.key==='s0'),mono,mode,q.controls.find(c=>c.action==='travel')];
+       assert(minimum([sub],keys)>9.6,'Sub Level to C FX');
+       assert(minimum(output,output)>8.53);
        for(const [i,c] of output.entries()){
-         near(c.y,sub.y);
+         near(c.y,sub.y+(i===1?5.8:i%2?7.5:0));
          assert.equal(c.d,10);
-         if(i)near(c.x-output[i-1].x,20.8);
+         if(i)near(c.x-output[i-1].x,i<=2?18.4:16.95);
        }
-       for(const key of output.slice(-2)){
+       for(const key of output.slice(3)){
          assert(key.x+9.5<q.width);
          assert(minimum([{...key,d:19}],[...hardware,...output].filter(c=>c!==key))>0);
        }
@@ -252,7 +254,8 @@ async function matrixGeometry(page,stagger=true){
  }
  const macros=core.filter(c=>c.dial==='macro').sort((a,b)=>a.slot-b.slot);
  const screen=q.controls.find(c=>c.type==='display'),h=q.housing;
- const encoders=q.controls.filter(c=>c.type==='encoder');
+ const encoders=q.controls.filter(c=>c.dial==='slot');
+ assert.equal(encoders.length,4);
  const pages=q.controls.filter(c=>c.action==='page');
  const sockets=q.controls.filter(c=>c.type==='jack');
  assert.equal(pages.length,6);
@@ -306,6 +309,9 @@ async function matrixGeometry(page,stagger=true){
  if(compare){
    const controls=[...bank,...core.filter(outputPot),...across.filter(blendPot)];
    if(mixer){
+     const mode=q.controls.find(c=>c.dial==='mode');
+     assert.equal(pinch(10,0,[mode]),1,'Mode horizontal grip');
+     assert(Array.from({length:36},(_,j)=>j*Math.PI/36).some(a=>pinch(12,a,[mode])),'Mode angled grip');
      const full=[...controls,...across.filter(c=>c.sag)];
      assert.equal(pinch(10,0,full),41);
      const lane=full.filter(c=>c.x<215);
@@ -405,7 +411,7 @@ async function signalPaths(page){
     }finally{p=saved}
   });
   assert.deepEqual(report,{
-    counts:{pot:45,key:19,encoder:4,jack:29,switch:4,display:1},
+    counts:{pot:45,key:19,encoder:5,jack:29,switch:4,display:1},
     needsAssignment:[],parked:[100,0,100],
     silentA:true,silentB:true,silentC:true,expired:true,isolated:true,timing:[[.375,.6],[.375,.6]]
   });
@@ -769,10 +775,10 @@ async function matrixShift(page,board,part){
   // The P1.2 mechanical reference predates both Stereo FX and Travel.
   // Only those two rows may differ from the original drawing.
   const leverCenters=[[263.9,15.05],[279.5,15.05],[248.3,14.1],[295.1,15.05]];
-  const outputCenters={23:251.45,22:272.25,43:293.05};
-  const planned=drilled.map(([i,type,x,y,d,key])=>[i,type,...(type==='switch'?leverCenters[i-85]:[outputCenters[i]??x,y]),d,key]);
+  const outputCenters={24:[227.4,76.9],23:[245.8,82.7],22:[264.2,76.9],43:[281.15,84.4]};
+  const planned=drilled.map(([i,type,x,y,d,key])=>[i,type,...(type==='switch'?leverCenters[i-85]:outputCenters[i]??[x,y]),d,key]);
   planned.push([100,'switch',...leverCenters[3],8.5,'']);
-  planned.push([101,'key',313.85,81.65,10,'']);
+  planned.push([101,'key',315.05,84.4,10,''],[102,'encoder',298.1,76.9,10,'']);
   assert.deepEqual(placed,planned,'Check the two updated rows against the P1.2 reference');
 
   assert.match(await page.textContent('#reachInfo'),/9\.1 mm vertically and 9\.77 mm within each pair/);

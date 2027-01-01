@@ -138,7 +138,7 @@ function layout(s){
      else if(small)setAt(c,26+19.5*i,77,12,10);
      else setAt(c,31.25+24*i,85.8,15);
    }
-   if(c.type==='encoder')setAt(c,sx+(c.slot-2)*s.encoder[0],s.encoder[1],10);
+   if(c.dial==='slot')setAt(c,sx+(c.slot-2)*s.encoder[0],s.encoder[1],10);
    if(c.action==='route'||c.action==='edit'){
      const editKey=c.action==='edit';
      if(wide)setAt(c,editKey?130:118.6,s.rows[c.i],7.4);
@@ -177,7 +177,7 @@ function artwork(q){
  const x0=screen.x-screen.w/2,y0=screen.y-screen.h/2;
  let out=(q.config.flow==='matrix'?bandArt(q):'')+voiceArt(q);
  out+=rect(x0-1.25,y0-1.3,screen.w+2.5,screen.h+2.6,'#0b1618',1.48,'stroke="'+MA.gold+'" stroke-width=".28"');
- const encoders=controls.filter(c=>c.type==='encoder');
+ const encoders=controls.filter(c=>c.dial==='slot');
  for(const c of encoders){
    const start=x0+(c.slot+.5)*screen.w/encoders.length;
    out+=line(start,y0+screen.h+1.6,c.x,c.y-6.7,MA.gold,.24);
@@ -270,11 +270,13 @@ function drawPot(c){
 }
 function drawEncoders(c){
  lastDial=c;
- const changed=c&&shaftID(assigned(c));
+ const changed=c&&!travel.dial(c)&&shaftID(assigned(c));
  // Source changes the unit of Position. Clean sub changes the level
  // readout without moving the knob. Refresh both sides of each pairing.
  const related={'0shape':'0scan.start','1shape':'1scan.start','1anchor':'1subLevel'}[changed];
- for(const d of m.controls)if(d.type==='pot'&&d.key&&(!changed||shaftID(d.key)===changed||d.key===related))drawPot(d);
+ if(!travel.dial(c)){
+   for(const d of m.controls)if(d.type==='pot'&&d.key&&(!changed||shaftID(d.key)===changed||d.key===related))drawPot(d);
+ }
  for(const dial of m.controls.filter(d=>d.dial)){
    const k=assigned(dial),state=dialState(dial);
    for(const el of replicas(dial)){
@@ -283,8 +285,8 @@ function drawEncoders(c){
        const arc=el.querySelector('.amount');
        arc.setAttribute('stroke-dasharray',(travel.dial(dial)?travel.position(dial):position(k))*arc.r.baseVal.value*4.92+' 500');
      }
-     if(dial.dial==='slot'&&matrixActive()&&bank===3&&
-        (changed==='0shape'||changed==='1shape')){
+     if(dial.dial==='slot'&&matrixActive()&&(travel.open||bank===3&&
+        (changed==='0shape'||changed==='1shape'))){
        el.setAttribute('aria-label',description(dial).name);
        el.setAttribute('aria-valuemin',state.min);
        el.setAttribute('aria-valuemax',state.max);

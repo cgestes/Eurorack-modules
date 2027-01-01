@@ -36,7 +36,12 @@ ${read('../../travel/panel.js')}
  // front drawing filters out that bank before rendering its own controls.
  replace('m.controls.forEach((c,n)=>{', 'm.controls.forEach((c,index)=>{\n   const n=m.liveControls?m.liveControls.indexOf(c):index;');
 
- // The button is independent of page selection. Shift + Side edits Travel.
+ // The dial and trigger are independent of page selection. Show a turn
+ // in the scope header, without displacing the current encoder row.
+ replace('function assigned(c){', "function assigned(c){\n if(c.dial==='mode')return null;");
+ replace("if(dial&&!dial.dial&&!mapping){", `if(dial?.dial==='mode'){
+   meta='TRAVEL  '+travel.selection().toUpperCase();
+ }else if(dial&&!dial.dial&&!mapping){`);
  replace(' const repeated=previousPage===i;',` if(action==='travel'){travel.trigger();return}
  if(action==='page'&&i===4&&shifted&&!mapping&&travel.available()){travel.toggle();return}
  const repeated=previousPage===i;`);
@@ -52,6 +57,11 @@ ${read('../../travel/panel.js')}
  replace('arc(assigning?1:position(k),','arc(assigning?1:travel.dial(c)?travel.position(c):position(k),');
  replace('function modify(c,v,index){', 'function modify(c,v,index){\n if(travel.dial(c)){travel.change(c,v);return}');
  replace("if(c.dial==='slot'&&!mapping&&drags.size===1){", "if(c.dial==='slot'&&!mapping&&!travel.open&&drags.size===1){");
- replace('if(learning()||!bank)editSlot(c,index);','if(travel.dial(c))travel.press(c);\n else if(learning()||!bank)editSlot(c,index);');
+ replace("if(c.dial==='slot'){\n   const {min,max,v,unit=1}=dialState(c);",
+   "if(c.type==='encoder'){\n   const {min,max,v,unit=1}=dialState(c);");
+ replace('drag.pos=clamp(drag.pos+dy*step,min,max);',`drag.pos+=dy*step;
+   if(c.dial!=='mode')drag.pos=clamp(drag.pos,min,max);`);
+ replace("if(c.dial!=='slot')return;\n if(learning()||!bank)editSlot(c,index);",
+   "if(c.type!=='encoder')return;\n if(travel.dial(c))travel.press(c);\n else if(learning()||!bank)editSlot(c,index);");
  replace("if(c.dial==='slot'&&e.shiftKey&&!mapping)startAssignment", "if(c.dial==='slot'&&e.shiftKey&&!mapping&&!travel.open)startAssignment");
 }

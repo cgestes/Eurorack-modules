@@ -28,7 +28,7 @@ The **nine-send** alternatives keep independent Dry, Fold and Grind gains. The t
 
 The four M pots above the 3.5 inch screen and the four push encoders below it share the same 20.5 mm spacing. The display shows each pot’s assignment, pickup arrow and value at the top, the waveform in the middle and the four encoder values at the bottom.
 
-**Enlarge** opens the touchscreen. The Global row gives direct access to Play, Tune, Setup, Mix and Stereo FX. Below the voice switches, B adds Vowels and Glide. C replaces Scan with Envelope and adds Material, Filter, Choke and Mod. The strip below the four encoders previews the other row. Tap the strip to switch rows.
+**Enlarge** opens the touchscreen. The Global row gives direct access to Play, Tune, Setup, Mix, Stereo FX and Moves. Below the voice switches, B adds Vowels and Glide. C replaces Scan with Envelope and adds Material, Filter, Choke and Mod. The strip below the four encoders previews the other row. Tap the strip to switch rows.
 
 **Shift** sits to the left of the six panel page keys. Tap it to latch or hold it for a temporary change. All four readouts turn amber and show a second row of assignments. M1–M4 stay available. Tap again or change pages to clear Shift. Hold keyboard Shift to select the second row for drags, the wheel and arrow keys. Alt gives fine control during encoder drags. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
 
@@ -52,9 +52,9 @@ On **Tune**, press any unshifted encoder or Shift + 4 to enter an exact number. 
 | C Scan ×2 · Choke | Close at, Choke, Noise tail, Attack | Delay, Curve, Rattle, Metal |
 | Side | Widen, Side Drive, Spread, Trim | FX Side, Detune, Count, Stack or C Air side |
 | Side ×2 · Stereo FX | A FX Side, B FX Side, C FX Side, SAG Link | A Widen, B Widen, C Widen, C Air side |
-| Shift + Side · Travel | Move, Length, Depth, Fade | Fade in, Fade out, FX Pan or Flip, Sync |
+| Mode press or Shift + Side · Travel | Sync, Length, Depth, Fade | Fade in, Fade out, FX Pan (Balance), Flip (directional moves) |
 
-The default Strips layout puts Edit A/B/C and View beside the screen. From a global page, press A, B or C to open Voice. From a layer page, change layers in place. The Output row runs from Sub Level through FX Detune and Width to Mono. The older comparisons retain the B Sub button.
+The default Strips layout puts Edit A/B/C and View beside the screen. From a global page, press A, B or C to open Voice. From a layer page, change layers in place. The Output row runs from Sub Level through FX Detune, Width and Mono to Mode and Travel. The older comparisons retain the B Sub button.
 
 A and B gain the same Pre-fold pot as C. Each of these pots owns its setting across all encoder pages. In the effects section, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
 
@@ -169,9 +169,11 @@ The first 80 patches start the sine at their original dry gain. Patches 81–128
 
 **Fit.** Each 41 mm band steps 2.5 mm right around the keys. ON sits between the two knob columns, 9.7 mm right of Dry / Dist. FX is 14.5 mm farther right, with 2.67 mm of colour beyond its ring. The right column sits 4.5 mm higher than the left. With 19.25 mm between columns and 19.1 mm between rows, the rim gaps are **9.77 mm within a pair and 9.1 mm vertically**.
 
-All 41 fixed pots, four performance pots and four encoders use 10 mm caps. This diameter is an estimate based on [Noise Engineering’s Versio photos](https://noiseengineering.us/products/versio/) and the [AV 34 panel drawing](https://github.com/noiseeng/curiositas/blob/main/panels/versio_AV_34.svg). Check the actual rim and grip height on a sample before ordering.
+All 41 fixed pots, four performance pots and five push encoders use 10 mm caps. This diameter is an estimate based on [Noise Engineering’s Versio photos](https://noiseengineering.us/products/versio/) and the [AV 34 panel drawing](https://github.com/noiseeng/curiositas/blob/main/panels/versio_AV_34.svg). Check the actual rim and grip height on a sample before ordering.
 
-With 10 mm plugs in the model, the closest plug is 5.06 mm from a voice key. Each 9 mm key has at least 19.1 mm of clear diameter. The five 10 mm output controls sit on 20.8 mm centres, leaving 10.8 mm between rims and 10.73 mm between Sub Level and C FX. The two illuminated keys are Mono and Travel. Use Shift + Side to edit a move before launching it. All 41 fixed pots clear a horizontal grip with two 10 mm contact pads. With 12 mm pads the upper 18 voice knobs clear both 45° diagonals. The lowest pairs have less room. Try a steeper grip on Dry / Dist and a shallower grip on Fold / Grind with real caps and cables on the A3 print.
+With 10 mm plugs in the model, the closest plug is 5.06 mm from a voice key. Each 9 mm key has at least 19.1 mm of clear diameter. The six output controls are staggered. The minimum rim gap there is 8.54 mm. FX Detune sits over the gap between the Motion and Focus sockets to make room for a vertical grip. All 41 fixed pots and Mode clear a horizontal grip with two 10 mm contact pads. With 12 mm pads the upper 18 voice knobs clear both 45° diagonals. The lowest pairs have less room. Try a steeper grip on Dry / Dist and a shallower grip on Fold / Grind with real caps and cables on the A3 print.
+
+**Mode** is a dedicated detented push encoder between the Mono and Travel keys. Turn it to select a move from any page. Press it to edit the timing, depth and fades. Travel launches the selected move. Turning Mode during a queued or playing move prepares the next one without starting it.
 
 Mount the three Dry / Dist pots with pins up. The provisional rear envelopes then leave 1.25 mm to the ON switch below and 1.8 mm to the Drive pot above.
 
@@ -179,7 +181,9 @@ Mount the three Dry / Dist pots with pins up. The provisional rear envelopes the
 
 ### 64 HP hardware review
 
-[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the three-lever Bands layout. The [current panel drawing](output/pdf/BAMBAM-Matrix.pdf) adds Stereo FX and Travel, bringing the totals to four levers, 19 illuminated keys and 101 controls. Only the lever and output rows change. The fit plate and the control card below still use the original three positions. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
+[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the three-lever Bands layout. The [current panel drawing](output/pdf/BAMBAM-Matrix.pdf) adds Stereo FX, Travel and Mode, bringing the totals to four levers, 19 illuminated keys, five push encoders and 102 controls. Only the lever and output rows change. The fit plate and the control card below still use the original three positions. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
+
+For Mode, reserve the same provisional 14 × 15 mm body as the four page encoders, centred at (298.10, 76.90) mm from the top left. Plan for two quadrature inputs and a debounced push contact. It uses no pot ADC input. Verify the encoder footprint, scan rate and clearance against a physical sample before routing.
 
 The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. The Strips column describes the P1.2 fit study. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
 

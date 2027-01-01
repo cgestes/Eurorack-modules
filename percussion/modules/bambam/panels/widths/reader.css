@@ -9,6 +9,8 @@
 #readerMacros:empty{display:none}
 #readerMacros{top:0;height:18.05556%}
 #readerSlots{bottom:0;height:19.90741%}
+#readerMode{position:absolute;left:0;top:18.05556%;width:65%;height:15%}
+#readerMode .control{height:100%}
 #readerValues .control{flex:1;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-3px}
 #readerValues .control:is(:focus-visible,:active){background:#78ebce14;box-shadow:inset 0 0 0 2px #78ebce;border-radius:5px}
 @media(hover:hover){#readerValues .control:hover{background:#78ebce12}}

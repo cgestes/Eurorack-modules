@@ -62,7 +62,7 @@ function bindReader(){
    col.append(sends);voices.append(col);
  }
  key(voices,'sub','B sub');
- for(const [dial,row] of [['slot',$('#readerSlots')],['macro',$('#readerMacros')]]){
+ for(const [dial,row] of [['slot',$('#readerSlots')],['macro',$('#readerMacros')],['mode',$('#readerMode')]]){
    row.replaceChildren();
    if(dial==='macro'&&!matrixActive())continue;
    for(const c of m.controls.filter(d=>d.dial===dial)){
@@ -88,6 +88,7 @@ function showReader(){
    }
  }
  $('#readerMoves')?.setAttribute('aria-pressed',travel.open);
+ $('#readerMode').hidden=!travel.open;
  const layer=letters[edit]+' · '+layers[edit];
  $('#readerLayerName').textContent=layer;
  $('#readerPages').style.setProperty('--led',tones[edit]);
@@ -117,16 +118,16 @@ function showReader(){
  for(const el of values.querySelectorAll('.control')){
    const c=m.controls[el.dataset.n],k=assigned(c);
    const d=dialState(c);
-   const name=c.dial==='macro'?slotLabel(c.slot)+' · '+slotName(k):displaySlot(c.slot)[0];
+   const name=c.dial==='mode'?'Travel mode':c.dial==='macro'?slotLabel(c.slot)+' · '+slotName(k):displaySlot(c.slot)[0];
    el.setAttribute('aria-label',name);
    el.setAttribute('aria-valuemin',d.min);el.setAttribute('aria-valuemax',d.max);
    el.setAttribute('aria-valuenow',c.dial==='macro'?get(k):d.v);
-   el.setAttribute('aria-valuetext',c.dial==='macro'?slotText(k):displaySlot(c.slot)[1]);
+   el.setAttribute('aria-valuetext',c.dial==='mode'?travel.selection():c.dial==='macro'?slotText(k):displaySlot(c.slot)[1]);
  }
  readerHint();
 }
 function readerHint(){
- $('#readerHelp').textContent=travel.open?'Shift for fades, FX and sync · Tap Move to flip sides':learning()?'Tap M1–M4 on the bottom row to assign':
+ $('#readerHelp').textContent=travel.open?'Slide the mode name or tap to step · Shift for fades, FX and flip':learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to choose the assignment · Tap again to save':
    cursor!==null?'Drag to measure · Tap cursor to release':
    !matrixActive()?'Slide a value to edit · Hold a bottom value to assign':
