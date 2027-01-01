@@ -220,6 +220,14 @@ Try **Follow module selection** with **Brostep · Hollow**. Follow B → A and l
 
 To trace BAMBAM, select its block in Focus. **Strike** emphasises kick transients and **EXT IN** can feed the full kick through the voice. **Direct kick** joins the Rack mix after processing. Turn the direct level down to remove the dry kick while keeping the sends and sub ducking.
 
+## Oscillator modulation study
+
+[Compare the seven routes](prototypes/forge-modulation.html) or [play the 22.4-second WAV](prototypes/media/forge-modulation.wav). Start with **Phase**, then switch to **Scan** and **PM + Scan** during playback. Try both depths on Riddim Growl II, Vowel and Flange Squeeze. Each carrier has its own pitch and modulator. Compare routes within a single patch. Tap **↓ WAV** to save any take.
+
+The WAV uses Riddim Growl II at Deep. Each take lasts 3.2 seconds at −22 LUFS. In order, you hear dry A, standard PM, wavetable scan, phase distortion, through-zero FM, amplitude modulation and PM with C scanning A. The five experimental routes run only in this study. The main Forge player keeps its original modulation paths.
+
+Rebuild the study with Node and FFmpeg using `node voices/prototypes/src/forge-modulation/build.mjs`, then run `python3 rack/tools/catalog.py`. Test with `node voices/prototypes/tests/forge-modulation.cjs` using Chrome, Playwright and its WebKit browser.
+
 ## Wavetables
 
 In **Find a sound**, select **Wavetables** and **Example** to recall the suggested pattern. The first sound of each pair plays the table on A. The second uses B as a voice, phase modulator or input to the A × B processor. Turn Follow off to keep your modulation when switching sounds.

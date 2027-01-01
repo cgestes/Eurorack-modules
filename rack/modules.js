@@ -1785,6 +1785,7 @@ window.RACK_CATALOGUE = {
       "prototypes": [
         "forge",
         "forge-wavetables",
+        "forge-modulation",
         "patch-book"
       ]
     }
@@ -2285,6 +2286,16 @@ window.RACK_CATALOGUE = {
         "forge"
       ],
       "preview": "previews/forge-wavetables.webp"
+    },
+    {
+      "id": "forge-modulation",
+      "title": "Forge · Oscillator modulation comparison",
+      "subject": "voices",
+      "href": "prototypes/voices/forge-modulation.html",
+      "modules": [
+        "forge"
+      ],
+      "preview": "previews/forge-modulation.webp"
     },
     {
       "id": "chimere",

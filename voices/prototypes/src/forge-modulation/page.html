@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forge · Modulation study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f6f2e7;--muted:#a9b5b4;--gold:#ffcb78;--mint:#78e1be;--line:#374243;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#101516;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+main{width:min(100% - 60px,1030px);margin:clamp(20px,5vh,68px) auto 34px}
+header,.pair,.transport,.split,.brand,.controls,.head{display:flex;align-items:center}
+header,.split,.head{justify-content:space-between}
+.small,small,summary,.readout,.num{font:600 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.small,small{color:var(--muted)}
+.brand{gap:10px;font-weight:800;letter-spacing:.16em;font-size:13px}
+.brand svg{color:var(--gold)}
+h1{font-size:clamp(29px,4.6vw,48px);font-weight:620;letter-spacing:-.045em;line-height:1.04;margin:28px 0 7px}
+p{margin:0;color:#b9c3c0}
+button{color:inherit;border:1px solid var(--line);border-radius:5px;background:#1a2223;font:inherit;cursor:pointer;touch-action:manipulation;}
+button:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+button:hover{border-color:var(--muted)}
+button[aria-pressed=true]{border-color:var(--gold);background:#342e22;color:var(--gold)}
+.controls{gap:24px;margin:26px 0 20px}
+.controls>div:first-child{flex:1}
+.pair{gap:6px;margin-top:8px}
+.pair button{padding:10px 14px;min-height:44px;flex:1;font-size:14px;font-weight:550;white-space:nowrap}
+#levels button{min-width:80px}
+.deck{display:grid;grid-template-columns:31% 1fr;border:1px solid #435052;background:#1a2122;border-radius:10px;overflow:hidden}
+#routes{display:flex;flex-direction:column;background:#151c1d}
+#routes button{flex:1;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;text-align:left;border-radius:0;padding:13px 15px;display:flex;align-items:center;gap:14px;min-height:52px;font-weight:560}
+#routes button:last-child{border-bottom:0}
+#routes button[aria-pressed=true]{color:var(--mint);border-left-color:var(--mint);background:#203931}
+#routes button:hover{background:#263536}
+.num{font-size:12px;border:1px solid #445253;border-radius:4px;padding:1px 5px;color:var(--muted)}
+[aria-pressed=true] .num{border-color:#5c9680;color:var(--mint)}
+#routes small{font-size:9px;color:var(--gold);margin-left:auto}
+.panel{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.readout{color:var(--gold);font-size:12px;letter-spacing:.055em}
+h2{font-size:26px;line-height:1.17;letter-spacing:-.03em;margin:8px 0 6px}
+#desc{min-height:3em;font-size:14px}
+.screen{margin-top:15px;background:#0e1515;padding:13px 14px 8px;border:1px solid #384342;border-radius:5px}
+.head{gap:6px}
+.legend,.meter{display:flex;gap:15px;color:var(--muted);font:11px/1.3 var(--mono)}
+.legend span:before{display:inline-block;width:10px;height:7px;content:"";margin-right:6px;background:var(--mint)}
+.legend span+span:before{height:2px;vertical-align:middle;background:var(--gold)}
+.meter b{font-weight:600;color:var(--mint)}
+.meter{gap:6px}
+canvas{display:block;width:100%;height:148px;margin-top:7px}
+.transport{gap:20px;margin-top:17px}
+#wav{padding:9px 13px;color:var(--gold);font:600 12px/1.5 var(--mono);letter-spacing:.04em}
+#error{color:var(--gold)}
+@media(max-width:690px){#wav{padding:7px 8px} .transport label{display:none}}
+#toggle{background:var(--gold);border-color:var(--gold);color:#141819;width:155px;height:49px;display:flex;align-items:center;justify-content:center;gap:11px;font-weight:700}
+#toggle:hover{background:#ffdb9c}
+#led{border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#toggle[aria-pressed=true] #led{border:0;width:11px;height:11px;background:currentColor}
+.position{flex:1}
+#bar{background:#344040;position:relative;height:5px;border-radius:3px;overflow:hidden}
+#playhead{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:var(--gold)}
+#bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 2px),#101516 calc(12.5% - 2px) 12.5%)}
+.position small{display:block;margin-bottom:6px;font-size:10px}
+input{accent-color:var(--mint);vertical-align:middle;width:97px}
+summary{cursor:pointer;color:var(--muted)}
+details{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}
+details p{font-size:14px;max-width:83ch;margin-top:10px}
+a{color:var(--gold)}
+.mobile{display:none}
+@media(max-width:850px){
+ main{width:calc(100% - 36px)}
+ .controls{gap:12px}
+ .pair button{padding:10px 7px;font-size:13px}#levels button{min-width:60px}
+ #routes button{gap:8px;padding:10px 8px;font-size:14px}
+ .panel{padding:16px}
+ .legend,.meter{font-size:10px;gap:7px}
+ #routes small{display:none}
+}
+@media(max-width:690px){
+ main{width:calc(100% - 28px);margin-top:16px}
+ .large{display:none}
+ .mobile{display:inline}
+ h1{margin-top:17px}
+ .brand{font-size:11px}
+ header small{font-size:10px}
+ p{font-size:13px}
+ .controls{display:block;margin:14px 0 12px}
+ .pair{margin-top:5px;gap:4px}
+ .pair button{font-size:12px;min-height:40px;padding:7px 4px;white-space:normal}
+ .controls>div+div{display:flex;align-items:center;gap:9px;margin-top:6px}
+ #levels{flex:1;margin:0}
+ #levels button{min-height:35px}
+ .deck{display:flex;flex-direction:column}
+ #routes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}
+ #routes button{border:1px solid var(--line);padding:5px 3px;text-align:center;justify-content:center;min-height:40px;font-size:13px;border-radius:4px}
+ #routes button:last-child{grid-column:span 2;border-bottom:1px solid var(--line)}
+ #routes .num{display:none}
+ .panel{padding:13px 12px 12px}
+ .readout {font-size:10px}
+ h2{font-size:21px;margin:5px 0}
+ #desc{font-size:13px}
+ .screen{padding:10px 8px 4px;margin-top:7px}
+ .meter,.legend{font-size:10px;gap:5px}
+ canvas{height:106px}
+ .transport{gap:12px;margin-top:12px}
+ #toggle{width:122px;font-size:14px;height:45px}
+ .position small{letter-spacing:.03em}
+ .transport input{width:67px;display:block;margin:2px 0}
+ .transport label{font-size:9px}
+ details{margin-top:15px}
+}
+@media(max-width:365px){.meter,.legend{font-size:9px}.legend span:before{width:6px;margin-right:3px} .transport label{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="35" height="22" viewBox="0 0 35 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M0 11H5L10 2L17 20L24 2L29 11H35"/></svg>FORGE</div>
+ <small>Listening study &nbsp; / &nbsp; 48 kHz</small>
+</header>
+<h1>Oscillator modulation</h1>
+<p>Choose a carrier, then switch routes while the loop plays. <span class="large">Use keys 1–7 to compare and Space to play or stop.</span></p>
+<div class="controls">
+ <div><div class="small">Carrier A</div><div id="banks" class="pair" role="group" aria-label="Carrier"></div></div>
+ <div><div class="small">Depth</div><div id="levels" class="pair" role="group" aria-label="Depth"></div></div>
+</div>
+<section class="deck">
+ <div id="routes" role="group" aria-label="Modulation route"></div>
+ <div class="panel">
+  <div class="readout" id="source"></div>
+  <div aria-live="polite"><h2 id="name"></h2><p id="desc"></p></div>
+  <div class="screen">
+   <div class="head"><div class="legend"><span>Selected</span><span>PM</span></div><div class="meter">Power ≥ 2 kHz <b id="share"></b></div></div>
+   <canvas id="scope" role="img" aria-label="Spectrum compared with the current phase modulation mode"></canvas>
+  </div>
+ </div>
+</section>
+<div class="transport">
+ <button id="toggle" aria-pressed="false"><span id="led"></span><span id="playtext">Play loop</span></button>
+ <div class="position"><small>3.2 s <span class="large">loop &nbsp; · &nbsp; Upper </span> &nbsp; · &nbsp; −22 LUFS</small><div id="bar"><span id="playhead"></span></div></div>
+ <label class="small">Level <input type="range" min="0" max="100" value="65" id="gain"></label>
+ <button id="wav" title="Save this take" aria-label="Download selected take">↓ WAV</button>
+</div>
+<p role="alert" id="error"></p>
+<details><summary>How to compare the routes</summary>
+<p>Start with Phase and switch to Scan. Try both depths, then swap Riddim Growl II for Flange Squeeze. To hear an extra modulation path, compare Phase with PM + Scan. The B → A phase modulation stays identical while C moves Shape A.</p>
+<p>Each carrier uses its own modulator. Pitch, gates and mix stay fixed within each set. B is silent in the mix. In PM + Scan, C adds its own movement. All three use a single A/B pair with Shape A at 50%, phase reset at each gate and no audible B, sub, AB, kick, drive, tone shaping or resonator return. Each clip plays through Forge’s Upper filters. Every take is matched independently to −22 LUFS. Switching uses a short crossfade.</p>
+<p>Light and Deep use PM indices of 0.59 and 1.93 radians. For through-zero FM the frequency deviation is that index times B’s frequency, scaled by the instantaneous B waveform. Scan moves up to ±14 or ±46 percentage points, phase distortion up to ±29 or ±95 points, and AM up to 31% or 100%. These are example ranges. They do not imply equal perceived intensity.</p>
+<p>The spectrum covers the first held note from 0.25 to 0.93 seconds. Bars sum power in 125 Hz bands, relative to total power, with a −55 dB floor. Gold marks show Forge’s standard PM at the selected depth. The percentage includes all frequencies from 2 to 24 kHz. Each carrier has a different pitch and B source, so compare modes within the same patch. A 32,768-sample Hann window is used for each take.</p>
+<p>Offline study using the Forge browser engine at fe5686ea. The dry and PM renders match the original engine. The other routes are experiments. The audio is stored in this file. No network connection is needed.</p>
+</details>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const {sampleRate,patches,renders}=JSON.parse(by('data').textContent);
+const names=[
+ ['Dry A','Dry','Unmodulated carrier','A plays at the middle of its wavetable. This is the reference for the basic tone.'],
+ ['Phase','PM','Phase modulation','B moves the read position within each cycle of A. This is Forge’s existing PM 1 path.'],
+ ['Scan','Scan','Wavetable scan','B sweeps Shape A at audio rate. The phase clock runs steadily as the waveform changes under it.'],
+ ['Phase distortion','PD','Phase distortion','B changes the amount and direction of PD A within a cycle. The distortion alternates between saw-like and square-like bends.'],
+ ['Through-zero FM','TZFM','Through-zero FM','B changes the speed of A. When the frequency falls below zero, A runs backwards for part of the cycle.'],
+ ['Amplitude','AM','Amplitude modulation','B varies the level of A around unity gain. The carrier remains in the mix, alongside the sidebands.'],
+ ['PM + Scan','PM + Scan','Phase and scan','']
+];
+let bank=0,level=1,route=1,ctx,master,playing=false,origin=0,voice=null,request=0,anim;
+const index=()=>bank*14+level*7+route;
+const groups=[
+ ['banks',patches.map(p=>p.a),i=>bank=i],
+ ['levels',['Light','Deep'],i=>level=i],
+ ['routes',names.map(n=>n[0]),i=>route=i]
+];
+function choose(g,i){
+ groups[g][2](i);
+ update();
+ if(playing) swap();
+}
+groups.forEach(([id,options],g)=>options.forEach((v,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML=g===2?'<span class="num">'+(i+1)+'</span><span class="large">'+v+'</span><span class="mobile">'+names[i][1]+'</span>'+(i===1?'<small>Stock</small>':''):v;
+ b.setAttribute('aria-label',v);
+ b.onclick=()=>choose(g,i);
+ by(id).append(b);
+}));
+function update(){
+ groups.forEach(([id],j)=>Array.from(by(id).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===[bank,level,route][j]))));
+ const d=patches[bank];
+ by('source').textContent='A '+d.freq+' Hz'+(route?'   /   B '+d.source+' ×'+d.ratio:'   /   B off');
+ by('name').textContent=names[route][2];
+ by('desc').textContent=route===6?'B keeps the same phase depth as PM. C (sine at '+d.c+'×), scans the wavetable of A.':names[route][3];
+ by('share').textContent=renders[index()].high.toFixed(1)+'%';
+ chart();
+}
+function chart(){
+ const cnv=by('scope'),w=cnv.clientWidth,h=cnv.clientHeight,dp=window.devicePixelRatio||1;
+ cnv.width=w*dp;cnv.height=h*dp;
+ const c=cnv.getContext('2d');c.scale(dp,dp);
+ const my=renders[index()].bands,pm=renders[index()-route+1].bands;
+ const dx=(w-2)/80,bottom=h-20,at=d=>6+Math.min(1,-d/55)*(bottom-6);
+ c.font='10px ui-monospace,Menlo,monospace';c.fillStyle='#98a8a6';
+ for(let i=0;i<=5;i++){
+  const x=1+i*16*dx;
+  c.fillStyle='#25302f';c.fillRect(x,6,1,bottom-5);
+  c.fillStyle='#a5afae';c.textAlign=i===0?'left':i===5?'right':'center';
+  c.fillText(i===0?'0':i===5?'10 kHz':2*i+'k',x,h-4);
+ }
+ c.fillStyle='#283330';for(let d=0;d>=-50;d-=10)c.fillRect(0,at(d),w,.8);
+ for(let i=0;i<80;i++){
+  const x=1+i*dx,y=at(my[i]),ref=at(pm[i]);
+  c.fillStyle='#78e1be';c.fillRect(x,y,dx*.74,bottom-y);
+  if(ref<bottom){c.fillStyle='#ffcb78';c.fillRect(x,ref-1,dx*.85,1.65)}
+ }
+}
+function getBuffer(i){
+ const item=renders[i];
+ if(!item.audio){
+  const bytes=atob(item.samples);
+  item.audio=ctx.createBuffer(1,bytes.length/2,sampleRate);
+  const a=item.audio.getChannelData(0);
+  for(let n=0;n<a.length;n++)a[n]=((bytes.charCodeAt(2*n)|(bytes.charCodeAt(2*n+1)<<8))<<16>>16)/32768;
+ }
+ return item.audio;
+}
+function fadeOut(t){
+ if(!voice)return;
+ const {s,v}=voice;
+ v.gain.cancelScheduledValues(t);
+ v.gain.setValueAtTime(Math.max(0,Math.min(1,(t-voice.t)/.018)),t);
+ v.gain.linearRampToValueAtTime(0,t+.018);
+ s.stop(t+.024);voice=null;
+}
+function swap(first=false){
+ const i=index();
+ if(voice?.i===i)return;
+ const data=getBuffer(i),s=ctx.createBufferSource(),v=ctx.createGain();
+ s.buffer=data;s.loop=true;s.connect(v);v.connect(master);
+ const t=ctx.currentTime+.006;
+ if(first)origin=t;
+ fadeOut(t);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+.018);
+ s.start(t,(t-origin)%data.duration);s.onended=()=>{s.disconnect();v.disconnect()};
+ voice={s,v,i,t};
+}
+function draw(){
+ if(!playing)return;
+ by('playhead').style.transform='scaleX('+(Math.max(0,ctx.currentTime-origin)%3.2/3.2)+')';
+ anim=requestAnimationFrame(draw);
+}
+function stop(){
+ request++;
+ playing=false;if(ctx)fadeOut(ctx.currentTime+.006);
+ cancelAnimationFrame(anim);
+ by('playhead').style.transform='scaleX(0)';
+ by('playtext').textContent='Play loop';by('toggle').setAttribute('aria-pressed','false');
+}
+async function toggle(){
+ if(playing){stop();return}
+ const id=++request;
+ try{
+  by('error').textContent='';
+  if(!ctx){
+   if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch{}
+   ctx=new (window.AudioContext||window.webkitAudioContext)();
+   master=ctx.createGain();master.gain.value=+by('gain').value/100;master.connect(ctx.destination);
+  }
+  await ctx.resume();if(id!==request)return;
+  playing=true;swap(true);draw();
+  setTimeout(()=>{if(playing&&request===id&&ctx.currentTime<=origin){
+   stop();by('error').textContent='The browser audio clock is stalled. Try Chrome or download this take with ↓ WAV.';
+  }},1800);
+  by('playtext').textContent='Stop';by('toggle').setAttribute('aria-pressed','true');
+ }catch(e){stop();by('error').textContent='Audio could not start. '+e.message}
+}
+by('gain').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value/100,ctx.currentTime,.01)};
+by('toggle').onclick=toggle;
+by('wav').onclick=()=>{
+ const r=renders[index()],raw=atob(r.samples),u=new Uint8Array(44+raw.length),v=new DataView(u.buffer);
+ const str=(i,s)=>{for(const c of s)u[i++]=c.charCodeAt(0)};
+ const i32=(i,x)=>v.setUint32(i,x,true),i16=(i,x)=>v.setUint16(i,x,true);
+ str(0,'RIFF');i32(4,u.length-8);str(8,'WAVEfmt ');i32(16,16);i16(20,1);i16(22,1);
+ i32(24,sampleRate);i32(28,2*sampleRate);i16(32,2);i16(34,16);str(36,'data');i32(40,raw.length);
+ for(let i=0;i<raw.length;i++)u[44+i]=raw.charCodeAt(i);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([u],{type:'audio/wav'}));
+ a.download='Forge '+patches[bank].a+' '+names[route][1]+' '+(level?'Deep':'Light')+'.wav';
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(e.code==='Space'&&e.target.tagName!=='SUMMARY'){e.preventDefault();toggle()}
+ if(/^[1-7]$/.test(e.key))choose(2,+e.key-1);
+});
+window.addEventListener('resize',chart);
+window.addEventListener('pagehide',stop);
+update();
+</script>
+</body></html>
