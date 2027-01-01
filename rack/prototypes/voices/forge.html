@@ -760,6 +760,11 @@ button.lane:focus-visible{outline-offset:-2px}
  #flowValues{gap:4px}
 }
 /* Direct selectors shared by the graph and editor. */
+#operatorBar{display:flex;flex-wrap:wrap;gap:8px 13px;background:#141d1e;padding:9px 13px;border:1px solid #39474a;border-radius:8px;margin-bottom:8px}
+#operatorBar label{flex:1 1 98px;font:700 11px var(--mono);color:#89e1cc}
+#operatorBar select,#operatorBar input{width:100%;margin-top:5px;height:32px;display:block}
+#operatorBar label:nth-child(3){flex-basis:134px}
+#operatorBar label.idle{color:#a7a7a7}
 #routeBar{container-type:inline-size;margin:0 0 10px;border:1px solid #44484a;border-radius:8px;background:#191d1f}
 .flowMode #routeBar{margin:0;border-radius:0;border-block:0}
 #routeBar>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:10px 14px}
@@ -1089,6 +1094,7 @@ button.lane:focus-visible{outline-offset:-2px}
 </section>
 <div class="stage">
  <div id="module">
+  <div id="operatorBar" role="group" aria-label="Oscillator modulation"></div>
   <div id="routeBar" role="group" aria-label="Internal routing"><div></div></div>
   <div class="viewport">
    <div class="rack">
@@ -1120,7 +1126,7 @@ button.lane:focus-visible{outline-offset:-2px}
     </div>
     <div class="socket"><label for="bpitch"><i></i>B V/OCT</label><select id="bpitch"></select></div>
     <div class="socket"><label for="syncIn"><i></i>SYNC</label><select id="syncIn"></select></div>
-    <div class="socket"><label for="extPm"><i></i>EXT PM</label><select id="extPm"></select></div>
+    <div class="socket"><label for="extPm"><i></i>EXT MOD</label><select id="extPm"></select></div>
     <div class="socket"><label for="resIn"><i></i>RES IN</label><select id="resIn"></select></div>
     <div class="socket"><label for="tapOut">MONITOR</label><select id="tapOut"></select></div>
    </div>
@@ -1664,7 +1670,7 @@ const control=[
  ['SHAPE A',0,100,'Waveform of A after phase modulation, before its fader and the ring product'],
  ['B RATIO',0,ratios.length-1,'Set B relative to the carrier'],
  ['B FINE',-100,100,'Offset B in cents, including when it is a silent modulator'],
- ['PM INDEX',0,100,'B bends the phase of A before the two are summed'],
+ ['MOD 1',0,100,'B modulates A. Press WAVE twice to choose the type'],
  ['B LEVEL',0,100,'Mix B into the audio. Zero still allows phase modulation'],
  ['SYNC',0,1,'Restart B every time A wraps'],
  ['UNISON',0,2,'Repeat the same oscillator pair at slightly different pitches'],
@@ -1687,8 +1693,8 @@ const control=[
  ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the delays only'],
  ['COLOUR',0,100,'Centre frequency of the noise band'],
  ['LENGTH',0,100,'Noise decay after each note. Turn fully up to sustain for the whole gate'],
- ['C RATIO',25,800,'Pitch of sine C relative to A, in hundredths of the ratio'],
- ['C → B',0,100,'Second phase depth. Mod selects C → B, C → A or the previous sample of A → B'],
+ ['C RATIO',25,800,'Set C relative to A, or set the rate in LFO range'],
+ ['C → B',0,100,'Second modulation depth. MOD selects C → B, C → A or the previous sample of A → B'],
  ['AB',0,100,'Level of Ring, Difference or Fold taken before the A and B faders'],
  ['SELF PM',-100,100,'Return the previous sample of the filtered upper path into the phase of A'],
  ['PHASE',0,1,'Reset A, B and C on each new gate or let them run freely'],
@@ -1703,12 +1709,12 @@ const control=[
  ['A LEVEL',0,100,'Direct level of A. The A × B product remains available at zero'],
  ['AB MIX',0,1,'Add AB independently or fade the direct pair out as AB comes up'],
  ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
- ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and PM Wave'],
- ['PM WAVE',0,100,'Blend the sine of B into shaped B for phase modulation of A. PM Index sets the depth'],
+ ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and Mod Wave'],
+ ['MOD WAVE',0,100,'Blend the sine of B into shaped B before MOD 1'],
  ['BANK A',0,waveNames.length-1,'Choose a bank for A. Shape A and its CV scan the selected bank'],
- ['BANK B',0,waveNames.length-1,'Choose a bank for B. Shape B also feeds the product and PM Wave'],
+ ['BANK B',0,waveNames.length-1,'Choose a bank for B. Shape B also feeds the product and Mod Wave'],
  ['PD A',-100,100,'Phase distortion after A’s phase inputs. From a sine, turn left for square-like tones or right for saw-like tones'],
- ['PD B',-100,100,'Phase distortion of B feeds its fader, A × B and the shaped end of PM Wave. The sine end stays clean'],
+ ['PD B',-100,100,'Phase distortion of B feeds its fader, A × B and the shaped end of Mod Wave. The sine end stays clean'],
  ['FOLD',0,100,'Drive the folded sum of A and B from 1× to 6× before the AB fader']
 ];
 const expansion=[0,60,100,200,0,0,0,0, 57,0,700,62,0,0,0,45];
@@ -1814,8 +1820,20 @@ function slowOsc(seed){
   }
  };
 }
+// These IDs are persisted separately from the 48 original knob positions.
+const modTypes=['PM','SCAN','PD','TZFM','AM','FOLD'];
+const operators=()=>({one:0,two:0,bank:1,shape:0,slow:0});
+function readOperators(saved){
+ const o=operators();
+ for(const [key,max] of Object.entries({one:5,two:5,bank:waveNames.length-1,shape:100,slow:1})){
+  const v=saved?.[key];
+  if(Number.isInteger(v)&&v>=0&&v<=max)o[key]=v;
+ }
+ return o;
+}
+const slowHz=v=>.025*2**((v-25)*10/775);
 function patch(){
- return {inlets:{pitch:null,pm:0,sync:0,res:0},harmony:harmonyDefaults(),motion:motionDefaults(),wiring:defaultWiring(),knobs:init.slice(),cv:Array(control.length).fill(0),depth:Array(control.length).fill(35),
+ return {operators:operators(),inlets:{pitch:null,pm:0,sync:0,res:0},harmony:harmonyDefaults(),motion:motionDefaults(),wiring:defaultWiring(),knobs:init.slice(),cv:Array(control.length).fill(0),depth:Array(control.length).fill(35),
   trim:0,scene:0,external:0,choke:0,hold:false,root:false,gateMode:0,drums:1,kickLevel:85,monitor:0,rate:2,exciter:0,muted:Array(6).fill(false)};
 }
 const tapNames=['Osc','Excite','Ring','Bands','Upper','Sub'];
@@ -1910,6 +1928,34 @@ function engine(settings,bank,observe){
  const k=Float64Array.from(p.knobs),routes=new Float64Array(12),target=new Float64Array(12);
  const on=Float64Array.from(p.muted,m=>m?0:1);
  const lastA=new Float64Array(5);
+ const waveC=bankReader(p.operators.bank);
+ let cShape=p.operators.shape*.01,lowRange=p.operators.slow;
+ // Move through zero depth when changing destination, including rapid reversals.
+ const lanes=[p.operators.one,p.operators.two],level=[1,1];
+ function transition(j,next){
+  if(lanes[j]===next)level[j]=Math.min(1,level[j]+1/120);
+  else if((level[j]=Math.max(0,level[j]-1/120))===0)lanes[j]=next;
+ }
+ // Both sends can act on A. Sum like destinations before clamping. Process
+ // scan/PD before the waveform read, then fold, then apply gain once.
+ // A signed penetration into the next cycle reverses phase in through-zero FM.
+ function modWave(reader,base,step,position,bend,t1,x,t2,y){
+  if(t1===1||t2===1)position=clip(position+.5*((t1===1?x:0)+(t2===1?y:0)));
+  if(t1===2||t2===2)bend=clip(bend+100*((t1===2?x:0)+(t2===2?y:0)),-100,100);
+  let sample=reader.wave(base,step,position,bend);
+  if(t1===5||t2===5){
+   const drive=(t1===5?x:0)+(t2===5?y:0);
+   if(drive>0){
+    const u=sample*(1+5*drive);
+    const folded=1-Math.abs(4*phase((u+1)*.25)-2);
+    sample+=Math.min(1,drive*80)*(folded-sample);
+   }
+  }
+  if(t1===4||t2===4)sample*=1+clip((t1===4?x:0)+(t2===4?y:0),-1,1);
+  return sample;
+ }
+ // Fold is a 1–6× drive, with the source mapped from bipolar to unipolar.
+ const amount=(t,src,d)=>t===5?d*clip(.5+.5*src):d*src;
  const pc=new Float64Array(5),pa=new Float64Array(5),pb=new Float64Array(5),inc=new Float64Array(5);
  const offsets=[0,-1,1,-.38,.38],enabled=Float64Array.from(offsets,(_,i)=>+(i<pairCount(p,p.harmony.chord)));
  const waveA=bankReader(p.knobs[BANK_A]),waveB=bankReader(p.knobs[BANK_B]);
@@ -2024,7 +2070,9 @@ function engine(settings,bank,observe){
    k[i]+=(v-k[i])*.049;
   }
   for(let i=0;i<6;i++)on[i]+=(1-Number(p.muted[i])-on[i])*.054;
-  waveA.update(k[BANK_A]);waveB.update(k[BANK_B]);
+  waveA.update(k[BANK_A]);waveB.update(k[BANK_B]);waveC.update(p.operators.bank);
+  cShape+=.12*(p.operators.shape*.01-cShape);
+  lowRange+=.1*(p.operators.slow-lowRange);
   const note=p.hold||p.root?0:base;
   inputMidi=s.key+note;
   gain+=.038*(10**(p.trim/20)-gain);
@@ -2110,29 +2158,65 @@ function engine(settings,bank,observe){
    const shapeA=k[0]*.01,shapeB=k[SHAPE_B]*.01,waveMix=k[PM_WAVE]*.01;
    const alevel=k[38]*.01,blevel=k[4]*.01*on[0];
    const product=k[27]*.01*on[0],fade=product*k[39];
+   const op=p.operators;
+   if(op.one!==lanes[0]||level[0]<1)transition(0,op.one);
+   if(op.two!==lanes[1]||level[1]<1)transition(1,op.two);
+   const t1=lanes[0],t2=lanes[1],index1=pm*level[0],index2=k[26]*level[1];
+   const cRate=lowRange>1e-8?slowHz(k[25])/SR:0;
    for(let i=0;i<5;i++){
     const da=inc[i],db=Math.min(.42,da*ratio);
     let a=pa[i]+da,b=pb[i]+db;
+    // During A frequency modulation the actual crossing is known only after
+    // B has been read. In that case hard sync resets B for the following sample.
+    const fmClock=(t1===3&&index1>0)||(t2===3&&index2>.0001&&mix[C_TO_A]>0);
+    const wrapped=!fmClock&&a>=1;
     if(restart){a=0;if(p.knobs[5])b=0}
-    else if(a>=1){a-=1;if(p.knobs[5])b=a/da*db}
-    pa[i]=a;pb[i]=phase(b);
-    pc[i]=phase(pc[i]+Math.min(.42,da*k[25]*.01));
+    else if(wrapped){a-=1;if(p.knobs[5])b=a/da*db}
+    pa[i]=phase(a);pb[i]=phase(b);
+    const dc=Math.min(.42,da*k[25]*.01)*(1-lowRange)+lowRange*cRate;
+    pc[i]=phase(pc[i]+dc);
     if(enabled[i]<.000001)continue;
-    let bPhase=pb[i],extra=noisePM;
-    if(k[26]>.0001){
-     const depth=k[26]*.05;
-     const c=mix[A_TO_B]===1?0:Math.sin(TAU*pc[i])*(1-externalPM)+externalMod*externalPM;
-     // Reciprocal PM reads A one sample late, before the A fader.
-     const bInput=c*(1-mix[C_TO_A]-mix[A_TO_B])+lastA[i]*mix[A_TO_B];
-     bPhase=phase(bPhase+depth*bInput/TAU);
-     extra+=depth*c*mix[C_TO_A]/TAU;
-     // Centre unison voice. Normalise the second phase send to its 5 rad range.
-     if(!i&&!(total&7))routePeaks[0]=Math.max(routePeaks[0],depth*.2*Math.max(Math.abs(bInput)*on[0],Math.abs(c)*mix[C_TO_A]));
+    let bPhase=pb[i],extra=noisePM,bMod=0,aMod=0,aDev=0,bStep=db;
+    if(index2>.0001){
+     const depth=index2*.05,feedback=mix[A_TO_B],toA=mix[C_TO_A],chain=1-toA-feedback;
+     const c=feedback===1?0:waveC.wave(pc[i],Math.max(dc,1e-8),cShape)*(1-externalPM)+externalMod*externalPM;
+     const bInput=c*chain+lastA[i]*feedback;
+     if(!t2){
+      bPhase=phase(bPhase+depth*bInput/TAU);
+      extra+=depth*c*toA/TAU;
+     }else if(t2===3){
+      // C tracks its own rate. External audio has no known clock, so use the target pitch.
+      const speed=dc*(1-externalPM)+db*externalPM;
+      const dev=depth*(speed*c*chain+da*lastA[i]*feedback);
+      if(dev&&!(p.knobs[5]&&(restart||wrapped))){
+       const signed=clip(db+dev,-.45,.45);
+       bStep=Math.max(1e-8,Math.abs(signed));
+       bPhase=pb[i]=phase(bPhase+(signed-db));
+      }
+      aDev=depth*(dc*(1-externalPM)+da*externalPM)*c*toA;
+     }else{
+      const scale=index2*.01;
+      bMod=scale*(amount(t2,c,chain)+amount(t2,lastA[i],feedback));
+      aMod=amount(t2,c,scale*toA);
+     }
+     if(!i&&!(total&7))routePeaks[0]=Math.max(routePeaks[0],depth*.2*Math.max(Math.abs(bInput)*on[0],Math.abs(c)*toA));
     }
     const sine=Math.sin(TAU*bPhase);
-    const modulator=waveB.wave(bPhase,db,shapeB,k[PD_B],sine);
-    const modPhase=phase(a+pm*pmSource(sine,modulator,waveMix)+previousUpper*k[28]*.008+extra);
-    const carrier=waveA.wave(modPhase,da,shapeA,k[PD_A]);
+    const modulator=bMod?modWave(waveB,bPhase,bStep,shapeB,k[PD_B],0,0,t2,bMod):waveB.wave(bPhase,bStep,shapeB,k[PD_B],sine);
+    const src=pmSource(sine,modulator,waveMix);
+    if(t1===3)aDev+=index1*TAU*src*db;
+    let aStep=da;
+    if(fmClock&&!restart){
+     const signed=clip(da+aDev,-.45,.45);
+     aStep=Math.max(1e-8,Math.abs(signed));
+     const next=a+(signed-da);
+     if(p.knobs[5]&&(next<0||next>=1))pb[i]=0;
+     a=pa[i]=phase(next);
+    }
+    const modPhase=phase(a+(!t1?index1*src:0)+previousUpper*k[28]*.008+extra);
+    const fromB=t1&&t1!==3?amount(t1,src,index1/.0118*.01):0;
+    const carrier=fromB||aMod?modWave(waveA,modPhase,aStep,shapeA,k[PD_A],t1,fromB,t2,aMod):
+     waveA.wave(modPhase,aStep,shapeA,k[PD_A]);
     lastA[i]=carrier;
     // Raw sockets take the centre pair after PM and PD, before levels, VCAs and bus mutes.
     if(!i){rawA=carrier;rawB=modulator}
@@ -2315,16 +2399,16 @@ const recipes=[
   [[3,4,19],[16,2,14],[17,2,-11],[23,1,16]],'Lower A and B to isolate their product in the Osc tap. Sweep C → B to hear C shape the sidebands.',null,{trim:5.5}],
  ['Neuro · Split pulse',[25,5,8,17,39,0,1,26, 0,1,65,8, 4,68,46,22, 52,20,10,42,37,63,
   12,59,68,150,9,13,0,1, 62,1,-412,84,38,1,-12,45, 80,0,62, 86,64,1],
-  [[3,4,16],[16,2,14],[17,2,-11]],'On Wave, sweep Shape B from square to pulse. Turn PM Wave down to hear a sine drive A, then back up for a sharper attack.',null,{trim:4.5}],
+  [[3,4,16],[16,2,14],[17,2,-11]],'On Wave, sweep Shape B from square to pulse. Turn Mod Wave down to hear a sine drive A, then back up for a sharper attack.',null,{trim:4.5}],
  ['Brostep · Ghost B',[18,7,-4,26,0,0,0,0, 0,0,72,0, 0,54,60,8, 46,18,14,55,43,65,
   0,50,100,150,5,0,0,1, 57,0,700,62,0,1,10,45, 100,0,100, 79,100,1],
-  [[41,1,19],[3,4,13],[16,1,18],[17,1,-18]],'B and A × B are down. Listen to the moving pulse through A alone. Set PM Wave to zero to remove the Shape B sweep from the sound.',null,{trim:1.5}],
+  [[41,1,19],[3,4,13],[16,1,18],[17,1,-18]],'B and A × B are down. Listen to the moving pulse through A alone. Set Mod Wave to zero to remove the Shape B sweep from the sound.',null,{trim:1.5}],
  ['DnB · Vowel',[50,2,0,0,0,0,1,26, 0,0,80,0, 0,62,34,0, 43,16,0,40,24,0,
   0,60,100,200,0,0,0,1, 57,0,700,62,0,0,0,45, 100,0,100, 86,0,2,1],
   [[0,1,43]],'Shape A scans two clusters of harmonics. Compare Vowel with Classic on Wave encoder 1.',null,{trim:6.5}],
  ['Brostep · Hollow',[18,5,-4,18,0,0,0,0, 0,0,72,0, 0,54,60,0, 46,18,5,55,27,0,
   0,50,100,150,0,0,0,1, 57,0,700,62,0,0,10,45, 100,0,100, 50,100,1,3],
-  [[41,2,44]],'B is silent in the mix. Its odd harmonics bend A. Compare Hollow with Classic on encoder 2 or lower PM Wave.',null,{trim:6.5}],
+  [[41,2,44]],'B is silent in the mix. Its odd harmonics bend A. Compare Hollow with Classic on encoder 2 or lower Mod Wave.',null,{trim:6.5}],
  ['Industrial · Teeth',[20,4,-17,0,0,0,0,29, 0,0,69,0, 4,78,47,33, 51,19,4,42,36,0,
   0,57,79,150,0,68,0,1, 62,1,-412,84,42,0,-12,45, 0,0,58, 50,0,1,4],
   [[41,4,48]],'Only A × B excites both resonators. The note decay scans Teeth on B. Sweep B Fine to move the metallic sidebands.',null,{trim:9}],
@@ -2338,7 +2422,7 @@ const recipes=[
   {mod:1,ring:1,drive:1,noise:1},{trim:8}],
  ['Neuro · Phase bite',[0,5,0,12,0,0,0,0, 0,0,78,0, 0,62,34,0, 47,17,3,41,20,62,
   0,60,100,200,0,0,0,1, 57,0,700,62,0,0,0,45, 100,0,100, 0,100,1,1, 18,-66],
-  [[PD_A,4,40],[PD_B,2,16]],'Two sines. Note decay bends A towards a saw. B drives A through PM Wave with a hollow, moving edge. Press WAVE encoder 5 to select PD A or PD B.',null,{trim:3.5}],
+  [[PD_A,4,40],[PD_B,2,16]],'Two sines. Note decay bends A towards a saw. B drives A through Mod Wave with a hollow, moving edge. Press WAVE encoder 5 to select PD A or PD B.',null,{trim:3.5}],
  ['Frenchcore · Backdraft',[57,2,11,7,67,0,1,39, 0,-5,74,0, 0,58,43,9, 44,14,7,39,66,73,
   0,48,41,200,0,0,0,1, 142,0,700,58,0,1,-7,45, 98,0,100, 47,36,1,1, 29,0],
   [[10,5,-91],[16,5,-28],[0,4,-21],[20,5,-43]],
@@ -2367,7 +2451,7 @@ const recipes=[
  ['Terrorcore · Redline',[61,4,100,14,20,0,0,0, 0,-9,68,0, 6,77,52,37, 65,23,-7,44,74,41,
   0,50,60,200,11,31,-13,0, 235,1,600,74,63,1,11,45, 89,0,52, 18,61,4,1, 22,-30],
   [[28,1,8],[41,2,18],[15,5,-29],[26,4,15]],
-  'A long upward scoop feeds a near-tritone pair into crossed delays. Self PM moves through zero. Pull PM 2 down to break the A and B feedback loop.',
+  'A long upward scoop feeds a near-tritone pair into crossed delays. Self PM moves through zero. Pull MOD 2 down to break the A and B feedback loop.',
   {mod:2,ring:2,drive:0,noise:0},{trim:10.5,slug:'redline',scene:6,rate:1}],
  ['Rave · Minor stab',[49,3,-86,0,82,0,2,42, 12,0,18,0, 7,56,46,19, 53,21,6,38,41,0,
   0,52,18,250,0,0,0,1, 57,0,500,49,32,1,-4,45, 94,0,65, 53,0,1,1, 0,0],
@@ -2416,7 +2500,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  drone('Underpass',11.5,4,{tune:-4,shapeA:33,bus:86,ratio:.5,fine:-9,unison:3,spread:14,pdA:-37,wet:24,pitch:-5,regen:82,damp:73},
   {fine:sine(4),pdA:tri(12),wet:ramp(12)},'Hold the root. Turn B down to remove the beating octave below A.');
  drone('Event horizon',8,3,{ratio:.75,pm:19,fine:4,bankB:'Hollow',pmWave:23,pm2:6,cRatio:51,focus:32,bands:11,q:64,sub:0},
-  {pmWave:tri(22),cRatio:sine(1),bands:sine(-19),b:tri(-19)},'Sweep PM Wave from a smooth orbit into hollow sidebands. The moving band crosses from boost to cut.');
+  {pmWave:tri(22),cRatio:sine(1),bands:sine(-19),b:tri(-19)},'Sweep Mod Wave from a smooth orbit into hollow sidebands. The moving band crosses from boost to cut.');
  drone('Black ice',8.5,0,{tune:0,ratio:3.5,b:9,bankA:'Hollow',bankB:'Teeth',product:27,fade:1,noise:8,colour:74,noiseTo:'pm',wet:44,regen:88,r2:59,regen2:-82,offset:12},
   {product:sine(24),shapeA:tri(43),r2:tri(-39),colour:ramp(19)},'Lift A × B to replace the brittle drone with a higher pair of sidebands.');
  drone('Generator',8,4,{tune:-12,ratio:1,fine:-17,shapeA:71,shapeB:94,b:71,pdB:55,sub:0,drive:50,driveAt:'pre',wet:50,regen:93,pitch:-12,negative:1},
@@ -2438,7 +2522,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  choir('Vespers',2.5,1,{unison:3,spread:27,ratio:1.5,bankB:'Vowel',shapeB:68,b:58,wet:27,regen:83},
   {shapeA:tri(41),shapeB:tri(-28),high:sine(17),b:ramp(17)},'The two vowels move in opposite directions. Raise B for the harmony above the root.');
  choir('Mouth of stone',6.5,3,{tune:-4,ratio:.5,b:0,pm:15,cRatio:75,pm2:9,bankB:'Teeth',pmWave:17,wet:46,negative:1,pitch:7,regen:86,driveAt:'mid'},
-  {shapeA:sine(27),focus:tri(-26),pmWave:ramp(15),q:sine(32)},'A silent suboctave shapes the consonants. Reduce PM 1 to leave the resonant vowel.');
+  {shapeA:sine(27),focus:tri(-26),pmWave:ramp(15),q:sine(32)},'A silent suboctave shapes the consonants. Reduce MOD 1 to leave the resonant vowel.');
  choir('Vapour',-2,0,{tune:12,b:0,a:62,noise:47,noiseTo:'wet',colour:69,length:100,wet:70,regen:94,damp:20,offset:702,r2:64,regen2:91},
   {colour:sine(23),noise:tri(37),shapeA:ramp(-40),damp:tri(16)},'Turn down A to uncover a breathy tuned chord. R2 adds a fifth to the hiss.');
  choir('Low mass',6,5,{tune:-12,ratio:.75,bankB:'Vowel',b:65,product:13,shapeA:21,shapeB:80,pdA:-28,pdB:37,gap:25,bands:6,high:-13},
@@ -2474,9 +2558,9 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  rise('Whiteout',-4.5,0,{bus:35,a:0,noise:75,colour:49,length:100,wet:53,damp:50,regen:84,focus:55,bands:17,q:41},
   {colour:ramp(43),noise:ramp(22),focus:ramp(39),q:ramp(39),damp:ramp(-39)},'Noise rises from a low rush into a narrow whistle. Lower Q to widen the top of the sweep.');
  rise('Stairwell',1.5,2,{shapeA:3,ratio:3,b:0,cRatio:337,pm:24,pm2:37,pmWave:52,shapeB:70,wet:27,ring:'series',r2:78,offset:500},
-  {cRatio:ramp(40),pm2:ramp(34),pmWave:ramp(43),r2:tri(21)},'C sweeps up through the harmonics with no change to the root. Turn PM 2 down to stop the climb.');
+  {cRatio:ramp(40),pm2:ramp(34),pmWave:ramp(43),r2:tri(21)},'C sweeps up through the harmonics with no change to the root. Turn MOD 2 down to stop the climb.');
  rise('Critical mass',9.5,3,{shapeA:11,bankB:'Hollow',ratio:1.75,pm:21,mod:'mutual',pm2:30,self:27,wet:46,ring:'cross',r2:74,regen2:68,offset:580,drive:52},
-  {self:ramp(13),pm2:ramp(30),regen:ramp(20),regen2:ramp(14),wet:ramp(38)},'Three feedback paths build together. Kill Wet first, then compare PM 2 and Self PM.');
+  {self:ramp(13),pm2:ramp(30),regen:ramp(20),regen2:ramp(14),wet:ramp(38)},'Three feedback paths build together. Kill Wet first, then compare MOD 2 and Self PM.');
  rise('Flywheel',4,6,{sync:1,b:83,ratio:4.5,shapeB:93,shapeA:24,product:43,fade:1,rate:1,wet:0},
   {fine:ramp(50),product:ramp(41),pdB:ramp(47),shapeB:tri(-42)},'Sync locks each sweep to A. Turn Sync off to let the product slide freely.');
  const dive=family('Transitions','Fall',{hold:true,wet:35,regen:81,drive:40,rate:0});
@@ -2498,7 +2582,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  siren('Doppler',3.5,1,{tune:0,b:0,ratio:2.5,pm:14,pm2:10,cRatio:300,bankB:'Teeth',pmWave:34,rate:0,noise:16,noiseTo:'wet',wet:49,pitch:7,regen:88},
   {tune:sine(28),bus:tri(47),pmWave:tri(32),damp:sine(-33)},'The loudest point falls on the downward crossing. Raise Wet to stretch the passing tone.');
  siren('Quarantine',-4,6,{tune:8,ratio:7,shapeB:89,b:9,pm:31,mod:'fork',pm2:22,cRatio:150,rate:2,focus:69,bands:16,gap:7,q:75},
-  {pm2:tri(-18),focus:sine(17),pm:ramp(26),bus:kick(-53)},'The kick breaks up a high warning tone. Cut PM 1 to isolate the lower C modulation.');
+  {pm2:tri(-18),focus:sine(17),pm:ramp(26),bus:kick(-53)},'The kick breaks up a high warning tone. Cut MOD 1 to isolate the lower C modulation.');
  siren('Emergency band',4,4,{sync:1,ratio:4/3,b:91,shapeB:67,product:34,unison:3,spread:18,rate:3,negative:1,wet:42,pitch:15,regen:84},
   {tune:tri(13),fine:ramp(43),product:tri(-32),r1:kick(-66)},'A repeating narrow yelp with a metallic return. Release Sync for a rougher falling edge.');
  const chop=family('Transitions','Chop',{hold:true,bus:47,rate:4,drive:44,sub:21});
@@ -2532,7 +2616,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  anthem('Night runners',4,4,{tune:0,ratio:1.25,fine:-86,shapeA:73,shapeB:52,pdB:-37,b:84,spread:25,focus:60,bands:6,high:-7,q:45,rate:3},
   {pdB:tri(17),bus:kick(-75),focus:note(29),b:kick(-44)},'A minor chord pumps against the kick. Shorten the gap by easing the negative Osc Bus CV.');
  anthem('Floodlights',6.5,2,{tune:12,ratio:1.5,bankA:'Pair',shapeA:99,shapeB:25,pdA:34,pm:3,spread:32,wet:29,negative:1,pitch:12,regen:75},
-  {pm:note(12),pdA:ramp(-15),shapeB:tri(24),r1:kick(-61)},'A thin high fifth rides a broad saw. Turn PM 1 down for a cleaner attack.');
+  {pm:note(12),pdA:ramp(-15),shapeB:tri(24),r1:kick(-61)},'A thin high fifth rides a broad saw. Turn MOD 1 down for a cleaner attack.');
  anthem('Crowd surge',3,5,{tune:0,ratio:.5,fine:-5,shapeA:58,shapeB:81,b:64,drive:61,driveAt:'pre',noise:16,length:15,colour:77,reset:1,rate:2},
   {bus:note(29),noise:note(35),fine:sine(3),spread:tri(16)},'The suboctave is a shaped pulse through drive. Pull B down and compare it with the clean Sub fader.');
  const hoover=family('Hardcore leads','Hoover',{unison:5,spread:64,shapeA:58,shapeB:94,b:78,bend:8,bendMs:129,drive:43,rate:1});
@@ -2548,11 +2632,11 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {pm2:note(24),wet:kick(-31),r2:tri(29),bendMs:ramp(-31)},'The fourth below A shouts through crossed returns. Reduce Wet to expose the paired oscillators.');
  const scream=family('Hardcore leads','Screech',{shapeA:17,shapeB:78,ratio:3.5,pm:33,pm2:16,drive:65,reset:1,rate:2});
  scream('Arc flash',6,6,{bankA:'Teeth',bankB:'Hollow',pmWave:63,mod:'mutual',self:14,bend:-6,bendMs:33,focus:69,bands:16,high:-9,q:67},
-  {pm2:note(43),self:tri(10),shapeA:ramp(17),focus:kick(-33)},'A and B scream into each other on the attack. Lower PM 2 to calm the feedback without removing B from A.');
+  {pm2:note(43),self:tri(10),shapeA:ramp(17),focus:kick(-33)},'A and B scream into each other on the attack. Lower MOD 2 to calm the feedback without removing B from A.');
  scream('Pinch point',6.5,4,{ratio:5,pm:17,cRatio:150,pm2:12,shapeA:0,pdA:45,shapeB:95,sync:1,product:27,driveAt:'pre',wet:37,pitch:12,regen:81,negative:1},
-  {pmWave:note(-75),pdA:note(21),fine:tri(36),product:sine(24)},'B starts close to a sine and sharpens into a narrow pulse. Reduce PM Wave depth to keep the attack bright.');
+  {pmWave:note(-75),pdA:note(21),fine:tri(36),product:sine(24)},'B starts close to a sine and sharpens into a narrow pulse. Reduce Mod Wave depth to keep the attack bright.');
  scream('Needle eye',4.5,5,{ratio:7,bankB:'Vowel',shapeB:42,mod:'fork',cRatio:350,pm2:26,pm:13,bus:22,bend:9,bendMs:7,rate:4,noise:16,length:8,colour:81},
-  {bus:note(75),cRatio:tri(14),shapeB:ramp(40),pm:note(22)},'Two parallel modulators spit out short high notes. Set PM 2 to zero to leave the vowel alone.');
+  {bus:note(75),cRatio:tri(14),shapeB:ramp(40),pm:note(22)},'Two parallel modulators spit out short high notes. Set MOD 2 to zero to leave the vowel alone.');
  scream('Rail brake',7.5,3,{ratio:4/3,fine:100,pm:19,mod:'mutual',pm2:33,product:55,fade:1,self:-27,wet:51,ring:'cross',pitch:6,r2:63,regen:86,regen2:73,offset:-605,driveAt:'mid'},
   {product:tri(42),self:note(23),r2:kick(35),damp:ramp(-33)},'A rough tritone slides into the product. Turn Self PM positive and listen to the change in attack.');
  scream('Overvoltage',4,2,{tune:7,bankA:'Hollow',bankB:'Teeth',ratio:1.75,pm:28,pmWave:25,cRatio:225,noiseTo:'pm',noise:17,length:58,colour:75,focus:58,bands:12,gap:12,q:60},
@@ -2752,7 +2836,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  perform(partner('Talk Formants'),'Radio ghost',3.5,2,
   {ratio:.75,pm:40,b:14,shapeB:53,pdA:-22,drive:35,wet:12,regen:60},
   {shapeB:lfo1(-43),pm:note(29),pdA:kick(25)},
-  'The voice interrupts a continuous carrier. Turn PM Wave toward sine to smooth the spaces between syllables.',{l1:{shape:1,beats:1.5}});
+  'The voice interrupts a continuous carrier. Turn Mod Wave toward sine to smooth the spaces between syllables.',{l1:{shape:1,beats:1.5}});
  perform(table('Drawbars'),'Blue hour',7,7,
   {hold:true,tune:12,shapeA:37,reset:0,wet:28,regen:68,r2:41,regen2:62,offset:702,sub:0,drive:8},
   {shapeA:lfo2(29),wet:env2(22)},
@@ -2809,9 +2893,90 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {a:8,b:79,ratio:2,shapeB:47,unison:3,spread:24,drive:33,sub:30,sync:1,fine:29},
   {shapeB:lfo1(44),fine:env1(58),spread:tri(16)},
   'A hard-synced octave lead tears above the root. Release Sync for a beating pair.',{l1:{shape:1,beats:1},e1:{attack:2,decay:71}});
+ // 181–216 · One patch per ordered pair of oscillator modulation types.
+ // A row shares the first destination. The other send and the MOD lever vary.
+ function duo(one,two,name,trim,scene,settings,modulation,tip,c='Classic',shape=0,slow=0){
+  const add=family('Cross modulation',one+' / '+two,{sub:28,reset:1,drive:18,ratio:1.5,shapeB:22,mod:'fork'});
+  const op={one:modTypes.indexOf(one),two:modTypes.indexOf(two),bank:waveNames.indexOf(c),shape,slow};
+  if(op.one<0||op.two<0||op.bank<0)throw Error(name);
+  add(name,trim,scene,settings,modulation,tip,{operators:op});
+ }
+ duo('PM','PM','Copper winding',3.5,8,{shapeA:0,ratio:3,pm:12,pm2:8,cRatio:150,mod:'chain',wet:24,regen:81,pitch:12},
+  {pm2:note(24),bus:note(26)},'A clipped sine C strikes B. Turn Shape C down to soften the clang.','Tanh Body',61);
+ duo('PM','SCAN','Back pressure',7.5,4,{bankA:'Tanh Body',shapeA:44,ratio:2,shapeB:0,pm:16,pm2:81,cRatio:150,drive:48,bend:7,bendMs:52},
+  {pm:note(22),shapeA:tri(30),bus:kick(-53)},'C sweeps the body under a sharp phase attack. Lower MOD 2 to steady the tail.');
+ duo('PM','PD','Cutting fluid',6.5,12,{bankB:'Hollow',shapeB:35,shapeA:14,pm:15,pm2:67,mod:'mutual',fine:7,drive:37},
+  {shapeB:tri(23),pm2:note(26)},'A bends the hollow wave returning through B. Sweep B Fine through zero.');
+ duo('PM','TZFM','Bell press',1,10,{shapeA:0,shapeB:0,pm:32,ratio:2.5,cRatio:350,pm2:21,mod:'chain',pitch:7,wet:52,regen:88,r2:43},
+  {pm:note(34),pm2:note(26)},'C reverses the upper partial on the attack. Raise Wet to let the two bells overlap.');
+ duo('PM','AM','Morse glass',5.5,7,{bankA:'Drawbars',shapeA:34,pm:9,pm2:95,cRatio:720,wet:34,regen:72,bands:7,focus:64,reset:0},
+  {shapeA:tri(27),cRatio:sine(8)},'Slow pulse C cuts a sustained organ into bursts. Use C Rate to change their spacing.','Classic',78,1);
+ duo('PM','FOLD','Hammer bloom',3.5,14,{bankB:'Tanh Body',shapeB:46,shapeA:10,pm:11,pm2:71,cRatio:100,drive:44,ratio:2,bend:12,bendMs:27},
+  {pm2:note(28),pm:tri(6),bus:kick(-43)},'C folds the phase-modulated attack before the A fader. Ease MOD 2 back between hits.','Classic',25);
+ duo('SCAN','PM','Jaw motor',3.5,2,{bankA:'Riddim Growl II',bankB:'Tanh Body',shapeB:55,pm:84,pm2:16,cRatio:200,mod:'chain',drive:38},
+  {shapeA:tri(26),pm2:note(21)},'B scrubs the growl while C interrupts each pass. Turn Shape B for shorter syllables.');
+ duo('SCAN','SCAN','Twin throats',6.5,9,{bankA:'Vowel',bankB:'Flange Squeeze',pm:82,pm2:74,cRatio:412,mod:'chain',b:18,shapeB:49,ratio:.75},
+  {shapeA:sine(24),cRatio:ramp(13)},'Slow triangle C scans the flange that scans the vowel. Raise B to hear the middle layer.','Classic',25,1);
+ duo('SCAN','PD','Bad diction',11,1,{bankA:'Talk Formants',shapeA:46,shapeB:0,pm:69,pm2:84,mod:'mutual',ratio:.5,drive:39},
+  {shapeA:ramp(47),pm:note(27)},'The voice reshapes the scan oscillator. Increase MOD 2 to catch different consonants.');
+ duo('SCAN','TZFM','Belt slip',5.5,3,{bankA:'Flange Chain Damped',pm:91,pm2:35,cRatio:175,ratio:2,mod:'chain',shapeB:33,focus:44,bands:8},
+  {pm2:tri(24),shapeA:note(-29)},'The scan changes direction as B crosses zero. Raise C Ratio to accelerate the reversals.');
+ duo('SCAN','AM','Sideband choir',6.5,13,{bankA:'Vowel',pm:68,pm2:65,cRatio:200,unison:3,spread:33,ratio:1,wet:27,regen:76,sub:8},
+  {shapeA:tri(36),pm2:note(31)},'Three vowel pairs share an octave accent. Pull Spread down to merge their beating.','Drawbars',34);
+ duo('SCAN','FOLD','Sheet metal',2,0,{bankA:'Flange Squeeze',shapeA:39,shapeB:49,pm:74,pm2:57,ratio:1.25,cRatio:75,drive:33},
+  {pm2:tri(32),shapeA:note(32),bus:kick(-48)},'B scans the flange and C drives it into a fold. Turn MOD 1 down for a fixed steel edge.','Tanh Body',38);
+ duo('PD','PM','Elastic square',9,11,{shapeA:0,shapeB:0,pm:92,pm2:13,ratio:1,mod:'chain',cRatio:200,tone:2,focus:51,gap:20,bands:-24},
+  {focus:note(41),pdA:sine(21)},'A moving phase offset changes the symmetry of the pulse. Open Focus to expose the upper edge.');
+ duo('PD','SCAN','Bent reed',3.5,8,{bankA:'Drawbars',shapeA:14,pm:78,pm2:48,cRatio:282,wet:31,regen:87,pitch:12,sub:0},
+  {pm:note(20),wet:tri(18)},'A slow scan selects the drawbars while B bends their phase. Shorten the tail with Regen.','Classic',0,1);
+ duo('PD','PD','Teeth marks',5,6,{shapeA:8,shapeB:6,pm:83,pm2:87,mod:'mutual',ratio:1.75,drive:56,ab:1,product:32},
+  {pdB:tri(45),pm:note(16)},'Both oscillators bend each other. Pull AB down to isolate the carrier from the difference signal.');
+ duo('PD','TZFM','Arc lamp',6,13,{bankA:'CZ Resonance',shapeA:28,shapeB:0,pm:71,pm2:17,mod:'chain',cRatio:400,ratio:2,unison:3,spread:17},
+  {shapeA:ramp(42),pm2:note(18)},'The resonant peak breaks up on the attack. Change the C octave to shift the grit.');
+ duo('PD','AM','Soft relay',4.5,7,{shapeA:0,bankB:'Tanh Body',shapeB:61,pm:68,pm2:82,ratio:1.25,cRatio:492,reset:0,wet:44,regen:83,r2:31},
+  {pdA:tri(32),pm2:sine(15)},'Slow C breathes across a continuously bending sine. Try the audio range for a chord of sidebands.','Classic',0,1);
+ duo('PD','FOLD','Paper shredder',6,3,{shapeA:4,bankB:'Saw Teeth',shapeB:48,pm:76,pm2:67,ratio:2,mod:'mutual',drive:42},
+  {shapeB:note(42),pm2:tri(24)},'A folds the serrated modulator that bends A. Reduce Mod Wave to break the loop.');
+ duo('TZFM','PM','Liquid rivets',3.5,10,{shapeA:0,shapeB:0,pm:36,pm2:22,cRatio:250,mod:'chain',ratio:3.5,wet:49,regen:86,negative:1,r2:48,offset:702},
+  {pm:note(26),pm2:note(27)},'A short phase strike spreads the metal partials. Turn R1 Tune to change the hollow tail.');
+ duo('TZFM','SCAN','Throat drill',5.5,2,{bankB:'Riddim Growl II',shapeA:17,shapeB:48,pm:32,pm2:87,ratio:2,cRatio:592,mod:'chain',b:14,drive:31},
+  {pm:note(18),cRatio:tri(10)},'Slow C scans the growl driving through-zero FM. Raise B for a parallel growl.','Classic',25,1);
+ duo('TZFM','PD','Split bearing',6.5,12,{bankA:'Tanh Body',shapeA:23,shapeB:0,pm:23,pm2:68,mod:'mutual',ratio:1.5,b:13,drive:36},
+  {pm:note(14),pdB:sine(14)},'A bends its own frequency modulator. Turn MOD 2 down until a steady pitch emerges.');
+ duo('TZFM','TZFM','Double reversal',0,8,{shapeA:0,shapeB:0,pm:28,pm2:26,ratio:2,cRatio:300,sub:8,wet:24,regen:73},
+  {pm2:tri(13),pm:note(13)},'Two independent sines push A through zero. Detune B slightly to split the bell.');
+ duo('TZFM','AM','Beacon',2.5,9,{bankA:'Sine Burst',shapeA:29,shapeB:0,pm:21,pm2:76,ratio:1.5,cRatio:642,drive:22},
+  {shapeA:note(33),pm:sine(11)},'C chops a sliding FM tone. Sweep C Rate against the gates.','Classic',75,1);
+ duo('TZFM','FOLD','Molten wire',3,5,{shapeA:5,shapeB:8,pm:31,pm2:81,mod:'chain',cRatio:200,ratio:1.5,drive:34},
+  {pm2:note(-60),pm:tri(12)},'C folds B before the frequency input. The fold opens after each attack.','Classic',25);
+ duo('AM','PM','Glass curtain',4,8,{bankA:'Drawbars',shapeA:40,shapeB:0,pm:91,pm2:21,cRatio:300,mod:'chain',ratio:2.5,wet:43,regen:83,sub:0},
+  {shapeA:note(24),pm2:note(29)},'Phase modulation widens the tremolo into a chime. Lower MOD 1 to return to the organ.');
+ duo('AM','SCAN','Vowel pump',10,4,{bankA:'Talk Formants',pm:78,pm2:88,cRatio:543,shapeB:30,ratio:2,drive:47,bend:9,bendMs:42},
+  {bus:kick(-66),shapeA:tri(18)},'A slow scan articulates the gaps between kicks. Push MOD 1 for harder vowels.','Classic',49,1);
+ duo('AM','PD','Carbon copy',9,0,{bankA:'Tanh Body',shapeA:28,shapeB:0,pm:86,pm2:87,mod:'mutual',drive:31,ratio:.75,b:18},
+  {pdB:note(48),pm:sine(12)},'A bends the gain signal that shapes its own level. Bring B up to expose the feedback tone.');
+ duo('AM','TZFM','Rust flakes',6,10,{shapeA:25,shapeB:0,pm:94,pm2:38,ratio:4.5,cRatio:350,mod:'chain',wet:41,regen:89,pitch:12,sub:6},
+  {pm2:note(37),wet:sine(24)},'B sprays a band of upper sidebands above a triangle. Sweep C Ratio between impacts.');
+ duo('AM','AM','Stutter gate',8,11,{bankA:'Saw Teeth',shapeA:23,shapeB:24,pm:74,pm2:76,cRatio:735,ratio:1,drive:26,reset:0},
+  {shapeA:note(50),cRatio:tri(7)},'A slow square competes with fast amplitude modulation. Try pulse width on Shape C.','Classic',84,1);
+ duo('AM','FOLD','Pressed felt',0,7,{shapeA:0,bankB:'Hollow',pm:69,pm2:68,ratio:1.25,cRatio:300,unison:3,spread:24,wet:42,regen:78},
+  {shapeB:tri(34),pm:sine(29)},'Slow C opens a fold underneath the beating AM layer. Raise MOD 2 to reveal the upper voices.','Classic',0,1);
+ duo('FOLD','PM','Die punch',0.5,14,{shapeA:0,shapeB:9,pm:82,pm2:17,cRatio:300,ratio:2,drive:51,bend:11,bendMs:38},
+  {pm:note(18),pm2:note(26),bus:kick(-47)},'A phase spike hits the moving fold. Shorten Bend Time for a tighter punch.');
+ duo('FOLD','SCAN','Concertina',4,1,{bankA:'Tanh Body',shapeA:24,bankB:'Flange Squeeze',shapeB:47,pm:78,pm2:83,ratio:.75,cRatio:547,mod:'chain',drive:28},
+  {shapeA:tri(21),pm:note(21)},'Slow C sweeps the flange controlling the folder. Move C Rate for a different breathing pattern.','Classic',25,1);
+ duo('FOLD','PD','Hot rollers',2,3,{shapeA:4,shapeB:0,pm:87,pm2:79,mod:'mutual',ratio:1.25,ab:1,product:23,drive:43},
+  {pdA:sine(26),pm2:note(18)},'Folded A bends B and B drives the next fold. Try MOD 2 near the edge of instability.');
+ duo('FOLD','TZFM','Porcelain bell',1,8,{shapeA:0,bankB:'Tanh Body',shapeB:46,pm:53,pm2:27,ratio:2.5,cRatio:300,wet:32,regen:79,sub:0},
+  {pm:note(42),pm2:note(17)},'C reverses A under a folding attack. Lower MOD 1 to hear the ringing core.');
+ duo('FOLD','AM','Brake light',3.5,12,{bankA:'CZ Resonance',shapeA:29,shapeB:13,pm:72,pm2:91,ratio:1.5,cRatio:200,mod:'chain',drive:26},
+  {shapeA:ramp(57),pm2:tri(9)},'C changes the strength of the folding oscillator. Raise Shape A for a sharper moving peak.','Tanh Body',51);
+ duo('FOLD','FOLD','Foundry line',0,4,{shapeA:0,shapeB:4,pm:68,pm2:73,mod:'chain',cRatio:150,ratio:2,ab:2,fold:43,product:29,drive:39,sub:39},
+  {pm2:tri(24),pm:note(27),product:note(31),bus:kick(-51)},'C folds B and B folds A. Raise AB to add a third folder on the sum.','Classic',25);
 }
 function applyRecipe(p,i){
  const [,values,mods,,wiring,{trim,rate=2,exciter=0,harmony,motion}]=recipes[i];
+ p.operators=readOperators(recipes[i][5].operators);
  p.harmony=harmony?structuredClone(harmony):harmonyDefaults();
  p.motion=motion?structuredClone(motion):motionDefaults();p.motion.gesture??=0;
  p.wiring={...defaultWiring(),...wiring};p.knobs=values.slice();p.cv.fill(0);p.depth.fill(35);p.muted.fill(false);
@@ -2881,7 +3046,7 @@ let info={pos:0,freq:hz(scenes[P.scene].key),k:P.knobs};
 const dialNodes=[],jackNodes=[],reads=[],trace=[],colors=['#f3c776','#ff9677','#7ce2cd','#b9acff'];
 const degrees=k=>-140+2.8*k;
 const fraction=(i,v)=>(v-control[i][1])/(control[i][2]-control[i][1]);
-const jackSpecs=[['1V/OCT','Pitch source'],['GATE','Gate source'],['PM',3],['A SHP',0],['B FINE',2],['SPREAD',7],['STRIKE','Excitation source'],['RING',12],['REGEN',13],['FOCUS',16],['GAP',17],['BANDS',18],['B SHP',SHAPE_B],['PM W',PM_WAVE],['UPPER','Filtered and driven output'],['SUB','Sine output'],['MIX','Complete voice']];
+const jackSpecs=[['1V/OCT','Pitch source'],['GATE','Gate source'],['MOD 1',3],['A SHP',0],['B FINE',2],['SPREAD',7],['STRIKE','Excitation source'],['RING',12],['REGEN',13],['FOCUS',16],['GAP',17],['BANDS',18],['B SHP',SHAPE_B],['MOD W',PM_WAVE],['UPPER','Filtered and driven output'],['SUB','Sine output'],['MIX','Complete voice']];
 const jackMonitor=[6,7,1],firstOut=jackSpecs.length-jackMonitor.length;
 const jackDesc=i=>typeof jackSpecs[i][1]==='number'?control[jackSpecs[i][1]][3]:jackSpecs[i][1];
 const unit=(v,suffix)=>(v>0?'+':'')+v+suffix;
@@ -2890,7 +3055,7 @@ const unit=(v,suffix)=>(v>0?'+':'')+v+suffix;
 const wiringControls={
  mod:{color:'#78ebce',caps:['C→B','C→A','A⇄B'],choices:['C→B→A','B→A←C','A⇄B'],
   names:['C → B → A','B → A ← C','A ↔ B'],
-  hints:['C bends B. PM Index sends B into A.','C and B bend A independently.','A bends B one sample later. PM Index sends B back to A. C Ratio is idle.']},
+  hints:['C modulates B. MOD 1 sends B into A.','C and B modulate A independently.','A modulates B one sample later. B modulates A. C is idle.']},
  ring:{color:'#ff9677',caps:['PAR','SER','XFB'],choices:['Parallel','Series','Cross'],
   names:['Parallel','Series','Cross feedback'],
   hints:['Both delays take the same input.','R1 feeds R2 before the R1 fader. Both returns stay available.','Each delay feeds back into the other. The receiving delay sets the gain and sign.']},
@@ -2908,6 +3073,13 @@ const wiringControls={
   hints:['Focus, Gap and Bands set centre, spacing and gain.','Skip tone processing. The output filters remain active.','Use Freq, Q and Mode to sweep from low pass through band pass to high pass.']}
 };
 const depthNames=['C → B','C → A','A → B'];
+const modDescriptions=['Offset read phase','Scan the carrier bank','Change phase distortion','Change the signed frequency','Modulate amplitude','Fold the carrier before the fader'];
+const opFields=[
+ ['one','MOD 1 type',modTypes],['two','MOD 2 type',modTypes],['bank','C bank',waveNames],
+ ['shape','Shape C'],['slow','C range',['Audio','LFO']]
+];
+const send2=()=>P.inlets.pm&&P.wiring.mod!==2?'EXT → '+(P.wiring.mod?'A':'B'):depthNames[P.wiring.mod];
+const modSummary=()=> 'B → A · '+modTypes[P.operators.one]+'   /   '+send2()+' · '+modTypes[P.operators.two];
 const routeName=id=>id==='ring'?'RES':id.toUpperCase();
 function functionHint(i){
  if(P.wiring.tone===2&&i>=16&&i<=18)return [
@@ -2915,11 +3087,12 @@ function functionHint(i){
   'Set filter resonance from Q 0.58 to 8.74',
   'Low pass at −24, band pass at zero, high pass at +24'
  ][i-16];
- if(i===26&&P.inlets.pm&&P.wiring.mod!==2)return 'External phase depth up to five radians';
+ if(i===3||i===26)return (i===3?'B → A':send2())+' · '+modDescriptions[i===3?P.operators.one:P.operators.two]+' · WAVE ×2 for type';
+ if(i===25&&P.operators.slow)return 'C LFO frequency · 0.025 to 25.6 Hz';
  if(i===27)return wiringControls.ab.hints[P.wiring.ab];
  return control[i]?.[3];
 }
-const controlName=i=>i===26?(P.inlets.pm&&P.wiring.mod!==2?'EXT → '+(P.wiring.mod?'A':'B'):depthNames[P.wiring.mod]):
+const controlName=i=>i===26?send2():i===25&&P.operators.slow?'C RATE':
  P.wiring.tone===2&&i>=16&&i<=18?['FREQ','Q','MODE'][i-16]:control[i][0];
 function setWiring(id,index){
  rackUI.align(id);
@@ -2929,6 +3102,18 @@ function setWiring(id,index){
  setHint(routeName(id)+' · '+spec.names[index]+' — '+spec.hints[index]);
 }
 function buildSwitches(){
+ for(const [key,name,labels] of opFields){
+  const wrap=document.createElement('label'),input=document.createElement(labels?'select':'input');
+  wrap.textContent=name;input.id='op-'+key;
+  if(labels)labels.forEach((v,i)=>input.add(new Option(v,i)));
+  else{input.type='range';input.min=0;input.max=100}
+  input.oninput=()=>{
+   P.operators[key]=+input.value;edit();
+   setHint(modSummary()+' · '+name+' '+(labels?labels[input.value]:input.value+'%'));
+  };
+  wrap.append(input);$('operatorBar').append(wrap);
+ }
+
  for(const [id,spec] of Object.entries(wiringControls)){
   const section=document.createElement('section'),name=routeName(id);
   section.style.setProperty('--lamp',spec.color);
@@ -2941,6 +3126,12 @@ function buildSwitches(){
  }
 }
 function paintSwitches(){
+ for(const [key,,labels] of opFields){
+  const el=$('op-'+key),v=P.operators[key],idle=!['one','two'].includes(key)&&(P.wiring.mod===2||P.inlets.pm);
+  el.value=v;el.parentElement.classList.toggle('idle',!!idle);
+  el.title=idle?'C idle · '+(P.wiring.mod===2?'Mutual':'external modulation'):labels?labels[v]:v+'%';
+ }
+
  for(const [id,spec] of Object.entries(wiringControls)){
   press('route-'+id,P.wiring[id]);
   rackUI.updateToggle(id);
@@ -2959,10 +3150,19 @@ function paintSwitches(){
  const jack=$('socketcpm');
  jack.querySelector('title').textContent=name;
  jack.setAttribute('aria-label',name);
- $('label25').textContent=bypass?'C IDLE':'C RATIO';
+ $('label25').textContent=bypass?'C IDLE':controlName(25);
+ $('label3').textContent='MOD 1 · '+modTypes[P.operators.one];
+ $('label26').textContent=name+' · '+modTypes[P.operators.two];
+ for(const i of [3,25,26])$('label'+i).title=$('knob'+i).title=functionHint(i);
 }
 
-function display(i,v,h=P.harmony,tone=P.wiring.tone){
+function display(i,v,h=P.harmony,tone=P.wiring.tone,op=P.operators){
+ if(i===25&&op.slow){const hz=slowHz(v);return hz.toFixed(hz<.12?4:3)+' Hz'}
+ if(i===3||i===26){
+  const kind=i===3?op.one:op.two;
+  if(kind===3)return (v*(i===3?.0118*TAU:.05)).toFixed(2)+' idx';
+  if(kind)return Math.round(v)+'% '+modTypes[kind];
+ }
  if(i===FOLD)return (1+v*.05).toFixed(2)+'×';
  if(tone===2){
   if(i===16)return Math.round(cutoffHz(v))+' Hz';
@@ -3059,7 +3259,7 @@ function wavePicker(i,input){
   'Odd harmonics open and close around the fundamental.',
   'Widely spaced harmonics move closer together.',
   'Moving notches squeeze the upper harmonics. Try on A with slow modulation.',
-  'A narrow resonant peak travels up the spectrum. Try on B with PM Wave.',
+  'A narrow resonant peak travels up the spectrum. Try on B with Mod Wave.',
   'Moving formants with dips in level. Scan A to articulate the vowels.',
   'Organ harmonics change balance. Try B into the A × B product.',
   'A short train of sine cycles. Use B to vary the density of phase modulation.',
@@ -3269,8 +3469,8 @@ const flowUI=(()=>{
  const pct=x=>Math.round(x)+'%';
  const rate=x=>Math.round(x)+' Hz';
  const value=i=>display(i,P.knobs[i]);
- const phaseSource=()=>P.inlets.pm?'EXT PM':'C';
- const pmWiring=()=>P.inlets.pm&&P.wiring.mod!==2?'EXT PM bends '+(P.wiring.mod?'A':'B')+'. C is idle.':wiringControls.mod.hints[P.wiring.mod];
+
+ const pmWiring=()=>modSummary()+'. '+(P.wiring.mod===2?'Feedback reads A one sample late.':P.inlets.pm?'EXT MOD replaces C.':'Choose each type on WAVE ×2.');
  const isKick=()=>P.external===1||P.external===2;
  const extReady=()=>P.external>0&&(P.external!==4||!!sample)&&(P.external!==5||!!stream);
  const strikeName=()=>['Punch','Burst','Full'][P.exciter];
@@ -3288,21 +3488,21 @@ const flowUI=(()=>{
  // the next available downstream tap and gives that tap its actual name.
  const nodes={
   c:{x:24,y:56,name:'Osc C',type:'control',icon:'sine',params:[25,26],tap:2,
-   status:k=>P.wiring.mod===2?'Idle':P.inlets.pm?$('extPm').selectedOptions[0].text:(k[25]/100).toFixed(2)+'× sine',off:()=>P.wiring.mod===2,
-   get text(){return P.inlets.pm&&P.wiring.mod!==2?inletMenus.extPm[1]:P.wiring.mod===2?'A feeds back to B instead of C. C Ratio and its CV stay stored for the other two positions.':'Each unison voice has a sine C. It has no direct output. '+wiringControls.mod.hints[P.wiring.mod]},
-   fn:'engine.step() · phase()',get formula(){return P.wiring.mod===2?'C has no active destination.':P.inlets.pm?'EXT PM × PM 2 depth → phase.':(P.wiring.mod?'A':'B')+' phase offset = sin(C phase) × depth in radians. Maximum depth is 5 radians.'}},
+   status:k=>P.wiring.mod===2?'Idle':P.inlets.pm?$('extPm').selectedOptions[0].text:display(25,k[25])+' '+waveNames[P.operators.bank],off:()=>P.wiring.mod===2,
+   get text(){return P.inlets.pm&&P.wiring.mod!==2?inletMenus.extPm[1]:P.wiring.mod===2?'A feeds back to B instead of C. C Ratio and its CV stay stored for the other two positions.':'C has no direct output. WAVE ×2 selects its bank, shape and range. '+pmWiring()},
+   fn:'engine.step() · waveC.wave()',get formula(){return P.wiring.mod===2?'C has no active destination.':send2()+' · '+modTypes[P.operators.two]+' · '+modDescriptions[P.operators.two]+'.'}},
   b:{x:208,y:56,name:'Osc B',icon:'pulse',params:[BANK_B,SHAPE_B,PD_B,1,2,5,4],tap:9,solo:true,
    status:k=>P.muted[0]?'Muted':bank(BANK_B,SHAPE_B,k),off:()=>P.muted[0],
    get text(){return (P.inlets.pitch==null?'B follows each A':'B V/oct takes the root '+unit(P.inlets.pitch,' st'))+' at a harmonic ratio or musical interval, plus fine detuning and B interval CV. Sync restarts B when A wraps. '+pmWiring()+' The B fader affects only the direct sound. Mute B removes AB and B → A. RAW B stays open.'},
-   fn:'phase() → phaseDistortion() → waveB.wave()',get formula(){return ['Read B at phase B shifted by '+phaseSource()+'.','Read B at phase B. '+phaseSource()+' joins B at A’s phase input.','Read B at phase B shifted by the previous pre-fader A sample × A → B depth.'][P.wiring.mod]+' PD B warps this phase for the bank. PM Wave gets its clean sine before PD B.'}},
+   fn:'engine.step() · waveB.wave()',get formula(){return (P.wiring.mod===1?'B runs independently.':send2()+' · '+modDescriptions[P.operators.two]+'.')+' Mod Wave gets its clean sine before PD B.'}},
   pm:{x:392,y:56,name:'B → A',icon:'phase',type:'control',params:[PM_WAVE,3],tap:2,
-   status:k=>P.muted[0]?'Muted':(k[3]*.0118*TAU).toFixed(2)+' rad',off:k=>P.muted[0]||k[3]<.001,
-   text:'PM Wave blends B’s clean sine with its phase-distorted waveform, before the B fader. PM Index sets how far this signal moves A’s phase. At zero index neither waveform bends A.',
-   fn:'pmSource() → phase()',formula:'Source = (1 − mix) × sine B + mix × shaped B. A’s offset = source × the PM Index in radians.'},
+   status:k=>P.muted[0]?'Muted':display(3,k[3]),off:k=>P.muted[0]||k[3]<.001,
+   get text(){return 'Mod Wave blends the clean sine with shaped B before the B fader. MOD 1 sets the depth. '+pmWiring()},
+   fn:'pmSource() → engine.step()',get formula(){return 'Source = (1 − mix) × sine B + mix × shaped B. '+modDescriptions[P.operators.one]+' on A.'}},
   a:{x:576,y:56,name:'Osc A',icon:'saw',params:[BANK_A,0,PD_A,38,28],tap:8,solo:true,
    status:k=>bank(BANK_A,0,k),
    get text(){return 'A is the carrier. RAW A and AB take A before its fader. External sync resets A on a rising edge. PD A bends the read phase within each cycle. Shape scans the chosen bank. '+pmWiring()+(P.wiring.noise===1?' Noise also shifts the read phase.':'')},
-   fn:'phase() → phaseDistortion() → waveA.wave() → bankWave()',get formula(){return 'Read phase = PD A applied to A phase + B modulation + Self PM'+(P.wiring.mod===1?' + '+phaseSource():'')+(P.wiring.noise===1?' + noise':'')+'. Pair and Classic shape waves directly. The other banks interpolate between samples and frames.'}},
+   fn:'engine.step() → waveA.wave()',get formula(){return pmWiring()+' Frequency moves the clock, PM offsets the read head, PD warps it and Scan moves the bank position. Fold precedes AM.'}},
   product:{x:392,y:150,name:'A × B',icon:'multiply',params:[27,39,FOLD],tap:11,solo:true,
    status:k=>value(39)+' · '+pct(product(k)),off:k=>product(k)<.001,
    get text(){return wiringControls.ab.hints[P.wiring.ab]+' Both inputs precede their faders and VCAs. AB solo is pre-fader.'},
@@ -3322,7 +3522,7 @@ const flowUI=(()=>{
   ext:{x:208,y:430,name:'EXT IN',icon:'jack',params:[37],tap:3,
    status:k=>P.inlets.res===3?'Burst → RES IN':externalName()+(extReady()?' · '+pct(k[37]):''),
    off:k=>P.inlets.res!==3&&(!extReady()||k[37]<.001&&P.inlets.res!==1),
-   text:'EXT Level sends audio into Excite. Sync, EXT PM and RES IN can use the same source before that fader or their own test signal.',
+   text:'EXT Level sends audio into Excite. Sync, EXT MOD and RES IN can use the same source before that fader or their own test signal.',
    fn:'engine.step() · extOut',formula:'EXT Level × selected kick, test saw, local file or live audio. The live stream enters the worklet at its audio input.'},
   noise:{x:576,y:430,name:'Noise',icon:'noise',params:[22,23,24],tap:3,
    status:k=>pct(k[22])+' · '+rate(noiseHz(k[23])),off:k=>k[22]<.001,
@@ -3383,7 +3583,7 @@ const flowUI=(()=>{
  }
  function rewire({mod,ring,drive,noise,ab,tone}){
   const external=P.inlets.pm&&mod!==2;
-  for(const [id,title] of Object.entries({c:external?'EXT PM':'Osc C',ext:P.inlets.res===3?'EXT / Probe':'EXT IN',product:['A × B','|A − B|','Fold A+B'][ab],eq:['Bands','Tone off','VCF'][tone]})){
+  for(const [id,title] of Object.entries({c:external?'EXT MOD':'Osc C',ext:P.inlets.res===3?'EXT / Probe':'EXT IN',product:['A × B','|A − B|','Fold A+B'][ab],eq:['Bands','Tone off','VCF'][tone]})){
    const node=nodes[id];node.name=title;
    node.el.querySelector('.nodeName').textContent=title;
    jump.querySelector('option[value="'+id+'"]').text=title;
@@ -3394,7 +3594,7 @@ const flowUI=(()=>{
   if(mod===1)wire('c','a','control',external?'EXT → A':'C → A',[96,56,96,13,648,13,648,56],depth,[383,13]);
   if(mod===2)wire('a','b','feedback','A → B · 1 sample',[648,56,648,13,246,13,246,56],depth,[443,13]);
   wire('b','pm','control','Sine + shape',[352,89,392,89],k=>k[3]>.001&&!P.muted[0]);
-  wire('pm','a','control','Phase offset',[536,89,576,89],k=>k[3]>.001&&!P.muted[0]);
+  wire('pm','a','control',modTypes[P.operators.one],[536,89,576,89],k=>k[3]>.001&&!P.muted[0]);
   const syncY=mod===0?25:38;
   wire('a','b','control','Hard sync',[615,56,615,syncY,280,syncY,280,56],()=>!!P.knobs[5],[449,syncY]);
   wire('filters','a','feedback','Self PM · 1 sample',[1456,183,1470,183,1470,25,687,25,687,56],k=>Math.abs(k[28])>.001,[1035,25]);
@@ -3594,7 +3794,7 @@ const flowUI=(()=>{
     b.onclick=()=>choose(id);
     group.append(b);
    }
-   if(!related.length)group.textContent=incoming?({c:'Sine at the C ratio',noise:'Random samples',notes:'Sequencer or held note',kick:'Kick sequence'}[selected]||'Signal source'):selected==='c'?'Idle while A and B modulate each other':'WAV before Level · speakers after Level';
+   if(!related.length)group.textContent=incoming?({c:waveNames[P.operators.bank]+' · '+display(25,P.knobs[25]),noise:'Random samples',notes:'Sequencer or held note',kick:'Kick sequence'}[selected]||'Signal source'):selected==='c'?'Idle while A and B modulate each other':'WAV before Level · speakers after Level';
   }
   peers(true);
   box.insertAdjacentHTML('beforeend','<div class="flowArrow">↓</div><div tabindex="-1" class="flowHere '+(n.type||'audio')+'"><strong>'+n.name+'</strong><output id="flowCurrent"></output></div><div class="flowArrow">↓</div>');
@@ -3687,7 +3887,7 @@ const flowUI=(()=>{
  function refresh(){
   if(!ready||$('flow').hidden)return;
   const {mod,ring,drive,noise}=P.wiring;
-  const topology=JSON.stringify([P.wiring,P.inlets,P.motion.vca]);
+  const topology=JSON.stringify([P.wiring,P.inlets,P.motion.vca,P.operators]);
   if(wired!==topology){
    wired=topology;detailKey='';signature='';
    rewire(P.wiring);
@@ -4174,17 +4374,17 @@ function idleHint(id,block=signalBlock(id)){
  if(block)return block;
  const active=i=>!fixedAt(i,0);
  const {mod,ab,tone}=P.wiring,io=P.inlets;
- if(id===25){
-  if(mod===2)return 'C idle · A feeds PM 2';
-  if(io.pm)return 'C idle · EXT PM replaces C';
-  if(!active(26))return 'Raise PM 2 to hear C';
+ if(id===25||id>=162&&id<=164){
+  if(mod===2)return 'C idle · A feeds MOD 2';
+  if(io.pm)return 'C idle · EXT MOD replaces C';
+  if(!active(26))return 'Raise MOD 2 to hear C';
  }
- if((id===25||id===26)&&mod===0&&!active(4)&&!active(27)&&!active(3)&&P.monitor!==9)return 'Raise B, PM 1 or AB';
+ if((id===25||id===26)&&mod===0&&!active(4)&&!active(27)&&!active(3)&&P.monitor!==9)return 'Raise B, MOD 1 or AB';
  if(id===FOLD&&ab!==2)return 'Switch AB to Fold';
  if(id===FOLD&&!active(27)&&P.monitor!==11)return 'Raise AB or solo AB';
  if((id===16||id===17)&&!tone&&!active(18)&&!(P.knobs[35]&&active(36)))return 'EQ flat · turn Bands';
  if(oscFaders.includes(id)&&P.monitor===2&&fixedAt(10,0))return 'Osc solo · before Osc Bus';
- if(id===4&&!active(4)&&active(3))return 'B still feeds PM 1';
+ if(id===4&&!active(4)&&active(3))return 'B still feeds MOD 1';
  return '';
 }
 const triggerNames=['Gate','Kick'];
@@ -4392,7 +4592,7 @@ function expression(tab=0,focus=-1){
    });
    const link=tag(tools,'button','',m.vca?'Link to common envelope':'Linked');link.disabled=!m.vca;
    link.onclick=()=>{m.vca=null;editMod();expression(2)};
-   desc('Each fader can follow Gate, ENV 1, ENV 2 or stay on. The raw outputs and phase sends stay open.');
+   desc('Each fader can follow Gate, ENV 1, ENV 2 or stay on. The raw outputs and modulation sends stay open.');
   }
   const pair=tag(root,'div','pair');
   for(let i=0;i<2;i++){
@@ -4516,10 +4716,15 @@ function findSound(e){
   const n=programNumber(i),group=programGroup(i),s=scenes[opts.scene??0];
   const cv=routes.map(([id,src])=>cvNames[src]+' '+(id===26?depthNames[wiring?.mod||0]:control[id][0]));
   const tags=[group,n,name,tip,s.name,...cv];
+  if(opts.operators){
+   const {one,two,slow,bank}=opts.operators;
+   tags.push(modTypes[one],modTypes[two],['serial','parallel','mutual'][wiring.mod]);
+   if(wiring.mod!==2)tags.push(waveNames[bank],slow?'C LFO':'C audio');
+  }
   if(knobs[27])tags.push(wiringControls.ab.names[wiring?.ab||0]);
   if(wiring?.tone===2)tags.push('VCF filter');
   if(opts.motion?.vca)tags.push('VCA',vcaLabel(opts.motion));
-  if(opts.inlets)tags.push(...Object.keys(opts.inlets).map(k=>({pitch:'B V/oct',pm:'EXT PM',res:'RES IN',sync:'SYNC'})[k]));
+  if(opts.inlets)tags.push(...Object.keys(opts.inlets).map(k=>({pitch:'B V/oct',pm:'EXT MOD',res:'RES IN',sync:'SYNC'})[k]));
   if(opts.harmony){
    tags.push(chordNames[opts.harmony.chord],opts.harmony.musical?'Musical':'Harmonic');
    for(const r of opts.motion.inputs)if(r.src)tags.push(portLabel(r));
@@ -4566,37 +4771,38 @@ $('guide').onclick=()=>{
 <h3 id="guideNotes">Inputs, recall and playing tips</h3>
 <p><b>Fullscreen.</b> In Rack, turn your phone sideways or tap Fullscreen. Tap the mint corners between Loop and More to hide browser controls. On iPhone, use Safari’s page menu → Hide Toolbar or launch from the Home Screen as a web app. Tap Loop above the screen. More → Rastouille toggles the second panel. Tap its LCD to open the full editor. Hiding the panel keeps patched outputs running. Drag knobs up or right to increase, down or left to decrease. Values appear over the jacks. An arrow points to the pickup target. Tap More for patches, patterns and volume. Use ‹ and › to change patches. Turn Follow off to keep your CV settings. Exit returns to the rack while playback continues.</p>
 <p><b>iPhone.</b> Tap Play loop and adjust media volume while the loop runs. If the meters move but you hear nothing, check the selected output and try opening the page directly in Safari with Silent Mode off. ↓ WAV saves the current loop for listening outside the synth.</p>
-<p><b>Module.</b> The 61 panel settings and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has two rows of four favourites. It starts with PM Wave, PD A, PD B and Fold.</p>
+<p><b>Module.</b> The 61 base settings, XMOD and Harmony belong to the sound. Press SHIFT + PATH encoder 1 or tap a CV 1–4 jack for the harmony and motion controls. PLAY has two rows of four favourites. It starts with Mod Wave, PD A, PD B and Fold.</p>
 <p><b>Download a one shot.</b> Tap ↓ One shot, or More → ↓ One shot in landscape. It takes the first note of the pattern you were hearing. Step through the sounds, turn any control, set Note and Gate, then Save WAV. Full level raises the peak to −1 dB. Turn it off to keep the level you hear. Close it to return to your pattern.</p>
 <p><b>One shot.</b> Choose One shot in the pattern menu. Tap Hit to retrigger. More in landscape and Inputs in portrait have a keyboard and a gate from 10 ms to 8 seconds. WAV exports the first attack and decay. With live input, Record hit starts a new capture of 3.2 seconds or more.</p>
 <p><b>CV 1–4.</b> Turn for depth, SHIFT + turn for destination. Press to restore the printed target. The browser remembers these settings separately from sounds. Tap a jack for Reset CV 1–4 or Chord targets.</p>
 <p><b>Modulation.</b> Each of the 39 virtual CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press PATH to see the six connections. The panel switches set the routes. The meters show the second phase send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH to see the six connections. The panel switches set the routes. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Knobs, sliders and switches follow each preset. Enable Pickup to simulate passive hardware. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
-<p><b>Mod.</b> B → A always uses PM Index. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
+<p><b>Mod.</b> B → A always uses MOD 1. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
 <p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn PLAY 4 or press WAVE 3 for Fold depth. Use the Monitor menu for AB solo.</p>
 <p><b>Tone.</b> EQ and VCF share three knobs and their incoming CV. Off bypasses both. VCF uses cutoff, resonance and a continuous low / band / high pass blend. Its mode is band pass at noon.</p>
-<p><b>Patch cables.</b> B V/oct replaces the pitch sequence for B. Sync resets A. EXT PM replaces C in the two forward modes. RES IN replaces the resonator send. Those three audio jacks can take a probe, kick punch or the shared EXT bus before its fader. Set EXT Level to zero for an isolated send. RAW A and RAW B take the centre pair before levels and envelopes. RES OUT follows both return faders before Wet.</p>
+<p><b>Patch cables.</b> B V/oct replaces the pitch sequence for B. Sync resets A. EXT MOD replaces C in the two forward modes. RES IN replaces the resonator send. Those three audio jacks can take a probe, kick punch or the shared EXT bus before its fader. Set EXT Level to zero for an isolated send. RAW A and RAW B take the centre pair before levels and envelopes. RES OUT follows both return faders before Wet.</p>
 <p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
 <p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. Press ENV repeatedly for ENV, E1 and E2. Press PATH again for Voice. On Voice and Stages, drag the trace to measure time and tap again to release.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
-<p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. The PM 1 knob sets PM Index.</p>
+<p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Turn 4 for PD A or press it for PD B. SHIFT + 2 adjusts B Fine.</p>
+<p><b>XMOD.</b> Press WAVE again. Turn encoders 1 and 2 for the MOD 1 and MOD 2 types. Choose PM, Scan, PD, TZFM, AM or Fold. Turn 3 for C bank and 4 for Shape C. Press 4 to use C Ratio as an LFO rate. The Fold type processes one oscillator before its fader. AB Fold processes the sum separately. Try programs 181–216 in Cross modulation.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
 <p><b>Phase distortion.</b> Press WAVE 4 to select PD A or PD B, then turn. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
-<p><b>PM Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. PM Index sets how far this bends A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
+<p><b>Mod Wave.</b> Encoder 3 blends B’s sine into its shaped waveform before the B fader. MOD 1 sets how strongly B modulates A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
 <p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH until the Voice row appears, then turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and AB together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. AB in Ring multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
 <p><b>EXT IN.</b> The external source and choke jack stay connected across patch loads. Load file plays a local loop from bar 1, using up to six seconds. Live input uses the browser’s audio device after you press Connect. Use headphones. Stop releases the input. Record 2 bars captures the monitor while it plays. To hear the external signal alone, choose Upper and zero Osc Bus, Noise and Strike. Set EXT Level and Wet to taste.</p>
-<p><b>Oscillators.</b> A carries the note. B adds a second pitch through the OSC B fader, and changes the phase of A through PM Index. B can do either job alone. Sync resets B to A. Unison repeats the same settings across one, three or five pairs.</p>
+<p><b>Oscillators.</b> A carries the note. B adds a second pitch through the OSC B fader, and modulates A through MOD 1. B can do either job alone. Sync resets B to A. Unison repeats the same settings across one, three or five pairs.</p>
 <p><b>Three independent choices.</b> Module sets Harmony, faders, knobs, switches, trim and bypasses. Modulation sets virtual cables, envelopes, LFOs and strike source. CV 1–4 stay with the player. Sequencer supplies notes and kick hits. Check Follow module selection to load the matching modulation now and with each module selection. Loading a modulation separately turns follow off.</p>
 <p><b>Inputs.</b> Follow two bars before Tune and Bend. Pitch holds the last note between gates. Tap the pitch lane to edit a step or the kick lane to place a hit. Timing edits restart playback at bar one and stay with each pattern for this session. Restore pattern discards those edits.</p>
-<p><b>Start with Reese.</b> Hold a note. Take Bands from a cut to a boost. Set Unison to 1, Ratio to 3× and OSC B to zero, then turn up PM Index. The two peaks now shape the new harmonics into vowels.</p>
+<p><b>Start with Reese.</b> Hold a note. Take Bands from a cut to a boost. Set Unison to 1, Ratio to 3× and OSC B to zero, then turn up MOD 1. The two peaks now shape the new harmonics into vowels.</p>
 <p><b>For metal,</b> load Rail yard. Turn Osc Bus down to zero, leave Strike up, then raise Regen. Wet sets the delay return. Strike can tap BAMBAM when the backing kick is muted. Strike’s Noise burst is separate from the Noise fader.</p>
 <p><b>Listen in stages.</b> The first five traces follow the upper path. Sub is a separate sine. Use the buttons below the traces to remove individual contributions. The panel graph shows the two EQ bands before level compensation.</p>
 <p><b>Modulate.</b> Tap a modulation row to set its source and signed depth. Use + CV, tap a jack or right-click a knob or fader to connect another input. A lit dot marks the moving value. Shift-drag for fine changes. Double-click to restore one control.</p>
@@ -4637,7 +4843,7 @@ $('scene').onchange=e=>{
 $('clock').innerHTML='<i></i>'.repeat(16);
 for(let i=0;i<16;i+=4)$('clock').children[i].className='beat';
 let moduleRef=String(activeRecipe),modRef=moduleRef,modEdited=fixedShape;
-const moduleKeys=['knobs','muted','trim','wiring','harmony'],modKeys=['cv','depth','rate','exciter','motion'];
+const moduleKeys=['knobs','muted','trim','wiring','harmony','operators'],modKeys=['cv','depth','rate','exciter','motion'];
 function refSound(ref){
  return ref.startsWith('slot')?structuredClone(slots[+ref.slice(4)].sound):applyRecipe(patch(),+ref);
 }
@@ -4731,7 +4937,7 @@ try{
     const value=a.wiring?.[id];
     if(Number.isInteger(value)&&value>=0&&value<=2)wiring[id]=value;
    }
-   a.wiring=wiring;
+   a.wiring=wiring;a.operators=readOperators(a.operators);
    if(![BANK_A,BANK_B].every(i=>Number.isInteger(a.knobs[i])&&waveNames[a.knobs[i]]))return null;
    return q;
   });
@@ -4805,6 +5011,9 @@ function renderComparison(){
    row(section,label+name,fmt(a[key]),fmt(b[key]),a[key]===b[key],()=>a[key]=b[key]);
   }
  }
+ compareFields('Module','',P.operators,target.operators,{
+  one:['MOD 1 type',v=>modTypes[v]],two:['MOD 2 type',v=>modTypes[v]],bank:['C bank',v=>waveNames[v]],
+  shape:['Shape C',v=>v+'%'],slow:['C range',v=>v?'LFO':'Audio']});
  compareFields('Harmony','',P.harmony,target.harmony,{musical:['B scale',v=>v?'Musical':'Harmonic'],
   chord:['Chord',v=>chordNames[v]],inversion:'Inversion',voicing:['Voicing',v=>layouts[v]],stretch:'Stretch %',count:'Custom pairs'});
  compareFields('Harmony','Custom ',P.harmony.custom,target.harmony.custom,['1','2','3','4','5']);
@@ -4830,7 +5039,7 @@ function renderComparison(){
  }
  P.knobs.forEach((v,i)=>{
   const want=target.knobs[i];
-  row('Panel',controlName(i),display(i,v),display(i,want,target.harmony,target.wiring.tone),v===want,()=>P.knobs[i]=want);
+  row('Panel',controlName(i),display(i,v),display(i,want,target.harmony,target.wiring.tone,target.operators),v===want,()=>P.knobs[i]=want);
  });
  P.muted.forEach((v,i)=>{
   const want=target.muted[i];
@@ -4941,7 +5150,7 @@ let sample=null,sampleName='',sampleID=0,stream=null,sourceNode=null,armID=0;
 let chokeSeen=0,chokeTimer,recording=false,loadID=0,inputProblem='';
 const inletMenus={bpitch:['pitch','B follows A until patched. Set a pitch relative to the pattern root before ratio and fine.'],
  syncIn:['sync','A resets at the rising edge. Internal Sync also locks B to A.','88 Hz pulse'],
- extPm:['pm','Replace C before PM 2. Mutual A ↔ B keeps its internal feedback.','163 Hz sine'],
+ extPm:['pm','Replace C before MOD 2. Mutual A ↔ B keeps its internal feedback.','163 Hz sine'],
  resIn:['res','Replace the internal delay send. Res Out follows both return faders before Wet.','Noise burst']};
 for(const [id,[key,help,probe]] of Object.entries(inletMenus)){
  const el=$(id);el.title=help;
@@ -5703,9 +5912,14 @@ const rackUI=(()=>{
  const contours=[['Attack',0,4000],['Decay',1,8000],['Sustain',0,100],['Release',1,8000],
   ['Trigger',0,1,triggerNames],['Contour',0,1,['AD','ADSR']],['Amp',0,2,ampNames],['Curve',-100,100]];
  const LFO=ENV+contours.length*2,DEPTH=LFO+4,depthRows=[];
+ const OP=160,isOp=id=>id>=OP&&id<OP+opFields.length;
  const jackIndex=id=>id>=CV&&id<ENV?id-CV:id>=DEPTH&&id<DEPTH+4?id-DEPTH:-1;
  function special(id){
   if(id>=RCL)return library.control(id-RCL);
+  if(isOp(id)){
+   const [key,name,labels]=opFields[id-OP],v=P.operators[key];
+   return {name,v,text:labels?labels[v]:v+'%',range:[0,labels?labels.length-1:100],set:x=>P.operators[key]=x};
+  }
   if(id===CHORD)return {name:'Chord',v:P.harmony.chord,text:chordNames[P.harmony.chord],
    range:[0,chordNames.length-1],set:x=>P.harmony.chord=x};
   // The first four depths belong to patch jacks. The rest are virtual CVs.
@@ -5738,6 +5952,7 @@ const rackUI=(()=>{
    text:labels?labels[v]:v+(hi===100?'%':' ms'),range:[lo,hi],set:x=>target[key]=x};
  }
  const extraPages={
+  XMOD:[OP,OP+1,OP+2,OP+3, OP+4,PM_WAVE,PD_A,PD_B],
   ENV:[VCA,VCA+1,VCA+2,VCA+3, LFO,LFO+1,LFO+2,LFO+3],
   CV:[DEPTH,DEPTH+1,DEPTH+2,DEPTH+3, CV,CV+1,CV+2,CV+3],
   E1:contours.map((_,j)=>ENV+j),E2:contours.map((_,j)=>ENV+contours.length+j)
@@ -5749,9 +5964,9 @@ const rackUI=(()=>{
  };
  const encId=j=>encRow()[j];
  const rowTitle=()=>(second?pages[page].alternate:page)+(shifted?' / SHIFT':'');
- const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'PM 1',4:'B level',6:'Unison',10:'Osc bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
+ const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'MOD 1',4:'B level',6:'Unison',10:'Osc bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
  const routeNames=['B','Strike','Res','Tone','Drive','Sub'];
- const nameOf=i=>i>=CHORD?special(i).name:i===26?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
+ const nameOf=i=>i>=CHORD?special(i).name:i===26||i===25&&P.operators.slow?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
  const fullName=i=>i>=CHORD?special(i).name:i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low gain':controlName(i);
  const valueOf=i=>i>=CHORD?special(i).v:i>=MUTE?+!P.muted[i-MUTE]:i===TRIM?P.trim:P.knobs[i];
  const format=i=>i>=CHORD?special(i).text:i>=MUTE?(valueOf(i)?'ON':i>=MUTE+2&&i<=MUTE+4?'BYP':'OFF'):i===TRIM?unit(P.trim,'dB'):display(i,P.knobs[i]);
@@ -5762,8 +5977,8 @@ const rackUI=(()=>{
  const jackOrder=[0,1,'sync',3,2,13,7,8,4,5,'bpitch',6,'choke',12,'cpm','expm','wet',9,10,11,
   'ext','resIn','rawA','rawB','resOut',14,15,16];
  const extraJacks={4:['CV 1','aux0'],5:['CV 2','aux1'],10:['CV 3','aux2'],11:['CV 4','aux3'],
-  ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['PM 2',26],wet:['WET',15],
-  bpitch:['B V/OCT','bpitch'],sync:['SYNC','syncIn'],expm:['EXT PM','extPm'],resIn:['RES IN','resIn'],
+  ext:['EXT IN','external'],choke:['CHOKE','choke'],cpm:['MOD 2',26],wet:['WET',15],
+  bpitch:['B V/OCT','bpitch'],sync:['SYNC','syncIn'],expm:['EXT MOD','extPm'],resIn:['RES IN','resIn'],
   rawA:['RAW A','monitor',8],rawB:['RAW B','monitor',9],resOut:['RES OUT','monitor',10]};
  const encoders=[],dials=[],sliders=[],ports=[];
  let active=false,view=pages[page].view??WAVES,last=null,waiting='',frozen=null,cursor=512,flashTimer;
@@ -5855,7 +6070,7 @@ const rackUI=(()=>{
  }
  function pot(i,x,y,j=-1){
   const encoder=j>=0,r=encoder?5:9.85/2;
-  const name=encoder?'Encoder '+(j+1):({3:'PM 1',12:'TUNE',16:'FOCUS / FREQ',17:'GAP / Q',18:'BANDS / MODE',26:'PM 2'})[i]||control[i][0];
+  const name=encoder?'Encoder '+(j+1):({3:'MOD 1',12:'TUNE',16:'FOCUS / FREQ',17:'GAP / Q',18:'BANDS / MODE',26:'MOD 2'})[i]||control[i][0];
   let html=disk(8.4,'transparent');
   if(!encoder){
    for(let k=0;k<=10;k++)html+=`<path d="M0 -7.17V${k%5?-6.34:-5.72}" transform="rotate(${-140+28*k})" stroke="${amber}" stroke-width="${k%5?.24:.31}"/>`;
@@ -5895,7 +6110,7 @@ const rackUI=(()=>{
   return part(id,'key',x,y,5.5,5.5,legend,html);
  }
  function jack(id,j){
-  const names={0:'A V/OCT',2:'PM 1',7:'TUNE'};
+  const names={0:'A V/OCT',2:'MOD 1',7:'TUNE'};
   const title=names[id]||(extraJacks[id]||jackSpecs[id])[0],out=j>=22;
   const color=out?amber:mint;
   const x=j<20?10.1+(j%10)*16:173.7+(j-20)*12.98;
@@ -5921,12 +6136,13 @@ const rackUI=(()=>{
  function soundFields(p){
   const m=p.motion;
   return { ...Object.fromEntries(digital.map(i=>[i,p.knobs[i]])),
-   trim:p.trim,paths:pathIds.map(id=>!!p.muted[id-MUTE]),harmony:p.harmony,
+   operators:p.operators,trim:p.trim,paths:pathIds.map(id=>!!p.muted[id-MUTE]),harmony:p.harmony,
    env:m.env,lfo:m.lfo,amp:m.amp,vca:m.vca||[-1,-1,-1,-1],gesture:m.gesture||0};
  }
  function putFields(p,values){
   for(const [k,v] of Object.entries(structuredClone(values))){
    if(k==='paths')pathIds.forEach((id,j)=>p.muted[id-MUTE]=v[j]);
+   else if(k==='operators')p.operators=readOperators(v);
    else if(k==='harmony'||k==='trim')p[k]=v;
    else if(k==='vca')p.motion.vca=v[0]===-1?null:v;
    else if(k in p.motion)p.motion[k]=v;
@@ -5941,11 +6157,23 @@ const rackUI=(()=>{
   return {gesture,env,lfo,...extra};
  };
  const wav=name=>waveNames.indexOf(name);
+ // Add historical PM / PM to old complete Voice and All snapshots before
+ // the shared Recall controller validates the stored fields.
+ try{
+  const key='modularcore.forge.library.1',saved=JSON.parse(localStorage.getItem(key));
+  let migrated=false;
+  for(const scope of ['Voice','All'])for(const slot of saved?.[scope]||[]){
+   if(slot&&typeof slot==='object'&&!('operators' in slot)){
+    slot.operators=operators();migrated=true;
+   }
+  }
+  if(migrated)localStorage.setItem(key,JSON.stringify(saved));
+ }catch{}
  const library=soundLibrary({
   instrument:'forge',defaults:soundFields(digitalInit()),
   protections:{Tune:['8'],Levels:['10','trim'],Paths:['paths']},
   blocks:{
-   Voice:{keys:'43 44 42 45 5 2 47 46 6 7 29 8 9 30'.split(' '),items:[
+   Voice:{keys:'operators 43 44 42 45 5 2 47 46 6 7 29 8 9 30'.split(' '),items:[
     ['Classic','Two classic banks · clean phase',{}],
     ['Reese','Three pairs · slow beating',{6:1,7:41,2:-9,29:0,45:-26,46:31}],
     ['Phase','Push A to saw and B to square',{45:81,46:-77,42:72,29:1}],
@@ -5953,7 +6181,13 @@ const rackUI=(()=>{
     ['Formants','Talk Formants · hollow modulator',{43:wav('Talk Formants'),44:3,45:-19}],
     ['Sync','Hard sync · Saw Teeth into A',{5:1,44:wav('Saw Teeth'),43:4,42:82,29:1}],
     ['Hoover','Five pairs · falling attack',{6:2,7:68,9:7,30:128,43:wav('Saw Teeth'),44:4,29:1}],
-    ['Fold','Tanh Body · folded sum',{43:wav('Tanh Body'),44:3,47:90,46:54}]
+    ['Fold','Tanh Body · folded sum',{43:wav('Tanh Body'),44:3,47:90,46:54}],
+    ['Hammer','PM / Fold · clipped B',{operators:{...operators(),two:5},44:wav('Tanh Body'),42:100}],
+    ['Throat','Scan / PM · vowel sweep',{operators:{...operators(),one:1},43:wav('Vowel'),42:84}],
+    ['Hinge','PD / Scan · slow C',{operators:{one:2,two:1,bank:1,shape:25,slow:1},44:wav('Hollow'),42:100}],
+    ['Reverse','TZFM / PD · moving FM source',{operators:{...operators(),one:3,two:2},42:100,46:-21}],
+    ['Chopper','AM / TZFM · bright sidebands',{operators:{...operators(),one:4,two:3},43:wav('Saw Teeth'),42:68}],
+    ['Press','Fold / AM · pulsing drive',{operators:{one:5,two:4,bank:1,shape:25,slow:1},42:100}]
    ]},
    Body:{keys:'23 24 31 32 19 35 36 33 14'.split(' '),items:[
     ['Clean','Neutral damping · linked EQ',{}],
@@ -5976,10 +6210,10 @@ const rackUI=(()=>{
    Motion:{keys:['env','lfo','amp','vca','gesture'],items:[
     ['Static','Gate VCAs · no internal gesture',{}],
     ['Pluck','ENV 1 opens the voice and bends phase',motionSet(1,{attack:2,decay:144,sustain:16,release:88},{},{},{amp:1})],
-    ['Wobble','Half-beat LFO 1 to Focus and PM',motionSet(2,{},{},{beats:.5,shape:1})],
+    ['Wobble','Half-beat LFO 1 to Focus and MOD 1',motionSet(2,{},{},{beats:.5,shape:1})],
     ['Growl','Two LFOs sweep Shape A and PD B',motionSet(3,{},{},{beats:2,skew:24})],
     ['Kick duck','Kick follower pulls down Osc Bus',motionSet(4)],
-    ['Rise','Two bars · pitch, PM and phase rise',motionSet(5,{},{},{beats:8,shape:2})],
+    ['Rise','Two bars · pitch, MOD 1 and phase rise',motionSet(5,{},{},{beats:8,shape:2})],
     ['Fall','Two bars · pitch, bus, sub and PD A',motionSet(6,{},{},{beats:8,shape:2})],
     ['Split VCA','Short A and AB · swelling B · gated Sub',motionSet(0,{attack:1,decay:90,sustain:9,release:65},{attack:92,decay:310},{},{vca:[1,2,1,0]})]
    ]},
@@ -6023,6 +6257,8 @@ const rackUI=(()=>{
     if(P.muted[0]&&!values.paths&&!k[38]&&k[4])tips.push('Enable B path');
     if(!(values[10]??k[10]))tips.push('Raise Osc Bus');
     if(!k[38]&&!k[4]&&!k[27])tips.push('Raise A or B');
+    if(values.operators?.one&&!k[3])tips.push('Raise MOD 1');
+    if(values.operators?.two&&!k[26])tips.push('Raise MOD 2');
     if(values[47]===90&&P.wiring.ab!==2)tips.push('Switch AB to Fold');
     if(values[47]===90&&!k[27])tips.push('Raise AB');
     if(values.gesture===4&&!scores[P.scene].kick.length)tips.push('Use a kick pattern');
@@ -6041,7 +6277,7 @@ const rackUI=(()=>{
   for(const id of digital)P.knobs[id]=base.knobs[id];
   base.motion.inputs=P.motion.inputs;
   for(const id of pathIds)P.muted[id-MUTE]=base.muted[id-MUTE];
-  for(const field of ['trim','harmony','motion'])P[field]=base[field];
+  for(const field of ['trim','harmony','motion','operators'])P[field]=base[field];
   edited=modEdited=true;
   frozen=null;
   releaseShift(true);
@@ -6064,6 +6300,7 @@ const rackUI=(()=>{
    if(saved?.values?.length===digital.length){
     digital.forEach((id,j)=>P.knobs[id]=saved.values[j]);
     for(const field of ['muted','trim','harmony','exciter','rate'])P[field]=saved[field];
+    P.operators=readOperators(saved.operators);
     Object.assign(P.motion,soundMotion(saved.motion));
    }
    readJackMap(saved?.motion?.inputs);
@@ -6072,7 +6309,7 @@ const rackUI=(()=>{
   const persist=()=>{
    const {muted,trim,harmony,motion,exciter,rate}=P;
    const values=digital.map(i=>P.knobs[i]);
-   try{localStorage.setItem(key,JSON.stringify({values,muted,trim,harmony,motion:soundMotion(motion),exciter,rate}))}catch{}
+   try{localStorage.setItem(key,JSON.stringify({values,operators:P.operators,muted,trim,harmony,motion:soundMotion(motion),exciter,rate}))}catch{}
   };
   window.addEventListener('pagehide',persist);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
@@ -6164,7 +6401,7 @@ const rackUI=(()=>{
   const [lo,hi]=range(i);v=clip(v,lo,hi);
   if(i>=CHORD){
    special(i).set(Math.round(v));select(i);
-   if(i===CHORD)edit();
+   if(i===CHORD||isOp(i))edit();
    else if(jackIndex(i)>=0)changeJacks(jackIndex(i),i>=DEPTH?'depth':'dest');
    else editMod();
    return;
@@ -6183,6 +6420,10 @@ const rackUI=(()=>{
  }
  function tap(i){
   if(i>=RCL)return library.press(i-RCL);
+  if(isOp(i)){
+   if(i===OP+3||i===OP+4)return setParam(OP+4,1-P.operators.slow);
+   return setParam(i,(valueOf(i)+1)%(range(i)[1]+1));
+  }
   const j=jackIndex(i);
   if(page==='CV'&&j>=0){
    P.motion.inputs[j].dest=cvNormals[j];
@@ -6321,13 +6562,14 @@ const rackUI=(()=>{
    return rows;
   }
   const limits={
+   3:'0–100% · PM 0–7.41 rad',26:'0–100% · PM 0–5 rad',25:'0.25–8× A or 0.025–25.6 Hz',
    1:ratios.map(r=>r===4/3?'4/3':r).join(', ')+' × A or '+intervals.join(', ')+' st',
    6:stack.join(' / ')+' pairs',7:'0 to ±60 ct',24:'5 to '+Math.round(noiseMs(99))+' ms, then Gate',
    [TRIM]:'−16 to +16 dB in 0.5 dB steps'
   };
   const roles={
    0:'Scan the selected A bank. The result feeds OSC A and the AB operator',
-   3:'Depth of B → A modulation. PM Wave selects the source blend',
+   3:'Depth of B → A modulation. Mod Wave selects the source blend',
    4:'Direct level of B. At zero, B can still modulate A and feed the product',
    5:'Restart B at each A cycle. Phase controls note attacks separately',
    11:'Amount of the selected strike sent into Excite',
@@ -6338,15 +6580,15 @@ const rackUI=(()=>{
    17:'EQ spacing or VCF resonance from Q 0.58 to 8.74',
    18:'EQ gain or continuous LP to BP to HP filter mode. Centre selects BP',
    21:'Clean sine level. The backing kick can duck this path',
-   25:'Tune sine C relative to A. Mutual or EXT PM parks C',
-   26:'MOD selects C → B, C → A or delayed A → B. EXT PM replaces C',
+   25:'Tune C or set its LFO speed. Mutual or EXT MOD parks C',
+   26:'MOD selects C → B, C → A or delayed A → B. EXT MOD replaces C',
    28:'Signed phase feedback to A from the previous filtered Upper sample, before trim',
    31:'Choose the polarity of feedback into R1',
    33:'Signed R2 feedback. In Cross, R1 feeds R2',
    35:'Link both gains to Bands, or split Bands and High Gain',
    37:'Amount of the external input sent into Excite',
    39:'Add the product, or fade out A and B as the AB fader rises',
-   [SHAPE_B]:'Scan the B bank before the B fader, AB operator and PM Wave blend',
+   [SHAPE_B]:'Scan the B bank before the B fader, AB operator and Mod Wave blend',
    [TRIM]:'Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged'
   };
   const paths=['Mute B audio, B → A modulation and AB together','Mute the strike input independently of the backing',
@@ -6360,7 +6602,7 @@ const rackUI=(()=>{
    }
    const bypass=id>=MUTE;
    const name=bypass?routeNames[id-MUTE]+' path':id===TRIM?'Upper trim':
-    ({3:'PM 1 · PM Index',12:'Tune · Ring Tune',26:'PM 2',37:'EXT IN',38:'OSC A',4:'OSC B',34:'R2',40:'R1'})[id]||control[id][0];
+    ({3:'MOD 1',12:'Tune · Ring Tune',26:'MOD 2',37:'EXT IN',38:'OSC A',4:'OSC B',34:'R2',40:'R1'})[id]||control[id][0];
    const options=bypass?(id>=MUTE+2&&id<=MUTE+4?'On / Bypass':'On / Off'):
     limits[id]||(id===BANK_A||id===BANK_B?waveNames.join(' / '):range(id).map(v=>display(id,v)).join(isBinary(id)?' / ':' to '));
    const jack=jackOrder.find(k=>(extraJacks[k]||jackSpecs[k])[1]===id);
@@ -6425,7 +6667,8 @@ const rackUI=(()=>{
    <p><b>Shift + Play opens Recall.</b> Use 1 for a scope, 2 to browse, 3 for timing and protections, 4 for your slot. Hold 2 to audition and release to return. Press 2 to load. Press 4 to cancel or compare. Hold 4 and press again to save. Play exits. Inputs and physical positions stay live.</p>
    <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. Press PATH twice for Voice. Init resets the digital sound and keeps the physical panel, CV assignments, depths, cables and favourites.</p>
    <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span></div>${head}</div>
-   <p>Press <b>WAVE 3</b> to swap PM Wave and Fold or <b>WAVE 4</b> to swap PD A and B between rows. Hold PLAY to assign favourites. Use PATH ×2 encoder 4 for Chord. Press for Harmony. Set the TONE lever to OFF to bypass it.</p>
+   <p><b>WAVE ×2 · XMOD.</b> Choose MOD 1 and MOD 2 independently from PM, Scan, PD, TZFM, AM and Fold. Turn 3 for C bank and 4 for Shape C. Press 4 for LFO or audio. The C Ratio knob sets the speed. Fold acts on the destination oscillator before its fader, separately from AB Fold.</p>
+   <p>Press <b>WAVE 3</b> to swap Mod Wave and Fold or <b>WAVE 4</b> to swap PD A and B between rows. Hold PLAY to assign favourites. Use PATH ×2 encoder 4 for Chord. Press for Harmony. Set the TONE lever to OFF to bypass it.</p>
    <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. SHIFT selects wave and rate for both LFOs or the trigger, contour, amp source and curve. The amp source controls noise when VCAs are independent, otherwise all voices. Kick always uses AD. <b>CV</b> adjusts four signed depths. Hold SHIFT to assign destinations. Press to restore one printed target at the current depth. Tap a jack or screen row for sources and Reset CV 1–4. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
    <div class="guideFind"><input type="search" id="findSetting" aria-label="Find a sound setting" placeholder="Find a setting, key or CV jack"><span id="foundSettings" role="status"> ${groups.reduce((n,g)=>n+g.rows.length,editors.length)} entries</span></div>
    <p class="guideLegend">Panel positions run left to right. Values show the current patch before CV. SHIFT only changes the encoders. <a href="#guideNotes">Inputs, recall and playing tips ↓</a></p>
@@ -6435,10 +6678,10 @@ const rackUI=(()=>{
  function showRow(){
   select(null);
   $('shiftKey').setAttribute('aria-pressed',shifted);
-  for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name);
+  for(const name of Object.keys(pages))$('page'+name).setAttribute('aria-pressed',page===name||name==='WAVE'&&page==='XMOD');
   $('envKey').setAttribute('aria-pressed',['ENV','E1','E2'].includes(page));
   $('cvKey').setAttribute('aria-pressed',page==='CV');
-  const tip=shifted?(page==='PATH'?'Press 1 for Harmony':page==='ENV'?'Press for LFO settings':'SHIFT · Alternate row'):page==='WAVE'&&!second?'Press 3 for PM / Fold, 4 for PD A / B':
+  const tip=page==='XMOD'?modSummary()+' · Press Shape C for Audio / LFO':shifted?(page==='PATH'?'Press 1 for Harmony':page==='ENV'?'Press for LFO settings':'SHIFT · Alternate row'):page==='WAVE'&&!second?'Press WAVE again for modulation types and C':
    page==='PATH'?'SHIFT + press 1 for Harmony':page==='ENV'?'Press ENV for the first contour':
    page==='CV'?'Turn for depth · SHIFT to assign · Press to restore the printed target':'SHIFT for the second row';
   setHint(library.open?'Recall · Turn 1 for scope · Hold 2 to audition · Press PLAY to exit':rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
@@ -6450,9 +6693,11 @@ const rackUI=(()=>{
    library.toggle();showRow();return;
   }
   library.close();
+  if(name==='WAVE'&&page==='WAVE')name='XMOD';
   second=!!pages[name]?.again&&page===name&&!second;
   page=name;shifted=false;
-  if(name==='CV')setView(4);
+  if(name==='XMOD')setView(WAVES);
+  else if(name==='CV')setView(4);
   else if(['ENV','E1','E2'].includes(name))setView(2);
   else if(pages[name].view!=null)setView(pages[name].view);
   showRow();
@@ -6571,7 +6816,7 @@ const rackUI=(()=>{
   for(const [name,p] of Object.entries(pages)){
    const key=$('page'+name);
    button(key,()=>choosePage(name));
-   key.querySelector('title').textContent=p.again?name+' · Press again for '+p.alternate:name;
+   key.querySelector('title').textContent=name==='WAVE'?'WAVE · Press again for XMOD':p.again?name+' · Press again for '+p.alternate:name;
   }
   const play=$('pagePLAY');
   play.querySelector('title').textContent='Play · Shift + tap for Recall · Hold to assign encoders';
@@ -6604,7 +6849,7 @@ const rackUI=(()=>{
   const value=hand||thumb?position(i):valueOf(i);
   const dual=page==='WAVE'&&pdPair.includes(i);
   const block=signalBlock(i),hint=idleHint(i,block);
-  const state=[i,value,valueOf(i),(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical,!!P.motion.vca].join('/');
+  const state=[i,value,valueOf(i),P.operators.one,P.operators.two,P.operators.slow,(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,dual,P.harmony.musical,!!P.motion.vca].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
@@ -6612,7 +6857,7 @@ const rackUI=(()=>{
   node.setAttribute('aria-label',fullName(i));node.setAttribute('aria-valuenow',value);
   node.setAttribute('aria-valuetext',read);node.setAttribute('aria-valuemin',lo);node.setAttribute('aria-valuemax',hi);
   if(thumb)node.classList.toggle('blocked',!!block);
-  const tip=hint||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for PM Wave / Fold':'');
+  const tip=hint||(dual?'Press to switch to '+(i===PD_A?'PD B':'PD A'):page==='WAVE'&&[FOLD,PM_WAVE].includes(i)?'Press for Mod Wave / Fold':'');
   node.setAttribute('aria-description',tip);
   const title=fullName(i)+' · '+read+(tip?' · '+tip:'');
   if(node instanceof HTMLElement)node.title=title;
@@ -6839,7 +7084,21 @@ const rackUI=(()=>{
    textLCD(926,93,P.muted[3]||P.wiring.tone===1?'BYPASS':P.wiring.tone===2?display(16,k[16]):Math.round(fc/sep)+' / '+Math.round(fc*sep)+' Hz',ivory,25,'right');
   }
   if(view===4)modLCD(m);
-  if(view===WAVES)ctx.drawImage($('wavePlot'),25,65);
+  if(view===WAVES){
+   if(page==='XMOD'){
+    const op=P.operators,cOff=P.wiring.mod===2||P.inlets.pm;
+    for(const [j,label] of ['B → A',send2()].entries()){
+     const type=j?op.two:op.one,y=108+j*77;
+     textLCD(25,y,label,ivory,31);
+     textLCD(224,y,modTypes[type],mint,34);
+     textLCD(404,y,modDescriptions[type],ivory,27,'left',504);
+     const id=j?26:3;
+     fill(25,y+15,883,5,'#243d3c');fill(25,y+15,883*clip(m.k[id]/100),5,amber);
+    }
+    textLCD(25,263,cOff?'C idle · '+(P.wiring.mod===2?'Mutual feedback':'EXT MOD'):'C · '+waveNames[op.bank]+' · '+op.shape+'% · '+display(25,m.k[25]),cOff?ice:mint,29,'left',874);
+    textLCD(25,305,'Press Shape C to switch Audio / LFO',amber,23);
+   }else ctx.drawImage($('wavePlot'),25,65);
+  }
   if(view===ROUTES)routesLCD(m);
   line(24,325,926,325,'#375255');
   const sub=keyName(Math.round(info.inputMidi??scores[P.scene].key));
@@ -6856,7 +7115,7 @@ const rackUI=(()=>{
   const guide=blockedByBus()&&(last===null||last===10||oscFaders.includes(last)||(last===22&&P.wiring.noise===1));
   $('metal').classList.toggle('busGuide',guide&&encId(2)!==10);
   const jack=page==='CV'?P.motion.inputs[jackIndex(last)]:null;
-  const warning=block||(guide?busTip():'')||waiting||(jack?idleHint(jack.dest):idleHint(last,block))||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds PM 2':
+  const warning=block||(guide?busTip():'')||waiting||(jack?idleHint(jack.dest):idleHint(last,block))||(last==='mod'&&P.wiring.mod===2?'C idle · A feeds MOD 2':
    last==='ab'&&P.wiring.ab===2?'Fold depth · PLAY 4 or WAVE 3':
    last==='tone'&&P.wiring.tone===2?'Freq · Q · LP / BP / HP':'');
   if(guide||block){
@@ -6887,7 +7146,7 @@ const rackUI=(()=>{
    const other=library.open?['Choose block','Press / hold','Press to toggle','A/B · hold save'][j]:(shifted?'↩ ':'⇧ ')+(page==='CV'?format(alt):nameOf(alt));
    textLCD(x,522,other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
   }
-  const routeText=view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
+  const routeText=page==='XMOD'?' · '+modSummary():view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
   const jackText=page==='CV'?' · '+P.motion.inputs.map((r,i)=>'CV '+(i+1)+' '+portLabel(r)).join(' · '):'';
   $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText+jackText+(warning?' · '+warning:''));
   if(library.open){
@@ -6955,13 +7214,13 @@ const rackUI=(()=>{
    'Slide the curve to change frequency',
    'Drag a row for depth · Tap to patch',
    'Drag to edit · Route with the panel switches',
-   'Slide a wave · Drag or tap a value'
+   page==='XMOD'?'Drag a type or tap to cycle · Tap Shape C for LFO':'Slide a wave · Drag or tap a value'
   ][view];
  }
  function wireScreen(){
   for(let j=0;j<4;j++)screenField(()=>encId(j),65+j*205,389,205,151,()=>true);
   channelIds.forEach((id,j)=>screenField(id,24+100*j,57,100,266,()=>view===2,i=>precise(i)));
-  [0,SHAPE_B,PM_WAVE].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES,i=>precise(i)));
+  [0,SHAPE_B,PM_WAVE].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES&&page!=='XMOD',i=>precise(i)));
   screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
   for(let j=0;j<6;j++)screenField(()=>routeValues[j],20,60+43*j,910,43,()=>view===ROUTES,i=>precise(i));
   for(let j=0;j<5;j++)screenField(()=>depthRows[j],20,62+j*50,910,50,()=>view===4&&page!=='CV'&&j<depthRows.length);
@@ -7216,6 +7475,7 @@ const rackUI=(()=>{
   if(inShot())setHint('Tap Hit to trigger a single note. Play other pitches under Inputs or change Gate to set the length.');
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(location.hash==='#instrument')setHint('Manual start · physical controls at initial positions. Digital controls resume in this browser.');
+  if(demoIndex>=180){page='WAVE';choosePage('WAVE')}
   if(location.hash==='#recall'){page='PLAY';library.toggle();showRow()}
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();

@@ -92,7 +92,7 @@ a{color:var(--gold)}
  .deck{display:flex;flex-direction:column}
  #routes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}
  #routes button{border:1px solid var(--line);padding:5px 3px;text-align:center;justify-content:center;min-height:40px;font-size:13px;border-radius:4px}
- #routes button:last-child{grid-column:span 2;border-bottom:1px solid var(--line)}
+ #routes button:last-child{border-bottom:1px solid var(--line)}
  #routes .num{display:none}
  .panel{padding:13px 12px 12px}
  .readout {font-size:10px}
@@ -109,16 +109,26 @@ a{color:var(--gold)}
  details{margin-top:15px}
 }
 @media(max-width:365px){.meter,.legend{font-size:9px}.legend span:before{width:6px;margin-right:3px} .transport label{display:none}}
+#bank{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+#examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;margin-top:16px}
+#examples a{padding:10px;border:1px solid var(--line);border-radius:5px;text-decoration:none;font-weight:600;background:#1a2223;font-size:14px}
+#audition{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#reel{min-width:0;width: min(390px,100%);height:44px}
+#audition button{height:42px;width:42px}
+#openPatch{font-size:14px}
+#examples a.active{background:#203931;border-color:var(--mint)}
+#examples a:hover,#examples a:focus-visible{border-color:var(--gold)}
+#examples small{display:block;color:var(--mint);letter-spacing:0;font-size:10px}
 </style>
 </head>
 <body>
 <main>
 <header>
  <div class="brand"><svg width="35" height="22" viewBox="0 0 35 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M0 11H5L10 2L17 20L24 2L29 11H35"/></svg>FORGE</div>
- <small>Listening study &nbsp; / &nbsp; 48 kHz</small>
+ <a class="small" href="#bank">Hear 36 presets ↓</a>
 </header>
 <h1>Oscillator modulation</h1>
-<p>Choose a carrier, then switch routes while the loop plays. <span class="large">Use keys 1–7 to compare and Space to play or stop.</span></p>
+<p>Choose a carrier, then switch routes while the loop plays. <span class="large">Use keys 1–8 to compare and Space to play or stop.</span></p>
 <div class="controls">
  <div><div class="small">Carrier A</div><div id="banks" class="pair" role="group" aria-label="Carrier"></div></div>
  <div><div class="small">Depth</div><div id="levels" class="pair" role="group" aria-label="Depth"></div></div>
@@ -146,25 +156,27 @@ a{color:var(--gold)}
 <p>Each carrier uses its own modulator. Pitch, gates and mix stay fixed within each set. B is silent in the mix. In PM + Scan, C adds its own movement. All three use a single A/B pair with Shape A at 50%, phase reset at each gate and no audible B, sub, AB, kick, drive, tone shaping or resonator return. Each clip plays through Forge’s Upper filters. Every take is matched independently to −22 LUFS. Switching uses a short crossfade.</p>
 <p>Light and Deep use PM indices of 0.59 and 1.93 radians. For through-zero FM the frequency deviation is that index times B’s frequency, scaled by the instantaneous B waveform. Scan moves up to ±14 or ±46 percentage points, phase distortion up to ±29 or ±95 points, and AM up to 31% or 100%. These are example ranges. They do not imply equal perceived intensity.</p>
 <p>The spectrum covers the first held note from 0.25 to 0.93 seconds. Bars sum power in 125 Hz bands, relative to total power, with a −55 dB floor. Gold marks show Forge’s standard PM at the selected depth. The percentage includes all frequencies from 2 to 24 kHz. Each carrier has a different pitch and B source, so compare modes within the same patch. A 32,768-sample Hann window is used for each take.</p>
-<p>Offline study using the Forge browser engine at fe5686ea. The dry and PM renders match the original engine. The other routes are experiments. The audio is stored in this file. No network connection is needed.</p>
+<p>All eight takes use the Forge browser engine. Fold varies drive from unity to 2.54× at Light or 6× at Deep. The eight-way comparison is embedded in this page. The preset reel and Forge links below use the accompanying files.</p>
 </details>
+<section id="bank"><h2>36 Forge presets</h2><p>Play all 36 in 1 min 51 s. Use the arrows to skip, or open a preset in Forge and tap Play loop. The first type is B → A. The second follows the MOD lever.</p><div id="audition"><audio controls preload="metadata" id="reel" src="media/forge-cross-modulation.wav"></audio><button id="prev" aria-label="Previous preset">◀</button><button id="next" aria-label="Next preset">▶</button><a id="openPatch"></a></div><div id="examples"></div></section>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 'use strict';
 const by=id=>document.getElementById(id);
-const {sampleRate,patches,renders}=JSON.parse(by('data').textContent);
+const {sampleRate,patches,renders,examples}=JSON.parse(by('data').textContent);
 const names=[
  ['Dry A','Dry','Unmodulated carrier','A plays at the middle of its wavetable. This is the reference for the basic tone.'],
- ['Phase','PM','Phase modulation','B moves the read position within each cycle of A. This is Forge’s existing PM 1 path.'],
+ ['Phase','PM','Phase modulation','B moves the read position within each cycle of A. PM is the default type on MOD 1.'],
  ['Scan','Scan','Wavetable scan','B sweeps Shape A at audio rate. The phase clock runs steadily as the waveform changes under it.'],
  ['Phase distortion','PD','Phase distortion','B changes the amount and direction of PD A within a cycle. The distortion alternates between saw-like and square-like bends.'],
  ['Through-zero FM','TZFM','Through-zero FM','B changes the speed of A. When the frequency falls below zero, A runs backwards for part of the cycle.'],
  ['Amplitude','AM','Amplitude modulation','B varies the level of A around unity gain. The carrier remains in the mix, alongside the sidebands.'],
- ['PM + Scan','PM + Scan','Phase and scan','']
+ ['PM + Scan','PM + Scan','Phase and scan',''],
+ ['Fold','Fold','Wavefold modulation','B moves the drive of a folder on A, ahead of the A fader. The separate AB folder stays out of this comparison.']
 ];
 let bank=0,level=1,route=1,ctx,master,playing=false,origin=0,voice=null,request=0,anim;
-const index=()=>bank*14+level*7+route;
+const index=()=>(bank*2+level)*names.length+route;
 const groups=[
  ['banks',patches.map(p=>p.a),i=>bank=i],
  ['levels',['Light','Deep'],i=>level=i],
@@ -177,7 +189,7 @@ function choose(g,i){
 }
 groups.forEach(([id,options],g)=>options.forEach((v,i)=>{
  const b=document.createElement('button');
- b.innerHTML=g===2?'<span class="num">'+(i+1)+'</span><span class="large">'+v+'</span><span class="mobile">'+names[i][1]+'</span>'+(i===1?'<small>Stock</small>':''):v;
+ b.innerHTML=g===2?'<span class="num">'+(i+1)+'</span><span class="large">'+v+'</span><span class="mobile">'+names[i][1]+'</span>'+(i===1?'<small>Ref</small>':''):v;
  b.setAttribute('aria-label',v);
  b.onclick=()=>choose(g,i);
  by(id).append(b);
@@ -248,18 +260,20 @@ function draw(){
 }
 function stop(){
  request++;
+ if(navigator.audioSession)try{navigator.audioSession.type='auto'}catch{}
  playing=false;if(ctx)fadeOut(ctx.currentTime+.006);
  cancelAnimationFrame(anim);
  by('playhead').style.transform='scaleX(0)';
  by('playtext').textContent='Play loop';by('toggle').setAttribute('aria-pressed','false');
 }
 async function toggle(){
+ by('reel').pause();
  if(playing){stop();return}
  const id=++request;
  try{
   by('error').textContent='';
+  if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch{}
   if(!ctx){
-   if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch{}
    ctx=new (window.AudioContext||window.webkitAudioContext)();
    master=ctx.createGain();master.gain.value=+by('gain').value/100;master.connect(ctx.destination);
   }
@@ -287,12 +301,42 @@ by('wav').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 window.addEventListener('keydown',e=>{
+ if(e.target===by('reel')||e.target===by('prev')||e.target===by('next')||e.target===by('wav'))return;
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
  if(e.code==='Space'&&e.target.tagName!=='SUMMARY'){e.preventDefault();toggle()}
- if(/^[1-7]$/.test(e.key))choose(2,+e.key-1);
+ if(/^[1-8]$/.test(e.key))choose(2,+e.key-1);
 });
 window.addEventListener('resize',chart);
-window.addEventListener('pagehide',stop);
+window.addEventListener('pagehide',()=>{stop();reel.pause()});
+for(const e of examples){
+ const link=document.createElement('a'),caption=document.createElement('small');
+ link.href='forge.html#'+e.slug;
+ caption.textContent=e.number+' · '+e.one+' / '+e.two;
+ link.append(caption,e.name);by('examples').append(link);
+}
+const reel=by('reel'),links=by('examples').children;
+let current=-1;
+function mark(i){
+ if(i===current)return;
+ links[current]?.classList.remove('active');
+ current=i;
+ const e=examples[i];
+ by('openPatch').href=links[i].href;
+ by('openPatch').textContent='Open '+e.number+' · '+e.name+' ↗';
+ links[i].classList.add('active');
+}
+reel.onplay=stop;
+reel.ontimeupdate=()=>mark(examples.reduce((n,e,i)=>reel.currentTime>=e.at?i:n,0));
+function seek(delta){
+ stop();
+ const i=(current+delta+examples.length)%examples.length;
+ mark(i);
+ reel.currentTime=examples[i].at;
+ reel.play().catch(()=>{by('error').textContent='Open the preset directly to play it in Forge.'});
+}
+by('prev').onclick=()=>seek(-1);
+by('next').onclick=()=>seek(1);
+mark(0);
 update();
 </script>
 </body></html>

@@ -39,7 +39,7 @@ const assert=require('node:assert/strict');
   await page.locator('.flowNeighbor').filter({hasText:'Pre-fader B'}).click();
   assert.equal(await page.inputValue('#flowJump'),'product');
   await views.nth(2).click();
-  await page.locator('.flowRoute button').filter({hasText:'PM INDEX'}).click();
+  await page.locator('.flowRoute button').filter({hasText:'MOD 1'}).click();
   assert.equal(await page.inputValue('#flowJump'),'pm');
   await views.first().click();
   assert.equal(await snapshot(),initial);

@@ -179,7 +179,7 @@ async function layers(page){
  assert.match(await page.textContent('[data-setting="48"]'),/PATH SHIFT \+ 3/);
  await page.fill('#findSetting','phase distortion');
  assert.equal(await page.locator('[data-setting]:visible').count(),2);
- await page.fill('#findSetting','PM 1');
+ await page.fill('#findSetting','MOD 1');
  assert(await page.locator('[data-setting="3"]').isVisible());
  await page.click('#close');
  assert.deepEqual(await page.evaluate(()=>P),before);
@@ -195,7 +195,7 @@ async function layers(page){
  after.knobs[2]=before.knobs[2];assert.deepEqual(after,before);
  assert.equal(await shifted(),'false');
  await page.click('#pagePLAY');
- assert.deepEqual(await names(),['PM WAVE','PD A','PD B','FOLD']);
+ assert.deepEqual(await names(),['MOD WAVE','PD A','PD B','FOLD']);
  await page.tap('#shiftKey');
  assert.deepEqual(await names(),['UNISON','SPREAD','OSC BUS','B FINE']);
  console.log('Nine keys, held and latched SHIFT, independent displays, guide lookup, captured encoder and PLAY assignments passed');
@@ -208,7 +208,7 @@ async function pickup(page){
  await page.check('#pickup');
  const start=await current();
  assert.equal(start.positions.length,29);
- for(const [id,title] of [['socket2','PM 1'],['socket3','A SHP'],['socketcpm','PM 2'],['pot26','PM 2']]){
+ for(const [id,title] of [['socket2','MOD 1'],['socket3','A SHP'],['socketcpm','MOD 2'],['pot26','MOD 2']]){
   assert.equal(await page.textContent('#'+id+' text'),title);
  }
  await page.selectOption('#recipe','17');

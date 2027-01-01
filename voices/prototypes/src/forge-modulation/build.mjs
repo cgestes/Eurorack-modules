@@ -5,36 +5,13 @@ import {readFileSync,writeFileSync} from "node:fs";
 import assert from "node:assert/strict";
 const path=name=>new URL(name,import.meta.url);
 const file=readFileSync(path('../../forge.html'),'utf8');
-const rev='fe5686ea7479b7eb9ce723f1d787a98838a3f6a6d0271a9c0b3d7b38790625be';
 const core=file.split('<script id="core">')[1].split('</script>')[0];
-const api=";return {patch,backing,printLoop,waveNames,ratios,scenes,wav,hz,SR}";
-const original=Function(core+api)();
-const replaceOne=(text,a,b)=>{assert.equal(text.split(a).length,2);return text.replace(a,()=>b)};
-const initial=`const modPhase=phase(a+pm*pmSource(sine,modulator,waveMix)+previousUpper*k[28]*.008+extra);
-    const carrier=waveA.wave(modPhase,da,shapeA,k[PD_A]);`;
-const audition=`const M=p.lab,src=pmSource(sine,modulator,waveMix);
-    const amt=pm*TAU/M.ref;  // 0..1 for the comparison
-    const signed=amt*src,offset=previousUpper*k[28]*.008+extra;
-    let read=a,position=shapeA,bendA=k[PD_A],amp=1;
-    if(M.mode===1||M.mode===6)read+=pm*src;
-    if(M.mode===2)position=clip(shapeA+.46*signed);
-    if(M.mode===3)bendA=clip(bendA+95*signed,-100,100);
-    if(M.mode===4){
-     // Integrate signed deviations alongside the normal phase clock. No sync in this test.
-     // Deviation in Hz = peak index * modulator frequency * waveform.
-     const dev=pm*TAU*src*db;
-     if(da+dev<0) M.reverse++;
-     fmDelta[i]=phase(fmDelta[i]+dev);
-     read+=fmDelta[i];
-    }
-    if(M.mode===5)amp=1+clip(signed,-1,1);
-    if(M.mode===6)position=clip(shapeA+.46*amt*Math.sin(TAU*pc[i]));
-    const carrier=amp*waveA.wave(phase(read+offset),da,position,bendA);`;
-let variant=replaceOne(core,initial,audition);
-variant=replaceOne(variant,'const lastA=new Float64Array(5);','const lastA=new Float64Array(5),fmDelta=new Float64Array(5);');
-variant=replaceOne(variant,'lastA.fill(0);','lastA.fill(0);fmDelta.fill(0);');
-const lab=Function(variant+api)();
-const {patch,backing,printLoop,waveNames,ratios,scenes,wav,hz,SR}=lab;
+const recipesText='const recipes=['+file.split('const recipes=[')[1].split('let P=applyRecipe')[0];
+const {patch,backing,printLoop,waveNames,ratios,scenes,wav,hz,SR,recipes,modTypes,listeningPatch}=Function(core+recipesText+
+ ';return {patch,backing,printLoop,waveNames,ratios,scenes,wav,hz,SR,recipes,modTypes,listeningPatch}')();
+const examples=recipes.flatMap(([title,,,,,{group,slug,operators:op}],i)=>group==='Cross modulation'?
+ [{slug,number:i+1,name:title.split(' · ')[1],one:modTypes[op.one],two:modTypes[op.two]}]:[]);
+assert.equal(new Set(examples.map(x=>x.one+'/'+x.two)).size,36);
 const patches=[
  {a:"Riddim Growl II",b:"Tanh Body",pos:72,ratio:1.5,c:2,key:29,source:"Tanh Body"},
  {a:"Vowel",b:"Classic",pos:0,ratio:2,c:1.5,key:33,source:"Sine"},
@@ -53,19 +30,19 @@ for(const [id,d] of patches.entries()){
  const p=patch();p.monitor=6;p.wiring.tone=1;p.wiring.mod=1;p.drums=0;
  Object.assign(p.knobs,{0:50,1:ratios.indexOf(d.ratio),3:0,21:0,25:d.c*100,29:1,41:d.pos,42:100,43:waveNames.indexOf(d.a),44:waveNames.indexOf(d.b)});
  assert(Math.min(p.knobs[1],p.knobs[43],p.knobs[44])>=0);
- const ref=.0118*2*Math.PI*26;
- const dry=original.printLoop(p,b);
- for(let mode=0;mode<7;mode++){
-   p.lab={ref,mode,reverse:0};p.knobs[3]=0;
+ // The original study used a 26% PM index, 46% scan, 95% PD and full AM.
+ // Express those same depths through the instrument's actual routes.
+ const dry=printLoop(p,b);
+ const routes=[[0,0,0],[0,0,26],[1,0,92],[2,0,95],[3,0,26],[4,0,100],[0,1,26,92],[5,0,100]];
+ for(const [one,two] of routes){
+   Object.assign(p.operators,{one,two});
    assert.deepEqual(printLoop(p,b),dry,'all modes must null at depth zero');
  }
  for(const depth of [8,26]){
-  for(let mode=0;mode<7;mode++){
-   p.lab={ref,mode,reverse:0};
-   p.knobs[3]=mode?depth:0;
+  for(const [mode,[one,two,first,second=0]] of routes.entries()){
+   Object.assign(p.operators,{one,two});
+   p.knobs[3]=first*depth/26;p.knobs[26]=second*depth/26;
    const x=printLoop(p,b);
-   if(mode<=1)assert.deepEqual(x,original.printLoop(p,b));
-   if(mode===4&&depth===26)assert(p.lab.reverse>0);
    if(mode>0)assert(!x.every((v,i)=>dry[i]===v));
    const adjustDb=-22-loudness(x);
    const sound=x.map(v=>v*10**(adjustDb/20));
@@ -119,7 +96,22 @@ for(const take of renders){
  Object.assign(take,{high:+(100*high/total).toFixed(1),bands:Array.from(bands,v=>+(10*Math.log10(Math.max(1e-8,v/total))).toFixed(2))});
 }
 
-const page=readFileSync(path('page.html'),'utf8').replace('__DATA__',()=>JSON.stringify({rev,sampleRate:SR,patches,renders}));
+// The complete factory bank, two bars of Voice per example. Track offsets
+// let the browser seek in the single WAV without loading a second synthesizer.
+const clips=[];
+let total=0;
+for(const example of examples){
+ const p=listeningPatch(example.number-1),clip=printLoop(p,backing(p.scene));
+ const gain=10**((-22-loudness(clip))/20);
+ const matched=clip.map(v=>v*gain);
+ assert(peak(matched)<.96&&Math.abs(loudness(matched)+22)<.21,example.name);
+ example.at=total/SR;
+ total+=matched.length;clips.push(matched);
+}
+const sampler=new Float32Array(total);
+clips.forEach((v,i)=>sampler.set(v,Math.round(examples[i].at*SR)));
+const bankWav=wav(sampler);
+const page=readFileSync(path('page.html'),'utf8').replace('__DATA__',()=>JSON.stringify({sampleRate:SR,patches,renders,examples}));
 const audio=wav(all);
 function save(name,bytes){
  const dest=path(name);
@@ -129,4 +121,7 @@ function save(name,bytes){
 save('../../forge-modulation.html',page);
 save('../../media/forge-modulation.wav',audio);
 save('../../../../rack/prototypes/voices/media/forge-modulation.wav',audio);
+save('../../media/forge-cross-modulation.wav',bankWav);
+save('../../../../rack/prototypes/voices/media/forge-cross-modulation.wav',bankWav);
+console.log('All 36 presets ·',sampler.length/SR,'seconds');
 console.log('Forge modulation ·',renders.length,'takes ·',all.length/SR,'seconds in the reel');

@@ -3,7 +3,7 @@ const {pathToFileURL}=require('node:url');
 const {join}=require('node:path');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const reel='media/forge-modulation.wav';
+for(const reel of ['media/forge-modulation.wav','media/forge-cross-modulation.wav'])
 assert(fs.readFileSync(join(__dirname,'..',reel)).equals(fs.readFileSync(join(__dirname,'../../../rack/prototypes/voices',reel))));
 (async()=>{
 for(const [kind,browser] of [['chrome',chromium],['webkit',webkit]]){
@@ -16,19 +16,20 @@ for(const [kind,browser] of [['chrome',chromium],['webkit',webkit]]){
  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())});
  page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
  await page.goto(pathToFileURL(join(__dirname,'../forge-modulation.html')).href);
- await page.click('#routes button:nth-child(7)');
+ assert.equal(await page.locator('#examples a').count(),36);
+ await page.click('#routes button:nth-child(8)');
  const dl=page.waitForEvent('download');await page.click('#wav');
  const download=await dl;
  const bytes=require('node:fs').readFileSync(await download.path());
  const ref=require('node:fs').readFileSync(join(__dirname,'../media/forge-modulation.wav'));
- assert.equal(bytes.length,307244);assert(bytes.subarray(44).equals(ref.subarray(44+6*307200)));
+ assert.equal(bytes.length,307244);assert(bytes.subarray(44).equals(ref.subarray(44+7*307200)));
  if(kind==='webkit'){
   const audio=await page.evaluate(async()=>{
     const check=[];
     for(let i=0;i<renders.length;i++){
      ctx=new OfflineAudioContext(1,153600,48000);
      master=ctx.createGain();master.connect(ctx.destination);
-     voice=null;bank=Math.floor(i/14);level=Math.floor(i/7)%2;route=i%7;
+     voice=null;bank=Math.floor(i/16);level=Math.floor(i/8)%2;route=i%8;
      swap(true);
      const f=await ctx.startRendering();
      const q=f.getChannelData(0);
@@ -37,7 +38,7 @@ for(const [kind,browser] of [['chrome',chromium],['webkit',webkit]]){
     ctx=null;master=null;voice=null;bank=0;level=1;route=6;update();
     return check;
   });
-  assert.equal(audio.length,42);assert(audio.every(Boolean));
+  assert.equal(audio.length,48);assert(audio.every(Boolean));
   await page.click('#routes button:nth-child(3)');
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
@@ -58,10 +59,10 @@ for(const [kind,browser] of [['chrome',chromium],['webkit',webkit]]){
   await page.locator('#banks button').nth(i).click();
   for(let j=0;j<2;j++){
    await page.locator('#levels button').nth(j).click();
-   for(let k=0;k<7;k++){
+   for(let k=0;k<8;k++){
     await page.locator('#routes button').nth(k).click();
     const [same,idx,nonzero,err]=await page.evaluate(()=>[origin,voice.i,voice.s.buffer.getChannelData(0).some(x=>x>.01),by('error').textContent]);
-    assert.equal(same,start);assert.equal(idx,i*14+j*7+k);assert(nonzero);assert.equal(err,'');n++;
+    assert.equal(same,start);assert.equal(idx,i*16+j*8+k);assert(nonzero);assert.equal(err,'');n++;
    }
   }
  }
@@ -77,6 +78,17 @@ for(const [kind,browser] of [['chrome',chromium],['webkit',webkit]]){
    assert.deepEqual(overflow,[],String(width));
  }
  await page.click('#toggle');await page.waitForFunction(()=>peak()>.01);
+ await page.click('#next');
+ await page.waitForFunction(()=>!playing&&!reel.paused&&current===1&&reel.currentTime>examples[1].at);
+ assert((await page.locator('#openPatch').getAttribute('href')).endsWith('#back-pressure'));
+ assert(await page.evaluate(()=>Math.abs(reel.duration-111.323)<.001));
+ await page.click('#prev');
+ await page.waitForFunction(()=>current===0&&reel.currentTime<2);
+ await page.click('#prev');
+ await page.waitForFunction(()=>current===35&&reel.currentTime>=examples[35].at);
+ assert((await page.locator('#openPatch').getAttribute('href')).endsWith('#foundry-line'));
+ await page.click('#toggle');
+ await page.waitForFunction(()=>playing&&reel.paused);
  await page.click('#toggle');
  console.log(kind,n,'takes, analyser active, stopped, errors',errors);
  assert.deepEqual(errors,[]);

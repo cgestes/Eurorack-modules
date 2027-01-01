@@ -272,7 +272,7 @@ async function browserTest(){
   await page.locator('#route-drive button').first().click();
   demo.ab=demo.tone=2;
   assert.deepEqual(await state(),demo);
-  assert.equal(await page.textContent('#label26'),'A → B');
+  assert.equal(await page.textContent('#label26'),'A → B · PM');
   await click('store');await page.locator('#slots button').first().click();
   await click('revert');assert.deepEqual(await state(),defaults);
   await click('compare');await page.selectOption('#reference','slot0');

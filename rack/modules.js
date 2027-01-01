@@ -1733,7 +1733,7 @@ window.RACK_CATALOGUE = {
       "mm": 274.02,
       "collection": "own",
       "stage": "playable",
-      "desc": "Two wavetable oscillators with phase modulation, a folding mixer, four VCAs, switchable EQ or VCF and twin resonators.",
+      "desc": "Three oscillators, six modulation types on each of two paths, a folding mixer, four VCAs and twin resonators.",
       "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the six levers and compare patches.",
       "next": "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack.",
       "hardware": "Physical layout study with candidate parts. No electronics board or fabrication release.",
@@ -1744,6 +1744,10 @@ window.RACK_CATALOGUE = {
           "prototypes/voices/forge.html#panel"
         ],
         [
+          "Hear 36 modulation presets",
+          "prototypes/voices/forge-modulation.html#bank"
+        ],
+        [
           "Try Fold and VCF",
           "prototypes/voices/forge.html#fold-pair"
         ],
@@ -1752,7 +1756,7 @@ window.RACK_CATALOGUE = {
           "prototypes/voices/forge.html#instrument"
         ],
         [
-          "Browse 160 sounds",
+          "Browse 216 sounds",
           "prototypes/voices/forge.html#sounds"
         ],
         [
@@ -2269,7 +2273,7 @@ window.RACK_CATALOGUE = {
     },
     {
       "id": "forge",
-      "title": "Forge · 54 HP wavetable and phase modulation voice",
+      "title": "Forge · 54 HP wavetable and cross-modulation voice",
       "subject": "voices",
       "href": "prototypes/voices/forge.html",
       "modules": [

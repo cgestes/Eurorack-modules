@@ -5,12 +5,12 @@ hp = 54
 mm = 274.02
 collection = "own"
 stage = "playable"
-desc = "Two wavetable oscillators with phase modulation, a folding mixer, four VCAs, switchable EQ or VCF and twin resonators."
+desc = "Three oscillators, six modulation types on each of two paths, a folding mixer, four VCAs and twin resonators."
 rack = "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the six levers and compare patches."
 next = "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack."
 hardware = "Physical layout study with candidate parts. No electronics board or fabrication release."
 goesWith = "Rastouille for four CV inputs and BAMBAM for percussion or an external strike source"
-links = [["Play Forge", "prototypes/voices/forge.html#panel"], ["Try Fold and VCF", "prototypes/voices/forge.html#fold-pair"], ["Manual start", "prototypes/voices/forge.html#instrument"], ["Browse 160 sounds", "prototypes/voices/forge.html#sounds"], ["Four hands + Rastouille", "prototypes/voices/forge.html?rastouille=1#four-hands"], ["One shots", "prototypes/voices/forge.html?shot=1#detonator"], ["Download one shots", "prototypes/voices/forge.html?download=1"], ["Hear Cascade", "prototypes/voices/forge.html#cascade"], ["Try phase distortion", "prototypes/voices/forge.html#pd"]]
+links = [["Play Forge", "prototypes/voices/forge.html#panel"], ["Hear 36 modulation presets", "prototypes/voices/forge-modulation.html#bank"], ["Try Fold and VCF", "prototypes/voices/forge.html#fold-pair"], ["Manual start", "prototypes/voices/forge.html#instrument"], ["Browse 216 sounds", "prototypes/voices/forge.html#sounds"], ["Four hands + Rastouille", "prototypes/voices/forge.html?rastouille=1#four-hands"], ["One shots", "prototypes/voices/forge.html?shot=1#detonator"], ["Download one shots", "prototypes/voices/forge.html?download=1"], ["Hear Cascade", "prototypes/voices/forge.html#cascade"], ["Try phase distortion", "prototypes/voices/forge.html#pd"]]
 
 [[documents]]
 id = "forge-panel"

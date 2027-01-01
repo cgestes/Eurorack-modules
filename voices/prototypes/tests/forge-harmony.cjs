@@ -182,7 +182,7 @@ async function browserTest(){
   await select('recipe',0);
   assert.deepEqual(await page.evaluate(()=>P.inlets),{pm:3,res:3,sync:3,pitch:0});
   await click('pot25');await click('close');
-  assert.match(await page.getAttribute('#lcd','aria-label'),/EXT PM replaces C/);
+  assert.match(await page.getAttribute('#lcd','aria-label'),/EXT MOD replaces C/);
   await page.goto('about:blank');url.hash='instrument';await page.goto(url.href);
   await click('pagePLAY');await page.locator('#enc3').press('End');
   await page.locator('#pot3').press('End');await page.locator('#switch-ab').press('Home');

@@ -77,7 +77,7 @@ const assert=require('node:assert/strict');
   assert(!(await print()).equals(goal.wav),'panel alone should leave active CV differences');
   await page.click('#route16');await page.fill('#depthValue','18');await page.click('#close');
   await page.click('#route17');await group('options',1);await page.fill('#depthValue','-29');await page.click('#close');
-  await page.click('#addRoute');await page.locator('#options').getByText('PM INDEX',{exact:true}).click();
+  await page.click('#addRoute');await page.locator('#options').getByText('MOD 1',{exact:true}).click();
   await group('options',4);await page.fill('#depthValue','22');await page.click('#close');
   assert.deepEqual(await state(),{p:goal.p,index:1});
   assert((await print()).equals(goal.wav));

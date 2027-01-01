@@ -8,16 +8,17 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 [Look up the panel, harmony and modulation settings](docs/parameters.md) · [Search the current patch](../../prototypes/forge.html#guide)
 
-Nine faders, fourteen pots and six maintained levers put 29 settings under your fingers. Four push encoders reach the other 32. The two rows of pots group Shape A/B, B Ratio and PM 1, C Ratio and PM 2, the resonators, tone and drive. The screen explains inactive controls on touch. For example, turning C Ratio while EXT PM is patched explains why C is idle.
+Nine faders, fourteen pots and six maintained levers put 29 settings under your fingers. Four push encoders reach the digital settings. The two rows of pots group Shape A/B, B Ratio and MOD 1, C Ratio and MOD 2, the resonators, tone and drive. The screen explains inactive controls on touch. For example, turning C Ratio while EXT MOD is patched explains why C is idle.
 
 In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH** until **Voice** appears and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
 
-Each setting has one home. The 29 physical controls stay off the encoder pages and out of the PLAY assignment menu. The remaining 32 sound settings fit on WAVE, BODY and the two PATH pages. Hold **SHIFT** to change all four encoders or tap to latch. Changing pages releases SHIFT.
+The 29 physical controls stay off the encoder pages and out of the PLAY assignment menu. WAVE, BODY and the two PATH pages cover the other 32 base settings. A second WAVE page adds five settings for cross modulation. Hold **SHIFT** to change all four encoders or tap to latch. Changing pages releases SHIFT.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
-| PLAY defaults | PM Wave, PD A, PD B, Fold | Unison, Spread, Osc bus, B Fine |
-| WAVE | Bank A, Bank B, PM Wave, PD A | Sync, B Fine, Fold, PD B |
+| PLAY defaults | Mod Wave, PD A, PD B, Fold | Unison, Spread, Osc bus, B Fine |
+| WAVE | Bank A, Bank B, Mod Wave, PD A | Sync, B Fine, Fold, PD B |
+| WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, C bank, Shape C | C range, Mod Wave, PD A, PD B |
 | BODY | Noise colour, Length, R1 sign, R2 tune | EQ Q, EQ link, High gain, R2 regen |
 | PATH | Strike, Resonators, AB mix, Drive | Phase reset, Damp, Upper trim, Sub switch |
 | PATH ×2 · Voice | Unison, Spread, Osc bus, Chord | Tune, Bend, Bend time, B switch |
@@ -25,7 +26,9 @@ Each setting has one home. The 29 physical controls stay off the encoder pages a
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
 
-Press WAVE 3 to swap PM Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
+On **XMOD**, turn encoders 1 and 2 to choose PM, Scan, PD, TZFM, AM or Fold independently. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
+
+Press WAVE 3 to swap Mod Wave and Fold between rows. WAVE 4 swaps PD A and B. Use the Shape pots for position. A saved slot that used a physical control gets a digital replacement. The TONE lever bypasses EQ and VCF at OFF. On PATH ×2, turn encoder 4 for Chord and press for Harmony. SHIFT + PATH encoder 1 also opens Harmony. On ENV, press a shifted encoder for the LFO editor. Rates follow each LFO’s clock in beats or Hz.
 
 **Tap the display** to enlarge it. Drag the four bottom values to turn the encoders and tap to press. Use SHIFT, VIEW, ENV, CV, PLAY, WAVE, BODY and PATH as on the panel. Press PATH again for Voice. Hold PLAY to assign eight favourites. On the Voice and Stages plots, drag to measure and tap again to release. Choke and the routing switches stay on the panel.
 
@@ -64,13 +67,13 @@ The 28 sockets provide 22 inputs and six outputs. The nine dedicated CV destinat
 |---|---|
 | B V/OCT | Breaks the normal from the note sequence. B takes a separate pitch relative to the pattern root, then applies ratio or interval and Fine. Tune, bend, register and chord offsets still apply. The simulator offers −24 to +24 semitones. |
 | SYNC | A restarts on a rising edge. Internal Sync makes B follow A. Try the 88 Hz pulse while sweeping Tune. |
-| EXT PM | Replaces C in the two forward MOD positions. PM 2 sets depth. Mutual keeps the delayed A signal. Try the 163 Hz sine. |
+| EXT MOD | Replaces C in the two forward MOD positions. MOD 2 sets depth. Mutual keeps the delayed A signal. Try the 163 Hz sine. |
 | RES IN | Replaces the internal send to the resonator network, including wet-only noise. Series still feeds R1 into R2. Try a short noise burst. |
-| RAW A, RAW B | The centre pair after PM, phase distortion and waveform generation, before faders, VCAs and bus mutes. They keep running with the gate low. |
+| RAW A, RAW B | The centre pair after oscillator modulation and waveform generation, before faders, VCAs and bus mutes. They keep running with the gate low. |
 | RES OUT | Sum of the R1 and R2 returns before Wet. Turn Wet down for an independent resonator. Choke still clears the tails. |
 | UPPER, SUB, MIX | Processed upper path, clean sub or both together. The direct backing kick joins only at the Rack monitor. |
 
-SYNC, EXT PM and RES IN each accept a dedicated test signal, BAMBAM Punch or the EXT bus before its level fader. Set EXT Level to zero to keep that bus out of the dry mix. The browser shares one file or live audio stream across sockets. Select an output to monitor or export it. AB solo is an additional software tap.
+SYNC, EXT MOD and RES IN each accept a dedicated test signal, BAMBAM Punch or the EXT bus before its level fader. Set EXT Level to zero to keep that bus out of the dry mix. The browser shares one file or live audio stream across sockets. Select an output to monitor or export it. AB solo is an additional software tap.
 
 **Manual power-up study.** [Start without a preset](../../prototypes/forge.html#instrument). The simulation starts its physical controls at initial positions and remembers hidden encoder settings, harmony, motion, strike choice and LFO cycle when this page is hidden. File, live audio, incoming pitch and the other external connections stay out of that memory. The hardware concept has no program selector. Browser examples and A–D storage remain available for testing.
 
@@ -96,7 +99,7 @@ Each scope has its own eight browser-local user slots after the starters. A slot
 | Scope | Digital settings | Starters |
 |---|---|---|
 | All | One choice per block | Neutral, Foundry, Undertow, Cathedral, Hoist, Blackout |
-| Voice | Banks, phase, PD, PM Wave, Fold, B Fine, Sync, unison, spread and bend | Classic, Reese, Phase, Growl, Formants, Sync, Hoover, Fold |
+| Voice | Banks, XMOD, phase, PD, Mod Wave, Fold, B Fine, Sync, unison, spread and bend | Classic, Reese, Phase, Growl, Formants, Sync, Hoover, Fold, Hammer, Throat, Hinge, Reverse, Chopper, Press |
 | Body | Noise colour and length, resonator sign, damping and detune, R2 Regen, Q and band linking | Clean, Wood, Steel, Glass, Pipe, Scream, Spring, Abyss |
 | Harmony | Ratio scale, chord, inversion, voicing, stretch and custom intervals | Off, Power, Minor, Major, Suspended, Diminished, Tritone, Minor 7, Minor 9, Cluster, Custom |
 | Motion | ENV 1–2, LFO 1–2, VCA sources and a fixed internal gesture | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA |
@@ -104,7 +107,9 @@ Each scope has its own eight browser-local user slots after the starters. A slot
 
 **Tune** preserves transpose. **Levels** preserves Upper trim and Osc Bus. **Paths** preserves the B, Strike, resonator, Drive and Sub enables. All start on. To load the bypasses in Dry or Bare, select Paths on encoder 3 and press to unlock it. The six physical levers, faders, pots, monitor taps, pattern, test signals, cable sources, assignments and depths stay live. Next applies at the rising gate in the audio engine. Stopped, held and one-shot voices load immediately.
 
-The **Init** button uses Classic on A and B, PM Wave at 100%, Osc Bus at 70%, Damp at 42% and R2 Regen at 55%. Browser example 001 keeps its original values for reproduction. The 180 examples and browser slots A–D remain separate from this page.
+The last six Voice starters cover all six types on each path. Raise MOD 1 and MOD 2 to hear them. For the programmed knob positions and patterns, try the [36 full examples](../../prototypes/forge-modulation.html#bank).
+
+The **Init** button uses PM on both paths, Classic on A and B, Mod Wave at 100%, Osc Bus at 70%, Damp at 42% and R2 Regen at 55%. Browser example 001 keeps its original values for reproduction. The 216 examples and browser slots A–D remain separate from this page.
 
 ## Parts for a first fit
 

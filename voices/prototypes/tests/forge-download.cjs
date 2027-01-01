@@ -23,7 +23,8 @@ function everySound({from,of}){
   const {pcm}=read(Buffer.from(oneShotWav(cut,true)));
   assert(Math.abs(peak(pcm)-32767*10**(-1/20))<2,recipes[i][0]+' level');
   assert.equal(pcm.at(-1),0);assert(Math.abs(pcm[0])<400,recipes[i][0]+' starts with a click '+pcm[0]);
-  assert(pcm.length/SR<=3.2+.001);
+  // Long arc opens with a 4.984 s gate. Longer gates keep 1.2 s of release.
+  assert(pcm.length<=Math.round(SR*Math.max(3.2,gateMs(score)/1000+1.2)),recipes[i][0]);
   lines.push(pcm.length/SR);
  }
  return lines;

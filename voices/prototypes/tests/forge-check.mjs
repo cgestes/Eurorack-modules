@@ -290,8 +290,8 @@ for(const {score:s} of all){
   end=start+len;
  }
 }
-assert.equal(recipes.length,180);
-assert.equal(new Set(recipes.map(r=>r[0])).size,180);
+assert.equal(recipes.length,216);
+assert.equal(new Set(recipes.map(r=>r[0])).size,216);
 const slugs=recipes.map(r=>r[5].slug).filter(Boolean);
 assert.equal(new Set(slugs).size,slugs.length,'Listening links must be unique');
 const factory=recipes.map((_,i)=>from(i));
@@ -452,7 +452,7 @@ if(scan||process.argv.includes('--write')){
 const sampler=['underpass','vespers','pressure-valve','launch-rail','two-tone','glass-floor',
  'high-water','arc-flash','solvent','water-tower','talkback','black-box'];
 const harmonySampler=['iron-fifth','neon-rain','double-spring','relay-chatter','four-hands','stretch-marks'];
-assert.equal(extended.size,152);
+assert.equal(extended.size,188);
 assert.equal(demos.size,8);
 const audio=new Set(),clips=new Map();
 for(const [slug,p] of extended){
@@ -471,7 +471,7 @@ for(const [slug,p] of extended){
   }
  }
 }
-assert.equal(audio.size,152);
+assert.equal(audio.size,188);
 if(clips.size)for(const [list,name] of [[sampler,'128'],[harmonySampler,'harmony']]){
  const gap=Math.round(.12*SR);
  const mix=new Float32Array(list.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);

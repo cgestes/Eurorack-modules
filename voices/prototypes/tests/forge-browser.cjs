@@ -40,11 +40,11 @@ const assert=require('node:assert/strict');
   await audible();
   await page.click('#hold');await page.check('#follow');
   const sounds=await page.locator('#recipe option').count();
-  assert.equal(sounds,180);
+  assert.equal(sounds,216);
   for(const id of ['recipe','modPreset','reference']){
    assert.deepEqual(await page.locator('#'+id+' optgroup').evaluateAll(groups=>
     groups.map(g=>[g.label,g.children.length])),[
-    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25],['Harmony',12],['Motion',6],['Four inputs',6],['Operators',4],['Patch cables',4],['Wavetables',20]]);
+    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25],['Harmony',12],['Motion',6],['Four inputs',6],['Operators',4],['Patch cables',4],['Wavetables',20],['Cross modulation',36]]);
   }
   for(let i=0;i<sounds;i++){
    await page.selectOption('#recipe',String(i));
@@ -123,7 +123,7 @@ const assert=require('node:assert/strict');
    if(slug)examples.push({...setup,hash:slug});
    return examples;
   }));
-  assert.equal(demos.length,340);
+  assert.equal(demos.length,412);
   const player=pathToFileURL(join(__dirname,'../forge.html')).href;
   for(const {index,hash,scene,hold,external,inlets} of demos){
    await page.goto('about:blank');
@@ -144,7 +144,7 @@ const assert=require('node:assert/strict');
   for(const key of ['cv','depth','rate','exciter','scene','external','hold','inlets'])assert.deepEqual(changed[key],original[key]);
   await page.selectOption('#modPreset','23');
   const hybrid=await page.evaluate(()=>P);
-  for(const key of ['knobs','muted','trim','wiring','scene','external','hold','inlets'])assert.deepEqual(hybrid[key],changed[key]);
+  for(const key of ['knobs','muted','trim','wiring','operators','scene','external','hold','inlets'])assert.deepEqual(hybrid[key],changed[key]);
   assert.equal(hybrid.exciter,1);assert.equal(hybrid.rate,1);
   await page.check('#follow');
   assert.deepEqual(await page.evaluate(()=>P),await page.evaluate(({scene,external,hold,inlets})=>

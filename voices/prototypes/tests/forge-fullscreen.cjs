@@ -74,7 +74,7 @@ async function touchControls(page){
  await drag(pot,152,2);
  assert.equal(await page.evaluate(()=>P.knobs[3]),100);
  assert(await page.isVisible('#playingValue'));
- assert.match(await page.textContent('#playingValue'),/PM INDEX/);
+ assert.match(await page.textContent('#playingValue'),/MOD 1/);
  await drag(pot,-152,0);
  assert.equal(await page.evaluate(()=>P.knobs[3]),0);
  await drag(pot,0,-70);
@@ -466,7 +466,7 @@ async function rastouille(page){
   }
   await page.goto('about:blank');await open(null,'sounds');
   await page.waitForSelector('#soundResults');
-  assert.equal(await page.locator('#soundResults button:visible').count(),180);
+  assert.equal(await page.locator('#soundResults button:visible').count(),216);
   await page.selectOption('#soundFamily',{label:'Processors'});
   assert.equal(await page.locator('#soundResults button:visible').count(),25);
   await page.fill('#soundSearch','talkback');
