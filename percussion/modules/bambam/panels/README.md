@@ -30,33 +30,34 @@ The four M pots above the 3.5 inch screen and the four push encoders below it sh
 
 **Tap the display** to enlarge it. Drag a value to turn its encoder or tap it to press. The same Edit A/B/C, View, Shift and six page keys work in both views. Repeated presses follow the same sequence even if you open or close the screen between presses. On B, press Scan twice for Vowels or Tune twice for Glide. On C, press Scan for Envelope and again for Choke. Double presses on Voice, Shape and Tune open Material, Filter and Modulation respectively. Shift + Side opens Travel.
 
-**Shift** sits to the left of the six panel page keys. Tap it to latch or hold it for a temporary change. All four readouts turn amber and show a second row of assignments. M1–M4 stay available. Tap again or change pages to clear Shift. Hold keyboard Shift to select the second row for drags, the wheel and arrow keys. Alt gives fine control during encoder drags. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
+**Shift** sits to the left of the six panel page keys. Tap it to latch or hold it for a temporary change. On Play and Travel all four readouts turn amber. On B Vowels, C Envelope and C Filter a small ⇧ marks encoder 4. Shift changes only that encoder. A dash marks an inactive encoder. M1–M4 stay available. Tap again or change pages to clear Shift. Hold keyboard Shift to select alternate controls for drags, the wheel and arrow keys. Alt gives fine control during encoder drags. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
 
 On **Tune**, press Pitch, Sweep, Gap or Delay to enter an exact number. The Ring pot sets C pitch. Vary changes the texture slightly with each hit. On **Play**, you can assign all eight positions. Hold an encoder, release it and press 1–4 to assign its setting to M1–M4. Press Shift to cancel an assignment.
 
-| Strips page | Encoders 1–4 | Shift + 1–4 |
-|---|---|---|
-| Play defaults | A Stack, B Stack, C Stack, A Detune | A Widen, B Widen, C Widen, B Detune |
-| Play ×2 · Mix | A Trim, B Trim, C Trim, Clean sub | A FX Side, B FX Side, C FX Side, SAG Link |
-| Play ×3 · Setup | Tempo, Profile, Bite Cut, Clean sub | A Clip, B Clip, C Clip, SAG Link |
-| A Tune | Pitch, Sweep, Stack, Detune | Source, Clip, Spread, Voices |
-| B Tune | Pitch, Gap, Stack, Detune | Pitch mode, Interval, Glide, Voices |
-| C Tune | Vary, Delay, Stack, Detune | Material, Inharm, Damping, Voices |
-| B Tune ×2 · Glide | Pitch mode, Interval, Glide, Pitch | Stack, Detune, Clean sub, Gap |
-| C Tune ×2 · Modulation | Source, Type, Depth, Ratio | Vary, Inharm, Damping, Air side |
-| Voice | Source, Count, Stack, Detune | Spread, Clip, Widen, Side Drive |
-| C Voice ×2 · Material | Material, Damping, Inharm, Vary | Colour, Attack, Noise tail, Source |
-| Shape | Clip, Source or C Colour, Spread, Trim | Count, Stack, Detune, A FX Side or B Clean sub or C Source |
-| C Shape ×2 · Filter | Type, Cutoff, Resonance, Envelope amount | Colour, Attack, Noise tail, Sweep time |
-| A or B Scan | Mode, Target or Spread, End, Time | Source, Stack, Detune, Clip |
-| B Scan ×2 · Vowels | Start, End, Time, Resonance | Source, Clip, Stack, Formant |
-| C Scan · Envelope | Metal, Noise tail, Attack, Curve | Colour, Clip, Air side, Rattle |
-| C Scan ×2 · Choke | Close at, Choke, Noise tail, Attack | Delay, Curve, Rattle, Metal |
-| Side | Widen, Side Drive, Spread, Trim | FX Side, Detune, Count, Stack or C Air side |
-| Side ×2 · Stereo FX | A FX Side, B FX Side, C FX Side, SAG Link | A Widen, B Widen, C Widen, C Air side |
-| Mode press or Shift + Side · Travel | Sync, Length, Depth, Fade | Fade in, Fade out, FX Pan (Balance), Flip (directional moves) |
+Each parameter has one control. Play and M1–M4 are assignable shortcuts. Earlier five-encoder layouts put the Shift + 4 setting on encoder 5.
 
-The default Strips layout puts Edit A/B/C and View beside the screen. Edit changes the selected voice while keeping the page and Shift row. Play, Mix, Setup, Stereo FX and Travel keep their global controls. On a second page, switching to a voice without that page shows the main page for that key. For example, switch from B Glide to A Tune and back to B to return to Glide. The Output row runs from Sub Level through FX Detune, Width and Mono to Mode and Travel. The older comparisons retain the B Sub button.
+| Strips page | E1 | E2 | E3 | E4 | Shift |
+|---|---|---|---|---|---|
+| Play defaults | A Stack | B Stack | C Stack | A Detune | A Widen, B Widen, C Widen, B Detune |
+| Play ×2 · Setup | Tempo | Profile | Bite Cut | Clean sub | — |
+| A Tune | Pitch | Sweep | Stack | Detune | — |
+| B Tune | Pitch | Gap | Stack | Detune | — |
+| C Tune | Vary | Delay | Stack | Detune | — |
+| B Tune ×2 · Glide | Pitch mode | Interval | Glide | — | — |
+| C Tune ×2 · Modulation | Source | Type | Depth | Ratio | — |
+| Voice | Source | Voices | — | — | — |
+| C Voice ×2 · Material | Material | Damping | Inharm | — | — |
+| Shape | Clip | Trim | C Color | — | — |
+| C Shape ×2 · Filter | Type | Cutoff | Resonance | Envelope amount | E4 sweep time |
+| A or B Scan | Mode | Morph target | End | Time | — |
+| B Scan ×2 · Vowels | Start | End | Time | Resonance | E4 Formant |
+| C Scan · Envelope | Metal | Noise tail | Attack | Curve | E4 Rattle |
+| C Scan ×2 · Choke | Close at | Choke | — | — | — |
+| Side | Widen | Side Drive | Spread | C Air side | — |
+| Side ×2 · Stereo FX | A FX Side | B FX Side | C FX Side | SAG Link | — |
+| Mode press or Shift + Side · Travel | Sync | Length | Depth | Fade | Fade in, Fade out, FX Pan (Balance), Flip (directional moves) |
+
+The default Strips layout puts Edit A/B/C and View beside the screen. Edit changes the selected voice while keeping the page and Shift row. Play, Setup, Stereo FX and Travel keep their global controls. On a second page, switching to a voice without that page shows the main page for that key. For example, switch from B Glide to A Tune and back to B to return to Glide. The Output row runs from Sub Level through FX Detune, Width and Mono to Mode and Travel. The older comparisons retain the B Sub button.
 
 A and B gain the same Pre-fold pot as C. Each of these pots owns its setting across all encoder pages. In the effects section, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
 
@@ -67,14 +68,14 @@ A and B gain the same Pre-fold pot as C. Each of these pots owns its setting acr
 | Section | Settings | Access |
 |---|---:|---|
 | A · Punch | 25 | Strip, Tune, Voice, Shape, Scan and Side |
-| B · Bass | 27 | Same pages plus Sub Level and Clean sub |
+| B · Bass | 27 | Same pages plus Sub Level and Clean sub on Setup |
 | C · Texture | 21 | Strip, Tune, Voice, Shape and Side |
 | B · Formants and Glide | 8 | Edit B, then press Scan or Tune twice |
 | C · Envelope and Choke | 7 | Edit C, then press Scan once or twice |
-| C · Material and Variation | 4 | Edit C, then Voice twice |
+| C · Material and Variation | 4 | Edit C, then Voice twice for Material or Tune for Vary |
 | C · Noise filter | 5 | Edit C, then Shape twice. Shift + 4 adjusts sweep time |
 | C · Modulation | 4 | Edit C, then Tune twice |
-| C · Air side | 1 | Edit C, Side, Shift + 4. Also on Tune twice, Shift + 4 |
+| C · Air side | 1 | Edit C, Side, encoder 4 |
 | Stereo FX | 5 | FX lever plus Side twice for three FX Side levels and SAG Link |
 | SAG | 3 | Amount, Time and placement switch |
 | Fold and Fonderie | 14 | Fold row, version switch, profile and Bite cut |
@@ -85,11 +86,11 @@ A and B gain the same Pre-fold pot as C. Each of these pots owns its setting acr
 
 **Init** in the toolbar (More in fullscreen) restores digital defaults, including the internal 200 BPM clock, trims, Clean sub and Travel settings. It cancels any current stereo move and keeps the loop running. It leaves knobs, switches, ON and FX keys, patching, macro shafts, assignments and the selected example in place. **Reload preset** and the full-panel examples belong to the simulation.
 
-**Scan on A and B** uses encoder 2 for the morph target. A wavetable or Brown Noise scans its own frames, so encoder 2 adjusts Spread. Turn the Position pot to set the starting point.
+**Scan on A and B** uses encoder 2 for the morph target. A wavetable or Brown Noise scans its own frames, so encoder 2 becomes a read-only frame count. Spread stays on Side encoder 3. Turn the Position pot to set the starting point.
 
-**Press Play twice for Mix** or three times for Setup. SAG amount and time stay on their pots. Profile and Bite Cut take effect in Fonderie.
+**Press Play twice for Setup.** Each Trim lives on Shape encoder 2 of its voice. SAG amount and time stay on their pots. Profile and Bite Cut take effect in Fonderie.
 
-**[C · Texture](../../../prototypes/bambam-widths.html?texture=1#guillotine)** adds 14 destinations without changing the panel holes. On C the shifted fourth Side encoder now adjusts Air side. Stack remains on Voice. The five stages are independent. Compare the edited patch to the same settings with only those stages bypassed in the Texture window.
+**[C · Texture](../../../prototypes/bambam-widths.html?texture=1#guillotine)** adds 14 destinations without changing the panel holes. C Side encoder 4 adjusts Air side. Stack is on Tune. The five stages are independent. Compare the edited patch to the same settings with only those stages bypassed in the Texture window.
 
 - **Filter** offers low-pass, band-pass, high-pass and notch responses. The signed envelope starts at C Delay, up to five octaves away from Cutoff. The sweep time is its exponential time constant. The same coefficients shape two independent streams before the noise envelope and the material exciter.
 - **Material** replaces Twin, Bell, Plate or Spring with eight damped modes per head. The strike includes an impulse and up to 2.5 ms of noise. Ring tunes the bank. Damping shortens the upper modes first. At 0% Inharm the ratios are harmonic, at 50% they match the chosen material. C Decay and Choke still bound the tail.
@@ -163,7 +164,7 @@ Five voice layouts combine with two processor layouts. In Strips, try Frenchcore
 
 These are balances **before** the two shared nonlinear stages. With both knobs at noon a voice reaches all three paths at the stored trim. The centre can sound louder. The two return Levels still affect all three layers. In Strips the **Sub Level** pot sets the clean mono sine independently of those balances. Turn B Dry / Dist all the way up on Frenchcore and lower Sub Level to hear the distorted tail alone. The sub follows B pitch, glide, Gap, envelope, voice Level and ON. Its gain changes only the centre mix. The two processor sends, B Out and the widening input stay unchanged.
 
-The first 80 patches start the sine at their original dry gain. Patches 81–128 have an explicit Sub Level. On B, Shape → Shift + 4 switches Clean sub off for the uncorrected dry voice. The pot keeps its setting even while the balance moves. Switch Clean sub back on to restore it, or move Sub Level to a positive value. Source remains on Voice encoder 1. The other layouts retain the older dry-linked response until the independent sub is edited.
+The first 80 patches start the sine at their original dry gain. Patches 81–128 have an explicit Sub Level. On Setup, encoder 4 switches Clean sub off for the uncorrected dry voice. The pot keeps its setting even while the balance moves. Switch Clean sub back on to restore it, or move Sub Level to a positive value. Source remains on Voice encoder 1. The other layouts retain the older dry-linked response until the independent sub is edited.
 
 **ON** mutes the layer, including its effect feeds, clean sine and contribution to Fold timing. **FX** bypasses both sends and restores the dry path at the stored trim. With Dry / Dist fully dry the key can be lit without sending any signal. Classic Fold takes its timing from B when B feeds it. Otherwise it uses the longer active A or C timing window, capped at one beat. Fonderie follows the strongest envelope feeding Fold.
 
@@ -192,7 +193,7 @@ The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allo
 | Part | A0.1 pair | 64 HP Strips | Change |
 |---|---:|---:|---|
 | Pots | 40 | 45 | 41 dedicated and four assignable. Added A/B Pre-fold, SAG, Time and Sub Level. The six old sends become six balances. |
-| Push encoders | 5 | 4 | Shift selects a second row of four. |
+| Push encoders | 5 | 4 | Shift selects marked controls or a second row on Play and Travel. |
 | Keys | 21 | 18 | All illuminated. Six ON/FX, three Edit, six page keys, View, Shift and Mono. |
 | Levers | 0 | 3 | Two circuit selectors and the three-position SAG switch. |
 | Jacks | 26 | 29 | Added Velocity, SAG and Time. Swapped B Detune for C Decay. |

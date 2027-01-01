@@ -7,7 +7,7 @@ function initTextureLab(){
  const lab=$('#textureLab'),patch=$('#txPatch'),modules=$('#txModules'),fields=$('#txFields');
  const canvas=$('#txWave'),ctx=canvas.getContext('2d');
  const toggles=['2filterType','2material','2modType','2noiseSide','2vary'];
- const pages=['C · Shape ×2 / ⇧4 time','C · Voice ×2','C · Tune ×2','C · Side ⇧4','C · Voice ×2 E4'];
+
  const descriptions=[
    'The envelope starts at C Delay. Positive Env sweeps down to Cutoff. Negative sweeps up.',
    'Ring tunes eight vibrating modes per head. Raise Damping to shorten the bright overtones.',
@@ -89,10 +89,9 @@ function initTextureLab(){
    tab=i;
    const [,title,bank,keys]=textureGroups[i];
    edit=2;selectBank(bank);previousPage=-1;
-   if(i===3&&matrixActive())shifted=true;
    drawFace();
    $('#txEditor h3').textContent=title;
-   $('#txEditor .txTitle span').textContent=pages[i];
+   $('#txEditor .txTitle span').textContent=controlLocation(toggles[i]);
    fields.replaceChildren();
    for(const key of [...keys.map(k=>'2'+k),...controls[i]]){
      const d=defs[key],label=document.createElement('label');

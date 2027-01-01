@@ -37,12 +37,6 @@ export function texturePlayer({replace,read}){
       if(frame)frame.airSide=frame.diff*noise*.01;
       c=cLayer(cLevel*ec,cPhase,fc/fs,strike,noise*.01,hiss);
     }`);
-  replace("'Setup','Stereo FX']", "'Setup','Stereo FX','Material','Filter','Modulation']");
-  replace("['0fxSide','1fxSide','2fxSide','@sagLink','s1']];",`['0fxSide','1fxSide','2fxSide','@sagLink','s1'],
-   i===2?row('material','damping','inharm','vary','shape'):null,
-   i===2?row('filterType','cutoff','qRes','envAmt','envTime'):null,
-   i===2?row('modSource','modType','modDepth','modRatio','noiseSide'):null];
- if(i===2)side[4]='2noiseSide';`);
   replace("const levers=new Set(",read('texture-controls.js')+'\nconst levers=new Set(');
   replace(" ['C · Envelope',moreRows[2]]",` ...textureGroups.map(([,title,,keys])=>['C · '+title,keys.map(k=>'2'+k)]),
  ['C · Envelope',moreRows[2]]`);
@@ -122,7 +116,6 @@ const texturePreset=i=>i>=firstTextureSound&&i<afterTexture;`);
  const firstPage=edit===2?`);
   replace('selectBank(n<20?0:firstPage);showSound(n);',`if(texturePreset(n))edit=2;
  selectBank(texturePreset(n)?textureGroups[textureTab(n)][2]:n<20?0:firstPage);
- if(texturePreset(n)&&textureTab(n)===3&&matrixActive())shifted=true;
  showSound(n);`);
   replace('function refresh(stage=SYNTHESIZE){','function refresh(stage=SYNTHESIZE){\n textureUI?.sync();');
   replace('if(resume)begin(true);\n paintScreen();','if(resume)begin(true);\n paintScreen();textureUI?.trace();');

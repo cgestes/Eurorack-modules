@@ -45,9 +45,10 @@ function showReader(){
  $('#readerMode').hidden=!travel.open;
  for(const el of values.querySelectorAll('.control')){
    const c=m.controls[el.dataset.n],k=assigned(c);
+   if(c.dial==='slot')syncSlotAccess(el,c);
    const d=dialState(c);
    const name=c.dial==='mode'?'Travel mode':c.dial==='macro'?slotLabel(c.slot)+' · '+slotName(k):displaySlot(c.slot)[0];
-   el.setAttribute('aria-label',name);
+   el.setAttribute('aria-label',name||c.label+' · Inactive');
    el.setAttribute('aria-valuemin',d.min);el.setAttribute('aria-valuemax',d.max);
    el.setAttribute('aria-valuenow',c.dial==='macro'?get(k):d.v);
    el.setAttribute('aria-valuetext',c.dial==='mode'?travel.selection():c.dial==='macro'?slotText(k):displaySlot(c.slot)[1]);
@@ -61,7 +62,8 @@ function readerHint(){
    learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to assign · Tap to save · Shift cancels':
    cursor!==null?'Drag to measure · Tap cursor to release':
-   trail+(travel.available()&&family.includes(4)?'   /   Shift + Side → Travel':'');
+   trail+(travel.available()&&family.includes(4)?'   /   Shift + Side → Travel':
+     matrixActive()&&shiftTarget()?'   /   ⇧4 '+slotName(shiftTarget()):'');
 }
 function openReader(){
  if(reader.open)return;

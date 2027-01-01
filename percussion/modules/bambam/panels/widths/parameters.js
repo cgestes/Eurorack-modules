@@ -36,8 +36,8 @@ const parameterGroups=groups.map((keys,i)=>[letters[i]+' · '+layers[i],[
  ...(i===1?['1subLevel','1anchor']:[])
 ]]);
 parameterGroups.push(
- ['B · Formants',moreRows[0]],['B · Glide',moreRows[1].slice(0,3)],
- ['C · Envelope',moreRows[2]],['C · Choke',moreRows[3].slice(0,2)],
+ ['B · Formants',moreRows[0]],['B · Glide',moreRows[1]],
+ ['C · Envelope',moreRows[2]],['C · Choke',moreRows[3]],
  ['SAG',[...sagKeys,'@sagRoute']],
  ['Fold',['@fonderie','f0','f1','f3','f2','f4','f5']],
  ['Fonderie',['r0','r1','r2','r3','r4','r5','@profile']],
@@ -71,7 +71,7 @@ function mapLabel(k){
  const prefix={f:'Fold',r:'Fonderie',g:'Grind',h:'Split'}[k[0]];
  if(prefix)return k==='f0'?'Classic Fold':prefix+' '+defs[k].label;
 }
-const slotColor=k=>tones[owner(k)]||cool;
+const slotColor=k=>k?tones[owner(k)]||cool:'#54716a';
 const cvInputs={a1:'A SWP',b0:'V/OCT',b1:'GAP',b2:'B ATTACK','0scan.start':'A POS','1scan.start':'B POS',
  c0:'C RING',c3:'C DEC',s0:'WIDTH',f0:'FOLD',r0:'FOLD',f1:'MOTION',r2:'MOTION',f3:'FOCUS / BITE',r3:'FOCUS / BITE',
  '0+sag':'SAG','0+sagUs':'TIME',g0:'PUSH',h0:'PUSH',g2:'PEAK / SPLIT',h1:'PEAK / SPLIT','@bpm':'CLOCK'};
@@ -108,7 +108,7 @@ function syncDestinations(){
  if(previous&&ids.includes(+previous))dest.value=previous;
 }
 // The panel and enlarged display use the same six page families.
-const globalPages=[0,setupPage,mixPage,stereoPage];
+const globalPages=[0,setupPage,stereoPage];
 let pageDepth=0;
 function voiceStatus(){
  const i=globalPages.includes(bank)?1:edit;
@@ -119,9 +119,7 @@ function voiceStatus(){
 }
 const availablePage=(layer,n)=>n===0||!!pages[layer].rows[n-1];
 function encoderCycle(i){
- // Five-encoder comparison layouts keep Setup on Shape.
- const family=!matrixActive()&&i===2?[2,13,setupPage]:pageFamilies[i];
- return family.filter(n=>availablePage(edit,n)&&(matrixActive()||n!==setupPage||i===2));
+ return pageFamilies[i].filter(n=>availablePage(edit,n));
 }
 function nextEncoderPage(i,repeated){
  if(!repeated)return i;
@@ -154,80 +152,75 @@ function syncVoiceTools(){
  if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
 }
 const pageTitle=(n,i)=>n===3&&i===2?'Envelope':names[n];
-// Eight controls per 64 HP page, in E1–4 order, then Shift + E1–4.
-// The comparison layouts keep five encoders and reuse these digital targets.
-const encoderPages=pages.map(({rows},i)=>{
- const voice=(...keys)=>keys.map(k=>i+k);
- const map=[];
- // Where the five-encoder layout already has the desired first four,
- // keep its fifth setting on Shift + 4.
- function extend(n,...extra){
-   const row=rows[n-1];
-   if(row)map[n]=[...row.slice(0,4),...extra,row[4]];
- }
- map[1]=voice('shape','count','stack','cents','pan','clip','widen','sideDrive');
- map[2]=[...voice('clip',i===2?'color':'shape','pan','levels.0','count','stack','cents'),
-   i===2?'2shape':i===1?'1anchor':'0fxSide'];
- if(i===2)extend(3,'2color','2clip','2noiseSide');
- else map[3]=voice('scan.mode','scan.target','scan.end','scan.time','shape','stack','cents','clip');
- map[4]=voice('widen','sideDrive','pan','levels.0','fxSide','cents','count',i===2?'noiseSide':'stack');
- const tuneExtras=[voice('shape','clip','pan'),voice('+slide','+interval','+glide'),voice('material','inharm','damping')];
- extend(5,...tuneExtras[i]);
- extend(6,'1shape','1clip','1stack');
- extend(7,'1stack','1cents','1anchor');
- extend(8,'c2','2+curve','2+rattle');
- map[mixPage]=['0levels.0','1levels.0','2levels.0','1anchor','0fxSide','1fxSide','2fxSide','@sagLink'];
- map[setupPage]=['@bpm','@profile','r5','1anchor','0clip','1clip','2clip','@sagLink'];
- map[stereoPage]=['0fxSide','1fxSide','2fxSide','@sagLink','0widen','1widen','2widen','2noiseSide'];
- extend(12,'2color','2+attack','2+tail');
- extend(13,'2color','2+attack','2+tail');
- extend(14,'2vary','2inharm','2damping');
- return map;
-});
-function panelRow(layer,n){
- const row=encoderPages[layer][n];
- return row.map(k=>{
-   if(!panelKeys.has(k))return k;
-   if(k==='1anchor')return '1widen';
-   return k[0]+(n===2?'sideDrive':'shape');
- });
+// A single home per parameter across the instrument. A fifth control, if
+// present, is Shift + E4 on the 64 HP instrument and E5 on the older panels.
+function makeVoicePages(i){
+ const row=(...keys)=>keys.map(k=>i+k);
+ const c=i===2,b=i===1;
+ const timing=[['a0','a1'],['b0','b1'],['2vary','c2']][i];
+ const rows=[
+   row('shape','count'),
+   row('clip','levels.0',...(c?['color']:[])),
+   c?moreRows[2]:row('scan.mode','scan.target','scan.end','scan.time'),
+   row('widen','sideDrive','pan',...(c?['noiseSide']:[])),
+   [...timing,...row('stack','cents')],
+   b?moreRows[0]:null, b?moreRows[1]:null, c?moreRows[3]:null,
+   ['@bpm','@profile','r5','1anchor'],
+   ['0fxSide','1fxSide','2fxSide','@sagLink'],
+   c?row('material','damping','inharm'):null,
+   c?row('filterType','cutoff','qRes','envAmt','envTime'):null,
+   c?row('modSource','modType','modDepth','modRatio'):null
+ ];
+ // Preserve the saved assignment browser order independently of navigation.
+ const fields=row('shape','count','stack','cents','pan','clip','levels.0',c?'color':'fold',
+   ...(c?[]:['scan.mode','scan.end','scan.time','scan.target']),'widen','sideDrive');
+ return {rows,fields};
 }
-// Preserve the original order of the five-encoder studies wherever possible.
-// Fill positions retired to the panel from the matching four-encoder page.
-function comparisonRow(layer,n){
- const row=pages[layer].rows[n-1];
- const extra=panelRow(layer,n).filter(k=>!row.includes(k));
- return row.map(k=>targets.includes(k)?k:extra.shift());
+function panelRow(layer,n){
+ return pages[layer].rows[n-1].map(k=>panelKeys.has(k)?null:k);
 }
 function encoderRowKeys(layer,n,alt){
- if(!n)return (alt?shiftedPlay:[0,1,2,3]).map(id=>slots[id]);
- const offset=alt?4:0,row=panelRow(layer,n).slice(offset,offset+4);
- // A bank already owns all its frames. Target only works on two-wave morphs.
- if(n===3&&layer<2&&!alt&&p.channels[layer].shape>=brownShape)row[1]=layer+'pan';
- return row;
+ const matrix=matrixActive();
+ if(!n)return matrix?(alt?shiftedPlay:[0,1,2,3]).map(id=>slots[id]):slots.slice(0,pageSize);
+ const row=panelRow(layer,n);
+ // A bank scans its own frames. Keep the morph target in memory.
+ if(n===3&&layer<2&&p.channels[layer].shape>=brownShape)row[1]=null;
+ if(matrix&&alt&&row[4])row[3]=row[4];
+ return Array.from({length:matrix?4:pageSize},(_,j)=>row[j]??null);
 }
-// Generate the reference from the actual two rows, including voice-specific
-// pages. Global controls should appear only once in the reference.
+function inactiveSlot(c){
+ return c?.dial==='slot'&&!travel.open&&!learning()&&!assigned(c);
+}
+function syncSlotAccess(el,c){
+ const disabled=inactiveSlot(c);
+ el.tabIndex=disabled?-1:0;
+ el.setAttribute('aria-disabled',String(disabled));
+}
+function idleReadout(slot){
+ return bank===3&&edit<2&&slot===1?['BANK',frameCount+' frames','#78948f']:['','—','#54716a'];
+}
+function shiftTarget(){
+ return bank&&pages[edit].rows[bank-1][4];
+}
+// The reference uses the same rows as the player. Global pages occur once.
 const shortcuts=new Map();
 function refreshShortcuts(){
  shortcuts.clear();
- encoderPages.forEach((map,i)=>map.forEach((row,n)=>{
-  if(!row||i&&globalPages.includes(n))return;
-  const key=pageFamilies.findIndex(f=>f.includes(n)),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
-  const pos=cycle.indexOf(n)+1;
-  const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
-  function add(k,j,note=''){
-    if(!shortcuts.has(k))shortcuts.set(k,[]);
-    shortcuts.get(k).push(page+' '+(j<4?'E'+(j+1):'⇧'+(j-3))+note);
-  }
-  panelRow(i,n).forEach((k,j)=>{
-    if(k.endsWith('scan.target')){
-      add(k,j,' (morph)');add(i+'pan',j,' (bank)');
-    }else add(k,j);
-  });
+ pages.forEach(({rows},i)=>rows.forEach((row,index)=>{
+   const n=index+1;
+   if(!row||i&&globalPages.includes(n))return;
+   const key=physicalPage(n),cycle=pageFamilies[key].filter(page=>availablePage(i,page));
+   const pos=cycle.indexOf(n)+1;
+   const page=(globalPages.includes(n)?'':letters[i]+' ')+names[key]+(pos>1?' ×'+pos:'');
+   panelRow(i,n).forEach((k,j)=>{
+     if(!k)return;
+     const where=page+' '+(matrixActive()&&j===4?'⇧4':'E'+(j+1));
+     if(shortcuts.has(k))throw Error('Duplicate control '+k+' at '+shortcuts.get(k)+' and '+where);
+     shortcuts.set(k,where+(k.endsWith('scan.target')?' (morph)':''));
+   });
  }));
 }
-const controlLocation=k=>fixedControl(k)||(shortcuts.get(k)||[]).join(' · ');
+const controlLocation=k=>fixedControl(k)||shortcuts.get(k)||'';
 const panelOnly=key=>levers.has(key)?'Switch only':'Panel only';
 const mappedTo=key=>!targets.includes(key)?panelOnly(key):[...playSlots(),...macroSlots].filter(i=>slots[i]===key).map(destinationName).join(' · ');
 function mapRows(){

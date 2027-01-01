@@ -316,8 +316,14 @@ function matrixEncoderRow(){
  let s=rect(0,346,760,86,'#0e2426',6)+line(0,346,760,346,'#436563',2);
  for(let i=0;i<4;i++){
    const [title,value,color]=displaySlot(i),x=190*i;
-   const alt=shifted&&!learning();
+   const fifth=!travel.open&&i===3&&shiftTarget();
+   const alt=shifted&&!learning()&&(travel.open||!bank||fifth);
    if(i)s+=line(x,355,x,424,'#355251',2);
+   if(!title){
+     s+=line(x+82,389,x+108,389,'#425c58',3);
+     continue;
+   }
+   if(fifth&&!alt&&!learning())s+=txt(x+170,376,'⇧',18,amber);
    if(alt){
      s+=rect(x+3,349,184,80,'#43341c',5)+line(x+4,348,x+186,348,amber,4);
      s+=labelAt(x+10,378,'⇧',amber,24);
@@ -343,28 +349,22 @@ function panelReadout(dial){
 function matrixHelp(c){
  if(c.type==='jack'&&c.label==='MOTION'&&p.fonderie)return {name:'Motion',value:'Input',help:'Modulate Fonderie’s threshold movement from 0 to 100%. The Motion control shares a knob with Classic Focus.'};
  if(c.type==='jack'&&c.label==='FOLD'&&p.fonderie)return {name:'Fold',value:'Input',help:'Modulate the depth of the Fonderie ramp before Bite and Heat.'};
- if(edit===2&&c.action==='page'){
-   const tips={1:'Press Voice twice for Material, Damping, Inharm and Vary.',
-     2:'Press Shape twice for Filter, Cutoff, Resonance and Env. Shift + 4 sets sweep time.',
-     4:'Shift + 4 sets Air side. Press Side twice for FX Side and SAG Link.',
-     5:'Vary, Delay, Stack and Detune. Ring sets pitch. Press Tune twice for modulation.'};
-   if(tips[c.i])return {name:names[c.i],value:physicalPage(bank)===c.i?names[bank]:'Texture',help:tips[c.i]};
- }
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
-   help:mapping?'Cancel the assignment.':'Shift · '+encoderRowKeys(edit,bank,true).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
+   help:mapping?'Cancel the assignment.':travel.open?'Shift changes to the second row of Travel controls.':
+     !bank?'Four more Play favourites. Hold or tap to latch.':
+     shiftTarget()?'Shift + 4 edits '+slotName(shiftTarget())+'.':'Shift + Side opens Travel. Play has four more favourites on Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
- if(c.action==='page'&&c.i===5)return {name:'Tune',value:bank===7?'Glide':layers[edit],help:edit===1?
-   'Pitch, Gap, Stack and Detune. Shift for Pitch mode, Interval, Glide and Voices. Press Tune again for Glide.':
-   'Pitch, Sweep, Stack and Detune. Shift for Source, Clip, Spread and Voices.'};
- if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts Air Side.'};
- if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 1 for Spread.'};
- if(c.action==='page'&&c.i===0)return {name:'Play',value:physicalPage(bank)===0?pageTitle(bank,edit):'Favorites',
-   help:bank===setupPage?'Tempo, Profile and Bite Cut. Shift for A, B and C clip and SAG Link.':
-     bank===mixPage?'Shift for A, B and C FX Side and SAG Link. Press Play again for Setup.':
-     'Shift for four more favourites. Press Play twice for Mix and three times for Setup.'};
- if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
-   help:'Mode, '+(p.channels[edit].shape>=brownShape?'Spread':'Target')+', End and Time. Shift for Source, Stack, Detune and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
+ if(c.action==='page'){
+   const n=physicalPage(bank)===c.i?bank:c.i;
+   const cycle=encoderCycle(c.i),next=cycle[cycle.indexOf(n)+1];
+   const row=n?panelRow(edit,n):[];
+   const controls=n?encoderRowKeys(edit,n,false).filter(Boolean).map(slotName).join(' · ')+'.':
+     'Shift for four more favourites.';
+   const extra=row[4]?' Shift + 4 sets '+slotName(row[4])+'.':'';
+   const hint=next?' Press '+names[c.i]+' again for '+pageTitle(next,edit)+'.':'';
+   return {name:names[c.i],value:pageTitle(n,edit),help:controls+extra+hint};
+ }
  if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Press Mode to edit Travel.'};
  if(c.dial==='mode')return {name:'Travel mode',value:travel.selection(),help:'Turn to choose the next move. Press to open or close Travel. Only Travel launches the move.'};
  if(travel.dial(c)){

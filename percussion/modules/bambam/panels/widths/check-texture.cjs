@@ -142,11 +142,11 @@ async function ui(){
     await t.locator('[data-tex="2envAmt"]').fill('10000');
     assert.deepEqual(await t.evaluate(()=>[p.channels[2].filterType,get('2envAmt')]),[4,100]);
     await press('#txPanel');
-    for(const [name,index] of [['Voice',12],['Shape',13],['Tune',14]]){
+    for(const [name,index] of [['Voice',11],['Shape',12],['Tune',13]]){
       await press(control(name));await press(control(name));
       assert.equal(await t.evaluate(()=>bank),index);
     }
-    await press(control('Side'));await press(control('Shift'));
+    await press(control('Side'));
     assert.match(await t.textContent('#device .encoderRow'),/AIR SIDE/);
     if(mobile)await press('#stageMore');
     await press('#textureOpen');

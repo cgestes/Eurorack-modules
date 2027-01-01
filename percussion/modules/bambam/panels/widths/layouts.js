@@ -285,8 +285,9 @@ function drawEncoders(c){
        const arc=el.querySelector('.amount');
        arc.setAttribute('stroke-dasharray',(travel.dial(dial)?travel.position(dial):position(k))*arc.r.baseVal.value*4.92+' 500');
      }
-     if(dial.dial==='slot'&&matrixActive()&&(travel.open||bank===3&&
+     if(dial.dial==='slot'&&(travel.open||bank===3&&
         (changed==='0shape'||changed==='1shape'))){
+       syncSlotAccess(el,dial);
        el.setAttribute('aria-label',description(dial).name);
        el.setAttribute('aria-valuemin',state.min);
        el.setAttribute('aria-valuemax',state.max);

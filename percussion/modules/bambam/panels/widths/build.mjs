@@ -172,11 +172,8 @@ replace("if(!player.current||!p.c[4])return;", "if(!player.current||!p.on[2]||!p
 replace('!p.muteTexture && p.c[4] && (p.a[4]||p.b[4])', '!p.muteTexture && p.on[2] && p.c[4] && (p.on[0]&&p.a[4]||p.on[1]&&p.b[4])');
 replace('if(!p.a[4]&&!p.b[4]){','if(!(p.on[0]&&p.a[4]||p.on[1]&&p.b[4])){');
 
-// Tune follows Edit. Keep the numeric-entry list and stored slot IDs intact.
-replace('const rows=[voice,shape,',`const timing=[['a0','a1'],['b0','b1'],['2vary','c2']][i];
- const tune=[...timing,...row('stack','cents','count')];
- const rows=[voice,shape,`);
-replace('side,numeric,','side,tune,');
+// Keep the stored slot IDs and numeric-entry list independent of page layout.
+insert('const pages=layers.map(', 'const groups=pages.map(', 'const pages=layers.map((_,i)=>makeVoicePages(i));\n');
 replace("bank===5?'ABC TUNE':","");
 replace("bank===5?'ABC / ':","");
 replace("bank===5||!bank?cool:tones[edit]","globalPages.includes(bank)?cool:tones[edit]");
@@ -188,16 +185,16 @@ replace("for both pitches, Sweep, Gap and C Delay.", "to tune the selected voice
 // Side edits one voice. Side twice opens the shared Stereo FX page.
 replace(",'sendB'].includes(k)", "].includes(k)");
 replace(",'sendC'].includes(k)", "].includes(k)");
-replace("'Choke','Sends','Echo','Sag'", "'Choke','Mix','Setup','Stereo FX'");
-replace('const physicalPage=n=>[0,1,2,3,4,5,3,5,3,4,4,0][n];',
- "const mixPage=names.indexOf('Mix'),setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];\nconst pageFamilies=[[0,9,10],[1,12],[2,13],[3,6,8],[4,11],[5,7,14]];\nconst physicalPage=n=>!matrixActive()&&n===setupPage?2:pageFamilies.findIndex(f=>f.includes(n));");
-replace("[...sagKeys,'0levels.0','1levels.0','2levels.0']];","[...sagKeys,'0levels.0','1levels.0','2levels.0'],['@bpm','@profile','r5','s0','s1'],['0fxSide','1fxSide','2fxSide','@sagLink','s1']];");
-dropLine('moreRows[4].push');
-replace(',moreRows[4],moreRows[5],',',');
+replace("'Choke','Sends','Echo','Sag'", "'Choke','Setup','Stereo FX','Material','Filter','Modulation'");
+insert('const physicalPage=n=>', 'const modesInfo=',`const setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
+const pageFamilies=[[0,setupPage],[1,11],[2,12],[3,6,8],[4,stereoPage],[5,7,13]];
+const physicalPage=n=>pageFamilies.findIndex(f=>f.includes(n));
+const moreRows=extensionPages.map(([,fields])=>fields.map(extraKey));
+`);
 replace("highpass:'HP',lowpass:'LP',division:'Time',feedback:'Fdbk',",'');
-replace("bank===11?'FX SAG'", "bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP':bank===mixPage?'MIX'");
-replace("bank>=9?'FX / '", "bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage||bank===mixPage?''");
-replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:mixPage)');
+replace("bank===11?'FX SAG'", "bank===stereoPage?'STEREO FX':bank===setupPage?'SETUP'");
+replace("bank>=9?'FX / '", "bank===stereoPage?(p.stereoFX?'ON / ':'OFF / '):bank===setupPage?''");
+replace('selectBank(sagPots?0:11)','selectBank(sagPots?0:setupPage)');
 insert('   const next=!repeated?', " if(action==='sub')set(",`   openEncoderPage(nextEncoderPage(i,repeated));
  }
 `);
@@ -262,7 +259,6 @@ insert('function loadSlots(){','let slots=loadSlots()',`function loadSlots(){
 replace("return quantize(d.min+(d.max-d.min)*pos,resolution(k));","return quantize(d.log?d.min*(d.max/d.min)**pos:d.min+(d.max-d.min)*pos,resolution(k));");
 replace("return Math.sign(get(k)-v);","return Math.sign(quantize(get(k),resolution(k))-v);");
 replace("return clamp((value-d.min)/(d.max-d.min));","return clamp(d.log?Math.log(value/d.min)/Math.log(d.max/d.min):(value-d.min)/(d.max-d.min));");
-replace("const shape=row('clip',style,'pan','levels.0','shape');","const shape=row('clip',style,'pan','levels.0',i===1?'anchor':'shape');");
 replace('function paintScreen(){','function paintScreen(){\n syncParameterMap();');
 replace('if(preset===16)selectBank(4);','initParameterMap();\nif(preset===16)selectBank(4);');
 replace("const owner=k=>numeric.includes(k)?'abc'.indexOf(k[0]):+k[0];",
@@ -295,8 +291,8 @@ replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
 // Earlier panels keep five physical encoders. Matrix uses two banks of four.
 replace("for(let slot=0;slot<pageSize;slot++){\n   add('encoder',",
   "for(let slot=0;slot<(matrix?4:pageSize);slot++){\n   add('encoder',");
-replace('function pageKeys(){return bank?pages[edit].rows[bank-1]', 'function pageKeys(){return matrixActive()?encoderRowKeys(edit,bank,shifted):bank?comparisonRow(edit,bank)');
-replace('Press Play twice for SAG and Time, plus the three dry trims.', 'Press Play twice for Mix.');
+insert('function pageKeys(){', 'function assigned(c){', 'function pageKeys(){return encoderRowKeys(edit,bank,shifted)}\n');
+replace('Press Play twice for SAG and Time, plus the three dry trims.', 'Press Play twice for Setup.');
 replace('Change saturation, spread and dry trim.', 'Change saturation and spread.');
 replace('<button id="reset">Reset</button>', '<button id="reset" title="Reload the full simulation preset">Reload preset</button>');
 insert('function selectBank(n){','function finishTurn(index){',`function selectBank(n){
@@ -338,7 +334,9 @@ replace('p=reference(n);m=model(large);','p=reference(n);m=model(large,matrixAct
 replace('lastDial=null;m=model(large);','lastDial=null;m=model(large,matrixActive());');
 replace("action==='route'&&!plate?'D':letters[i]", "action==='shift'?'⇧':action==='monitor'?'M':action==='travel'?'T':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i]");
 replace('function lit(c){',"function lit(c){\n if(c.action==='travel')return !!travel.active();\n if(c.action==='monitor')return mono;\n if(c.action==='shift')return shifted;");
-replace('function description(c){','function description(c){\n if(matrixActive()){const info=matrixHelp(c);if(info)return info}');
+replace('function description(c){',`function description(c){
+ if(inactiveSlot(c))return {name:c.label+' · Inactive',value:idleReadout(c.slot)[1],help:''};
+ if(matrixActive()){const info=matrixHelp(c);if(info)return info}`);
 replace('const t=description(c);read(t.name,t.value,t.help);','const t=description(c);inspectWiper(c,t);read(t.name,t.value,t.help);showPanelValue(t);');
 replace(`'<g transform="'+translate(cx,cy)+'">'+rect(-3.2`,`'<g class="mount'+(cy===3?' topMount':'')+'" transform="'+translate(cx,cy)+'">'+rect(-3.2`);
 replace("if(action==='hit'){hit();return}", "if(action==='hit'){hit();return}\n if(action==='monitor'){$('#mono').click();inspect(c);return}");
@@ -346,9 +344,18 @@ replace("mono=!mono;e.currentTarget.setAttribute", "mono=!mono;if(matrixActive()
 replace("previousPage=action==='page'?i:-1;", "if(action!=='edit')previousPage=action==='page'?i:-1;");
 replace('else {edit=i;selectBank(bank)}','else selectVoice(i);');
 replace('function dialState(c){', 'function dialState(c){\n if(wiper(c))return {...defs[c.key],v:wiperValue(c.key),unit:resolution(c.key),text:wiperText(c.key)};');
+replace("const k=assigned(c);\n if(c.dial==='macro')",`const k=assigned(c);
+ if(!k)return {min:0,max:0,v:0,text:displaySlot(c.slot)[1]};
+ if(c.dial==='macro')`);
+replace("const k=assigned({dial:'slot',slot});", "const k=assigned({dial:'slot',slot});\n if(!k)return idleReadout(slot);");
+replace('function position(key){','function position(key){\n if(!key)return 0;');
+replace("if(rotary){\n       const d=dialState(c);",`if(inactiveSlot(c))a11y=a11y.replace('tabindex="0"','tabindex="-1" aria-disabled="true"');
+     if(rotary){
+       const d=dialState(c);`);
 replace("const rotation=key=>'rotate('+(position(key)*282-141)", "const rotation=key=>'rotate('+(physicalPosition(key)*282-141)");
 // Touch the actual M value without stealing pickup from its absolute shaft.
 replace('return el?m.controls[+el.dataset.n]:null;',`const c=el&&m.controls[+el.dataset.n];
+ if(inactiveSlot(c))return null;
  return c?.dial==='macro'&&el.closest('#readerMacros')?{...c,screen:true}:c;`);
 replace("e.target.closest('.control'):device;", "e.target.closest('.control'):e.currentTarget;");
 replace("c.dial==='macro'?shafts[c.slot-pageSize]", "c.dial==='macro'?(c.screen?position(assigned(c)):shafts[c.slot-pageSize])");

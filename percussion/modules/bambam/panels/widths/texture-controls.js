@@ -1,9 +1,9 @@
 const textureGroups=[
-  ['Filter','Noise filter',13,['filterType','cutoff','qRes','envAmt','envTime']],
-  ['Material','Modal resonator',12,['material','damping','inharm']],
-  ['Modulation','Cross-modulation',14,['modSource','modType','modDepth','modRatio']],
+  ['Filter','Noise filter',names.indexOf('Filter'),['filterType','cutoff','qRes','envAmt','envTime']],
+  ['Material','Modal resonator',names.indexOf('Material'),['material','damping','inharm']],
+  ['Modulation','Cross-modulation',names.indexOf('Modulation'),['modSource','modType','modDepth','modRatio']],
   ['Noise','Stereo noise',4,['noiseSide']],
-  ['Variation','Hit variation',12,['vary']]
+  ['Variation','Hit variation',5,['vary']]
 ];
 define('2material','Material',0,7,'','Classic uses the Voice source. Each other material replaces it with eight struck, damped modes per head. Turn Noise below 100% to hear them.',false,materials.map(row=>row[0]));
 define('2damping','Damping',0,100,'%','Shorten the upper modes first. C Decay still sets the overall length.');
