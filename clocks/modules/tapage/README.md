@@ -30,9 +30,12 @@ On the 10 HP panel, three lines weave down each side of the centred display. The
 
 Tap **Fullscreen** or turn a phone sideways. The mint corners ask the browser to hide its toolbars. Tap **More → Exit fullscreen** to return to the panel. The running clock, monitor and pending edits stay together. Use `?fullscreen=1` to keep the player in both orientations or `?fullscreen=0` to disable automatic entry.
 
-- Tap a jack or a row in the pulse display to select a clock. The gold line tracks the current beat across one bar. The solid gold key shows the live ratio. Tap a ratio to schedule it, then tap the dashed key to cancel. [Nocturne](../../prototypes/Nocturne.html?fullscreen=1) adds G–L and a second bank of six rows.
-- Pick **Beat**, **Bar** or **PTN** before a change. Use **Pattern** to set the number of bars and **Ramp** to choose how long a tempo change takes. Drag the white dial to preview a tempo and press to arm it. **Tempo** shows the path and two four-bar shortcuts.
-- **Listen** turns on the click. Choose **Groove** in **More** to hear how the selected output and C work together. **Mute** leaves the clock running. Tap the LCD to enlarge it and tap again to return.
+The eight keys and the push encoder operate the clock. The jacks and screen are passive. The lamps follow the signals and the LCD identifies the selected clock.
+
+- Pick **Beat**, **Bar** or **PTN** before a change. Tap **Ramp** to cycle the transition time. Drag or scroll the encoder to preview the tempo and press to arm it. Hold **PTN** and turn the encoder with a second finger to change pattern length.
+- Press **OUT** and use **− / +** to select A–F. [Nocturne](../../prototypes/Nocturne.html?fullscreen=1) adds G–L. Turn and press the encoder or use the four gold ratios on the top row. Press **OUT** again for tempo.
+- On a keyboard use **Q** for OUT, **1 / 2 / 3 / R** for the top row, **− / +** for the nudge keys and **Space** for play/stop. The up and down arrows turn the encoder and **Enter** presses it. Hold **3** and use the arrows to change pattern length.
+- **Listen** and **Mute** change browser audio only. Choose **Groove** under **More** to hear the selected output and C together.
 
 ## Set a clock
 
@@ -41,7 +44,7 @@ Tap **Fullscreen** or turn a phone sideways. The mint corners ask the browser to
 3. Choose another jack to prepare more changes. Each keeps its own deadline. Tap a waiting choice again to cancel that edit. Choosing the current ratio clears any pending change on that jack and preserves its phase.
 4. Press **OUT** again to return to tempo. Changing a clock never sends reset. Only the edited output starts a new pulse train when its change lands.
 
-In the browser, click a jack or its letter to select it in either mode. The buttons show the live setting and an arrow to any queued setting. Solid gold in the ratio grid is live. A dashed outline is pending. **A S D F G** play ÷4 through ×4, **Z X C V B** choose the five alternate rhythms and **Q** toggles OUT. The browser remembers applied settings when local storage is available. Reloading discards pending edits.
+In the editor outside fullscreen, click a jack or its letter to select it in either mode. The buttons show the live setting and an arrow to any queued setting. Solid gold in the ratio grid is live. A dashed outline is pending. **A S D F G** play ÷4 through ×4, **Z X C V B** choose the five alternate rhythms and **Q** toggles OUT. The browser remembers applied settings when local storage is available. Reloading discards pending edits.
 
 | Setting | Clock pulses in 4/4 |
 | --- | --- |
@@ -62,11 +65,11 @@ All ratios are relative to one master quarter note. Each new setting starts on i
 Open the HTML file. The clock starts silently at 128 BPM. Stop, choose four bars per pattern and start again. The browser's **Click** monitor plays the master beat and a brighter tick from the selected output. In **Groove**, the kick follows the master, the hat follows the selected jack and the bass sequencer follows C. The proposed hardware has no audio path.
 
 1. Select **PTN**. Tap **Ramp** three times for four bars. Drag the dial upward to 136 BPM and press it. Live tempo stays at 128.
-2. Before the pattern ends, press **OUT**. Choose B with **+** and tap **×4**. Step to C and tap **÷2**. The gold strip confirms the selected change. The two rows of dots compare its live pulses with the beat.
+2. Before the pattern ends, press **OUT**. Choose B with **+** and tap **×4**. Step to C and tap **÷2**. The gold strip confirms the selected change. In the editor, two rows of dots compare its live pulses with the beat.
 3. Watch the current block turn gold and count the last four beats. On the first beat of the next pattern, B and C both switch and tempo starts climbing. The ramp reaches 136 on the following pattern's first beat.
 4. Exit OUT and cycle **Ramp** back to **Step**. Choose **Bar** and tap **−** twice. The next downbeat lands at 134 BPM. Hold **+** briefly to bring the beat forward without changing that setting.
 
-The graph shortcuts queue a four-bar ramp from the current nominal tempo at the selected boundary. They also leave Ramp set to four bars.
+The editor’s graph shortcuts queue a four-bar ramp from the current nominal tempo at the selected boundary. They also leave Ramp set to four bars.
 
 ## Reading the clock
 
@@ -74,7 +77,7 @@ A beat is a quarter note. Four beats make a bar. A pattern is a local group of *
 
 - Pattern counts consecutive groups from Start, 01 through 99, then 01. Bar counts from 01 inside each pattern. Beat counts 1 to 4. The strip marks groups of four bars with a larger gap.
 - The countdown includes the current partial bar. In the last bar it counts beats including the one sounding. At beat 4, one beat remains until the change.
-- Hold **PTN** and turn to change length, or use the browser buttons. The current pattern finishes at its original length. Stop accepts the selected length immediately.
+- Hold **PTN** and turn to change length, or use the length buttons in the editor. The current pattern finishes at its original length. Stop accepts the selected length immediately.
 - The clock cannot infer another device's pattern ID from pulses. The patch can keep instruments aligned from a common reset if their lengths and advance rules agree. A device that loops A01 twice may still show A01 when Tapage reads 02. Displaying actual external slots would require explicit pattern data and a defined source of truth.
 
 ## Performance controls
@@ -87,7 +90,7 @@ A beat is a quarter note. Four beats make a bar. A pattern is a local group of *
 | Tap − / + in tempo mode | Queue a 1 BPM change on release. Repeated taps add to the target. During a ramp they adjust its destination via a new command. |
 | Hold − / + in tempo mode for 220 ms | Bend by −3% or +3% immediately after the hold threshold. Release restores the underlying tempo and keeps the phase correction. |
 | Ramp | Cycle Step, 1, 2, 4, 8 and 16 bars. The selection persists. |
-| Turn encoder | Preview a target, 40 to 240 BPM, or a ratio in OUT mode. Drag vertically or horizontally in the browser, or use the wheel. Shift gives 0.1 BPM steps. |
+| Turn encoder | Preview a target, 40 to 240 BPM, or a ratio in OUT mode. Drag vertically or horizontally in the browser, or use the wheel. In the editor, Shift gives 0.1 BPM steps. |
 | Press encoder | Commit a preview. With no preview, OUT mode selects ×1. In tempo mode it cancels the pending tempo command or holds the current point of a running ramp. |
 | Start / stop | Start at 01 / 01 / 1 with reset. Stop clears pending changes and rewinds while retaining the current nominal tempo and all six live settings. Stopped edits set the starting values directly. |
 
@@ -102,7 +105,7 @@ The first three columns are independent clocks. The two right columns are dedica
 | Top | A · ×1 | B · ×2 | C · ×4 | RUN | RESET |
 | Bottom | D · ×24 | E · ×3 | F · ÷2 | BAR | PTN |
 
-A–F show their defaults above. RUN stays high during playback. RESET fires at Start. BAR and PTN trigger on the first beat of each bar and pattern respectively. The browser adds a selection halo. In hardware, the ten single-colour amber lamps show the signals and the display identifies the selected jack.
+A–F show their defaults above. RUN stays high during playback. RESET fires at Start. BAR and PTN trigger on the first beat of each bar and pattern respectively. Only the editor adds a selection halo. In hardware, the ten single-colour amber lamps show the signals and the display identifies the selected jack.
 
 **Patch example.** Connect D and RUN to a 24 PPQN receiver. Send C to a 16-step sequencer. On the next bar, take B to 5:4 and E to 7:4. D continues at 24 PPQN and C keeps advancing in sixteenths. If a sequencer needs to restart on every pattern, patch PTN to its reset input and check how it handles coincident reset and clock edges.
 
@@ -124,7 +127,7 @@ The [EastRising ER-TFT018-3 drawing, p. 6](https://www.buydisplay.com/download/m
 
 ![LCD at 160 by 128](LCD-160x128.png)
 
-Click the LCD to inspect the live frame at 1×, 2× or 3×, subject to screen space. Chrome draws the same 160 × 128 RGB565 pixels as the [Pico 2 renderer](firmware/display.cpp). Bitmap text, digits, colours and layout all come from that file. The 16 HP control study displays the same image on its larger reference screen. [See the enlarged example](LCD-3x.png). The framing, rotation, brightness and readability need checking on the actual backlit sample. The [1:1 fit sheet](output/pdf/Tapage-1-to-1.pdf) provides an initial size check.
+In the editor, click the LCD to inspect the live frame at 1×, 2× or 3×, subject to screen space. Chrome draws the same 160 × 128 RGB565 pixels as the [Pico 2 renderer](firmware/display.cpp). Bitmap text, digits, colours and layout all come from that file. The 16 HP control study displays the same image on its larger reference screen. [See the enlarged example](LCD-3x.png). The framing, rotation, brightness and readability need checking on the actual backlit sample. The [1:1 fit sheet](output/pdf/Tapage-1-to-1.pdf) provides an initial size check.
 
 | 10 HP feature | X from left, mm | Y from top, mm | Selected geometry |
 | --- | --- | --- | --- |

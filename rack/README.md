@@ -241,6 +241,10 @@ After rebuilding the catalogue, run `node rack/tools/render_bambam.cjs` to refre
 
 ### Player pages
 
+**Fullscreen simulates the physical module.** Keep the same controls, modes and gestures. Allow the layout to adapt to the screen. A jack carries a signal, a lamp indicates it and a non-touch display is read-only. Clicking or tapping any of them must leave the module alone. Keyboard equivalents should operate the corresponding physical control in its current mode.
+
+Keep monitoring, browser fullscreen and simulated external sources separate from the panel. Reserve editing shortcuts for the editor and cable patching for the rack. Test both touch and mouse input on the passive parts as well as the controls. For example, on Tapage press **OUT**, then **− / +** to select a clock and turn and press the encoder to set its ratio.
+
 From the repository root, use Python 3.11 or newer. The first two commands use only the standard library.
 
 ```sh

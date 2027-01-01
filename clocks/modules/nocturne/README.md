@@ -14,11 +14,13 @@ Upload the two ZIPs separately.
 
 ## Fullscreen with Tapage
 
-Tap **Fullscreen** or turn a phone sideways. Select any of the twelve clocks to see its bank of six across the current bar. Tap **Inputs** to send triggers, move the CV sliders or connect the external clock. **Listen** monitors the beat and the selected output. Choose **Groove** or exit fullscreen under **More**. [Tapage player controls](../tapage/README.md#fullscreen-player)
+Tap **Fullscreen** or turn a phone sideways. All jacks and the LCD are passive. Press **OUT** on Tapage, then **− / +** to select A–L. Read the selected clock on the LCD. Turn and press the encoder or use the four gold shortcuts to set its ratio. The six Nocturne lamps follow G–L.
 
-## Try a transition
+Use **More → External signals** to simulate triggers, CV and a 24 PPQN source patched into Nocturne. **Listen** monitors the beat and the selected output. Choose **Groove** or exit fullscreen under **More**. [Tapage player controls](../tapage/README.md#fullscreen-player)
 
-1. Open [Nocturne.html](../../prototypes/Nocturne.html) in a browser. Select G, choose BAR on Tapage and click ×2. Watch G change from one pulse per bar to eight at the next downbeat.
+## Try a transition in the editor
+
+1. Open the [paired editor](../../prototypes/Nocturne.html?fullscreen=0). Select G, choose BAR on Tapage and click ×2. Watch G change from one pulse per bar to eight at the next downbeat.
 2. Select PTN. Set RAMP to four bars and move TEMPO to 160 BPM. Choose L and set 5:4. At the next pattern L starts its new ratio and the four-bar tempo rise begins. Click the LCD to inspect the shared 160 × 128 display renderer.
 3. Try CLK to take tempo from the simulated source. Use RESET to line up the downbeat. Disconnect CLK to resume internal control at the last external BPM.
 
@@ -28,11 +30,11 @@ Tap **Fullscreen** or turn a phone sideways. Select any of the twelve clocks to 
 | --- | --- | --- | --- |
 | CLK | RESET | RUN | Connect an ideal 24 PPQN source, restart the counters, or toggle the run gate. |
 | TAP | −1 | +1 | Tap two quarter notes 250–1500 ms apart or accumulate one BPM per edge. |
-| TEMPO | BARS | RAMP | Set the BPM target, next pattern length or duration of the next move. Each CV jack selects its slider. |
+| TEMPO | BARS | RAMP | Set the BPM target, next pattern length or duration of the next move. In the editor, clicking a CV jack selects its slider. |
 | G · ÷4 | H · ÷8 | I · ÷16 | One pulse per bar, two bars or four bars in 4/4 by default. |
 | J · 3:2 | K · 5:4 | L · 7:4 | Six, five or seven pulses per bar by default. |
 
-Pick any jack from A through L, then choose a ratio. On the panel, tap OUT and use minus or plus to select a jack. The gold shortcuts give ÷4, ÷2, ×2 and ×4. Turn and push to use another ratio. The LCD shows the selected bank of six. Beat, bar and pattern boundaries follow the [Tapage timing rules](../tapage/README.md#timing-contract). The pattern number counts elapsed groups of bars from reset. A pulse train cannot identify a remote sequencer's pattern slot.
+On Tapage, press OUT and use minus or plus to select A through L. The editor also lets you click a jack directly. The gold shortcuts give ÷4, ÷2, ×2 and ×4. Turn and push to use another ratio. The LCD shows the selected bank of six. Beat, bar and pattern boundaries follow the [Tapage timing rules](../tapage/README.md#timing-contract). The pattern number counts elapsed groups of bars from reset. A pulse train cannot identify a remote sequencer's pattern slot.
 
 The browser sends CV changes as events. It remembers applied output ratios locally where storage is available. Internal TEMPO runs from 40 to 240 BPM at 20 BPM per volt. BARS selects 1, 2, 4, 8, 16 or 32 bars. RAMP selects an immediate step or 1, 2, 4, 8 or 16 bars. Both selectors divide 0–10 V into six equal ranges. CLK overrides tap, tempo CV, manual tempo edits and ramps. Stopping rewinds the counters. RESET cancels queued tempo and ratio edits and uses the selected pattern length.
 

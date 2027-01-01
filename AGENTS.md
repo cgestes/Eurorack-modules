@@ -4,6 +4,7 @@
 - [PCB-DESIGN.md](PCB-DESIGN.md) has the detailed rules for every board.
 - **Before adding, moving or renaming a module, prototype, guide, script or fabrication job, read [REPOSITORY-LAYOUT.md](REPOSITORY-LAYOUT.md).** It gives each one its folder and name.
 - **Before writing lettering, panel, plot-repair, via-check or field-solver code, look in [tools/boardkit](tools/boardkit/README.md).** Import it from there.
+- **Fullscreen module apps simulate the real hardware.** Only physical controls can operate the module. Keep jacks, lamps, printed legends and non-touch displays passive. Preserve the panel's gestures and modes, including holds and combinations. Keep browser controls and simulated external signals separate. See [Player pages](rack/README.md#player-pages).
 - **Before committing a change under `modules/`, `prototypes/`, `production/`, `rack/` or `tools/`, get both checks green** from the repository root, with Python 3.11 or newer. CI covers only the Rackapp part, and only after a push to `main`.
 
   ```sh

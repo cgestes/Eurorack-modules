@@ -263,8 +263,8 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 #titleRail #stageTitle{flex:none;height:min(5.1cqh,5.7cqw);width:min(20cqh,22cqw)}
 #bottomRail svg{height:min(2.6cqh,3.8cqw);width:min(18cqh,26cqw);margin:0 1.1%}
 #bottomRail:before,#bottomRail:after{content:"";width:calc(44% - min(9cqh,13cqw));height:1px;background:var(--rail)}
-#instrument .bolt{font-size:min(.48cqw,.62cqh);left:1.55%;top:50%}
-#instrument .bolt.r{left:98.45%}
+#instrument :is(#topRail,#bottomRail) .bolt{font-size:min(.48cqw,.62cqh);left:1.55%;top:50%}
+#instrument :is(#topRail,#bottomRail) .bolt.r{left:98.45%}
 #stageKeys,#stageListen{position:absolute;gap:1cqw}
 #stageKeys{right:4%}#stageListen{left:4%}
 #stageKeys{height:100%}
@@ -281,106 +281,39 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   #titleRail{width:42%}#titleRail svg:not(#stageTitle){visibility:hidden}#stageListen span{display:none}#stageListen{min-width:40px}
   #stageKeys{right:3%;gap:0}#titleRail #stageTitle{width:26cqw;height:6.5cqw}
 }
-#deck{display:grid;grid-template-columns:44% 56%;grid-template-rows:100%;margin-inline:1.65%;touch-action:none}
-#masterClock,#clocks{min-height:0;min-width:0;display:grid;grid-template-columns:100%}
-#masterClock{border-right:1px solid var(--rail);grid-template-rows:54% 46%;padding:1.6cqh 1.45cqw 0 0}
-#clocks{padding:1.6cqh 0 .45cqh 1.65cqw;container:outputs / size;
-  grid-template-rows:25fr 27fr 9fr 27fr 12fr}
-#stage.paired #clocks{grid-template-rows:36fr 19fr 8fr 26fr 11fr}
-@container panel (aspect-ratio < 11/10){
-  #deck{grid-template-columns:100%;grid-template-rows:50% 50%;margin-inline:3%}
-  #masterClock{border:0;border-bottom:1px solid var(--rail);padding:1.2cqh 0 .55cqh}
-  #clocks{padding:1cqh 0 0}
+/* Only the eight keys and push encoder operate the module. Reflow the strips
+   of the 10 HP plate without changing the controls or their relative positions. */
+#deck{display:grid;grid-template-columns:100%;padding:1cqh 1.65% 0}
+.paired #deck{grid-template-columns:minmax(0,1fr) min(30%,26cqh);gap:1%}
+#front{container:front / size}
+#strips{width:100%;height:100%;display:grid;grid-template:72% 28% / 1fr 1fr}
+#strips>div,#expander{display:grid;place-items:center;container-type:size}
+#screenSlice,#keySlice{position:relative;width:50.5em;overflow:clip;pointer-events:none}
+#screenSlice{height:36.2em;font-size:min(calc(100cqw / 50.5),calc(100cqh / 36.2))}
+#keySlice{height:42.5em;font-size:min(calc(100cqw / 50.5),calc(100cqh / 42.5))}
+#screenSlot,#keySlot{position:absolute;top:-6.6em;width:50.5em;height:128.5em}
+#keySlot{top:-42.6em}
+#strips svg{display:block}
+#strips .ink{position:absolute;width:100%;height:100%}
+#stage #lcd{cursor:default}
+#keySlot button{pointer-events:auto}
+#keySlot .pad:before{inset:-.7em -2em}
+#keySlot .pad>*{pointer-events:none}
+#keySlot .pad[data-fast] b{top:3.24em;font:bold 2.34em/1 Arial,sans-serif;color:var(--hot)}
+#keySlot .pad span.pm{top:-.44em;font:500 4.55em/.75 Arial,sans-serif}
+#keySlot #minus .pm{top:1.62em}
+#stage .port{pointer-events:none}
+#strips #stagePorts{grid-column:1/-1;grid-template-columns:repeat(10,1fr);margin:0 1.5%;border-top:1px solid var(--rail)}
+#stagePorts .port{position:relative;left:auto;top:auto;transform:none;font-size:min(.84cqw,5.75cqh);margin-top:4.15em;outline:.24em solid var(--hot);outline-offset:.25em}
+#stagePorts .port:nth-child(4),#stagePorts .port:nth-child(5){order:1}
+#stagePorts .port:nth-child(n+9){order:2}
+#expander{border-left:1px solid var(--rail)}
+#expander #night{font-size:min(calc(98cqw / 40.3),calc(100cqh / 128.5));box-shadow:none}
+@container front (aspect-ratio < 1/1){
+  #strips{grid-template:34% 38% 28% / 100%}
+  #strips #stagePorts{grid-template-columns:repeat(5,1fr)}
+  #strips #stagePorts .port{order:0;font-size:min(1.67cqw,2.9cqh)}
 }
-#screenRow{container-type:size;display:grid;place-items:center;grid-template:100% / 14% 72% 14%}
-#screenSlot{width:min(71cqw,114cqh);aspect-ratio:1.24;background:#030608;padding:1.5cqh;border:1.5px solid var(--hot);
-  border-radius:3cqh;display:grid;place-items:center;box-shadow:0 0 0 2px #050505,inset 0 1px 5px #000}
-#stage #lcd{width:100%;height:100%;position:static;min-width:0;min-height:0}
-#runPorts,#barPorts{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;width:100%;height:100%;padding-bottom:10cqh}
-#stage .port{position:relative;top:auto;left:auto;transform:none;font-size:min(1.18cqw,3cqh);box-shadow:0 0 0 .28em var(--hot)}
-#stage .pinlabel{width:12em;height:3.1em;top:auto;bottom:-4.3em;left:-1.9em;gap:.7em}
-#stage .pinlabel svg{height:2.55em;width:8.1em}
-#clockKeys{container-type:size;display:grid;grid-template-rows:44% 56%;grid-template-columns:100%}
-#boundaryKeys,#transportKeys{display:grid;align-items:center;justify-items:center;grid-template-columns:repeat(4,1fr)}
-#transportKeys{grid-template-columns:1fr 1fr 1.9fr 1fr 1fr}
-#stage .pad,#stage #encoder{position:relative;left:auto;top:auto;transform:none;font-size:min(1.72cqw,4.12cqh);width:5.5em;height:5.5em}
-#stage .pad:before{inset:-3.8em -2.35em}
-#boundaryKeys .pad{margin-top:1.2em}
-#stage .pad .keycap{width:7.3em;height:2.8em;top:-2.33em}
-#stage .pad[data-fast] b{top:3em;font:700 2.5em/1 Arial;color:var(--hot)}
-#stage .pad.waiting{outline:.28em dashed var(--hot);outline-offset:.78em}
-#stage .pad#run svg{width:4.2em;height:2.8em;top:-2.8em}
-#stage .pad .pm{top:-.52em;font:600 4.7em/.8 Arial}
-#transportKeys>.pad{margin-top:3em;font-size:min(1.51cqw,4.5cqh)}
-#transportKeys .held .pm{color:var(--hot)}
-#dialSlot{position:relative;grid-column:3;grid-row:1;display:grid;place-items:center;margin-bottom:4.7cqh}
-#dialScale{position:absolute;width:183.333%;height:141.667%;pointer-events:none}
-#stage #encoder{font-size:min(1.44cqw,2.7cqh);width:12em;height:12em}
-#dialLabel{position:absolute;top:125%;font:700 clamp(10px,min(3.5cqw,6.6cqh),25px)/1 var(--din);letter-spacing:.065em;white-space:nowrap}
-#dialLabel.edit{color:var(--hot)}
-#jackBank,#ratioKeys,#quickKeys,#scope,#ratioTitle{min-height:0;min-width:0}
-#stage #channels{margin:0;gap:0;grid-auto-rows:1fr;height:100%}
-#stage #channels button{
-  --size:min(9.8cqw,12.5cqh);
-  border:0;background:none;padding:0;min-width:0;min-height:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.38cqh;
-  font:700 clamp(11px,min(3.1cqw,3.5cqh),30px)/1 var(--din);color:#171409
-}
-#stage.paired #channels button{--size:min(8.7cqw,8.3cqh);gap:1.02cqh;font-size:clamp(10px,min(2.95cqw,3cqh),25px)}
-#stage .tag{background:var(--hot);border-radius:.15em;display:flex;align-items:center;justify-content:center;gap:.32em;padding:.1em .33em 0;letter-spacing:.035em}
-#stage .tag i{background:#402715;width:.49em;height:.49em;border-radius:50%;box-shadow:0 0 0 1px #694719}
-#stage .on .tag i{background:white;box-shadow:0 0 0 1px #da8a15,0 0 .48em .12em #fff7b2}
-#stage .plug{position:relative;font-size:calc(var(--size)/8.2);width:8.2em;height:8.2em;flex:none;
-  border-radius:50%;box-shadow:0 0 0 .13em #0a0a0a,0 0 0 .32em var(--rail)}
-#stage #channels strong{margin:0;white-space:nowrap;font:700 clamp(11px,min(3.25cqw,3.4cqh),28px)/1 var(--mono);letter-spacing:-.04em}
-#stage.paired #channels strong{font-size:clamp(10px,min(3cqw,2.8cqh),24px)}
-#stage #channels .waiting strong{font-size:clamp(9px,min(2.72cqw,2.9cqh),22px)}
-#stage #channels button[aria-pressed=true] .plug{box-shadow:0 0 0 .24em #101112,0 0 0 .68em var(--mint),0 0 1.45em .2em #73ffe178}
-#stage #channels button[aria-pressed=true] .tag{background:var(--mint)}
-#stage #channels button[aria-pressed=true] strong{color:var(--mint)}
-#stage #channels button:hover .plug{outline:.17em solid white}
-#scope{position:relative;overflow:hidden;border:1px solid var(--rail);border-radius:1.7cqh;background:#030b0b;margin-top:1.45cqh;padding:1cqh 1.6cqw}
-#lanes{position:relative;height:100%;display:grid;grid-template-rows:repeat(6,1fr)}
-#lanes button{min-height:0;display:grid;grid-template-columns:5cqw 1fr;align-items:center;
-  text-align:left;color:#c0d0cc;font:700 clamp(9px,min(2.5cqw,2.85cqh),22px)/1 var(--mono)}
-#lanes svg{width:100%;height:100%;min-height:0;display:block;border-bottom:1px solid #192423;
-  background:linear-gradient(to right,#38443e 1px,transparent 1px) left/25% 100%}
-#lanes path{fill:#899d99}
-#lanes button[aria-pressed=true],#lanes button:hover{color:var(--mint)}
-#lanes button[aria-pressed=true] svg{background-color:#112b25}
-#lanes button[aria-pressed=true] path{fill:var(--mint)}
-#playhead{pointer-events:none;position:absolute;top:1cqh;bottom:1cqh;left:6.6cqw;right:1.6cqw;border-left:2px solid var(--hot)}
-#ratioTitle{display:flex;align-items:center;gap:1.65cqw;font:700 clamp(11px,min(2.78cqw,3.16cqh),24px)/1 var(--mono);white-space:nowrap}
-#selectedClock{color:var(--mint)}
-#stage #clockRead,#stageWhen{font:inherit;letter-spacing:-.035em;color:var(--paper)}
-#stageWhen{order:1;margin-left:auto;color:var(--hot)}
-#stage #ratios{margin:0;gap:1cqh;grid-template-rows:repeat(3,1fr);height:100%;grid-template-columns:repeat(6,minmax(0,1fr))}
-#stage #ratios button,#quickKeys button{padding:0;border:1px solid #4f5151;border-radius:1cqh;min-height:0;font:650 clamp(13px,min(3.75cqw,3.9cqh),32px)/1 var(--mono);letter-spacing:-.04em;background:#222626;color:var(--paper)}
-#stage #ratios button:nth-child(n+7){background:#181b1c;color:#e3e3d8}
-#stage #ratios button:hover,#quickKeys button:hover{border-color:var(--hot);color:white}
-#stage #ratios button[aria-pressed=true]{color:#241906;background:var(--hot);border-color:var(--hot)}
-#stage #ratios button.waiting{background:#332818;color:var(--hot);border:2px dashed var(--hot)}
-#quickKeys{display:flex;gap:1cqh;padding-top:2.2cqh}
-#quickKeys button{flex:1;font:650 clamp(11px,min(3cqw,3.2cqh),22px)/1 Arial;letter-spacing:0;white-space:nowrap}
-#quickKeys svg{vertical-align:middle;width:1.3em;color:var(--hot)}
-#quickKeys b{color:var(--hot)}
-#quickKeys #inputKey{color:var(--mint)}
-@container outputs (max-height:335px){
-  #stage .tag{padding:.1em .3em;gap:.23em;font:750 10px/1 Arial;letter-spacing:0}
-  #stage #channels button{gap:1.1cqh}
-  #stage.paired #channels button{gap:.7cqh;--size:7cqh}
-  #stage.paired #lanes button{font-size:8px}
-  #scope{padding-block:.6cqh;margin-top:.7cqh}
-}
-@container outputs (max-height:275px){
-  #stage #channels button{--size:min(9.8cqw,9.3cqh);gap:1cqh}
-  #stage.paired #channels button{display:grid;grid-template-rows:1fr 1fr;justify-items:center;gap:0}
-  #stage.paired #channels .plug{display:none}
-  #stage.paired #channels button[aria-pressed=true]{background:#19322c}
-  #lanes button{font-size:8px}
-  #stage.paired #lanes button{font-size:7px}
-}
-@container outputs (max-width:360px){#stage #ratioTitle{font-size:10px;gap:1.3cqw}}
 #stageMenu,#fullscreenHelp{max-height:92dvh;background:#171a1a;color:var(--paper);border-color:var(--rail);padding:0 18px 18px}
 #stageMenu nav{position:sticky;top:0;background:inherit;display:flex;padding:12px 0;gap:8px;z-index:2}
 #stageMenu button{border:1px solid #525654;border-radius:6px;background:#242829;color:var(--paper);font:600 14px/1.1 Arial;min-height:42px;padding:5px;flex:1}
@@ -388,15 +321,11 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 #stageMenu button[aria-pressed=true]{color:#141414;background:var(--hot)}
 #stageMenu #closeMenu{flex:none;font-size:24px;width:42px;border:0}
 #stageMenu .legend{margin:9px 0}
-#stageMenu #graph{height:65px}
-#stageMenu #path{display:block}
-#stageMenu .try button{flex:1}
-#stageMenu .try{gap:4px}
 #stageMenu button:disabled{opacity:.42}
 #stageMenu #patch{margin:0;padding:0;border:0}
 #stageMenu #trigs button{padding-inline:1px}
-#stageMenu #timing section{margin-top:12px;padding-top:6px}
-#stageMenu #player .group{margin-top:16px}
+#stageMenu #player b{color:var(--hot)}
+#stageMenu p{margin:12px 0;font-size:15px;line-height:1.4}
 #stageMenu #exitStage{color:var(--hot)}
 #stageMenu nav button:focus:not(:focus-visible){outline:0}
 #stageMenu nav button:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
@@ -407,17 +336,8 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   #stageMenu nav{padding:5px 0}
   #stageMenu button{min-height:34px}
   #stageMenu .legend{margin:4px 0}
-  #stageMenu #graph{height:36px;margin-top:3px}
-  #stageMenu #timing section{margin-top:6px;padding-top:1px}
-  #stageMenu #status{font-size:13px;margin:2px 0}
-  #stageMenu .try{margin-top:4px}
 }
 @media(max-width:440px){#stageMenu{padding-inline:10px}#stageMenu button{font-size:12px}}
-.stage #pixelView{background:#030908;padding:0;border:1px solid var(--rail);max-width:97vw;max-height:97dvh;overflow:hidden;cursor:zoom-out}
-.stage #pixelView h2,.stage #pixelView .zoom{display:none}
-.stage #pixelView form{position:absolute;inset:0;float:none}
-.stage #pixelView form button{width:100%;height:100%;font-size:0;cursor:zoom-out;outline-offset:-3px}
-.stage #pixelView canvas{width:min(96vw,120dvh)!important;height:auto!important}
 /* END STANDALONE */
 </style>
 </head>
@@ -964,7 +884,7 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 <h3>Set an output</h3>
 <p>Choose <b>Beat</b>, <b>Bar</b> or <b>PTN</b>. Tap <b>OUT</b> and use <b>− / +</b> to select A–F. Tap a gold ratio on the top row or turn the encoder and press it. Press without turning for ×1. Tap <b>OUT</b> again to return to tempo.</p>
 <p>Each clock has its own pending change. Tap a waiting choice again to cancel it. A new setting starts on the chosen boundary. While stopped, edits apply immediately. This browser remembers applied ratios when local storage is available.</p>
-<p>In the browser, click any clock jack or its letter above the ratios. Arrows show pending changes next to each live setting. Solid gold is live and a dashed outline means queued. The pulse display follows the selected jack.</p>
+<p>In the editor, click any clock jack or its letter above the ratios. Arrows show pending changes next to each live setting. Solid gold is live and a dashed outline means queued. The pulse display follows the selected jack.</p>
 <p>Try <b>5:4</b> or <b>7:4</b> for five or seven pulses over four beats. <b>2:3</b> runs across the bar line. <b>×24</b> gives 24 pulses per quarter note. <b>OFF</b> mutes one jack.</p>
 <h3>Count the mix</h3>
 <p>Four beats to a bar. Pattern counts groups of bars from Start, wrapping from 99 to 01. It cannot read a sequencer’s pattern slot. The white block marks this bar. The countdown includes the current bar and switches to beats on the final bar.</p>
@@ -1012,59 +932,36 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
         <button id="stageMore" aria-label="More" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/></svg><span>More</span></button>
       </div>
     </div>
-    <div id="deck">
-      <div id="masterClock">
-        <div id="screenRow">
-          <div id="runPorts"></div><div id="screenSlot"></div><div id="barPorts"></div>
-        </div>
-        <div id="clockKeys">
-          <div id="boundaryKeys"></div>
-          <div id="transportKeys">
-            <div id="dialSlot">
-              <svg id="dialScale" viewBox="-11 -8.5 22 17" aria-hidden="true"></svg>
-              <strong id="dialLabel"></strong>
-            </div>
-          </div>
+    <div id="deck" data-hp="10">
+      <div id="front">
+        <div id="strips">
+          <div><div id="screenSlice"><div id="screenSlot"></div></div></div>
+          <div><div id="keySlice"><div id="keySlot"></div></div></div>
+          <div id="stagePorts"></div>
         </div>
       </div>
-      <div id="clocks">
-        <div id="jackBank"></div>
-        <div id="scope" role="group" aria-label="Clock pulses over one bar">
-          <div id="lanes"></div><i id="playhead"></i>
-        </div>
-        <div id="ratioTitle"><strong id="selectedClock"></strong><span id="stageWhen"></span></div>
-        <div id="ratioKeys"></div>
-        <div id="quickKeys">
-          <button id="patternKey" title="Bars per pattern">Pattern <b></b></button>
-          <button id="rampKey" title="Tempo ramp in bars">Ramp <b></b></button>
-          <button id="tempoKey"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 13h6L17 3h6" fill="none" stroke="currentColor" stroke-width="2"/></svg> Tempo</button>
-          <button id="inputKey" hidden>Inputs</button>
-        </div>
-      </div>
+      <div id="expander" hidden></div>
     </div>
     <div id="bottomRail"><svg viewBox="-13 -2 27 4" aria-label="MODUL.ARCORE"><use href="#signature"/></svg></div>
   </div>
   <dialog id="stageMenu" aria-label="Player settings">
     <nav>
-      <button data-tab="timing">Timing</button>
-      <button data-tab="patchSlot" hidden>Nocturne</button>
-      <button data-tab="player">Player</button>
+      <button data-tab="player">Controls</button>
+      <button data-tab="patchSlot" hidden>External signals</button>
+      <button id="exitStage">Exit fullscreen</button>
       <button id="closeMenu" aria-label="Close settings">×</button>
     </nav>
-    <div id="timing">
-      <div class="legend">Bars per pattern</div>
-      <div id="lengthSlot"></div>
-      <div class="legend">Tempo ramp in bars</div>
-      <div class="group" id="ramps"></div>
-    </div>
-    <div id="patchSlot" hidden></div>
-    <div id="player" hidden>
+    <div id="player">
+      <p>Play Tapage with its eight keys and push encoder. Watch the LCD and the lamps above the jacks. Only the keys and encoder respond to touch.</p>
+      <p><b>Tempo</b> · Choose BEAT, BAR or PTN. Cycle RAMP to set the transition time. Drag or scroll the encoder, then press it to confirm. Tap − / + for one BPM or hold to bend.</p>
+      <p><b>Pattern length</b> · Hold PTN and turn the encoder with a second finger, or hold 3 and use the arrow keys.</p>
+      <p><b>Clocks A–F</b> · Press OUT, then − / + to choose an output on the screen. Turn and press the encoder for a ratio, or use the four gold shortcuts. Press OUT again for tempo.</p>
       <div class="legend" id="monitorLabel">Monitor</div>
       <div id="soundSlot"></div>
-      <div class="group"><button id="stageGuide">Player’s guide</button><button id="exitStage">Exit fullscreen</button></div>
-      <p>Click follows the beat and the selected clock. Groove adds drums and a bass line clocked by C.</p>
-      <p>Tap a jack or pulse row, then a ratio. Gold shows the live setting. Tap a dashed key to cancel its change. Tap the LCD for a larger view.</p>
-      <p>Drag the dial and press to confirm. Tap − or + to step, hold to bend. In OUT mode those keys select a jack and the dial sets its ratio.</p>
+      <p>Listen and Mute control browser audio. Use the play/stop key on the panel to start or stop the clock.</p>
+    </div>
+    <div id="patchSlot" hidden>
+      <p>Simulate signals patched into Nocturne. Disconnect CLK for manual tempo control.</p>
     </div>
   </dialog>
   <dialog id="fullscreenHelp" aria-label="Fullscreen help">
@@ -1409,7 +1306,7 @@ function paintScreen(highlight) {
   }
   surface.putImageData(lcdImage,0,0);
   if($('pixelView').open)detail.putImageData(lcdImage,0,0);
-  $('lcd').setAttribute('aria-label','Inspect screen. Pattern '+t.pattern+', bar '+t.bar+', beat '+t.beat+'. '+values.join('. '));
+  $('lcd').setAttribute('aria-label',($('lcd').role==='img'?'':'Inspect screen. ')+'Pattern '+t.pattern+', bar '+t.bar+', beat '+t.beat+'. '+values.join('. '));
 }
 function magnify(n){
   const max=Math.min(3,Math.max(1,Math.floor(Math.min((innerWidth*.96-42)/160,(innerHeight*.9-115)/128))));
@@ -1576,7 +1473,11 @@ function turn(steps,fine=false) {
       ratioDraft=RATIOS[Math.max(0,Math.min(RATIOS.length-1,i+steps))];
       angle+=steps*10;
     });
-  } else act(()=>{draft=clampBpm((draft??t.goal)+steps*(fine?.1:1));angle+=steps*8});
+  } else act(()=>{
+    const increment=fine && !stage?.active() ? .1 : 1;
+    draft=clampBpm((draft??t.goal)+steps*increment);
+    angle+=steps*8;
+  });
 }
 $('run').onclick=run;
 function chooseRatio(label,toggle=true) {
@@ -1687,7 +1588,7 @@ $('guide').onclick=()=>$('help').showModal();
 document.addEventListener('keydown',e=>{
   if (e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')) return;
   const key=e.key.toLowerCase();
-  if (stage?.active() && key==='escape' && stage.escape()) return;
+  if (stage?.active()) return stage.keydown(e,key);
   if (key==='enter' && e.target.tagName==='BUTTON' && draft===null && !ratioDraft && !outMode) return;
   if (Object.hasOwn(ratioKeys,key)) {
     e.preventDefault();
@@ -1819,7 +1720,8 @@ monitorOutput={
 };
 
 // The rack owns its embedded panels and audio clock. Only standalone pages change layout.
-if (window===window.top) stage=fullscreenPlayer();
+// Let Nocturne bind its editor sockets before the player swaps in passive views.
+if (window===window.top) queueMicrotask(()=>{stage=fullscreenPlayer()});
 
 function fullscreenPlayer() {
   const root=document.documentElement, app=$('stage'), entry=$('showStage');
@@ -1828,64 +1730,39 @@ function fullscreenPlayer() {
   const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px) and (max-width:1024px)');
   const installed=navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
   const browserFull=matchMedia('(display-mode: fullscreen)');
-  let automatic=false,owned=false,priorY=0,lastSound='click';
+  let automatic=false,owned=false,priorY=0,lastSound='click',ptnCode=null;
   entry.hidden=false;
   app.classList.toggle('paired',paired);
   if (paired) {
-    $('inputKey').hidden=false;
+    $('expander').hidden=false;
     menu.querySelector('[data-tab="patchSlot"]').hidden=false;
   }
-
-  // Reuse the plate's lettering, braid, 60 divisions and the actual socket finishes.
   const plate=document.querySelector('.plate10');
-  for (const [id,selector] of [['stageTitle','[aria-label="TAPAGE"]'],['weave','.braid'],['dialScale','.balance']]) {
+  for (const [id,selector] of [['stageTitle','[aria-label="TAPAGE"]'],['weave','.braid']]) {
     const ink=plate.querySelector(selector).cloneNode(true);
     ink.removeAttribute('transform');
     $(id).append(ink);
   }
-  const plugs=jacks.map((jack,i)=>{
-    const tag=document.createElement('span'), plug=document.createElement('span');
-    tag.className='tag';
-    tag.innerHTML='<i></i>CLK '+CLOCK_NAMES[i];
-    plug.className='plug';
-    plug.style.setProperty('--tilt',jack.style.getPropertyValue('--tilt'));
-    plug.append(jack.querySelector('.socket').cloneNode(true));
-    return {tag,plug};
-  });
-  const ramps=DURATIONS.map(n=>{
-    const button=document.createElement('button');
-    button.textContent=n||'Step';
-    button.onclick=()=>act(()=>{bars=n});
-    $('ramps').append(button);
-    return button;
-  });
 
-  // One bar of the selected six-clock bank. Cache paths until a phase or ratio changes.
-  const lanes=Array.from({length:6},(_,i)=>{
-    const button=document.createElement('button');
-    button.innerHTML='<span></span><svg viewBox="0 0 960 10" preserveAspectRatio="none" aria-hidden="true"><path/></svg>';
-    button.onclick=()=>pickOutput(i+(selected<6?0:6));
-    $('lanes').append(button);
-    return {button,label:button.firstChild,path:button.querySelector('path')};
-  });
-  function drawBank() {
-    const bank=selected<6?0:6;
-    lanes.forEach((lane,i)=>{
-      const index=i+bank,clock=t.clocks[index],period=clock.ratio.period,first=firstPulse(clock);
-      pressed(lane.button,index===selected);
-      if (lane.period===period && lane.first===first && lane.index===index) return;
-      Object.assign(lane,{period,first,index});
-      lane.label.textContent=CLOCK_NAMES[index];
-      lane.button.setAttribute('aria-label','Clock '+CLOCK_NAMES[index]+' · '+hits(clock.ratio));
-      const scale=960/(4*GRID), width=Math.min(13,period*scale*.48);
-      let trace='';
-      for (let at=first;period && at<4*GRID;at+=period)
-        trace+='M'+(at*scale).toFixed(2)+' 2h'+width+'v6h-'+width+'Z';
-      lane.path.setAttribute('d',trace);
-    });
-    $('playhead').style.transform='translateX('+(t.phase%4*25)+'%)';
-    $('playhead').hidden=!t.running;
+  // Never reuse the editor's socket buttons or their selection halos.
+  function socketView(port) {
+    const view=document.createElement('span');
+    view.className='port';
+    view.style.cssText=port.style.cssText;
+    view.innerHTML=port.innerHTML;
+    return view;
   }
+  const lamps=sockets.map(socketView);
+
+  // Mobile browsers can retarget a touch on the silk to a nearby button.
+  // Check the original contact before a hold starts or a tap becomes a click.
+  const onControl=point=>document.elementFromPoint(point.clientX,point.clientY)?.closest('#deck button');
+  $('deck').addEventListener('pointerdown',e=>{
+    if (e.pointerType==='touch' && !onControl(e)) e.stopPropagation();
+  },true);
+  $('deck').addEventListener('touchstart',e=>{
+    if (!onControl(e.changedTouches[0])) e.preventDefault();
+  },{passive:false});
 
   // Move live controls only while playing fullscreen. Leave markers for print and exit.
   const restore=[];
@@ -1898,31 +1775,46 @@ function fullscreenPlayer() {
   function mount() {
     for (const rail of [$('topRail'),$('bottomRail')]) {
       for (const bolt of all('#face>.bolt').slice(0,2)) rail.append(bolt.cloneNode(true));
+      restore.push(()=>rail.querySelectorAll('.bolt').forEach(b=>b.remove()));
     }
-    restore.push(()=>all('#instrument .bolt').forEach(b=>b.remove()));
-    place($('lcd'),'screenSlot');
-    for (const i of [3,4,8,9]) place(sockets[i],i<5?'runPorts':'barPorts');
-    for (const key of fast) place(key,'boundaryKeys');
-    for (const id of ['run','out','minus','plus']) place($(id),'transportKeys');
-    place(knob,'dialSlot');
-    place($('channels'),'jackBank');
-    channels.forEach((b,i)=>b.firstChild.replaceWith(plugs[i].tag,plugs[i].plug));
-    place($('clockRead'),'ratioTitle');
-    place($('ratios'),'ratioKeys');
-    place($('lengths'),'lengthSlot');
+    for (const slot of [$('screenSlot'),$('keySlot')]) {
+      const ink=plate.cloneNode(true);
+      ink.setAttribute('class','ink');
+      ink.setAttribute('aria-hidden','true');
+      slot.append(ink);
+      restore.push(()=>ink.remove());
+    }
+    const lcd=$('lcd'), {onclick,onkeydown,title}=lcd;
+    lcd.role='img';
+    lcd.onclick=lcd.onkeydown=null;
+    lcd.removeAttribute('tabindex');
+    lcd.removeAttribute('title');
+    lastScreen='';
+    restore.push(()=>{
+      Object.assign(lcd,{onclick,onkeydown,title,role:'button',tabIndex:0});
+      lastScreen='';
+    });
+    place(lcd.parentElement,'screenSlot');
+    for (const key of all('#face .pad,#face #encoder')) place(key,'keySlot');
+    $('stagePorts').append(...lamps);
+    restore.push(()=>$('stagePorts').replaceChildren());
     place($('sounds'),'soundSlot');
-    place($('graph').closest('section'),'timing');
-    if (paired) place($('patch'),'patchSlot');
+    if (paired) {
+      for (const port of all('#night .port')) {
+        const view=socketView(port);
+        port.replaceWith(view);
+        restore.push(()=>view.replaceWith(port));
+      }
+      place($('night'),'expander');
+      place($('patch'),'patchSlot');
+    }
   }
   function unmount() {
-    channels.forEach((b,i)=>{
-      plugs[i].tag.replaceWith(CLOCK_NAMES[i]);
-      plugs[i].plug.remove();
-      b.classList.remove('on');
-    });
     for (const undo of restore.splice(0)) undo();
   }
   function releaseKeys() {
+    ptnCode=null;
+    ptn.classList.remove('held');
     if (held) release(held.source,true);
     drag=null;
     lengthHeld=changedLength=false;
@@ -1953,32 +1845,17 @@ function fullscreenPlayer() {
   addEventListener('beforeprint',()=>{if (active() && restore.length) unmount()});
   addEventListener('afterprint',()=>{if (active() && !restore.length) {mount();refresh()}});
 
-  function setValue(key,value) {
-    const b=$(key).lastElementChild;
-    if (b.textContent!==value) b.textContent=value;
-  }
   function refresh() {
     if (!active() || !restore.length) return;
-    drawBank();
-    channels.forEach((b,i)=>b.classList.toggle('on',jacks[i].classList.contains('on')));
-    const name=CLOCK_NAMES[selected], locked=paired && !$('external').hidden;
-    put('selectedClock','CLK '+name);
-    put('stageWhen',current().pending?'':t.running?'NEXT '+when.toUpperCase():'SET NOW');
-    $('dialLabel').classList.toggle('edit',!!ratioDraft||draft!==null);
-    put('dialLabel',outMode?(ratioDraft?'SET '+ratioDraft.label:'OUT '+name):
-      locked?'EXTERNAL':draft!==null?(t.running?'ARM ':'SET ')+bpmText(draft):t.queued?'CANCEL':t.glide?'HOLD':'TEMPO');
-    const length=t.nextLength??t.length;
-    setValue('patternKey',(t.nextLength?'→':'')+length+'b');
-    setValue('rampKey',bars?bars+'b':'Step');
-    if (paired && $('rise').disabled!==locked) {
-      for (const id of ['rise','fall','cancel']) $(id).disabled=locked;
-    }
-    ramps.forEach((b,i)=>pressed(b,DURATIONS[i]===bars));
+    lamps.forEach((lamp,i)=>lamp.classList.toggle('on',sockets[i].classList.contains('on')));
+    $('keySlot').classList.toggle('editing-output',outMode);
     if (monitor!=='off') lastSound=monitor;
     pressed(listen,monitor!=='off');
     const action=monitor==='off'?'Listen':'Mute';
-    setValue('stageListen',action);
-    if (listen.getAttribute('aria-label')!==action) listen.setAttribute('aria-label',action);
+    if (listen.getAttribute('aria-label')!==action) {
+      listen.lastElementChild.textContent=action;
+      listen.setAttribute('aria-label',action);
+    }
     put('monitorLabel',$('listen').textContent);
   }
 
@@ -1994,19 +1871,15 @@ function fullscreenPlayer() {
     menu.scrollTop=0;
   }
   for (const button of all('#stageMenu [data-tab]')) button.onclick=()=>openMenu(button.dataset.tab);
-  for (const id of ['patternKey','rampKey','tempoKey']) $(id).onclick=()=>openMenu('timing');
-  $('inputKey').onclick=()=>openMenu('patchSlot');
   $('stageMore').onclick=()=>openMenu('player');
   $('closeMenu').onclick=()=>menu.close();
   $('exitStage').onclick=close;
-  $('stageGuide').onclick=()=>{menu.close();$('guide').click()};
   menu.addEventListener('click',e=>{
     if (e.target!==menu) return;
     const r=menu.getBoundingClientRect();
     if (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) menu.close();
   });
   listen.onclick=()=>{
-    if (monitor==='off' && !t.running) run();
     const sound=monitor==='off'?lastSound:'off';
     document.querySelector('[data-sound="'+sound+'"]').click();
     refresh();
@@ -2040,12 +1913,40 @@ function fullscreenPlayer() {
     landscape.addEventListener('change',rotate);
     rotate();
   }
-  function escape() {
-    if (outMode ? ratioDraft||current().pending : draft!==null||t.queued||t.glide) return false;
-    close();
-    return true;
+  // Keyboard equivalents operate the same controls, including the OUT layer.
+  // Leave editor-only shortcuts (direct ratios, cancel) behind with the editor.
+  // Only Tab focus should redirect Space or Enter to a specific button.
+  $('instrument').addEventListener('mousedown',e=>e.preventDefault());
+  function keydown(e,key) {
+    if ((key==='enter'||key===' ') && e.target.matches('button:focus-visible')) return;
+    const keys={
+      ' ':()=>$('run').click(), q:()=>$('out').click(),
+      '1':()=>fast[0].click(), '2':()=>fast[1].click(), r:()=>fast[3].click(),
+      '3':()=>{
+        if (outMode) return ptn.click();
+        ptnCode=e.code;
+        lengthHeld=true;
+        changedLength=false;
+        ptn.classList.add('held');
+      },
+      arrowup:()=>turn(1),arrowdown:()=>turn(-1),
+      enter:push,escape:close,
+      '-':()=>hold(-1,e.code),'+':()=>hold(1,e.code),'=':()=>hold(1,e.code)
+    };
+    if (!Object.hasOwn(keys,key)) return;
+    e.preventDefault();
+    if (e.target.matches('button')) e.target.blur();
+    if (!e.repeat || key.startsWith('arrow')) keys[key]();
   }
-  return {active,refresh,escape};
+  document.addEventListener('keyup',e=>{
+    if (e.code!==ptnCode) return;
+    ptnCode=null;
+    ptn.classList.remove('held');
+    if (lengthHeld && !changedLength) ptn.click();
+    lengthHeld=changedLength=false;
+  });
+  window.addEventListener('blur',()=>{if (active()) releaseKeys()});
+  return {active,refresh,keydown};
 }
 /* END STANDALONE */
 run(); frame();

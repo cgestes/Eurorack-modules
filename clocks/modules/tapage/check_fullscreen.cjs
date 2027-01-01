@@ -14,24 +14,76 @@ async function fit(p,width,height) {
   const faults=await p.evaluate(()=>{
     const box=el=>el.getBoundingClientRect();
     const errors=[];
-    for (const e of document.querySelectorAll('#instrument button:not([hidden]),#lcd')) {
+    for (const e of document.querySelectorAll('#instrument button:not([hidden]),#lcd,#deck .port')) {
       const {x,y,right,bottom,width:w,height:h}=box(e);
       const name=e.id||e.title||e.textContent;
       if (!w||!h||x<-1||right>innerWidth+1||y<-1||bottom>innerHeight+1) errors.push(name+' cropped');
-      if (!e.contains(document.elementFromPoint(x+w/2,y+h/2))) errors.push(name+' covered');
+      const hit=document.elementFromPoint(x+w/2,y+h/2);
+      if (e.matches('button') && !e.contains(hit)) errors.push(name+' covered');
+      if (!e.matches('button') && hit?.closest('button,[role=button]')) errors.push(name+' points to a control');
       if (e.matches('.pad,#encoder') && Math.abs(w-h)>.5) errors.push(name+' distorted');
     }
-    const lcd=box($('screenSlot'));
-    for (const el of document.querySelectorAll('#boundaryKeys .keycap')) {
-      if (box(el).top<lcd.bottom) errors.push('LCD overlaps keys by '+(lcd.bottom-box(el).top));
+    for (const id of ['screenSlice','keySlice']) {
+      const slice=$(id), bounds=box(slice);
+      for (const child of slice.querySelectorAll('button,#lcd,.keycap,.pm,.pad b')) {
+        const r=box(child);
+        if (r.top<bounds.top-1 || r.bottom>bounds.bottom+1 || r.left<bounds.left-1 || r.right>bounds.right+1)
+          errors.push(id+' clips '+(child.id||child.outerHTML.slice(0,40)));
+      }
     }
-    for (const e of [document.documentElement,$('instrument'),$('ratioTitle'),...channels]) {
+    for (const e of [document.documentElement,$('instrument'),$('deck'),$('strips'),$('stagePorts')]) {
       if (e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)
         errors.push((e.id||e.title)+' overflow '+[e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight]);
     }
     return errors;
   });
   assert.deepEqual(faults,[],width+' × '+height+' '+faults.join(', '));
+}
+
+async function center(page,selector) {
+  const b=await page.locator(selector).boundingBox();
+  return {x:b.x+b.width/2,y:b.y+b.height/2};
+}
+
+// Observe the real hit target, even on surfaces with pointer-events turned off.
+async function passive(page,paired) {
+  const coords=await page.evaluate(()=>{
+    const points=[];
+    for (const el of document.querySelectorAll('#deck .jack,#deck .lamp,#deck .dome,#lcd,#keySlot .pad>*')) {
+      const {x,y,width,height}=el.getBoundingClientRect();
+      points.push([x+width/2,y+height/2]);
+    }
+    return points;
+  });
+  assert.equal(coords.length,10+10+1+12+(paired?15+6:0)); // sockets, lamps, LCD, legends, expander
+  const snapshot=()=>page.evaluate(()=>[t.running,t.goal,t.phase,t.length,when,bars,selected,outMode,ratioDraft,draft,
+    liveSettings(),t.clocks.map(c=>c.pending),document.querySelector('dialog[open]')?.id,
+    document.activeElement.tagName==='INPUT',typeof ext!=='undefined' && ext]);
+  const before=await snapshot();
+  for (const [x,y] of coords) {
+    await page.mouse.click(x,y);
+    assert.deepEqual(await snapshot(),before,'click at '+[x,y]);
+    await page.touchscreen.tap(x,y);
+    assert.deepEqual(await snapshot(),before,'tap at '+[x,y]);
+  }
+  for(const key of 'asdfgzxcvb') {
+    await page.keyboard.press(key);
+    assert.deepEqual(await snapshot(),before,'editor shortcut '+key+' in fullscreen');
+  }
+}
+
+// Turn the encoder with a second finger, then release PTN without choosing it.
+async function lengthGesture(page) {
+  const session=await page.context().newCDPSession(page);
+  const ptn={id:1,...await center(page,'[data-when=ptn]')};
+  const dial={id:2,...await center(page,'#encoder')};
+  const touch=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
+  await touch('touchStart',ptn);
+  await touch('touchStart',ptn,dial);
+  await touch('touchMove',ptn,{...dial,y:dial.y-26});
+  await touch('touchEnd',ptn);
+  await touch('touchEnd');
+  await session.detach();
 }
 
 async function check(browser,paired) {
@@ -59,39 +111,68 @@ async function check(browser,paired) {
   for (const size of sizes) await fit(page,...size);
   assert.deepEqual(await state(),initial);
   await fit(page,844,390);
-  const pulses=()=>read(()=>[...document.querySelectorAll('#lanes path')].map(e=>e.getAttribute('d').split('M').length-1));
-  await tap('#lcd');
-  const large=await page.locator('#pixelCanvas').boundingBox();
-  assert(large.width>(await page.locator('#lcd').boundingBox()).width);
-  await tap('#pixelView button');
+  assert.deepEqual(await read(()=>[...document.querySelectorAll('#deck button,#deck input,#deck [tabindex],#deck [role=button]')]
+      .map(e=>e.id||e.dataset.when)),['beat','bar','ptn','ramp','run','out','minus','plus','encoder']);
+  assert.equal(await page.locator('#deck .port').count(),paired?25:10);
+  assert.equal(await page.locator('#stage [data-channel],#stage [data-ratio],#stage [data-bars],#stage [data-jack],#stage [data-input]').count(),0);
+  assert.equal(await page.locator('#lcd').getAttribute('role'),'img');
   await tap('#run');
-  // Stop rewinds to the first bar, including the slow ÷8 and ÷16 pulses.
-  assert.deepEqual(await pulses(),paired?[1,1,1,6,5,7]:[4,8,16,96,12,2]);
-  await tap('#patternKey');
-  await tap('[data-bars="32"]');
-  await tap('#ramps button:nth-child(4)');
-  await tap('#closeMenu');
+  await passive(page,paired);
+  await tap('#stageListen');
+  assert.deepEqual(await read(()=>[t.running,monitor]),[false,'click']);
+  await tap('#stageListen');
+  assert.deepEqual(await read(()=>[t.running,monitor]),[false,'off']);
+
+  if (!safari) await lengthGesture(page);
+  else await page.keyboard.press('3+ArrowUp');
+  assert.deepEqual(await read(()=>[t.length,when,lengthHeld,draft]),[16,'bar',false,null]);
+  await page.keyboard.press('3+ArrowUp');
+  for (let i=0;i<3;i++) await tap('#ramp');
   await tap('[data-when=ptn]');
   await tap('#plus');
   assert.deepEqual(await read(()=>[t.running,t.bpm,t.length,bars,when]),[false,129,32,4,'ptn']);
-  await tap('#run');
+
+  // Switching from mouse to keyboard must not re-press the last clicked key.
+  await page.click('#out');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await read(()=>[outMode,current().ratio.label,ratioDraft]),[true,paired?'÷2':'5:4',null]);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  for (let i=0;i<(paired?6:0);i++) await tap('#minus');
+  assert.equal(await read(()=>selected),0);
+  await tap('#minus');
   const output=paired?11:5;
-  await tap('[data-channel="'+output+'"]');
-  await tap('[data-ratio="÷16"]');
-  assert.deepEqual(await read(()=>[selected,current().pending.at,current().pending.ratio.label]),[output,128,'÷16']);
-  await tap('[data-ratio="÷16"]');
-  assert.equal(await read(()=>current().pending),null);
-  await tap('#lanes button:first-child');
-  assert.equal(await read(()=>selected),paired?6:0);
-  await tap('#out');
+  assert.equal(await read(()=>selected),output);
   await tap('#plus');
+  assert.equal(await read(()=>selected),0);
+  // A non-shortcut ratio requires a turn followed by a push.
+  const {x,y}=await center(page,'#encoder');
+  async function drag(dy) {
+    await page.mouse.move(x,y);
+    await page.mouse.down();await page.mouse.move(x,y-dy);await page.mouse.up();
+  }
+  await drag(70);
+  assert.deepEqual(await read(()=>[current().ratio.label,ratioDraft.label]),['×1','7:4']);
+  await passive(page,paired);
+  await tap('#encoder');
+  assert.deepEqual(await read(()=>[current().ratio.label,ratioDraft]),['7:4',null]);
+  await tap('#encoder');
+  assert.equal(await read(()=>current().ratio.label),'×1');
+  await page.click('#minus');
+  await page.keyboard.press('Space');
+  assert(await read(()=>t.running));
+  await page.keyboard.press('1');
+  assert.deepEqual(await read(()=>[when,selected,current().pending.at,current().pending.ratio.label]),['ptn',output,128,'÷4']);
+  await tap('[data-fast="÷4"]');
+  assert.equal(await read(()=>current().pending),null);
   await tap('[data-fast="×4"]');
   assert.equal(await read(()=>current().pending.ratio.label),'×4');
   await tap('#out');
-  const dial=await page.locator('#encoder').boundingBox();
-  const x=dial.x+dial.width/2,y=dial.y+dial.height/2;
-  await page.mouse.move(x,y);
-  await page.mouse.down();await page.mouse.move(x,y-48);await page.mouse.up();
+  await page.keyboard.press('Shift+ArrowUp');
+  assert.equal(await read(()=>draft),130);
+  await page.keyboard.press('ArrowDown');
+  await drag(48);
   assert.equal(await read(()=>draft),137);
   await tap('#encoder');
   assert.deepEqual(await read(()=>[t.queued.target,t.queued.at,t.queued.bars]),[137,128,4]);
@@ -110,6 +191,14 @@ async function check(browser,paired) {
   assert.equal(await page.locator('#face .pad').count(),8);
   assert.equal(await page.locator('#rhythm [data-channel]').count(),paired?12:6);
   assert.equal(await page.locator('#rhythm [data-ratio]').count(),18);
+  await tap('#face [data-jack="1"]');
+  assert.equal(await read(()=>selected),1);
+  await tap('#lcd');
+  await tap('#pixelView button');
+  if (paired) {
+    await tap('#night [data-input="0"]');
+    assert(await read(()=>ext));
+  }
   await open('?fullscreen=0');
   await page.waitForSelector('html:not(.stage) #showStage');
   if (!safari) {
@@ -128,12 +217,13 @@ async function check(browser,paired) {
   await page.mouse.up();
   assert.deepEqual(await read(()=>[t.bend,t.goal]),[0,128]);
   await tap('[data-when=beat]');
-  await tap('[data-ratio="7:4"]');
-  await page.waitForFunction(()=>current().ratio.label==='7:4' && !current().pending);
-  await page.waitForFunction(()=>t.beat===1);
-  assert.equal((await pulses())[0],7);
+  await tap('#out');
+  await tap('[data-fast="×2"]');
+  await page.waitForFunction(()=>current().ratio.label==='×2' && !current().pending);
+  assert(await read(()=>$('stagePorts').children[3].classList.contains('on')));
   if (paired) {
-    await tap('#inputKey');
+    await tap('#stageMore');
+    await tap('[data-tab=patchSlot]');
     await tap('[data-gate="0"]');
     assert(await page.isDisabled('#cv0'));
     await tap('[data-gate="0"]');
