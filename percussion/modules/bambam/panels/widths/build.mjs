@@ -167,10 +167,23 @@ replace('Math.max(dc*x.metal*.01,dc*x.tail*.01+x.attack)',
 replace('const textureFrames=extended?', 'const textureFrames=C&&vc?');
 replace('if(p.c[4]&&delayC>0', 'if(p.on[2]&&p.c[4]&&delayC>0');
 replace('if(p.b[4]&&sound.delay<duration())','if(p.on[1]&&p.b[4]&&sound.delay<duration())');
-replace("p.b[4]||bank===5?'GAP '","p.on[1]&&(p.b[4]||bank===5)?'GAP '");
+insert("p.b[4]||bank===5?'GAP '",",'#ff986e',22);","voiceStatus()");
 replace("if(!player.current||!p.c[4])return;", "if(!player.current||!p.on[2]||!p.c[4])return;");
 replace('!p.muteTexture && p.c[4] && (p.a[4]||p.b[4])', '!p.muteTexture && p.on[2] && p.c[4] && (p.on[0]&&p.a[4]||p.on[1]&&p.b[4])');
 replace('if(!p.a[4]&&!p.b[4]){','if(!(p.on[0]&&p.a[4]||p.on[1]&&p.b[4])){');
+
+// Tune follows Edit. Keep the numeric-entry list and stored slot IDs intact.
+replace('const rows=[voice,shape,',`const timing=[['a0','a1'],['b0','b1'],['2vary','c2']][i];
+ const tune=[...timing,...row('stack','cents','count')];
+ const rows=[voice,shape,`);
+replace('side,numeric,','side,tune,');
+replace("bank===5?'ABC TUNE':","");
+replace("bank===5?'ABC / ':","");
+replace("bank===5||!bank?cool:tones[edit]","globalPages.includes(bank)?cool:tones[edit]");
+replace("i===5?'A + B + C':i?layers[edit]", "i?layers[edit]");
+replace("bank===5?'Tune always shows all three layers. Select a sound page to edit this layer.':","");
+replace("A Pitch and Sweep, B Pitch and Gap, then C Delay. Press any of the five encoders to type a value.", "Tune the selected voice. Press Pitch, Sweep, Gap or Delay for numeric entry.");
+replace("for both pitches, Sweep, Gap and C Delay.", "to tune the selected voice. Edit A, B or C without leaving the page.");
 
 // Side edits one voice. Side twice opens the shared Stereo FX page.
 replace(",'sendB'].includes(k)", "].includes(k)");
@@ -286,7 +299,13 @@ replace('function pageKeys(){return bank?pages[edit].rows[bank-1]', 'function pa
 replace('Press Play twice for SAG and Time, plus the three dry trims.', 'Press Play twice for Mix.');
 replace('Change saturation, spread and dry trim.', 'Change saturation and spread.');
 replace('<button id="reset">Reset</button>', '<button id="reset" title="Reload the full simulation preset">Reload preset</button>');
-replace('function selectBank(n){','function selectBank(n){\n resetMatrixShift();');
+insert('function selectBank(n){','function finishTurn(index){',`function selectBank(n){
+ resetMatrixShift();
+ cancelEncoderEdit();
+ bank=availablePage(edit,n)?n:physicalPage(n);
+ pageDepth=encoderCycle(physicalPage(bank)).indexOf(bank);
+}
+`);
 replace('const step=e.shiftKey?unit/14:', 'const step=(matrixActive()?e.altKey:e.shiftKey)?unit/14:');
 replace('#patches{grid-template-columns:repeat(5,', '#patches{grid-template-columns:repeat(4,');
 replace('#patches{grid-template-columns:repeat(3,', '#patches{grid-template-columns:repeat(2,');
@@ -324,7 +343,8 @@ replace('const t=description(c);read(t.name,t.value,t.help);','const t=descripti
 replace(`'<g transform="'+translate(cx,cy)+'">'+rect(-3.2`,`'<g class="mount'+(cy===3?' topMount':'')+'" transform="'+translate(cx,cy)+'">'+rect(-3.2`);
 replace("if(action==='hit'){hit();return}", "if(action==='hit'){hit();return}\n if(action==='monitor'){$('#mono').click();inspect(c);return}");
 replace("mono=!mono;e.currentTarget.setAttribute", "mono=!mono;if(matrixActive())drawFace();e.currentTarget.setAttribute");
-replace('else {edit=i;selectBank(bank)}','else {edit=i;selectBank(matrixActive()&&globalPages.includes(bank)?1:bank)}');
+replace("previousPage=action==='page'?i:-1;", "if(action!=='edit')previousPage=action==='page'?i:-1;");
+replace('else {edit=i;selectBank(bank)}','else selectVoice(i);');
 replace('function dialState(c){', 'function dialState(c){\n if(wiper(c))return {...defs[c.key],v:wiperValue(c.key),unit:resolution(c.key),text:wiperText(c.key)};');
 replace("const rotation=key=>'rotate('+(position(key)*282-141)", "const rotation=key=>'rotate('+(physicalPosition(key)*282-141)");
 // Touch the actual M value without stealing pickup from its absolute shaft.

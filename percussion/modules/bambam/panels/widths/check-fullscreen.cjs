@@ -59,22 +59,46 @@ async function screenControls(page){
  assert.deepEqual(await page.evaluate(()=>[travel.name(),!!travel.active()]),['Alternate',false]);
  await slide(move,-26,0);
  assert.deepEqual(await page.evaluate(()=>[travel.name(),!!travel.active()]),['Ping Pong',false]);
- await key('Edit B');await key('Tune');
+ await key('Edit A');
+ assert(await page.evaluate(()=>travel.open&&edit===0));
+ await key('Tune');
+ const row=()=>page.locator('#readerSlots .control').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label')));
+ assert.deepEqual(await row(),['A PITCH','A SWEEP','A STACK','A DETUNE']);
  await slot(0).tap();await page.fill('#hz','74.5');await page.press('#hz','Enter');
  assert(await page.evaluate(()=>get('a0')===74.5&&$('#reader').open));
  await slide(slot(0),0,-60);assert(await page.evaluate(()=>get('a0')>74.5));
+ await key('Edit B');
+ assert.deepEqual(await row(),['B PITCH','B GAP','B STACK','B DETUNE']);
  await key('Shift');
  assert(await page.evaluate(()=>shifted));
- const row=()=>page.locator('#readerSlots .control').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('aria-label')));
- assert.deepEqual(await row(),['B PITCH MODE','B INTVL','B GLIDE','C DELAY']);
+ assert.deepEqual(await row(),['B PITCH MODE','B INTVL','B GLIDE','B VOICES']);
  const pitch=await page.evaluate(()=>get('a0'));
  await slot(2).press('Home');await slide(slot(2),55,0);
  assert(await page.evaluate(v=>get('1+glide')>defs['1+glide'].min&&get('a0')===v,pitch));
- const before=await page.evaluate(()=>get('c2'));
- await slide(slot(3),before>50?-70:70,0);
- assert(await page.evaluate(v=>get('c2')!==v,before));
+ await key('Edit C');
+ assert.deepEqual(await row(),['C MATERIAL','C INHARM','C DAMPING','C VOICES']);
  await key('Shift');
- assert.deepEqual(await row(),['A PITCH','A SWEEP','B PITCH','B GAP']);
+ assert.deepEqual(await row(),['C VARY','C DELAY','C STACK','C DETUNE']);
+ const before=await page.evaluate(()=>get('c2'));
+ await slide(slot(1),before>50?-70:70,0);
+ assert(await page.evaluate(v=>get('c2')!==v,before));
+ // Edit preserves the page key and depth, even through a voice without that depth.
+ await key('Tune');
+ for(const [letter,n] of [['C',14],['A',5],['B',7],['C',14]]){
+   await key('Edit '+letter);
+   assert.equal(await page.evaluate(()=>bank),n);
+ }
+ for(const [label,n] of [['Play',0],['Play',9],['Play',10],['Side',4],['Side',11]]){
+   await key(label);await key('Shift');
+   const globalRow=await row();
+   for(const letter of 'ABC'){
+     await key('Edit '+letter);
+     assert.deepEqual(await page.evaluate(()=>[bank,shifted,letters[edit]]),[n,true,letter]);
+     if(n===4)assert((await row()).every(k=>k.startsWith(letter+' ')));
+     else assert.deepEqual(await row(),globalRow);
+   }
+   await key('Shift');
+ }
  const shaft=await page.evaluate(()=>shafts[0]);
  await macro(0).press('Home');
  await slide(macro(0),60,0);

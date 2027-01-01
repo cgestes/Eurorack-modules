@@ -32,14 +32,16 @@ The four M pots above the 3.5 inch screen and the four push encoders below it sh
 
 **Shift** sits to the left of the six panel page keys. Tap it to latch or hold it for a temporary change. All four readouts turn amber and show a second row of assignments. M1–M4 stay available. Tap again or change pages to clear Shift. Hold keyboard Shift to select the second row for drags, the wheel and arrow keys. Alt gives fine control during encoder drags. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
 
-On **Tune**, press any unshifted encoder or Shift + 4 to enter an exact number. On **Play**, you can assign all eight positions. Hold an encoder, release it and press 1–4 to assign its setting to M1–M4. Press Shift to cancel an assignment.
+On **Tune**, press Pitch, Sweep, Gap or Delay to enter an exact number. The Ring pot sets C pitch. Vary changes the texture slightly with each hit. On **Play**, you can assign all eight positions. Hold an encoder, release it and press 1–4 to assign its setting to M1–M4. Press Shift to cancel an assignment.
 
 | Strips page | Encoders 1–4 | Shift + 1–4 |
 |---|---|---|
 | Play defaults | A Stack, B Stack, C Stack, A Detune | A Widen, B Widen, C Widen, B Detune |
 | Play ×2 · Mix | A Trim, B Trim, C Trim, Clean sub | A FX Side, B FX Side, C FX Side, SAG Link |
 | Play ×3 · Setup | Tempo, Profile, Bite Cut, Clean sub | A Clip, B Clip, C Clip, SAG Link |
-| Tune | A Pitch, A Sweep, B Pitch, B Gap | B Pitch mode, Interval, Glide, C Delay |
+| A Tune | Pitch, Sweep, Stack, Detune | Source, Clip, Spread, Voices |
+| B Tune | Pitch, Gap, Stack, Detune | Pitch mode, Interval, Glide, Voices |
+| C Tune | Vary, Delay, Stack, Detune | Material, Inharm, Damping, Voices |
 | B Tune ×2 · Glide | Pitch mode, Interval, Glide, Pitch | Stack, Detune, Clean sub, Gap |
 | C Tune ×2 · Modulation | Source, Type, Depth, Ratio | Vary, Inharm, Damping, Air side |
 | Voice | Source, Count, Stack, Detune | Spread, Clip, Widen, Side Drive |
@@ -54,7 +56,7 @@ On **Tune**, press any unshifted encoder or Shift + 4 to enter an exact number. 
 | Side ×2 · Stereo FX | A FX Side, B FX Side, C FX Side, SAG Link | A Widen, B Widen, C Widen, C Air side |
 | Mode press or Shift + Side · Travel | Sync, Length, Depth, Fade | Fade in, Fade out, FX Pan (Balance), Flip (directional moves) |
 
-The default Strips layout puts Edit A/B/C and View beside the screen. From a global page, press A, B or C to open Voice. From a layer page, change layers in place. The Output row runs from Sub Level through FX Detune, Width and Mono to Mode and Travel. The older comparisons retain the B Sub button.
+The default Strips layout puts Edit A/B/C and View beside the screen. Edit changes the selected voice while keeping the page and Shift row. Play, Mix, Setup, Stereo FX and Travel keep their global controls. On a second page, switching to a voice without that page shows the main page for that key. For example, switch from B Glide to A Tune and back to B to return to Glide. The Output row runs from Sub Level through FX Detune, Width and Mono to Mode and Travel. The older comparisons retain the B Sub button.
 
 A and B gain the same Pre-fold pot as C. Each of these pots owns its setting across all encoder pages. In the effects section, white is Classic and gold after a slash is Fonderie or Split. Motion occupies different positions in Classic and Fonderie. Try both while playing before freezing the legends.
 
@@ -110,7 +112,7 @@ The three inserts replace the internal A, B and C feeds into both effects. A, B 
 
 **Voice width.** Side E1 sets Widen, E2 Side Drive, E3 unison Spread. Each voice sends its own dry source to a 150 Hz high-pass and phase network, then Side Drive and Widen. The dry gain scales that contribution and unison Spread. Widen is parallel to the centre signal, upstream of the dry gain multiplier. Fully wet silences both direct contributions. Stereo FX can still send both into distortion, tapping B before Clean Sub. The wet half-difference joins Side. The wet average feeds FX Detune. All Side sources pass through the final bass filter and Width. The independent clean B sine gain only changes Mid.
 
-**Clock** takes one pulse per quarter note. With no clock, the proposed module uses the internal tempo just like the player. Gap spans 0–65% of a beat, which is 0–195 ms at 200 BPM and 0–325 ms at 120 BPM. Tune → Shift + 4 delays C in milliseconds independently of tempo. A long texture rings out on a single hit. A texture-only loop waits for the next whole beat. A combined kick retriggers C with the other voices.
+**Clock** takes one pulse per quarter note. With no clock, the proposed module uses the internal tempo just like the player. Gap spans 0–65% of a beat, which is 0–195 ms at 200 BPM and 0–325 ms at 120 BPM. Edit C → Tune → encoder 2 delays C in milliseconds independently of tempo. A long texture rings out on a single hit. A texture-only loop waits for the next whole beat. A combined kick retriggers C with the other voices.
 
 **Motion CV** follows the function, even though Motion moves from the second knob in Classic to the third in Fonderie. Focus / Bite and Peak / Split also follow the selected circuit. The available modulation range and scaling still need hardware tests.
 
@@ -129,7 +131,7 @@ The [control comparison](widths/audit.mjs) was measured at both endpoints on the
 
 The 64 HP design uses the existing outputs. Send A OUT for the attack, B OUT for the processed bass before the clean sine is restored, or C OUT for hats and texture. F OUT and G OUT tap Fold and Grind after their return levels. For parallel delay, set the delay fully wet and mix its output alongside L/M and R. A/B/C IN replace feeds into the distortion paths, so returning there processes the repeats again.
 
-To try [Dub Tail](../../../prototypes/bambam-widths.html#dub-tail) in a rack, mute C to remove the bell reply. Patch B OUT to a dotted-eighth delay at 140 BPM (321 ms). Start with 63% feedback and filter the repeats between 48 Hz and 1.25 kHz. Keep the return mono for the [original experiment in BAMBAM+](../../../prototypes/bambam-plus.html#demo-6). Tune → Shift + 4 still controls C Delay, the offset of the texture from the trigger.
+To try [Dub Tail](../../../prototypes/bambam-widths.html#dub-tail) in a rack, mute C to remove the bell reply. Patch B OUT to a dotted-eighth delay at 140 BPM (321 ms). Start with 63% feedback and filter the repeats between 48 Hz and 1.25 kHz. Keep the return mono for the [original experiment in BAMBAM+](../../../prototypes/bambam-plus.html#demo-6). Edit C → Tune → encoder 2 still controls C Delay, the offset of the texture from the trigger.
 
 ### Three ways to reach the nine route keys
 

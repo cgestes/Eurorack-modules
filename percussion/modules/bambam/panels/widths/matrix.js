@@ -347,14 +347,16 @@ function matrixHelp(c){
    const tips={1:'Press Voice twice for Material, Damping, Inharm and Vary.',
      2:'Press Shape twice for Filter, Cutoff, Resonance and Env. Shift + 4 sets sweep time.',
      4:'Shift + 4 sets Air side. Press Side twice for FX Side and SAG Link.',
-     5:'Press Tune twice for the A/B modulator, mode, depth and pitch ratio.'};
+     5:'Vary, Delay, Stack and Detune. Ring sets pitch. Press Tune twice for modulation.'};
    if(tips[c.i])return {name:names[c.i],value:physicalPage(bank)===c.i?names[bank]:'Texture',help:tips[c.i]};
  }
  if(blendActive()){const info=blendHelp(c);if(info)return info}
  if(c.action==='shift')return {name:'Shift',value:mapping?'Cancel':shifted?'On':'Off',
    help:mapping?'Cancel the assignment.':'Shift · '+encoderRowKeys(edit,bank,true).map(slotName).join(' · ')+'. Hold or tap to latch. Changing pages releases Shift.'};
  if(c.dial==='slot'&&learning())return {name:'Assign to M'+(c.slot+1),value:slotName(mapping.key),help:matrixAssignHelp};
- if(c.action==='page'&&c.i===5)return {name:'Tune',value:'A + B + C',help:'A Pitch, A Sweep, B Pitch and B Gap. Shift for B pitch mode, interval, glide and C delay. Press a pitch or timing value for numeric entry.'};
+ if(c.action==='page'&&c.i===5)return {name:'Tune',value:bank===7?'Glide':layers[edit],help:edit===1?
+   'Pitch, Gap, Stack and Detune. Shift for Pitch mode, Interval, Glide and Voices. Press Tune again for Glide.':
+   'Pitch, Sweep, Stack and Detune. Shift for Source, Clip, Spread and Voices.'};
  if(c.action==='page'&&c.i===4)return {name:'Side',value:bank===stereoPage?'Stereo FX':layers[edit],help:'One press edits Widen, Side Drive and Spread. Press Side twice for A, B and C FX Side and SAG Link. Shift + 4 adjusts Air Side.'};
  if(c.action==='page'&&c.i===1)return {name:'Voice',value:layers[edit],help:'Source, voice count, stack and detune. Use Shift + 1 for Spread.'};
  if(c.action==='page'&&c.i===0)return {name:'Play',value:physicalPage(bank)===0?pageTitle(bank,edit):'Favorites',
@@ -370,7 +372,7 @@ function matrixHelp(c){
    return {name:d.title,value:d.text,help:d.help};
  }
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
- if(c.action==='edit'&&!mapping&&globalPages.includes(bank))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from a global page. On a layer page the same key changes only the layer.'};
+ if(c.action==='edit'&&!mapping)return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Switch voices on the current page and Shift row. Global controls stay in place.'};
  if(matrixKeys.includes(c.key)){
    const k=c.key,dry=k.endsWith('levels.0');
    return {name:dry?letters[+k[0]]+' · Dry':layers[+k[0]]+' · pre-fold',value:format(k),

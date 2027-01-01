@@ -473,6 +473,7 @@ async function externalDelay(page,part){
   assert.equal(await page.locator('#voiceTools [data-tab]').count(),4);
   await page.click('#voiceTools .vmore');
   for(const [i,letter] of ['A','B','C'].entries()){
+    await part('Voice').click();
     await part('Edit '+letter).click();
     for(let n=0;n<3;n++){
       await part('Side').click();
@@ -480,7 +481,11 @@ async function externalDelay(page,part){
     }
   }
   for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Play',null]]){
-    if(tab===0)await part('Edit B').click();
+    if(tab===0){
+      await part('Edit B').click();
+      assert.equal(await page.evaluate(()=>bank),6);
+      assert.equal(await page.getAttribute('#voiceTools [data-tab][aria-pressed=true]','data-tab'),'0');
+    }
     await part(button).click();
     await part(button).click();
     if(tab===null){
@@ -494,6 +499,7 @@ async function externalDelay(page,part){
   await page.click('#voiceTools .vmore');
   for(const letter of 'ABC'){
     await part('Edit '+letter).click();
+    await part('Voice').click();
     if(letter==='C'){
       await part('Shape').click();
       await part('Shape').click();
@@ -665,14 +671,15 @@ async function matrixShift(page,board,part){
         shifted=true;
         const alt=enc.map(assigned);
         if(plain.length!==4||alt.length!==4||new Set([...plain,...alt]).size!==8||
-           [...plain,...alt].some(k=>!targets.includes(k)||!Number.isFinite(get(k))))bad.push([edit,n,plain,alt]);
+           [...plain,...alt].some(k=>!targets.includes(k)||!Number.isFinite(get(k))||
+             !globalPages.includes(n)&&owner(k)!==edit))bad.push([edit,n,plain,alt]);
       }
     }
     edit=1;selectBank(5);drawFace();
     return bad;
   }),[]);
   // A physical keyboard must also switch all four controls while held.
-  for(const [i,[base,alt]] of [['a0','1+slide'],['a1','1+interval'],['b0','1+glide'],['b1','c2']].entries()){
+  for(const [i,[base,alt]] of [['b0','1+slide'],['b1','1+interval'],['1stack','1+glide'],['1cents','1count']].entries()){
     const enc=board.locator('[data-type=encoder]').nth(i);
     const [normal,start,min,max]=await page.evaluate(([a,b])=>[get(a),get(b),defs[b].min,defs[b].max],[base,alt]);
     const up=start===min;
@@ -683,17 +690,21 @@ async function matrixShift(page,board,part){
   const gap=await page.evaluate(()=>get('b1'));
   await shift.click();
   assert.equal(await shift.getAttribute('aria-pressed'),'true');
-  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['1+slide','1+interval','1+glide','c2']);
+  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['1+slide','1+interval','1+glide','1count']);
+  await part('Edit C').click();
+  assert.deepEqual(await page.evaluate(()=>pageKeys()),['2material','2inharm','2damping','2count']);
+  await shift.click();
   assert.match(await board.locator('.encoderRow').textContent(),/C DELAY/);
-  await four.click();
+  const delay=board.locator('[data-type=encoder]').nth(1);
+  await delay.click();
   await page.fill('#hz','37');
   await page.press('#hz','Enter');
   assert.deepEqual(await page.evaluate(()=>[get('b1'),get('c2')]),[gap,37]);
-  await four.press('Shift+Enter');
+  await delay.click({delay:620});
   assert.equal(await page.evaluate(()=>mapping.key),'c2');
   await four.press('Enter');
   assert.equal(await page.evaluate(()=>slots[8]),'c2');
-  await shift.click();
+  await part('Edit B').click();
   assert.match(await board.locator('.encoderRow').textContent(),/B GAP/);
   const box=await shift.boundingBox();
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
@@ -720,7 +731,7 @@ async function matrixShift(page,board,part){
   const touch=(type,...touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints});
   const center=({x,y,width,height},id)=>({x:x+width/2,y:y+height/2,id});
   const thumb=center(box,1);
-  for(const [index,base,alt] of [[3,'b1','c2'],[1,'a1','1+interval'],[2,'b0','1+glide']]){
+  for(const [index,base,alt] of [[3,'1cents','1count'],[1,'b1','1+interval'],[2,'1stack','1+glide']]){
     const finger=center(await board.locator('[data-type=encoder]').nth(index).boundingBox(),2);
     const [normal,start]=await page.evaluate(([base,alt])=>[get(base),get(alt)],[base,alt]);
     await touch('Start',thumb);
@@ -911,7 +922,7 @@ async function matrixShift(page,board,part){
   assert.equal(await page.evaluate(()=>get('a0')),64.2);
   await byType(36,'encoder').nth(4).press('Shift+Enter');
   await byType(42,'encoder').nth(3).press('Enter');
-  assert.equal(await page.evaluate(()=>slots[8]),'c2');
+  assert.equal(await page.evaluate(()=>slots[8]),'0count');
   const before=await page.evaluate(()=>shafts[3]);
   await drag(byType(36,'pot').last(),before>.5?22:-22);
   assert.notEqual(await page.evaluate(()=>shafts[3]),before);
@@ -1218,8 +1229,9 @@ async function matrixShift(page,board,part){
   const manual=await page.evaluate(()=>shafts[0]);
   await drag(board.locator('[aria-label^="M1 ·"]'),-12);
   assert.notEqual(await page.evaluate(()=>shafts[0]),manual);
+  const beforeEdit=await page.evaluate(()=>bank);
   await part('Edit B').click();
-  assert(await page.evaluate(()=>edit===1&&bank===1));
+  assert.deepEqual(await page.evaluate(()=>[edit,bank]),[1,beforeEdit]);
   await part('Shape').click();
   await part('Edit A').click();
   assert(await page.evaluate(()=>edit===0&&bank===2));

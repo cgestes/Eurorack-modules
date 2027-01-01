@@ -108,7 +108,15 @@ function syncDestinations(){
  if(previous&&ids.includes(+previous))dest.value=previous;
 }
 // The panel and enlarged display use the same six page families.
-const globalPages=[0,5,setupPage,mixPage,stereoPage];
+const globalPages=[0,setupPage,mixPage,stereoPage];
+let pageDepth=0;
+function voiceStatus(){
+ const i=globalPages.includes(bank)?1:edit;
+ if(!p.on[i]||(!p['abc'[i]][4]&&bank!==5))return letters[i]+' SILENT';
+ if(i===0)return 'A PITCH '+format('a0');
+ if(i===2)return 'C RING '+format('c0');
+ return 'GAP '+p.b[1]+'% / '+Math.round(sound.delay*1000)+' ms';
+}
 const availablePage=(layer,n)=>n===0||!!pages[layer].rows[n-1];
 function encoderCycle(i){
  // Five-encoder comparison layouts keep Setup on Shape.
@@ -120,8 +128,28 @@ function nextEncoderPage(i,repeated){
  const cycle=encoderCycle(i);
  return cycle[(cycle.indexOf(bank)+1)%cycle.length];
 }
+function cancelEncoderEdit(){
+ clearTimeout(returnTimer);
+ for(const [id,d] of drags)if(d.c.dial==='slot'){
+   clearTimeout(d.timer);
+   drags.delete(id);
+ }
+ mapping=lastDial=null;
+}
+function selectVoice(layer){
+ const key=physicalPage(bank);
+ edit=layer;
+ // Keep the depth through a voice that has no second page on this key.
+ if(!globalPages.includes(bank))bank=encoderCycle(key)[pageDepth]??key;
+ if(travel.open)return;
+ cancelEncoderEdit();
+ syncVoiceTools();
+}
 function openEncoderPage(n){
  selectBank(n);
+ syncVoiceTools();
+}
+function syncVoiceTools(){
  const tab=toolPages.indexOf(bank);
  if(tab>=0&&(bank!==3||edit===2)&&!$('#voiceTools .vbody').hidden)tools.page(tab,true,false);
 }
@@ -143,7 +171,8 @@ const encoderPages=pages.map(({rows},i)=>{
  if(i===2)extend(3,'2color','2clip','2noiseSide');
  else map[3]=voice('scan.mode','scan.target','scan.end','scan.time','shape','stack','cents','clip');
  map[4]=voice('widen','sideDrive','pan','levels.0','fxSide','cents','count',i===2?'noiseSide':'stack');
- map[5]=['a0','a1','b0','b1','1+slide','1+interval','1+glide','c2'];
+ const tuneExtras=[voice('shape','clip','pan'),voice('+slide','+interval','+glide'),voice('material','inharm','damping')];
+ extend(5,...tuneExtras[i]);
  extend(6,'1shape','1clip','1stack');
  extend(7,'1stack','1cents','1anchor');
  extend(8,'c2','2+curve','2+rattle');

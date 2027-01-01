@@ -221,7 +221,7 @@ function defaultHint(){
    return;
  }
  if(matrixActive()){
-   read('Matrix · 64 HP','BAMBAM','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C opens Voice from a global page. Try Mono to check the bass.');
+   read('Matrix · 64 HP','BAMBAM','M1–M4 follow the four screen labels. Arrows show pickup direction. Edit A, B or C changes voices on the current page. Try Mono to check the bass.');
    return;
  }
  read('Try the panels',p.name,'Choose Loop and turn a pot. Each panel follows the same sound, page, switch settings and shaft positions.');
