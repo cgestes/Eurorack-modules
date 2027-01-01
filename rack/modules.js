@@ -1733,7 +1733,7 @@ window.RACK_CATALOGUE = {
       "mm": 274.02,
       "collection": "own",
       "stage": "playable",
-      "desc": "Three oscillators, six modulation types on each of two paths, a folding mixer, four VCAs and twin resonators.",
+      "desc": "Three oscillators, six modulation types on each of two paths, a folding mixer, four VCAs and five body processors.",
       "rack": "The rack shows the 54 HP panel at scale. Open Prototypes to play Forge, change the six levers and compare patches.",
       "next": "Print the fit sheets and test the fader caps, push travel, switch orientation and LCD clearance in a patched rack.",
       "hardware": "Physical layout study with candidate parts. No electronics board or fabrication release.",
@@ -1742,6 +1742,10 @@ window.RACK_CATALOGUE = {
         [
           "Play Forge",
           "prototypes/voices/forge.html#panel"
+        ],
+        [
+          "Play eight kicks",
+          "prototypes/voices/forge.html#kicks"
         ],
         [
           "Hear 36 modulation presets",
@@ -1756,7 +1760,7 @@ window.RACK_CATALOGUE = {
           "prototypes/voices/forge.html#instrument"
         ],
         [
-          "Browse 216 sounds",
+          "Browse 228 sounds",
           "prototypes/voices/forge.html#sounds"
         ],
         [

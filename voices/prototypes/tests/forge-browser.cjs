@@ -40,11 +40,11 @@ const assert=require('node:assert/strict');
   await audible();
   await page.click('#hold');await page.check('#follow');
   const sounds=await page.locator('#recipe option').count();
-  assert.equal(sounds,216);
+  assert.equal(sounds,228);
   for(const id of ['recipe','modPreset','reference']){
    assert.deepEqual(await page.locator('#'+id+' optgroup').evaluateAll(groups=>
     groups.map(g=>[g.label,g.children.length])),[
-    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25],['Harmony',12],['Motion',6],['Four inputs',6],['Operators',4],['Patch cables',4],['Wavetables',20],['Cross modulation',36]]);
+    ['Originals',28],['Atmospheres',25],['Transitions',25],['Hardcore leads',25],['Processors',25],['Harmony',12],['Motion',6],['Four inputs',6],['Operators',4],['Patch cables',4],['Wavetables',20],['Cross modulation',36],['Mean kicks',8],['Body voices',4]]);
   }
   for(let i=0;i<sounds;i++){
    await page.selectOption('#recipe',String(i));
@@ -92,7 +92,7 @@ const assert=require('node:assert/strict');
   await page.click('#store');await group('slots',0);
   await page.selectOption('#recipe','3');await group('slots',0);
   assert(await page.evaluate(()=>activeRecipe===2&&routeTo(P,17)?.src===9));
-  for(let i=0;i<15;i++){
+  for(const i of await page.evaluate(()=>scenes.flatMap((s,i)=>s.once?[]:[i]))){
    await page.selectOption('#scene',String(i));
    await page.waitForFunction(i=>playing.scene===i&&info.pos<.5,i);
    await audible();
@@ -128,7 +128,7 @@ const assert=require('node:assert/strict');
    if(slug)examples.push({...setup,hash:slug});
    return examples;
   }));
-  assert.equal(demos.length,412);
+  assert.equal(demos.length,436);
   const player=pathToFileURL(join(__dirname,'../forge.html')).href;
   for(const {index,hash,scene,hold,external,inlets} of demos){
    await page.goto('about:blank');
@@ -194,6 +194,6 @@ const assert=require('node:assert/strict');
   await page.tap('#play');
   console.log('Mobile media session on first tap and restart, release on Stop, stalled startup and read-only session passed');
   assert.deepEqual(errors,[]);
-  console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 17 editor jacks, storage, WAV, 15 patterns, touch, 12 widths');
+  console.log('Chrome passed · worklet signal, 22 controls, taps, bypasses, all 17 editor jacks, storage, WAV, 16 patterns, touch, 12 widths');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

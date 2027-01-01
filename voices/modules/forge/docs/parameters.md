@@ -13,7 +13,7 @@ The five sound pages give each of the 37 digital settings one position. Hold **S
 | VOICE | Unison, Spread, Tune, B Fine | Chord, Voicing, Inversion, Stretch |
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
-| BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
+| BODY | Body, R2 tune, R2 Regen / Pressure, Damp / Shape | EQ Q, EQ link, High gain, Drive bypass |
 | PATH | Noise colour, Noise length, Osc bus, Upper trim | 1 · B on/off |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
@@ -25,6 +25,8 @@ The five sound pages give each of the 37 digital settings one position. Hold **S
 **WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
+
+**BODY** selects the model for R1 and R2 together. Turn 1 for Comb +, Comb −, Pressure, Throat, Skin or Crush. The two comb positions preserve the original feedback polarities. For the other models, Regen controls intensity, negative R2 pressure inverts its return and encoder 4 changes spread, vowel, brightness or drive tilt respectively. Raise Wet and at least one return fader to hear the result.
 
 **PATH** puts noise and levels on the main row. Hold **SHIFT** and press **1** to mute or restore B audio, B → A modulation and AB together. Raw B stays live. Use the **Strike** and **Sub** faders and the **Wet** knob for the other levels. Their CV inputs stay active at zero. The three audition buttons in Editor and Graph are temporary and reset when you return to Rack.
 
@@ -127,12 +129,12 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | Fader 1 | OSC A | 0% to 100% | Virtual | Direct level of A. The A × B product remains available at zero |
 | Fader 2 | OSC B | 0% to 100% | Virtual | Direct level of B. At zero, B can still modulate A and feed the product |
 | Fader 3 | AB | 0% to 100% | Virtual | Level of Ring, Difference or Fold taken before the A and B faders |
-| Fader 4 | NOISE | 0% to 100% | Virtual | Set the level of coloured noise sent to Excite, A phase or the delays only |
+| Fader 4 | NOISE | 0% to 100% | Virtual | Set the level of coloured noise sent to Excite, A phase or the body send only |
 | Fader 5 | STRIKE | 0% to 100% | Virtual | Amount of the selected strike sent into Excite |
 | Fader 6 | EXT IN | 0% to 100% | Virtual | Amount of the external input sent into Excite |
 | Fader 7 | SUB | 0% to 100% | Virtual | Clean sine level. The backing kick can duck this path |
-| Fader 8 | R1 | 0% to 100% | Virtual | First delay return level before Wet. Regen stays independent |
-| Fader 9 | R2 | 0% to 100% | Virtual | Second delay return level before Wet. Regen stays independent |
+| Fader 8 | R1 | 0% to 100% | Virtual | First return level before Wet. Regen stays independent |
+| Fader 9 | R2 | 0% to 100% | Virtual | Second return level before Wet. Regen stays independent |
 
 ### Upper knobs
 
@@ -151,21 +153,21 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
 | Lower 1 | Tune · Ring Tune | -12 st to +24 st | TUNE | Tune R1 relative to A. R2 follows this setting plus its own offset |
-| Lower 2 | REGEN | 0% to 100% | REGEN | R1 feedback amount. R1 Sign sets polarity. In Cross, R2 feeds R1 |
-| Lower 3 | WET | 0% to 100% | WET | Choose how much of the delayed signal reaches the filter |
+| Lower 2 | REGEN | 0% to 100% | REGEN | R1 feedback on combs, pressure on other bodies |
+| Lower 3 | WET | 0% to 100% | WET | Blend the two returns with the dry signal before Tone |
 | Lower 4 | FOCUS | 180 Hz to 2880 Hz | FOCUS | EQ centre or VCF cutoff from 50 Hz to 12 kHz |
 | Lower 5 | GAP | 0 st to 36 st | Virtual | EQ spacing or VCF resonance from Q 0.58 to 8.74 |
 | Lower 6 | BANDS | -24 dB to +24 dB | Virtual | EQ gain or continuous LP to BP to HP filter mode. Centre selects BP |
-| Lower 7 | DRIVE | 0% to 100% | Virtual | Saturate before the delays, before Tone or after Tone, according to the Drive switch |
+| Lower 7 | DRIVE | 0% to 100% | Virtual | Saturate before the bodies, before Tone or after Tone, according to the Drive switch |
 
 ### Routing toggles
 
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
 | Toggle | MOD | C → B → A / B → A ← C / A ↔ B | — | C→B — C modulates B. MOD 1 sends B into A. C→A — C and B modulate A independently. A⇄B — A modulates B one sample later. B modulates A. C is idle |
-| Toggle | RES | Parallel / Series / Cross feedback | — | PAR — Both delays take the same input. SER — R1 feeds R2 before the R1 fader. Both returns stay available. XFB — Each delay feeds back into the other. The receiving delay sets the gain and sign |
-| Toggle | DRIVE | Before delays / Before Tone / After Tone | — | PRE — Saturate Excite before it splits into dry and delay sends. MID — Saturate the wet blend before Tone. POST — Saturate after Tone. The final filters always follow |
-| Toggle | NOISE | Audio / A phase / Delays only | — | MIX — Add coloured noise to Excite. PM — Noise moves A’s phase. Use Noise for depth. WET — Send noise directly into the delays. Raise Wet to hear it |
+| Toggle | RES | Parallel / Series / Cross feedback | — | PAR — Both bodies take the same input. SER — R1 feeds R2 before the R1 fader. Both returns stay available. XFB — Each body feeds back into the other. Regen sets the crossfeed |
+| Toggle | DRIVE | Before body / Before Tone / After Tone | — | PRE — Saturate Excite before it splits into dry and body sends. MID — Saturate the wet blend before Tone. POST — Saturate after Tone. The final filters always follow |
+| Toggle | NOISE | Audio / A phase / Wet only | — | MIX — Add coloured noise to Excite. PM — Noise moves A’s phase. Use Noise for depth. WET — Send noise directly to the body input. Raise Wet to hear it |
 | Toggle | AB | Ring / Difference / Fold | — | RING — Multiply shaped A by B. DIFF — Rectify A minus B and block its DC offset. FOLD — Fold the sum of A and B before the AB fader. Set depth on XMOD 4 |
 | Toggle | TONE | Two-band EQ / Bypass / Multimode VCF | — | EQ — Focus, Gap and Bands set centre, spacing and gain. OFF — Skip tone processing. The output filters remain active. VCF — Use Freq, Q and Mode to sweep from low pass through band pass to high pass |
 
@@ -212,10 +214,10 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
-| BODY 1 | R1 SIGN | POS / NEG | — | Choose the polarity of feedback into R1 |
-| BODY 2 | R2 TUNE | -1200 ct to +1200 ct | Virtual | Second resonator offset from Ring Tune in cents |
-| BODY 3 | R2 REGEN | -100% to +100% | Virtual | Signed R2 feedback. In Cross, R1 feeds R2 |
-| BODY 4 | DAMP | 0% to 100% | Virtual | Darken the repeats in both resonators |
+| BODY 1 | BODY | Comb + / Comb − / Pressure / Throat / Skin / Crush | — | Body for both returns. Comb + or − sets R1 feedback polarity |
+| BODY 2 | R2 TUNE | -1200 ct to +1200 ct | Virtual | Second body offset from Ring Tune in cents |
+| BODY 3 | R2 REGEN | -100% to +100% | Virtual | Signed feedback on combs. Else R2 pressure with negative values flipping the return |
+| BODY 4 | DAMP | 0% to 100% | Virtual | Damp comb repeats or shape both returns (spread, vowel, brightness or tilt) |
 | BODY SHIFT + 1 | Q | 0.65 to 13.24 | Virtual | Narrow both filter bands |
 | BODY SHIFT + 2 | EQ LINK | LINK / SPLIT | — | Link both gains to Bands, or split Bands and High Gain |
 | BODY SHIFT + 3 | HIGH GAIN | -24 dB to +24 dB | Virtual | Gain of the upper EQ band when split. Turning this control splits the bands |

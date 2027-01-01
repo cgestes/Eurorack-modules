@@ -14,13 +14,13 @@ const sources=[
   // The comparison reuses one captured excitation. No selected patch may
   // feed its processed voice back into the oscillator or choke mid-take.
   assert(!p.knobs[28]&&!p.motion.routes.some(r=>r.src&&r.dest===28)&&!p.motion.inputs.some(r=>r.src&&r.dest===28));
-  assert(!p.choke&&!p.muted[2]&&p.external<4);
+  assert(p.knobs[31]<2&&!p.choke&&!p.muted[2]&&p.external<4);
   return {id,name,p,hz:hz(s.key+p.knobs[8])*(2<<s.oct),bpm:s.bpm,pattern:s.name};
  })
 ];
 for(const s of sources){
  s.initial=s.p?[12,13,14,15,32,33,40,34].map(i=>s.p.knobs[i]):[0,86,35,60,702,78,79,59];
- s.sign=s.p?.knobs[31]?-1:1;
+ s.sign=s.p?.knobs[31]===1?-1:1;
  s.route=s.p?.wiring.ring??0;
 }
 // Observe both sides of the stock tank. Nothing in forge.html is rewritten.

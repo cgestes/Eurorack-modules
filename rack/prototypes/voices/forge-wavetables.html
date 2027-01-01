@@ -314,11 +314,15 @@ const scenes=[
  {name:'Reverse gallop',bpm:212,key:30,patch:0,oct:1,
   kick:[0,4,8,12,16,20,24,26,28],notes:[[2,1.8,0],[6,1.8,0],[10,1.8,7],[14,1.8,3],[18,1.8,0],[22,1.8,0],[25,.8,7],[27,.8,12],[30,1.8,-2]]},
  // At 150 BPM a sixteenth is 100 ms. Reserve the rest of the pass for decay.
- {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]}
+ {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]},
+ // Preserve the original pattern IDs including One shot.
+ {name:'Kick line',bpm:190,key:29,patch:0,oct:0,kick:[0,4,8,12,16,20,24,28],
+  notes:Array.from({length:8},(_,i)=>[i*4,2,0])}
 ];
 function svf(){
  let s1=0,s2=0,a1=0,a2=0,a3=0,k=1,vBand=0;
  return {
+  clear(){s1=s2=vBand=0},
   band:()=>vBand,
   set(freq,q=.7071){
    const g=Math.tan(Math.PI*freq/SR);
@@ -332,6 +336,153 @@ function svf(){
    if(mode==='notch')return x-k*b;
    return x-k*b-l;
   }
+ };
+}
+// Complex poles rotate a stored displacement and velocity. Changing pitch
+// rotates the existing state at the new rate without jumping a read head.
+// Ratios are voicings for this instrument. Neither bank replays the input.
+const skins=[[1,1.58,2.14,2.34,2.89,3.54],[1,.85,.67,.47,.29,.2]];
+const plates=[[1,1.41,2.23,3.16,5.73,8.12,13.37,21.31,32.46,54.21],
+              [.56,.72,1,.91,.85,.79,.78,.72,.68,.51]];
+function modalBank(plate){
+ const [ratios,levels]=plate?plates:skins;
+ let smooth=0;
+ const n=ratios.length,vec=()=>new Float64Array(n);
+ const re=vec(),im=vec(),cos=vec(),sin=vec(),amount=vec(),strike=vec();
+ return {
+  clear(){re.fill(0);im.fill(0);smooth=0},
+  set(root,feedback,dark){
+   const f=Math.abs(feedback)*.01,d=dark*.01;
+   const length=(plate ? .125 : .043)*Math.pow(plate?22:15,f*f);
+   let sum=0;
+   for(let j=0;j<n;j++){
+    // Reverse polarity selects a second family of partials with a weaker root.
+    const ratio=ratios[j]*(feedback<0&&j ? 1+.055*Math.sin(j*2.7) : 1);
+    const freq=root*ratio,w=TAU*Math.min(freq/SR,.45);
+    const roll=clip((.45*SR-freq)/(.10*SR));
+    const treble=plate ? .58*ratio**.60 : .90*ratio;
+    const t60=length/(1+d*(.28+treble));
+    const radius=Math.exp(-Math.log(1000)/(SR*t60));
+    cos[j]=radius*Math.cos(w);sin[j]=radius*Math.sin(w);
+    const a=levels[j]*(feedback<0&&!(j%2) ? .44 : 1)*roll/(1+d*d*(ratio-1)*(plate ? .11 : .52));
+    sum+=a;
+    // Square-root energy scaling with a little extra control on long modes.
+    strike[j]=Math.pow(1-radius,.65);
+    amount[j]=a;
+   }
+   const norm=1/Math.sqrt(Math.max(.1,sum));
+   for(let j=0;j<n;j++)amount[j]*=norm;
+  },
+  tick(x){
+   // Keep the low modes from masking the metal strike on bass notes.
+   if(plate){smooth+=.09*(x-smooth);x-=.74*smooth}
+   let y=0;
+   for(let j=0;j<n;j++){
+    const a=re[j],b=im[j];
+    re[j]=cos[j]*a-sin[j]*b+strike[j]*x;
+    im[j]=sin[j]*a+cos[j]*b;
+    y+=amount[j]*re[j];
+   }
+   return y;
+  }
+ };
+}
+// Broad, short resonances for sustained sources. The filters are the same
+// trapezoidal state-variable design as Forge Tone, here in parallel.
+function pressureBank(){
+ const bottom=svf(),middle=svf(),edge=svf();
+ let air,body,hot;
+ return {
+  clear(){bottom.clear();middle.clear();edge.clear()},
+  set(root,feedback,dark,spread=1){
+   const f=Math.abs(feedback)/100;
+   bottom.set(root,1.1+f*f*7);
+   middle.set(Math.min(17000,root*spread*(feedback<0?2.38:3.13)),.8+3*f);
+   edge.set(Math.min(18300,root*spread*(feedback<0?6.31:8.7)),.62+1.4*f);
+   air=.95-.009*dark;body=feedback<0 ? .45 : 1;
+   hot=1.35+f;
+  },
+  tick(x){
+   const b=bottom.tick(x,'band'),m=middle.tick(x,'band'),e=edge.tick(x,'band');
+   return Math.tanh(hot*(body*b+.76*m+air*e));
+  }
+ };
+}
+// Voiced to travel from round vowels to a narrow growl. Tune transposes
+// the whole tract. A partial pitch follow leaves the vowel recognizable.
+const vowels=[[315,760,2230],[490,920,2420],[795,1260,2650],[535,1840,2540],[295,2310,3120]];
+function throat(){
+ const bands=[svf(),svf(),svf()];
+ let envelope=0,drive=1,p=0;
+ return {
+  clear(){envelope=0;for(const band of bands)band.clear()},
+  tune(hz,shape,pressure){
+   p=pressure;drive=1.2+4*p;
+   const q=3+10*p,focus=shape*4;
+   const tilt=clip((hz/110)**.52,.42,3.8);
+   // Each attack opens the vowel, then gradually returns it to Shape.
+   const v=focus+Math.min(4-focus,1.6)*p*envelope/(.09+envelope);
+   const index=Math.min(3,Math.floor(v)),a=vowels[index],b=vowels[index+1];
+   for(let j=0;j<3;j++){
+    const f=a[j]+(b[j]-a[j])*(v-index);
+    bands[j].set(f*tilt,q/(1+.18*j));
+   }
+  },
+  tick(x){
+   const level=Math.abs(x);
+   envelope+=(level>envelope ? .0045 : .00021)*(level-envelope);
+   const y=Math.tanh(drive*x);
+   const mouth=bands[0].tick(y,'band')+.91*bands[1].tick(y,'band')+.54*bands[2].tick(y,'band');
+   return Math.tanh((1.65+p)*mouth);
+  }
+ };
+}
+
+// First-order antiderivative antialiasing of x / sqrt(1 + x²).
+// The divided difference simplifies without a near-zero denominator.
+
+function softBand(){
+ let last=0,prev=1,drive=1,trim=1;
+ return {
+  set(d){drive=d;trim=1/Math.sqrt(d)},
+  clear(){last=0;prev=1},
+  tick(x){
+   const v=drive*x,s=Math.sqrt(1+v*v);
+   const y=(v+last)/(s+prev);
+   last=v;prev=s;
+   return trim*y;
+  }
+ };
+}
+function crushBands(){
+ const low=softBand(),mid=softBand(),high=softBand();
+ let a,b,lo=0,hi=0,balance;
+ const pole=f=>1-Math.exp(-TAU*Math.min(f,18000)/SR);
+ return {
+  tune(hz,shape,p){
+   const hot=32*p*p,tilt=2**(3*(shape-.5));
+   low.set(1+hot*.48/tilt);mid.set(1+hot*1.35);high.set(1+hot*3*tilt);
+   balance=Math.sqrt(tilt);a=pole(hz*1.8);b=pole(hz*15);
+  },
+  clear(){lo=hi=0;low.clear();mid.clear();high.clear()},
+  tick(x){
+   lo+=a*(x-lo);hi+=b*(x-hi);
+   // The three bands sum to x before their separate saturation stages.
+   return low.tick(lo)/balance+mid.tick(hi-lo)+high.tick(x-hi)*balance;
+  }
+ };
+}
+// 0 and 1 retain the exact positive and negative feedback delay paths.
+// All other types share their live control-rate implementations with the lab.
+const bodyNames=['Comb +','Comb −','Pressure','Throat','Skin','Crush'];
+function bodyUnit(type){
+ if(type===3)return throat();
+ if(type===5)return crushBands();
+ const skin=type===4,bank=skin?modalBank(false):pressureBank();
+ return {
+  clear(){bank.clear()},
+  tune(hz,shape,p){bank.set(hz,100*p,100*(1-shape),skin?1:2**(1.7*(shape-.5)))},
+  tick(x){return (skin?2.1:1.35)*bank.tick(Math.tanh(x))}
  };
 }
 function saw(p,d){
@@ -593,18 +744,18 @@ const control=[
  ['BEND',-12,12,'Pitch scoop on each gate. The sub and ring tuning stay steady'],
  ['OSC BUS',0,100,'Overall level of A, B and their product before the resonators'],
  ['STRIKE',0,100,'Inject the selected strike into the same loop input'],
- ['RING TUNE',-12,24,'Tune the delay relative to A in semitones'],
- ['REGEN',0,100,'Return the damped delay to its own input'],
+ ['RING TUNE',-12,24,'Tune R1 relative to A in semitones'],
+ ['REGEN',0,100,'Control R1 feedback or body intensity'],
  ['DAMP',0,100,'Darken each trip through the delay'],
- ['WET',0,100,'Choose how much of the delayed signal reaches the filter'],
+ ['WET',0,100,'Blend the two returns with the dry signal before Tone'],
  ['FOCUS',0,100,'Move the two filter bands together'],
  ['GAP',0,36,'Separate the filter bands in semitones'],
  ['BANDS',-24,24,'Gain for both bands when linked, or the lower band when split'],
  ['Q',0,100,'Narrow both filter bands'],
- ['DRIVE',0,100,'Saturate before the delays, before Tone or after Tone, according to the Drive switch'],
+ ['DRIVE',0,100,'Saturate before the bodies, before Tone or after Tone, according to the Drive switch'],
  ['SUB',0,100,'Level of the clean sine, independent of the upper sound'],
  // Expansion. Keep original indices intact for patches and CV assignments.
- ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the delays only'],
+ ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the body send only'],
  ['COLOUR',0,100,'Centre frequency of the noise band'],
  ['LENGTH',0,100,'Noise decay after each note. Turn fully up to sustain for the whole gate'],
  ['C RATIO',25,800,'Set C relative to A, or set the rate in LFO range'],
@@ -613,16 +764,16 @@ const control=[
  ['SELF PM',-100,100,'Return the previous sample of the filtered upper path into the phase of A'],
  ['PHASE',0,1,'Reset A, B and C on each new gate or let them run freely'],
  ['BEND TIME',5,300,'Pitch bend decay time after each gate'],
- ['R1 SIGN',0,1,'Reverse the feedback polarity of the first resonator'],
- ['R2 TUNE',-1200,1200,'Second resonator offset from Ring Tune in cents'],
+ ['BODY',0,5,'Choose signed Twin comb, Pressure, Throat, Skin or Crush for both returns'],
+ ['R2 TUNE',-1200,1200,'Second body offset from Ring Tune in cents'],
  ['R2 REGEN',-100,100,'Independent signed feedback for the second resonator'],
- ['R2 LEVEL',0,100,'Second delay return level before Wet. Regen stays independent'],
+ ['R2 LEVEL',0,100,'Second return level before Wet. Regen stays independent'],
  ['EQ LINK',0,1,'Split the gains so Bands sets the low band and High Gain sets the upper one'],
  ['HIGH GAIN',-24,24,'Gain of the upper EQ band when split. Turning this control splits the bands'],
  ['EXT LEVEL',0,100,'External input before the resonators, EQ and drive'],
  ['A LEVEL',0,100,'Direct level of A. The A × B product remains available at zero'],
  ['AB MIX',0,1,'Add AB independently or fade the direct pair out as AB comes up'],
- ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
+ ['R1 LEVEL',0,100,'First return level before Wet. Regen stays independent'],
  ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and Mod Wave'],
  ['MOD WAVE',0,100,'Blend the sine of B into shaped B before MOD 1'],
  ['BANK A',0,waveNames.length-1,'Choose a bank for A. Shape A and its CV scan the selected bank'],
@@ -905,7 +1056,16 @@ function engine(settings,bank,observe){
  let lastSync=0,mode=0,compensation=1,externalPM=+!!p.inlets.pm,externalRes=+!!p.inlets.res;
  // In the simulator each independent socket can take the EXT bus, the short kick or a local probe.
  function inlet(src,ext,test){return src===1?ext:src===2?B.short[at]:src===3?test:0}
- let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=1-2*p.knobs[31];
+ let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=p.knobs[31]===1?-1:1;
+ // Allocate once. Changing Body or choking a tail never constructs a filter
+ // in the sample loop. Both returns retain the original faders and RES wiring.
+ const bodies=[null,null,...[2,3,4,5].map(type=>[bodyUnit(type),bodyUnit(type)])];
+ let selectedBody=bodies[p.knobs[31]],lastR1=0,lastR2=0,r2Sign=p.knobs[33]<0?-1:1;
+ function clearReturns(){
+  if(selectedBody){selectedBody[0].clear();selectedBody[1].clear()}
+  else{line.clear();line2.clear()}
+  lastR1=lastR2=0;echoTail=previousEcho;echoFade=1;
+ }
  let previousUpper=0,previousEcho=0,previousOsc=0,echoTail=0,oscTail=0,echoFade=0,oscFade=0;
  const levels=new Float32Array(channelIds.length);
  // Native-rate scope history for the two output jacks. Reads never touch the signal path.
@@ -913,7 +1073,7 @@ function engine(settings,bank,observe){
  let extPeak=0,chokeCount=0;
  function meter(i,value){levels[i]=Math.max(levels[i],Math.abs(value))}
  function choke(){
-  line.clear();line2.clear();echoTail=previousEcho;echoFade=1;chokeCount++;
+  clearReturns();chokeCount++;
  }
  function noteOn(){
   age=0;
@@ -988,7 +1148,7 @@ function engine(settings,bank,observe){
   if(rise&&cue){update(cue.p);recallID=cue.token;cue=null}
   modulate(rise,s.once?at*s.bpm/(60*SR):8*u);
   for(let i=0;i<k.length;i++){
-   if(i===BANK_A||i===BANK_B){k[i]=p.knobs[i];continue}
+   if(i===BANK_A||i===BANK_B||i===31){k[i]=p.knobs[i];continue}
    let v=p.knobs[i];
    if(internal[i]){
     const min=control[i][1],max=control[i][2];
@@ -1026,7 +1186,16 @@ function engine(settings,bank,observe){
   delay=clip(SR/fund-(1-damp)/damp,3,4094);
   const fund2=clip(aHz*2**(k[12]/12+k[32]/1200),26,5000);
   delay2=clip(SR/fund2-(1-damp)/damp,3,4094);
-  polarity+=.08*(1-2*p.knobs[31]-polarity);
+  if(selectedBody!==bodies[k[31]]){
+   selectedBody=bodies[k[31]];clearReturns();
+   r2Sign=k[33]<0?-1:1;
+  }
+  if(selectedBody){
+   selectedBody[0].tune(fund,k[14]*.01,k[13]*.01);
+   selectedBody[1].tune(fund2,k[14]*.01,Math.abs(k[33])*.01);
+   r2Sign+=.08*((k[33]<0?-1:1)-r2Sign);
+  }
+  polarity+=.08*((k[31]===1?-1:1)-polarity);
   regen=.996*k[13]/100*polarity;
   colour.set(noiseHz(k[23]),1.35);
   noiseEnv=k[24]>=99.95?1:Math.exp(-age*1000/noiseMs(k[24]));
@@ -1187,11 +1356,22 @@ function engine(settings,bank,observe){
     const test=io.res===3?(noiseSeed/2147483648-1)*Math.exp(-(total%24000)/360):0;
     send+=externalRes*(inlet(io.res,ext,test)-send);
    }
-   const r1=line.read(delay,damp),r2=line2.read(delay2,damp);
-   const d1=line.damped(),d2=line2.damped();
-   line.write(send+regen*((1-mix[CROSS])*d1+mix[CROSS]*d2));
-   line2.write((1-mix[SERIES])*send+mix[SERIES]*r1+
-    .996*k[33]*.01*((1-mix[CROSS])*d2+mix[CROSS]*d1));
+   let r1,r2;
+   if(selectedBody){
+    // Cross-feed uses the previous samples. Bound the coupling separately
+    // from the two pressures so a resonant mode cannot feed itself unchecked.
+    const cross=mix[CROSS];
+    r1=selectedBody[0].tick(send+(cross ? .0006*k[13]*Math.tanh(lastR2)*cross:0));
+    const input2=send+mix[SERIES]*(r1-send)+(cross ? .0006*Math.abs(k[33])*Math.tanh(lastR1)*cross:0);
+    r2=selectedBody[1].tick(input2)*r2Sign;
+    lastR1=r1;lastR2=r2;
+   }else{
+    r1=line.read(delay,damp);r2=line2.read(delay2,damp);
+    const d1=line.damped(),d2=line2.damped();
+    line.write(send+regen*((1-mix[CROSS])*d1+mix[CROSS]*d2));
+    line2.write((1-mix[SERIES])*send+mix[SERIES]*r1+
+     .996*k[33]*.01*((1-mix[CROSS])*d2+mix[CROSS]*d1));
+   }
    // Independent return levels. Keep the original operation order for complementary gains.
    let echo=k[40]+k[34]===100?r1+k[34]*.01*(r2-r1):(r1*k[40]+r2*k[34])*.01;
    if(echoFade>0){echo+=echoFade*(echoTail-echo);echoFade-=1/48}

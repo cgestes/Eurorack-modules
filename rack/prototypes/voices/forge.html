@@ -127,6 +127,7 @@ dialog b{color:var(--ink)}
 #soundResults span,#soundResults em{font:12px var(--mono);color:var(--gold)}
 #soundResults em{font-size:11px;color:#89daca}
 #soundResults b{font-size:14px;font-weight:600}
+#soundResults small strong{color:#89daca;font-weight:600}
 #soundResults small{display:block;color:#b5bbbd;font:12px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-transform:none;letter-spacing:0;margin-top:3px}
 @media(max-width:550px),(max-height:450px){
  #modal:has(#soundBank){padding:10px 12px}
@@ -432,6 +433,7 @@ button.lane:focus-visible{outline-offset:-2px}
 .cell .dial svg{width:100%;height:100%}
 .cell .live{fill:#fff6c6;stroke:#0b0b0c;stroke-width:.2}
 .cell .flip{position:relative;font:700 clamp(13px,1.9cqw,21px)/1 var(--din);letter-spacing:.02em}
+#knob31.flip{font-size:clamp(11px,1.35cqw,15px)}
 .cell .flip:before{content:'';position:absolute;inset:16% 8%;z-index:-1;background:linear-gradient(130deg,#35383a,#171a1c);border:1px solid #4d5354;border-radius:6px;box-shadow:0 0 0 3px #0e1010,0 4px 6px #000c,inset 0 1px 2px #fff3}
 .cell .flip em{display:flex;justify-content:center;gap:5px;margin-top:6px}
 .cell .flip i{height:5px;width:5px;background:#070809;border-radius:50%}
@@ -1423,11 +1425,15 @@ const scenes=[
  {name:'Reverse gallop',bpm:212,key:30,patch:0,oct:1,
   kick:[0,4,8,12,16,20,24,26,28],notes:[[2,1.8,0],[6,1.8,0],[10,1.8,7],[14,1.8,3],[18,1.8,0],[22,1.8,0],[25,.8,7],[27,.8,12],[30,1.8,-2]]},
  // At 150 BPM a sixteenth is 100 ms. Reserve the rest of the pass for decay.
- {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]}
+ {name:'One shot',once:true,bpm:150,key:29,patch:0,oct:0,kick:[0],notes:[[0,2,0]]},
+ // Preserve the original pattern IDs including One shot.
+ {name:'Kick line',bpm:190,key:29,patch:0,oct:0,kick:[0,4,8,12,16,20,24,28],
+  notes:Array.from({length:8},(_,i)=>[i*4,2,0])}
 ];
 function svf(){
  let s1=0,s2=0,a1=0,a2=0,a3=0,k=1,vBand=0;
  return {
+  clear(){s1=s2=vBand=0},
   band:()=>vBand,
   set(freq,q=.7071){
    const g=Math.tan(Math.PI*freq/SR);
@@ -1441,6 +1447,153 @@ function svf(){
    if(mode==='notch')return x-k*b;
    return x-k*b-l;
   }
+ };
+}
+// Complex poles rotate a stored displacement and velocity. Changing pitch
+// rotates the existing state at the new rate without jumping a read head.
+// Ratios are voicings for this instrument. Neither bank replays the input.
+const skins=[[1,1.58,2.14,2.34,2.89,3.54],[1,.85,.67,.47,.29,.2]];
+const plates=[[1,1.41,2.23,3.16,5.73,8.12,13.37,21.31,32.46,54.21],
+              [.56,.72,1,.91,.85,.79,.78,.72,.68,.51]];
+function modalBank(plate){
+ const [ratios,levels]=plate?plates:skins;
+ let smooth=0;
+ const n=ratios.length,vec=()=>new Float64Array(n);
+ const re=vec(),im=vec(),cos=vec(),sin=vec(),amount=vec(),strike=vec();
+ return {
+  clear(){re.fill(0);im.fill(0);smooth=0},
+  set(root,feedback,dark){
+   const f=Math.abs(feedback)*.01,d=dark*.01;
+   const length=(plate ? .125 : .043)*Math.pow(plate?22:15,f*f);
+   let sum=0;
+   for(let j=0;j<n;j++){
+    // Reverse polarity selects a second family of partials with a weaker root.
+    const ratio=ratios[j]*(feedback<0&&j ? 1+.055*Math.sin(j*2.7) : 1);
+    const freq=root*ratio,w=TAU*Math.min(freq/SR,.45);
+    const roll=clip((.45*SR-freq)/(.10*SR));
+    const treble=plate ? .58*ratio**.60 : .90*ratio;
+    const t60=length/(1+d*(.28+treble));
+    const radius=Math.exp(-Math.log(1000)/(SR*t60));
+    cos[j]=radius*Math.cos(w);sin[j]=radius*Math.sin(w);
+    const a=levels[j]*(feedback<0&&!(j%2) ? .44 : 1)*roll/(1+d*d*(ratio-1)*(plate ? .11 : .52));
+    sum+=a;
+    // Square-root energy scaling with a little extra control on long modes.
+    strike[j]=Math.pow(1-radius,.65);
+    amount[j]=a;
+   }
+   const norm=1/Math.sqrt(Math.max(.1,sum));
+   for(let j=0;j<n;j++)amount[j]*=norm;
+  },
+  tick(x){
+   // Keep the low modes from masking the metal strike on bass notes.
+   if(plate){smooth+=.09*(x-smooth);x-=.74*smooth}
+   let y=0;
+   for(let j=0;j<n;j++){
+    const a=re[j],b=im[j];
+    re[j]=cos[j]*a-sin[j]*b+strike[j]*x;
+    im[j]=sin[j]*a+cos[j]*b;
+    y+=amount[j]*re[j];
+   }
+   return y;
+  }
+ };
+}
+// Broad, short resonances for sustained sources. The filters are the same
+// trapezoidal state-variable design as Forge Tone, here in parallel.
+function pressureBank(){
+ const bottom=svf(),middle=svf(),edge=svf();
+ let air,body,hot;
+ return {
+  clear(){bottom.clear();middle.clear();edge.clear()},
+  set(root,feedback,dark,spread=1){
+   const f=Math.abs(feedback)/100;
+   bottom.set(root,1.1+f*f*7);
+   middle.set(Math.min(17000,root*spread*(feedback<0?2.38:3.13)),.8+3*f);
+   edge.set(Math.min(18300,root*spread*(feedback<0?6.31:8.7)),.62+1.4*f);
+   air=.95-.009*dark;body=feedback<0 ? .45 : 1;
+   hot=1.35+f;
+  },
+  tick(x){
+   const b=bottom.tick(x,'band'),m=middle.tick(x,'band'),e=edge.tick(x,'band');
+   return Math.tanh(hot*(body*b+.76*m+air*e));
+  }
+ };
+}
+// Voiced to travel from round vowels to a narrow growl. Tune transposes
+// the whole tract. A partial pitch follow leaves the vowel recognizable.
+const vowels=[[315,760,2230],[490,920,2420],[795,1260,2650],[535,1840,2540],[295,2310,3120]];
+function throat(){
+ const bands=[svf(),svf(),svf()];
+ let envelope=0,drive=1,p=0;
+ return {
+  clear(){envelope=0;for(const band of bands)band.clear()},
+  tune(hz,shape,pressure){
+   p=pressure;drive=1.2+4*p;
+   const q=3+10*p,focus=shape*4;
+   const tilt=clip((hz/110)**.52,.42,3.8);
+   // Each attack opens the vowel, then gradually returns it to Shape.
+   const v=focus+Math.min(4-focus,1.6)*p*envelope/(.09+envelope);
+   const index=Math.min(3,Math.floor(v)),a=vowels[index],b=vowels[index+1];
+   for(let j=0;j<3;j++){
+    const f=a[j]+(b[j]-a[j])*(v-index);
+    bands[j].set(f*tilt,q/(1+.18*j));
+   }
+  },
+  tick(x){
+   const level=Math.abs(x);
+   envelope+=(level>envelope ? .0045 : .00021)*(level-envelope);
+   const y=Math.tanh(drive*x);
+   const mouth=bands[0].tick(y,'band')+.91*bands[1].tick(y,'band')+.54*bands[2].tick(y,'band');
+   return Math.tanh((1.65+p)*mouth);
+  }
+ };
+}
+
+// First-order antiderivative antialiasing of x / sqrt(1 + x²).
+// The divided difference simplifies without a near-zero denominator.
+
+function softBand(){
+ let last=0,prev=1,drive=1,trim=1;
+ return {
+  set(d){drive=d;trim=1/Math.sqrt(d)},
+  clear(){last=0;prev=1},
+  tick(x){
+   const v=drive*x,s=Math.sqrt(1+v*v);
+   const y=(v+last)/(s+prev);
+   last=v;prev=s;
+   return trim*y;
+  }
+ };
+}
+function crushBands(){
+ const low=softBand(),mid=softBand(),high=softBand();
+ let a,b,lo=0,hi=0,balance;
+ const pole=f=>1-Math.exp(-TAU*Math.min(f,18000)/SR);
+ return {
+  tune(hz,shape,p){
+   const hot=32*p*p,tilt=2**(3*(shape-.5));
+   low.set(1+hot*.48/tilt);mid.set(1+hot*1.35);high.set(1+hot*3*tilt);
+   balance=Math.sqrt(tilt);a=pole(hz*1.8);b=pole(hz*15);
+  },
+  clear(){lo=hi=0;low.clear();mid.clear();high.clear()},
+  tick(x){
+   lo+=a*(x-lo);hi+=b*(x-hi);
+   // The three bands sum to x before their separate saturation stages.
+   return low.tick(lo)/balance+mid.tick(hi-lo)+high.tick(x-hi)*balance;
+  }
+ };
+}
+// 0 and 1 retain the exact positive and negative feedback delay paths.
+// All other types share their live control-rate implementations with the lab.
+const bodyNames=['Comb +','Comb −','Pressure','Throat','Skin','Crush'];
+function bodyUnit(type){
+ if(type===3)return throat();
+ if(type===5)return crushBands();
+ const skin=type===4,bank=skin?modalBank(false):pressureBank();
+ return {
+  clear(){bank.clear()},
+  tune(hz,shape,p){bank.set(hz,100*p,100*(1-shape),skin?1:2**(1.7*(shape-.5)))},
+  tick(x){return (skin?2.1:1.35)*bank.tick(Math.tanh(x))}
  };
 }
 function saw(p,d){
@@ -1702,18 +1855,18 @@ const control=[
  ['BEND',-12,12,'Pitch scoop on each gate. The sub and ring tuning stay steady'],
  ['OSC BUS',0,100,'Overall level of A, B and their product before the resonators'],
  ['STRIKE',0,100,'Inject the selected strike into the same loop input'],
- ['RING TUNE',-12,24,'Tune the delay relative to A in semitones'],
- ['REGEN',0,100,'Return the damped delay to its own input'],
+ ['RING TUNE',-12,24,'Tune R1 relative to A in semitones'],
+ ['REGEN',0,100,'Control R1 feedback or body intensity'],
  ['DAMP',0,100,'Darken each trip through the delay'],
- ['WET',0,100,'Choose how much of the delayed signal reaches the filter'],
+ ['WET',0,100,'Blend the two returns with the dry signal before Tone'],
  ['FOCUS',0,100,'Move the two filter bands together'],
  ['GAP',0,36,'Separate the filter bands in semitones'],
  ['BANDS',-24,24,'Gain for both bands when linked, or the lower band when split'],
  ['Q',0,100,'Narrow both filter bands'],
- ['DRIVE',0,100,'Saturate before the delays, before Tone or after Tone, according to the Drive switch'],
+ ['DRIVE',0,100,'Saturate before the bodies, before Tone or after Tone, according to the Drive switch'],
  ['SUB',0,100,'Level of the clean sine, independent of the upper sound'],
  // Expansion. Keep original indices intact for patches and CV assignments.
- ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the delays only'],
+ ['NOISE',0,100,'Set the level of coloured noise sent to Excite, A phase or the body send only'],
  ['COLOUR',0,100,'Centre frequency of the noise band'],
  ['LENGTH',0,100,'Noise decay after each note. Turn fully up to sustain for the whole gate'],
  ['C RATIO',25,800,'Set C relative to A, or set the rate in LFO range'],
@@ -1722,16 +1875,16 @@ const control=[
  ['SELF PM',-100,100,'Return the previous sample of the filtered upper path into the phase of A'],
  ['PHASE',0,1,'Reset A, B and C on each new gate or let them run freely'],
  ['BEND TIME',5,300,'Pitch bend decay time after each gate'],
- ['R1 SIGN',0,1,'Reverse the feedback polarity of the first resonator'],
- ['R2 TUNE',-1200,1200,'Second resonator offset from Ring Tune in cents'],
+ ['BODY',0,5,'Choose signed Twin comb, Pressure, Throat, Skin or Crush for both returns'],
+ ['R2 TUNE',-1200,1200,'Second body offset from Ring Tune in cents'],
  ['R2 REGEN',-100,100,'Independent signed feedback for the second resonator'],
- ['R2 LEVEL',0,100,'Second delay return level before Wet. Regen stays independent'],
+ ['R2 LEVEL',0,100,'Second return level before Wet. Regen stays independent'],
  ['EQ LINK',0,1,'Split the gains so Bands sets the low band and High Gain sets the upper one'],
  ['HIGH GAIN',-24,24,'Gain of the upper EQ band when split. Turning this control splits the bands'],
  ['EXT LEVEL',0,100,'External input before the resonators, EQ and drive'],
  ['A LEVEL',0,100,'Direct level of A. The A × B product remains available at zero'],
  ['AB MIX',0,1,'Add AB independently or fade the direct pair out as AB comes up'],
- ['R1 LEVEL',0,100,'First delay return level before Wet. Regen stays independent'],
+ ['R1 LEVEL',0,100,'First return level before Wet. Regen stays independent'],
  ['SHAPE B',0,100,'Waveform of B before its fader. Also feeds A × B and Mod Wave'],
  ['MOD WAVE',0,100,'Blend the sine of B into shaped B before MOD 1'],
  ['BANK A',0,waveNames.length-1,'Choose a bank for A. Shape A and its CV scan the selected bank'],
@@ -2014,7 +2167,16 @@ function engine(settings,bank,observe){
  let lastSync=0,mode=0,compensation=1,externalPM=+!!p.inlets.pm,externalRes=+!!p.inlets.res;
  // In the simulator each independent socket can take the EXT bus, the short kick or a local probe.
  function inlet(src,ext,test){return src===1?ext:src===2?B.short[at]:src===3?test:0}
- let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=1-2*p.knobs[31];
+ let ptr=0,delay2=0,eq2=0,noiseEnv=1,noiseSeed=431,polarity=p.knobs[31]===1?-1:1;
+ // Allocate once. Changing Body or choking a tail never constructs a filter
+ // in the sample loop. Both returns retain the original faders and RES wiring.
+ const bodies=[null,null,...[2,3,4,5].map(type=>[bodyUnit(type),bodyUnit(type)])];
+ let selectedBody=bodies[p.knobs[31]],lastR1=0,lastR2=0,r2Sign=p.knobs[33]<0?-1:1;
+ function clearReturns(){
+  if(selectedBody){selectedBody[0].clear();selectedBody[1].clear()}
+  else{line.clear();line2.clear()}
+  lastR1=lastR2=0;echoTail=previousEcho;echoFade=1;
+ }
  let previousUpper=0,previousEcho=0,previousOsc=0,echoTail=0,oscTail=0,echoFade=0,oscFade=0;
  const levels=new Float32Array(channelIds.length);
  // Native-rate scope history for the two output jacks. Reads never touch the signal path.
@@ -2022,7 +2184,7 @@ function engine(settings,bank,observe){
  let extPeak=0,chokeCount=0;
  function meter(i,value){levels[i]=Math.max(levels[i],Math.abs(value))}
  function choke(){
-  line.clear();line2.clear();echoTail=previousEcho;echoFade=1;chokeCount++;
+  clearReturns();chokeCount++;
  }
  function noteOn(){
   age=0;
@@ -2097,7 +2259,7 @@ function engine(settings,bank,observe){
   if(rise&&cue){update(cue.p);recallID=cue.token;cue=null}
   modulate(rise,s.once?at*s.bpm/(60*SR):8*u);
   for(let i=0;i<k.length;i++){
-   if(i===BANK_A||i===BANK_B){k[i]=p.knobs[i];continue}
+   if(i===BANK_A||i===BANK_B||i===31){k[i]=p.knobs[i];continue}
    let v=p.knobs[i];
    if(internal[i]){
     const min=control[i][1],max=control[i][2];
@@ -2135,7 +2297,16 @@ function engine(settings,bank,observe){
   delay=clip(SR/fund-(1-damp)/damp,3,4094);
   const fund2=clip(aHz*2**(k[12]/12+k[32]/1200),26,5000);
   delay2=clip(SR/fund2-(1-damp)/damp,3,4094);
-  polarity+=.08*(1-2*p.knobs[31]-polarity);
+  if(selectedBody!==bodies[k[31]]){
+   selectedBody=bodies[k[31]];clearReturns();
+   r2Sign=k[33]<0?-1:1;
+  }
+  if(selectedBody){
+   selectedBody[0].tune(fund,k[14]*.01,k[13]*.01);
+   selectedBody[1].tune(fund2,k[14]*.01,Math.abs(k[33])*.01);
+   r2Sign+=.08*((k[33]<0?-1:1)-r2Sign);
+  }
+  polarity+=.08*((k[31]===1?-1:1)-polarity);
   regen=.996*k[13]/100*polarity;
   colour.set(noiseHz(k[23]),1.35);
   noiseEnv=k[24]>=99.95?1:Math.exp(-age*1000/noiseMs(k[24]));
@@ -2296,11 +2467,22 @@ function engine(settings,bank,observe){
     const test=io.res===3?(noiseSeed/2147483648-1)*Math.exp(-(total%24000)/360):0;
     send+=externalRes*(inlet(io.res,ext,test)-send);
    }
-   const r1=line.read(delay,damp),r2=line2.read(delay2,damp);
-   const d1=line.damped(),d2=line2.damped();
-   line.write(send+regen*((1-mix[CROSS])*d1+mix[CROSS]*d2));
-   line2.write((1-mix[SERIES])*send+mix[SERIES]*r1+
-    .996*k[33]*.01*((1-mix[CROSS])*d2+mix[CROSS]*d1));
+   let r1,r2;
+   if(selectedBody){
+    // Cross-feed uses the previous samples. Bound the coupling separately
+    // from the two pressures so a resonant mode cannot feed itself unchecked.
+    const cross=mix[CROSS];
+    r1=selectedBody[0].tick(send+(cross ? .0006*k[13]*Math.tanh(lastR2)*cross:0));
+    const input2=send+mix[SERIES]*(r1-send)+(cross ? .0006*Math.abs(k[33])*Math.tanh(lastR1)*cross:0);
+    r2=selectedBody[1].tick(input2)*r2Sign;
+    lastR1=r1;lastR2=r2;
+   }else{
+    r1=line.read(delay,damp);r2=line2.read(delay2,damp);
+    const d1=line.damped(),d2=line2.damped();
+    line.write(send+regen*((1-mix[CROSS])*d1+mix[CROSS]*d2));
+    line2.write((1-mix[SERIES])*send+mix[SERIES]*r1+
+     .996*k[33]*.01*((1-mix[CROSS])*d2+mix[CROSS]*d1));
+   }
    // Independent return levels. Keep the original operation order for complementary gains.
    let echo=k[40]+k[34]===100?r1+k[34]*.01*(r2-r1):(r1*k[40]+r2*k[34])*.01;
    if(echoFade>0){echo+=echoFade*(echoTail-echo);echoFade-=1/48}
@@ -2502,7 +2684,15 @@ const recipes=[
   {mod:1,ring:0,drive:1,noise:0},{trim:8.5,slug:'cold-glass',scene:1,beats:8}]
 ];
 for(const r of recipes)upgradeSound({knobs:r[1]});
-// Named settings for the four extended banks. Each entry expands once into a
+// The same two contours work on the live panel and in the example bank.
+function kickMotion(tail,snap){
+  const m=motionDefaults();
+  m.amp=1;
+  Object.assign(m.env[0],{kind:0,attack:0,decay:tail,curve:-24});
+  Object.assign(m.env[1],{kind:0,attack:0,decay:snap,curve:-38});
+  return m;
+}
+// Named settings for the extended banks. Each entry expands once into a
 // complete patch. Nothing is inherited from the previously selected sound.
 {
  const keys=['shapeA','ratio','fine','pm','b','sync','unison','spread','tune','bend','bus','strike',
@@ -2517,7 +2707,7 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   // Scene, Hold and the example source are for listening links only.
   return (name,trim,scene,settings,modulation,tip,extra={})=>{
    const {mod='chain',ring='parallel',driveAt='post',noiseTo='mix',beats=8,exciter=0,
-    hold=false,external=0,ab=0,tone=0,...params}={...base,...defaults,...settings};
+    hold=false,external=0,ab=0,tone=0,body,...params}={...base,...defaults,...settings};
    const wiring={ab,tone,mod:['chain','fork','mutual'].indexOf(mod),ring:['parallel','series','cross'].indexOf(ring),
     drive:['pre','mid','post'].indexOf(driveAt),noise:['mix','pm','wet'].indexOf(noiseTo)};
    const knobs=init.slice();
@@ -2526,6 +2716,11 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
     if(!(key in index))throw Error(name+' · unknown setting '+key);
     knobs[index[key]]=key==='ratio'?ratios.indexOf(value):key==='unison'?stack.indexOf(value):
      key==='bankA'||key==='bankB'?waveNames.indexOf(value):value;
+   }
+   if(body!==undefined){
+    const type=bodyNames.indexOf(body);
+    if(type<0)throw Error('Unknown body '+body);
+    knobs[31]=type;
    }
    const routes=Object.entries(modulation).map(([key,[source,depth]])=>[index[key],source,depth]);
    const slug=name.toLowerCase().replaceAll(' ','-');
@@ -2558,12 +2753,12 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  const choir=family('Atmospheres','Choir',{hold:true,bankA:'Vowel',shapeA:45,b:21,ratio:2,shapeB:13,focus:54,gap:17,bands:11,high:5,q:54,drive:16});
  choir('Vespers',2.5,1,{unison:3,spread:27,ratio:1.5,bankB:'Vowel',shapeB:68,b:58,wet:27,regen:83},
   {shapeA:tri(41),shapeB:tri(-28),high:sine(17),b:tri(-15)},'The two vowels move in opposite directions. Raise B for the harmony above the root.');
- choir('Mouth of stone',6.5,3,{tune:-4,ratio:.5,b:0,pm:15,cRatio:75,pm2:9,bankB:'Teeth',pmWave:17,wet:46,negative:1,pitch:7,regen:86,driveAt:'mid'},
-  {shapeA:sine(27),focus:tri(-26),pmWave:sine(-12),q:sine(32)},'A silent suboctave shapes the consonants. Reduce MOD 1 to leave the resonant vowel.');
+ choir('Mouth of stone',3,3,{body:'Throat',tune:-4,ratio:.5,b:0,pm:15,cRatio:75,pm2:9,bankB:'Teeth',pmWave:17,driveAt:'mid',damp:18,pitch:2,regen:71,wet:57},
+  {shapeA:sine(27),focus:tri(-26),pmWave:sine(-12),q:sine(32),damp:tri(24)},'A silent suboctave shapes the consonants. Reduce MOD 1 to leave the resonant vowel.');
  choir('Vapour',-2,0,{tune:12,b:0,a:62,noise:47,noiseTo:'wet',colour:69,length:100,wet:70,regen:94,damp:20,offset:702,r2:64,regen2:91},
   {colour:sine(23),noise:sine(-29),shapeA:ramp(-40),damp:ramp(14)},'Turn down A to uncover a breathy tuned chord. R2 adds a fifth to the hiss.');
- choir('Low mass',6,5,{tune:-12,ratio:.75,bankB:'Vowel',b:65,product:13,shapeA:21,shapeB:80,pdA:-28,pdB:37,gap:25,bands:6,high:-13},
-  {pdA:sine(-8),shapeB:sine(-18),shapeA:sine(20),bands:tri(30),high:tri(-19)},'One voice sits a fourth under the other. The two EQ gains exchange emphasis over two bars.');
+ choir('Low mass',4,5,{body:'Throat',tune:-12,ratio:.75,bankB:'Vowel',b:65,product:13,shapeA:21,shapeB:80,pdA:-28,pdB:37,gap:25,bands:6,high:-13,damp:39,regen:48,wet:37,pitch:-2},
+  {pdA:sine(-8),shapeB:sine(-18),shapeA:sine(20),bands:tri(30),high:tri(-19),damp:sine(-19)},'The fourth moves through a slowly closing mouth. The two EQ gains exchange emphasis over two bars.');
  choir('Afterimage',4,2,{ratio:2.5,bankB:'Hollow',b:8,pm:8,mod:'fork',pm2:10,cRatio:200,wet:32,ring:'series',r2:87,r1:0,offset:-702,regen2:89},
   {gap:ramp(-17),shapeA:ramp(47),pm2:sine(9),r2:kick(-53)},'The second return echoes the vowel in the spaces between kicks. Turn R1 up to hear the intermediate pitch.');
  const machine=family('Atmospheres','Machine',{hold:true,beats:4,noise:17,length:100,wet:48,regen:83,r2:58,offset:316,regen2:-77,drive:37});
@@ -2571,8 +2766,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {shapeA:tri(25),fine:sine(44),noise:kick(35),pm2:sine(7)},'A coarse rotating tone picks up a scrape on each kick. Reduce Noise to smooth the blade.');
  machine('Piston bank',8,4,{shapeA:90,b:58,ratio:.5,shapeB:55,tune:-12,beats:1,driveAt:'pre',colour:22,pitch:-7,ring:'cross',regen2:81,sub:29},
   {bus:tri(57),r1:kick(-60),r2:kick(35),drive:ramp(31)},'Each beat trades a low pulse for a crossed echo. Compare one beat with half a beat.');
- machine('Ball bearing',6.5,0,{a:0,product:88,bankB:'Teeth',ratio:5,fine:-19,noiseTo:'wet',pitch:14,offset:-813,ring:'series',r1:28,beats:.5},
-  {shapeB:sine(39),fine:ramp(47),r1:ramp(-19),wet:kick(43)},'The fast chattering comes from the ring product. Lower A × B for a trail of rolling noise.');
+ machine('Ball bearing',7.5,0,{body:'Skin',a:0,product:88,bankB:'Teeth',ratio:5,fine:-19,noiseTo:'wet',pitch:14,offset:-813,ring:'series',r1:28,beats:.5,regen:66,regen2:75,damp:78,wet:52},
+  {shapeB:sine(39),fine:ramp(47),r1:ramp(-19),wet:kick(43),regen:sine(12)},'The ring product rattles two skins in series. Lower A × B for a trail of rolling noise.');
  machine('Pressure valve',0.5,1,{bus:35,a:0,noise:82,noiseTo:'wet',colour:34,wet:100,pitch:5,regen:95,offset:94,regen2:89,damp:29,r2:82,driveAt:'mid'},
   {noise:kick(-81),colour:ramp(32),regen2:ramp(-4),offset:tri(3)},'Noise rushes back after each kick. Sweep R2 Tune across unison to change the pressure beating.');
  machine('Station six',5.5,6,{tune:-10,ratio:1.75,pm:32,cRatio:125,pm2:17,pmWave:52,shapeA:6,shapeB:90,self:-22,noise:7,drive:53,ring:'cross',offset:600},
@@ -2605,10 +2800,10 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {tune:ramp(-50),bus:ramp(-27),pdA:ramp(-26),sub:ramp(24)},'The top pair drops two octaves and leaves a low sine behind. Pull Sub down for a thinner stop.');
  dive('Drain',-4,4,{a:0,bus:35,noise:87,length:100,colour:67,wet:100,regen:95,noiseTo:'wet',pitch:6,offset:-601,r2:79,regen2:-86,damp:45},
   {pitch:ramp(-46),damp:ramp(42),colour:ramp(-30),r2:ramp(-21)},'Only the pipes change pitch. Open Damp to keep the falling whistle bright.');
- dive('Spent shell',1.5,5,{hold:false,tune:7,bend:12,bendMs:148,ratio:6,pm:13,shapeA:0,noise:27,colour:78,length:17,reset:1,wet:66,pitch:10,negative:1,r2:53,offset:318},
-  {bendMs:sine(46),pm:note(32),noise:note(26),damp:note(-29)},'Bend Time moves between fast clicks and long drops. Reset makes the attacks repeat.');
- dive('Gravity well',6,1,{bankA:'Vowel',ratio:.5,pm:32,cRatio:244,pm2:17,focus:58,gap:12,q:61,bands:14,high:-8,sub:30},
-  {shapeA:ramp(-50),pm:ramp(-31),cRatio:ramp(-24),focus:ramp(-44),high:ramp(26)},'The formant and C descend while the bass holds. Listen to the static root at Sub.');
+ dive('Spent shell',3,5,{body:'Skin',hold:false,tune:7,bend:12,bendMs:148,ratio:6,pm:13,shapeA:0,noise:27,colour:78,length:17,reset:1,pitch:10,r2:53,offset:318,damp:89,regen:78,wet:61,regen2:71},
+  {bendMs:sine(46),pm:note(32),noise:note(26),damp:note(-29),pitch:note(15)},'Bend Time alternates clicks and long drops into two drumheads. Reset makes the attacks repeat.');
+ dive('Gravity well',3,1,{body:'Throat',bankA:'Vowel',ratio:.5,pm:32,cRatio:244,pm2:17,focus:58,gap:12,q:61,bands:14,high:-8,sub:30,damp:86,wet:55,regen:63},
+  {shapeA:ramp(-50),pm:ramp(-31),cRatio:ramp(-24),focus:ramp(-44),high:ramp(26),damp:ramp(-35)},'The vowel slides down while the bass holds. Listen to the static root at Sub.');
  dive('Afterburn',-3.5,2,{b:36,ratio:2,shapeB:85,tune:5,noise:39,noiseTo:'pm',length:100,colour:64,drive:65,wet:70,regen:93,ring:'series',regen2:92,offset:-702,r2:81},
   {bus:ramp(-55),noise:ramp(-36),r1:ramp(-19),r2:ramp(17),damp:ramp(41)},'The source drops out before the second delay. Lower R2 Regen to shorten the last breath.');
  const siren=family('Transitions','Siren',{hold:true,tune:5,shapeA:25,ratio:2,b:40,beats:4,drive:36,wet:19,regen:62});
@@ -2625,8 +2820,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  const chop=family('Transitions','Chop',{hold:true,bus:47,beats:.5,drive:44,sub:21});
  chop('Shutter',8.5,2,{bankA:'Teeth',unison:3,spread:33,ratio:2,pm:7,noise:9,colour:77},
   {bus:tri(99),shapeA:tri(47),noise:kick(35),sub:tri(20)},'Hard gaps between eighth-note teeth. Reduce Osc Bus depth for a smoother tremolo.');
- chop('Backspin',10,0,{shapeA:92,shapeB:43,b:60,ratio:.75,product:47,fade:1,wet:36,regen:73,pitch:-5,driveAt:'pre'},
-  {bus:ramp(52),product:ramp(-46),fine:ramp(-35),wet:kick(39)},'The product recedes as the saw swells, then cuts off. Reverse the Osc Bus depth to invert the chop.');
+ chop('Backspin',8,0,{body:'Crush',shapeA:92,shapeB:43,b:60,ratio:.75,product:47,fade:1,pitch:-5,driveAt:'pre',damp:27,regen:78,wet:48},
+  {bus:ramp(52),product:ramp(-46),fine:ramp(-35),wet:kick(39),damp:ramp(27)},'The saw swells as the distortion climbs out of the low band. Reverse the Osc Bus depth to invert the chop.');
  chop('Cutout',1.5,5,{shapeA:3,shapeB:82,pm:27,ratio:3.5,pmWave:53,beats:1,drive:51,self:-8,focus:63,bands:12,high:-16},
   {pmWave:ramp(47),self:ramp(-6),bus:kick(-65),high:sine(27)},'The kick punches holes through a changing PM texture. Change the kick lane to move the holes.');
  chop('Static clutch',1.5,3,{bus:35,a:0,sub:0,noise:59,colour:49,length:100,wet:68,noiseTo:'mix',regen:91,negative:1,offset:-314,regen2:88,r2:92,ring:'cross',driveAt:'mid'},
@@ -2634,14 +2829,14 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  chop('Rotor wash',5,1,{unison:5,spread:52,ratio:.5,b:71,shapeA:81,shapeB:23,mod:'mutual',pm:6,pm2:19,beats:1},
   {bus:sine(49),spread:tri(-44),pm2:kick(23),pdB:sine(-29)},'A slow blade passes over the suboctave. Switch from one beat to half a beat for a faster pass.');
  const impact=family('Transitions','Impact',{reset:1,beats:4,wet:50,regen:88,drive:46,bend:11,bendMs:60,bus:9});
- impact('Pile driver',7.5,4,{shapeA:14,ratio:2,pm:5,strike:34,sub:63,pitch:-12,damp:66,driveAt:'pre',exciter:2},
-  {bus:note(88),pm:note(33),strike:tri(31),sub:note(27)},'A short pitch drop hits a pipe an octave below. Turn Strike down to separate the played note from BAMBAM.');
+ impact('Pile driver',10.5,4,{body:'Pressure',shapeA:14,ratio:2,pm:5,strike:34,sub:63,driveAt:'pre',exciter:2,pitch:-5,damp:29,regen:83,wet:71},
+  {bus:note(88),pm:note(33),strike:tri(31),sub:note(27),damp:note(63)},'A pitch drop drives a narrow low resonance. Turn Strike down to separate the played note from BAMBAM.');
  impact('Glass floor',-0.5,3,{tune:12,ratio:5,b:12,shapeA:0,pm:12,pm2:11,cRatio:348,noise:44,length:31,colour:85,noiseTo:'wet',wet:73,regen:96,r2:87,regen2:94,offset:377,damp:12,bendMs:9},
   {bus:note(77),length:tri(21),pm2:note(30),r2:kick(-58)},'The high noisy transient changes length from hit to hit. Choke the two glassy returns together.');
  impact('Vacuum seal',7,1,{tune:-5,shapeA:84,ratio:1.5,b:57,bend:-9,bendMs:206,negative:1,ring:'series',offset:-498,regen2:-86,r2:83,wet:72,noise:31,colour:43,length:31},
   {bus:note(74),bend:tri(11),colour:note(47),damp:note(42)},'Each onset starts low and opens up. Pull R2 down to hear the first negative loop.');
- impact('Detonator',6.5,6,{shapeA:0,ratio:8,pm:11,product:36,strike:27,exciter:1,noise:46,noiseTo:'pm',length:23,drive:70,wet:38,ring:'cross',offset:600,r2:72,regen2:-88},
-  {bus:note(91),product:note(63),strike:kick(47),bendMs:ramp(18)},'The burst is strongest where a gate meets a kick. Raise A × B to harden the tail.');
+ impact('Detonator',3.5,6,{body:'Skin',shapeA:0,ratio:8,pm:11,product:36,strike:27,exciter:1,noise:46,noiseTo:'pm',length:23,drive:70,ring:'cross',offset:600,r2:72,damp:63,regen:86,regen2:72,wet:63},
+  {bus:note(91),product:note(63),strike:kick(47),bendMs:ramp(18),damp:note(31)},'A burst of grit sets off two coupled skins. Raise A × B to harden the tail.');
  impact('Last word',5,0,{ratio:1.25,fine:-86,b:68,unison:5,spread:42,bend:-4,bendMs:24,wet:73,regen:96,pitch:7,offset:-702,r2:72,regen2:96,driveAt:'mid'},
   {bus:note(93),spread:note(36),r1:tri(-26),regen2:kick(-35)},'A short minor chord leaves a fifth ringing behind it. The kick clears part of the lower return.');
  // 079–103 · Leads are played with the existing pitch and gate lanes.
@@ -2654,13 +2849,13 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {pdB:tri(17),bus:kick(-75),focus:note(29),b:kick(-44)},'A minor chord pumps against the kick. Shorten the gap by easing the negative Osc Bus CV.');
  anthem('Floodlights',6.5,2,{tune:12,ratio:1.5,bankA:'Pair',shapeA:99,shapeB:25,pdA:34,pm:3,spread:32,wet:29,negative:1,pitch:12,regen:75},
   {pm:note(12),pdA:ramp(-15),shapeB:tri(24),r1:kick(-61)},'A thin high fifth rides a broad saw. Turn MOD 1 down for a cleaner attack.');
- anthem('Crowd surge',3,5,{tune:0,ratio:.5,fine:-5,shapeA:58,shapeB:81,b:64,drive:61,driveAt:'pre',noise:16,length:15,colour:77,reset:1,beats:2},
-  {bus:note(29),noise:note(35),fine:sine(3),spread:tri(16)},'The suboctave is a shaped pulse through drive. Pull B down and compare it with the clean Sub fader.');
+ anthem('Crowd surge',2.5,5,{body:'Pressure',tune:0,ratio:.5,fine:-5,shapeA:58,shapeB:81,b:64,drive:61,driveAt:'pre',noise:16,length:15,colour:77,reset:1,beats:2,damp:42,regen:67,wet:51},
+  {bus:note(29),noise:note(35),fine:sine(3),spread:tri(16),damp:tri(29)},'Three driven bands fan out above the suboctave. Pull B down and compare it with the clean Sub fader.');
  const hoover=family('Hardcore leads','Hoover',{unison:5,spread:64,shapeA:58,shapeB:94,b:78,bend:8,bendMs:129,drive:43,beats:4});
  hoover('Vacuum tube',5.5,4,{ratio:.5,fine:-14,bankA:'Pair',shapeA:97,pdB:-31,wet:22,regen:68},
   {bendMs:sine(29),spread:note(30),shapeB:tri(-19)},'The upper saw and low pulse fall together. Bend Time stretches the swoop across successive notes.');
- hoover('Magnetron',4.5,2,{ratio:3.5,sync:1,pm:11,shapeA:34,product:32,fade:1,bend:-7,bendMs:82,beats:1},
-  {fine:tri(47),product:note(50),pm:note(19),pdB:ramp(34)},'A hard-synced product bites before the stack opens. Raise A × B to keep that edge.');
+ hoover('Magnetron',4,2,{body:'Crush',ratio:3.5,sync:1,pm:11,shapeA:34,product:32,fade:1,bend:-7,bendMs:82,beats:1,damp:68,regen:81,wet:55,pitch:-6},
+  {fine:tri(47),product:note(50),pm:note(19),pdB:ramp(34),regen:note(-29)},'A hard sync bite gives way to three driven bands. Raise A × B to keep that edge.');
  hoover('Bad weather',2.5,1,{ratio:1,fine:23,bend:12,bendMs:290,bankB:'Hollow',shapeB:47,noise:28,noiseTo:'pm',length:44,colour:65,spread:77},
   {noise:note(37),shapeB:ramp(47),fine:tri(12),drive:ramp(-17)},'A long pitch fall starts in a burst of phase noise. Sweep Shape B to change the hollow tail.');
  hoover('Car alarm',2.5,5,{tune:5,ratio:2.5,sync:1,shapeA:84,pm:5,shapeB:37,bend:-10,bendMs:59,unison:3,beats:.5,focus:65,bands:10,q:68},
@@ -2670,8 +2865,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  const scream=family('Hardcore leads','Screech',{shapeA:17,shapeB:78,ratio:3.5,pm:33,pm2:16,drive:65,reset:1,beats:2});
  scream('Arc flash',6,6,{bankA:'Teeth',bankB:'Hollow',pmWave:63,mod:'mutual',self:14,bend:-6,bendMs:33,focus:69,bands:16,high:-9,q:67},
   {pm2:note(43),self:tri(10),shapeA:ramp(17),focus:kick(-33)},'A and B scream into each other on the attack. Lower MOD 2 to calm the feedback without removing B from A.');
- scream('Pinch point',6.5,4,{ratio:5,pm:17,cRatio:150,pm2:12,shapeA:0,pdA:45,shapeB:95,sync:1,product:27,driveAt:'pre',wet:37,pitch:12,regen:81,negative:1},
-  {pmWave:note(-75),pdA:note(21),fine:tri(36),product:sine(24)},'B starts close to a sine and sharpens into a narrow pulse. Reduce Mod Wave depth to keep the attack bright.');
+ scream('Pinch point',2.5,4,{body:'Throat',ratio:5,pm:17,cRatio:150,pm2:12,shapeA:0,pdA:45,shapeB:95,sync:1,product:27,driveAt:'pre',damp:52,pitch:1,regen:87,wet:64},
+  {pmWave:note(-75),pdA:note(21),fine:tri(36),product:sine(24),damp:sine(30)},'The mouth narrows as B turns into a pulse. Reduce Mod Wave depth to keep the attack bright.');
  scream('Needle eye',4.5,5,{ratio:7,bankB:'Vowel',shapeB:42,mod:'fork',cRatio:350,pm2:26,pm:13,bus:22,bend:9,bendMs:7,beats:.5,noise:16,length:8,colour:81},
   {bus:note(75),cRatio:tri(14),shapeB:ramp(40),pm:note(22)},'Two parallel modulators spit out short high notes. Set MOD 2 to zero to leave the vowel alone.');
  scream('Rail brake',7.5,3,{ratio:4/3,fine:100,pm:19,mod:'mutual',pm2:33,product:55,fade:1,self:-27,wet:51,ring:'cross',pitch:6,r2:63,regen:86,regen2:73,offset:-605,driveAt:'mid'},
@@ -2685,8 +2880,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {focus:note(52),gap:tri(-34),q:kick(-39),pdA:sine(13)},'A pulse and its suboctave feed two positive peaks. Change Gap while the decaying sweep runs.');
  acid('Corrosion',8.5,6,{bankA:'Teeth',shapeA:35,pm:8,ratio:1.5,noise:19,noiseTo:'pm',length:19,colour:70,self:-13,drive:74,driveAt:'pre',wet:22,regen:71,negative:1},
   {focus:note(56),bands:kick(-42),shapeA:tri(31),self:ramp(11)},'Kicks turn the lower peak into a cut. Reduce the Bands CV to let the resonance speak through the beat.');
- acid('Battery',4,2,{shapeA:0,pdA:34,pdB:-62,ratio:2,shapeB:0,b:42,pm:4,high:16,bands:-16,q:57,beats:.5},
-  {focus:tri(38),high:note(15),pdA:note(29),b:ramp(-36)},'The peaks come from two bent sines. Centre both PD controls to hear how much grit the bend adds.');
+ acid('Battery',5.5,2,{body:'Crush',shapeA:0,pdA:34,pdB:-62,ratio:2,shapeB:0,b:42,pm:4,high:16,bands:-16,q:57,beats:.5,damp:42,regen:82,wet:54,pitch:4},
+  {focus:tri(38),high:note(15),pdA:note(29),b:ramp(-36),damp:tri(-27)},'Two bent sines push into the middle band. Centre both PD controls to hear how much grit the bend adds.');
  acid('Acid rain',1.5,1,{bankA:'Vowel',shapeA:52,focus:49,ratio:1.5,product:18,shapeB:22,wet:41,regen:87,offset:498,r2:52,regen2:-83,ring:'series',beats:4},
   {shapeA:note(-51),focus:sine(34),r1:tri(-38),r2:tri(46),product:note(29)},'The vowel snaps shut over a series return. Push R2 up to accent the fourth.');
  const rave=family('Hardcore leads','Rave',{reset:1,tune:12,drive:38,bus:34,beats:4});
@@ -2696,8 +2891,8 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {product:note(39),pdA:tri(12),b:kick(-37)},'A sine and its third harmonic feed the product fader. Add A × B for the second and fourth harmonics.');
  rave('Bitten reed',10.5,3,{shapeA:24,bankB:'Hollow',shapeB:74,ratio:2.5,b:29,pm:12,pm2:6,cRatio:200,noise:25,length:20,colour:56,wet:42,negative:1,regen:83,pitch:12},
   {bus:note(58),length:sine(16),pm2:note(18),shapeB:ramp(-23)},'A short breath leads the reed tone. Set Noise to zero to expose the phase attack.');
- rave('Bounce house',2,0,{tune:0,shapeA:80,shapeB:52,ratio:1.25,b:49,fine:14,bend:-12,bendMs:34,unison:3,spread:27,focus:59,bands:14,gap:15,q:61,beats:.5},
-  {bus:note(57),focus:note(-30),shapeA:tri(17),bendMs:tri(9)},'A fast upward scoop meets a moving pulse width. Adjust Bend Time for the amount of bounce.');
+ rave('Bounce house',3.5,0,{body:'Pressure',tune:0,shapeA:80,shapeB:52,ratio:1.25,b:49,fine:14,bend:-12,bendMs:34,unison:3,spread:27,focus:59,bands:14,gap:15,q:61,beats:.5,damp:32,regen:64,wet:54},
+  {bus:note(57),focus:note(-30),shapeA:tri(17),bendMs:tri(9),damp:note(52)},'The three peaks close as the pulse scoops upward. Adjust Bend Time for the amount of bounce.');
  rave('Last train',0,1,{tune:7,ratio:1.5,fine:2,bankA:'Vowel',shapeA:20,bankB:'Pair',shapeB:83,b:57,unison:5,spread:28,wet:51,ring:'series',regen:91,r2:78,regen2:90,offset:702,r1:19,driveAt:'mid'},
   {bus:note(54),shapeA:tri(20),r2:kick(-49),pdB:sine(24)},'A sustained vocal fifth follows the pluck. Pull the direct A and B faders down after a note to hear the tail.');
  // 104–128 · Dedicated processors. The Strike fader is a second send.
@@ -2707,11 +2902,11 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
  punch('Concrete',8.5,4,{pitch:-7,damp:66,focus:24,bands:12,high:-8,q:35,wet:39},
   {drive:kick(35),wet:kick(-37),damp:tri(21)},'The transient hits pre-drive before the low return swells. Lower Wet to keep only the clipped attack.');
  punch('Tin can',7.5,0,{pitch:22,negative:1,regen:88,r2:61,offset:413,regen2:-84,wet:76,damp:19,focus:76,bands:13,q:57},
-  {r1:tri(-41),r2:tri(38),damp:kick(-17)},'Two short negative loops alternate. Turn R1 Sign positive to change the hollow attack.');
+  {r1:tri(-41),r2:tri(38),damp:kick(-17)},'Two short negative loops alternate. Select Comb + to change the hollow attack.');
  punch('Split skin',11.5,0,{external:2,exciter:1,ext:23,driveAt:'mid',pitch:5,r2:81,offset:-701,regen2:85,regen:92,wet:64,focus:36,gap:21,bands:-9,high:15,q:68},
   {high:kick(-36),r2:note(15),wet:sine(29),focus:tri(22)},'The upper band backs off during the kick. Move R2 Tune to change the lower drum pitch.');
- punch('Hydraulic',10.5,5,{drive:83,wet:48,ring:'series',r1:38,r2:87,regen2:69,offset:-1200,regen:77,pitch:7,damp:61,beats:1},
-  {ext:tri(33),damp:kick(-49),r1:ramp(34)},'A short bright impact turns into a low double hit. Lift R1 for more of the initial blow.');
+ punch('Hydraulic',4,5,{body:'Skin',drive:83,ring:'series',r1:38,r2:87,offset:-1200,pitch:7,beats:1,damp:77,regen:73,regen2:83,wet:59},
+  {ext:tri(33),damp:kick(-49),r1:ramp(34)},'The first membrane strikes a second one an octave down. Lift R1 for more of the initial blow.');
  punch('Broken cone',11,4,{driveAt:'post',drive:79,wet:34,ring:'cross',r2:41,offset:612,regen2:-91,regen:89,focus:34,bands:20,high:-19,q:77},
   {bands:kick(-43),focus:sine(24),q:ramp(-19),drive:sine(13)},'A wandering low peak hits the final drive. Lower Drive to hear the peak move through the dry input.');
  const tank=family('Processors','Tank',{...fx,exciter:2,external:1,wet:91,regen:94,r2:73,regen2:91,drive:33});
@@ -2783,14 +2978,14 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {shapeB:lfo2(34),pdA:lfo1(23)},'Wide suspended seconds move at unrelated rates. Switch B from a fourth to a fifth.',{chord:4,semi:5,voicing:2,l1:{sync:0,hz:.37},l2:{sync:0,hz:.13,phase:110}});
  perform(harmony,'Rusted bell',15.5,10,{shapeA:6,bankB:'Hollow',pm:7,product:17,b:9,wet:47,regen:92,pitch:7,negative:1},
   {pm:env1(24),bus:env2(-58)},'A diminished chord hits a negative feedback line. Shorten ENV 1 to isolate the clank.',{chord:5,semi:6,e1:{decay:44},e2:{attack:115}});
- perform(harmony,'Fault line',4,6,{bankA:'Teeth',shapeA:47,drive:74,product:23,bands:9,b:16,ratio:1.75,pm:8,reset:1},
-  {pdA:env1(-51),focus:lfo1(27)},'Two tritones above a clean low end. B runs at the seventh harmonic divided by four.',{chord:6,l1:{beats:.5,shape:3},e1:{decay:95}});
+ perform(harmony,'Fault line',4.5,6,{body:'Pressure',bankA:'Teeth',shapeA:47,drive:74,product:23,bands:9,b:16,ratio:1.75,pm:8,reset:1,damp:54,regen:82,wet:61},
+  {pdA:env1(-51),focus:lfo1(27),damp:env1(36)},'A pair of tritones slams into three resonant peaks. B runs at the seventh harmonic divided by four.',{chord:6,l1:{beats:.5,shape:3},e1:{decay:95}});
  perform(harmony,'Velvet concrete',8.5,12,{shapeA:27,bankB:'Vowel',b:17,spread:28,bands:7,drive:37},
   {shapeB:env2(55),focus:env1(34)},'Minor seventh with a soft release. Set the amp back to Gate for sharp cuts.',{chord:7,semi:0,amp:2,e2:{attack:14,decay:280,sustain:57,release:160}});
  perform(harmony,'Neon rain',11,8,{shapeA:11,bankB:'Hollow',b:15,shapeB:42,tune:7,wet:27,regen:85,pitch:12,sub:0},
   {b:env1(29),pdA:lfo2(12)},'Five pairs play a minor ninth. The highest pair sits a whole tone above the octave.',{chord:8,semi:12,amp:1,e1:{attack:2,decay:520,curve:-22}});
- perform(harmony,'Crush zone',3.5,5,{shapeA:74,bankB:'Teeth',b:35,drive:83,pm:5,ratio:1.25,spread:4},
-  {product:env1(34),pm2:lfo1(10)},'Five close pitches fight through one saturator. Turn Stretch down to collapse the cluster.',{chord:9,e1:{decay:53},l1:{shape:4,beats:.25,reset:1}});
+ perform(harmony,'Crush zone',4.5,5,{body:'Crush',shapeA:74,bankB:'Teeth',b:35,drive:83,pm:5,ratio:1.25,spread:4,damp:28,regen:91,wet:70},
+  {product:env1(34),pm2:lfo1(10),damp:lfo1(26)},'Five close pitches fight through three separate saturators. Turn Stretch down to collapse the cluster.',{chord:9,e1:{decay:53},l1:{shape:4,beats:.25,reset:1}});
  perform(harmony,'Outside air',5,7,{shapeA:20,shapeB:25,b:41,bankB:'Vowel',hold:true,fine:4,sub:26},
   {shapeB:lfo1(16),pdB:lfo2(-17)},'Custom fourths fan out above the root. Edit any of the four offsets while holding a note.',{chord:10,custom:[0,5,10,15,19],count:5,semi:0,l1:{beats:8},l2:{beats:3}});
  perform(harmony,'Split third',8,11,{b:75,shapeA:73,shapeB:56,unison:3,spread:22,bus:31,drive:31},
@@ -3010,6 +3205,67 @@ for(const r of recipes)upgradeSound({knobs:r[1]});
   {shapeA:ramp(57),pm2:tri(9)},'C changes the strength of the folding oscillator. Raise Shape A for a sharper moving peak.','Tanh Body',51);
  duo('FOLD','FOLD','Foundry line',0,4,{shapeA:0,shapeB:4,pm:68,pm2:73,mod:'chain',cRatio:150,ratio:2,ab:2,fold:43,product:29,drive:39,sub:39},
   {pm2:tri(24),pm:note(27),product:note(31),bus:kick(-51)},'C folds B and B folds A. Raise AB to add a third folder on the sum.','Classic',25);
+ // 217–224 · Self-contained kick voices. ENV 1 controls the body and sub
+ // together. ENV 2 falls much faster, driving pitch and the attack spectrum.
+ const hit=family('Mean kicks','Kick',{reset:1,shapeA:0,shapeB:0,ratio:2,bend:12,bendMs:24,
+  bus:92,a:96,sub:86,drive:57,focus:15,gap:24,bands:6,high:0,q:38,r1:91,wet:60,regen:71});
+ function drum(name,trim,body,tail,snap,settings,modulation,tip){
+  hit(name,trim,16,{body,...settings},modulation,tip,{motion:kickMotion(tail,snap)});
+ }
+ drum('Wrecking crew',8.5,'Pressure',296,38,
+  {bankA:'Tanh Body',shapeA:31,pm:9,pm2:8,cRatio:150,damp:39,regen:83,wet:72,drive:86,noise:18,colour:74,length:4},
+  {tune:env2(47),pm:env2(52),shapeA:env1(38),damp:env2(57),wet:env2(-52)},
+  'A short PM crack drives a heavy chest hit. Raise Regen for a narrower knock.');
+ drum('Broken jaw',11.5,'Throat',311,53,
+  {bankA:'Tanh Body',shapeA:23,ratio:1,pm:8,damp:4,regen:69,wet:57,drive:78,bendMs:18,high:-6,noise:13,length:5},
+  {tune:env2(47),pm:env2(45),shapeA:env1(62),damp:env1(38),wet:env2(-39)},
+  'A vowel snaps shut over the low tail. Slow ENV 1 for a longer snarl.');
+ drum('Cold hammer',7,'Skin',192,21,
+  {shapeA:5,b:22,ratio:3,noise:28,colour:66,length:8,driveAt:'pre',drive:59,pitch:9,damp:81,regen:83,wet:78,r2:27,offset:491,regen2:67},
+  {tune:env2(45),pm:env2(65),b:env2(38),damp:env1(-41),pitch:env2(22)},
+  'Two struck modes and a sharp dust click leave room between fast hits. Lower R2 for a wooden thump.');
+ drum('Kiloton',6.5,'Crush',304,44,
+  {bankA:'Tanh Body',shapeA:36,ratio:1.5,b:15,pm:4,damp:21,regen:86,wet:79,drive:72,bendMs:32,sub:95,ab:2,fold:34,product:17},
+  {tune:env2(50),pm:env2(43),damp:env2(72),product:env1(26),shapeA:env1(33),fold:env2(35)},
+  'Three saturated bands carry a folded snare-like edge over the sub. Raise Shape for more grit.');
+ drum('Bunker door',8,'Comb +',258,31,
+  {shapeA:14,bankB:'Teeth',ratio:2,b:13,pm:12,pitch:0,damp:64,regen:63,wet:37,r1:62,r2:38,offset:702,regen2:59,drive:66,noise:8,length:6},
+  {tune:env2(42),pm:env2(25),wet:env1(-21),shapeA:env1(27),b:env2(34)},
+  'A dry fist lands first. The fifth comes up as the pitch settles. Raise Wet for a smoother finish.');
+ drum('Sawed off',9.5,'Crush',139,16,
+  {bankA:'Saw Teeth',shapeA:11,shapeB:57,ratio:4,pm:5,tune:2,bendMs:10,drive:72,noise:14,colour:86,length:6,damp:69,regen:77,wet:76,sub:71},
+  {tune:env2(39),pm:env2(42),shapeA:env2(81),damp:env1(-46),drive:env1(-28)},
+  'A short serrated kick for speedcore doubles. Shorten ENV 1 further for rolls.');
+ drum('Backbreaker',10.5,'Pressure',315,57,
+  {bankA:'Tanh Body',shapeA:63,shapeB:21,ratio:2,pm:17,drive:89,bendMs:16,regen:79,damp:25,wet:67,sub:94,pitch:9,r2:36,offset:-701,regen2:84,noise:19,length:4},
+  {tune:env2(48),pm:env2(29),shapeA:env1(-42),damp:env1(43),wet:env2(-36),bus:env2(-17)},
+  'A scooped attack gives way to a second low shove. Raise R2 for more weight after the click.');
+ drum('Furnace mouth',12.5,'Throat',272,25,
+  {bankA:'Tanh Body',shapeA:21,bankB:'Saw Teeth',shapeB:63,ratio:1.5,pm:16,drive:73,driveAt:'mid',pitch:-8,damp:14,regen:94,wet:74,noise:13,length:11},
+  {tune:env2(49),pm:env2(39),damp:env2(74),pdA:env1(65),wet:env1(-45)},
+  'The first rasp gives way to a low open vowel. Turn Shape up for a thinner scream.');
+ // 225–228 · Sustained and pitched contrasts for the same processors.
+ const bodies=family('Body voices','Body',{r1:88,reset:1,wet:70,sub:42,drive:27});
+ perform(bodies,'Hydraulic lock',9,12,
+  {body:'Pressure',bankA:'Tanh Body',shapeA:44,ratio:.5,pm:16,b:20,regen:78,damp:28,pitch:5},
+  {damp:lfo1(31),pm:env1(29),pitch:env1(18),shapeA:lfo2(21)},
+  'Three resonant bands track the rolling bass. Pull Wet down to expose the dry wave.',
+  {l1:{shape:1,beats:1},l2:{shape:0,beats:4},e1:{decay:140}});
+ perform(bodies,'Bad language',5,1,
+  {body:'Throat',bankA:'Talk Formants',shapeA:35,bankB:'Hollow',shapeB:23,ratio:.5,pm:18,damp:44,regen:78,wet:82},
+  {damp:lfo1(40),shapeA:lfo2(32),regen:env1(19),pm:env1(23)},
+  'Slow vowels move against a faster wavetable scan. Turn Shape for the mouth position.',
+  {l1:{shape:1,beats:2},l2:{shape:0,beats:.5},e1:{decay:280}});
+ perform(bodies,'Wire drum',5.5,8,
+  {body:'Skin',shapeA:0,ratio:3.5,pm:9,noise:36,colour:59,length:8,sub:12,pitch:12,regen:88,damp:61,wet:84,r2:31,offset:582,regen2:75},
+  {pm:env2(57),damp:lfo1(26),pitch:env2(15),noise:env2(36)},
+  'A pair of tuned skins answer the high notes. Pull R2 down for a single head.',
+  {amp:1,e1:{attack:0,decay:102},e2:{kind:0,attack:0,decay:27},l1:{beats:4}});
+ perform(bodies,'Clinker',1,3,
+  {body:'Crush',bankA:'Riddim Growl',shapeA:16,ratio:1.5,shapeB:57,pm:12,b:26,product:29,ab:1,regen:86,damp:49,wet:76,drive:44},
+  {damp:lfo1(37),regen:env1(-41),shapeA:lfo2(42),product:env1(33)},
+  'A difference signal grinds across the three bands. Move Ring Tune to shift the crossovers.',
+  {l1:{beats:2,shape:2},l2:{beats:1,shape:1},e1:{decay:320}});
 }
 // Resolve named factory waves into ordinary LFO 1 / 2 assignments once.
 // Reject a third shape instead of changing any oscillator's timing or output.
@@ -3112,13 +3368,13 @@ const wiringControls={
   hints:['C modulates B. MOD 1 sends B into A.','C and B modulate A independently.','A modulates B one sample later. B modulates A. C is idle.']},
  ring:{color:'#ff9677',caps:['PAR','SER','XFB'],choices:['Parallel','Series','Cross'],
   names:['Parallel','Series','Cross feedback'],
-  hints:['Both delays take the same input.','R1 feeds R2 before the R1 fader. Both returns stay available.','Each delay feeds back into the other. The receiving delay sets the gain and sign.']},
+  hints:['Both bodies take the same input.','R1 feeds R2 before the R1 fader. Both returns stay available.','Each body feeds back into the other. Regen sets the crossfeed.']},
  drive:{color:'#f2c168',caps:['PRE','MID','POST'],choices:['Pre','Mid','Post'],
-  names:['Before delays','Before Tone','After Tone'],
-  hints:['Saturate Excite before it splits into dry and delay sends.','Saturate the wet blend before Tone.','Saturate after Tone. The final filters always follow.']},
+  names:['Before body','Before Tone','After Tone'],
+  hints:['Saturate Excite before it splits into dry and body sends.','Saturate the wet blend before Tone.','Saturate after Tone. The final filters always follow.']},
  noise:{color:'#a5c7ff',caps:['MIX','PM','WET'],choices:['Audio','PM','Wet only'],
-  names:['Audio','A phase','Delays only'],
-  hints:['Add coloured noise to Excite.','Noise moves A’s phase. Use Noise for depth.','Send noise directly into the delays. Raise Wet to hear it.']},
+  names:['Audio','A phase','Wet only'],
+  hints:['Add coloured noise to Excite.','Noise moves A’s phase. Use Noise for depth.','Send noise directly to the body input. Raise Wet to hear it.']},
  ab:{color:'#78ebce',caps:['RING','DIFF','FOLD'],choices:['Ring','Diff','Fold'],
   names:['Ring','Difference','Fold'],
   hints:['Multiply shaped A by B.','Rectify A minus B and block its DC offset.','Fold the sum of A and B before the AB fader. Set depth on XMOD 4.']},
@@ -3138,7 +3394,14 @@ const opFields=[
 const send2=()=>P.inlets.pm&&P.wiring.mod!==2?'EXT → '+(P.wiring.mod?'A':'B'):depthNames[P.wiring.mod];
 const modSummary=()=> 'B → A · '+modTypes[P.operators.one]+'   /   '+send2()+' · '+modTypes[P.operators.two];
 const routeName=id=>id==='ring'?'RES':id.toUpperCase();
+const bodyShape=()=>['Darker repeats','Darker repeats','Open the upper resonances','Sweep U → O → A → E → I','Brighten the drum head','Tilt drive from bass to treble'][P.knobs[31]];
 function functionHint(i){
+ if(i===31)return 'Select a body for both returns · Comb + and − set R1 polarity';
+ if(i===14)return bodyShape();
+ if(P.knobs[31]>=2){
+  if(i===13)return bodyNames[P.knobs[31]]+' · R1 pressure';
+  if(i===33)return 'R2 pressure · negative inverts the return';
+ }
  if(P.wiring.tone===2&&i>=16&&i<=18)return [
   'Sweep filter cutoff from 50 Hz to 12 kHz',
   'Set filter resonance from Q 0.58 to 8.74',
@@ -3149,7 +3412,7 @@ function functionHint(i){
  if(i===27)return wiringControls.ab.hints[P.wiring.ab];
  return control[i]?.[3];
 }
-const controlName=i=>i===26?send2():i===25&&P.operators.slow?'C RATE':
+const controlName=i=>P.knobs[31]>=2&&i===14?'SHAPE':P.knobs[31]>=2&&i===33?'R2 PRESS':i===26?send2():i===25&&P.operators.slow?'C RATE':
  P.wiring.tone===2&&i>=16&&i<=18?['FREQ','Q','MODE'][i-16]:control[i][0];
 function setWiring(id,index){
  rackUI.align(id);
@@ -3199,7 +3462,7 @@ function paintSwitches(){
   rackUI.updateToggle(id);
  }
  const name=controlName(26),bypass=P.wiring.mod===2||P.inlets.pm;
- for(const i of [16,17,18]){
+ for(const i of [13,14,16,17,18,33]){
   $('label'+i).textContent=controlName(i);
   $('knob'+i).setAttribute('aria-label',controlName(i));
   $('label'+i).title=$('knob'+i).title=functionHint(i);
@@ -3249,7 +3512,7 @@ function display(i,v,h=P.harmony,tone=P.wiring.tone,op=P.operators){
  if(i===28||i===33||i===PD_A||i===PD_B)return unit(v,'%');
  if(i===29)return v?'RESET':'FREE';
  if(i===30)return v+' ms';
- if(i===31)return v?'NEG':'POS';
+ if(i===31)return bodyNames[v];
  if(i===32)return unit(v,' ct');
  if(i===39)return v?'FADE':'ADD';
  if(i===35)return v?'SPLIT':'LINK';
@@ -3625,15 +3888,15 @@ const flowUI=(()=>{
    fn:'engine.step() · excited',get formula(){return 'Excite = Osc × Osc Bus + Strike'+(P.wiring.noise===0?' + coloured noise':'')+' + EXT IN.'+(P.wiring.drive===0?' Drive processes this sum before it splits.':'')}},
   r1:{x:944,y:56,name:'Delay R1',icon:'echo',type:'feedback',params:[12,13,31,14,40],tap:4,
    status:k=>rate(delayHz(k,false))+' · '+pct(k[40]),
-   get text(){return 'R1 tracks the upper note before Bend. R1 Sign reverses its feedback. '+wiringControls.ring.hints[P.wiring.ring]+' Choke clears both memories.'},
-   fn:'comb() · line.read() → line.write()',get formula(){return 'Write tanh(send + signed Regen × 0.996 × damped '+(P.wiring.ring===2?'R2':'R1')+'). The R1 fader affects only the return.'}},
+   get text(){if(P.knobs[31]>=2)return 'Regen sets R1 pressure. '+bodyShape()+ ' with Shape. Choke clears both returns.';return 'R1 tracks the upper note before Bend. Comb + and − set its feedback polarity. '+wiringControls.ring.hints[P.wiring.ring]+' Choke clears both memories.'},
+   get fn(){return P.knobs[31]<2?'comb() · line.read() → line.write()':'bodyUnit() · tune() → tick()'},get formula(){return P.knobs[31]>=2?bodyFormula(1):'Write tanh(send + signed Regen × 0.996 × damped '+(P.wiring.ring===2?'R2':'R1')+'). The R1 fader affects only the return.'}},
   r2:{x:944,y:336,name:'Delay R2',icon:'echo',type:'feedback',params:[12,32,33,14,34],tap:4,
    status:k=>rate(delayHz(k,true))+' · '+pct(k[34]),
-   get text(){return 'R2 has its own memory, tuning offset, signed feedback and return level. Both lines share Damp. '+wiringControls.ring.hints[P.wiring.ring]},
-   fn:'comb() · line2.read() → line2.write()',get formula(){return 'Write tanh('+(P.wiring.ring===1?'pre-fader R1':'send')+' + R2 Regen × 0.996 × damped '+(P.wiring.ring===2?'R1':'R2')+'). R2 Tune offsets Ring Tune by up to ±1200 cents.'}},
+   get text(){if(P.knobs[31]>=2)return 'Tune relative to R1. Negative pressure inverts this return. The two processors share Shape.';return 'R2 has its own memory, tuning offset, signed feedback and return level. Both lines share Damp. '+wiringControls.ring.hints[P.wiring.ring]},
+   get fn(){return P.knobs[31]<2?'comb() · line2.read() → line2.write()':'bodyUnit() · tune() → tick()'},get formula(){return P.knobs[31]>=2?bodyFormula(2):'Write tanh('+(P.wiring.ring===1?'pre-fader R1':'send')+' + R2 Regen × 0.996 × damped '+(P.wiring.ring===2?'R1':'R2')+'). R2 Tune offsets Ring Tune by up to ±1200 cents.'}},
   wet:{x:1128,y:244,name:'Wet mix',icon:'cross',params:[40,34,15],tap:4,solo:true,
    status:k=>P.muted[2]?'Bypassed':pct(wet(k))+' wet',
-   get text(){return (P.inlets.res?'RES IN replaces the delay send. ':'')+'Res Out taps the pair before Wet. Wet blends the two return faders with the dry path. Bypass Ring removes the returns from the mix while the delays keep running. Choke clears their memory and leaves dry audio alone.'},
+   get text(){return (P.inlets.res?'RES IN replaces the body send. ':'')+'Res Out taps the pair before Wet. Wet blends the two return faders with the dry path. Bypass Ring removes the returns from the mix while both bodies keep running. Choke clears their memory and leaves dry audio alone.'},
    fn:'engine.step() · echo → ring',get formula(){return 'Ring = (1 − wet) × '+(P.wiring.drive===0?'driven Excite':'Excite')+' + wet × (R1 × level 1 + R2 × level 2). The Ring tap is after this blend.'}},
   eq:{x:1128,y:56,name:'Bands',icon:'eq',params:[16,17,18,19,35,36],tap:5,solo:true,
    status:k=>P.muted[3]||P.wiring.tone===1?'Bypassed':P.wiring.tone===2?display(16,k[16])+' '+display(18,k[18]):Math.round(f1(k))+' / '+Math.round(f2(k))+' Hz',
@@ -3657,7 +3920,7 @@ const flowUI=(()=>{
    fn:'backing() → tick() → noteOn()',formula:'Pitch and CV update every 12 samples at 48 kHz. The gate envelope rises in 4 ms and falls in 11 ms. Sub phase runs continuously.'},
   sub:{x:1128,y:430,name:'Sub',icon:'sine',params:[8,21],tap:7,solo:true,
    status:k=>P.muted[5]?'Muted':rate(info.freq)+' · '+pct(k[21]),off:k=>P.muted[5]||k[21]<.001,
-   text:'A clean sine follows the tuned note below the upper oscillators. It has its own level and VCA assignment. It skips Bend, unison, both delays, Tone and drive. The kick can duck it even with Direct kick at zero.',
+   text:'A clean sine follows the tuned note below the upper oscillators. It has its own level and VCA assignment. It skips Bend, unison, both bodies, Tone and drive. The kick can duck it even with Direct kick at zero.',
    fn:'engine.step() · taps[5]',formula:'Sub = 0.36 × sine × VCA × level × ducking. Full kick replaces it in Rack. It remains available at Sub and in Voice.'},
   out:{x:1312,y:430,name:'Monitor',icon:'out',params:[],tap:0,
    status:()=>listenNames[P.monitor],
@@ -3672,9 +3935,14 @@ const flowUI=(()=>{
  function wire(from,to,type,label,points,enabled=()=>true,caption){
   edges.push({from,to,type,label,points,enabled,caption});
  }
+ function bodyFormula(n){
+  const source=P.wiring.ring===2?'send + limited crossfeed':n===2&&P.wiring.ring===1?'pre-fader R1':'send';
+  return 'R'+n+' = '+bodyNames[P.knobs[31]]+'('+source+', '+(n===2?'Tune + offset, |R2 pressure|':'Tune, Regen')+', Shape) × '+(n===2?'polarity × ':'')+'return level.';
+ }
  function rewire({mod,ring,drive,noise,ab,tone}){
+  const model=P.knobs[31]<2?'Delay':bodyNames[P.knobs[31]];
   const external=P.inlets.pm&&mod!==2;
-  for(const [id,title] of Object.entries({c:external?'EXT MOD':'Osc C',ext:P.inlets.res===3?'EXT / Probe':'EXT IN',product:['A × B','|A − B|','Fold A+B'][ab],eq:['Bands','Tone off','VCF'][tone]})){
+  for(const [id,title] of Object.entries({r1:model+' R1',r2:model+' R2',c:external?'EXT MOD':'Osc C',ext:P.inlets.res===3?'EXT / Probe':'EXT IN',product:['A × B','|A − B|','Fold A+B'][ab],eq:['Bands','Tone off','VCF'][tone]})){
    const node=nodes[id];node.name=title;
    node.el.querySelector('.nodeName').textContent=title;
    jump.querySelector('option[value="'+id+'"]').text=title;
@@ -3716,8 +3984,8 @@ const flowUI=(()=>{
    wire('r2','r1','feedback','Into R1',[974,336,974,122],regen1,[974,224]);
   }else{
    const right=ring===1?1064:1078;
-   wire('r1','r1','feedback','Regen 1',[right,122,right,158,954,158,954,122],regen1,[(right+954)/2,158]);
-   wire('r2','r2','feedback','Regen 2',[right,336,right,304,954,304,954,336],regen2,[(right+954)/2,304]);
+   if(P.knobs[31]<2)wire('r1','r1','feedback','Regen 1',[right,122,right,158,954,158,954,122],regen1,[(right+954)/2,158]);
+   if(P.knobs[31]<2)wire('r2','r2','feedback','Regen 2',[right,336,right,304,954,304,954,336],regen2,[(right+954)/2,304]);
    if(ring===1)wire('r1','r2','audio','Series',[1081,122,1081,336],undefined,[1081,205]);
   }
   wire('r1','wet','audio','R1 return',[1088,89,1139,89,1139,244],k=>wet(k)>.001&&k[40]>.001);
@@ -3918,7 +4186,7 @@ const flowUI=(()=>{
   row(P.hold?'Hold':['Note gates','8ths','16ths'][P.gateMode],P.motion.vca?vcaLabel(P.motion):ampNames[P.motion.amp]+' envelope','osc','Osc mix · Noise · Sub','Amplitude');
   row('Note onset','Bend + phase reset','a',oscillators,P.knobs[29]?'Reset':'Free running');
   row('Note onset','Restart decay','noise','Noise'+(P.exciter===1?' · Strike':''),'Length envelope');
-  row('Unbent note','Ring Tune + R2 offset','r1','R1 · R2','Delay pitch');
+  row('Unbent note','Ring Tune + R2 offset','r1','R1 · R2','Body tuning');
   row(['Manual','Kick hits','Note gates','Choke steps'][P.choke],'Choke both tails','r2','R1 · R2','Clear memory');
   P.motion.inputs.forEach((r,i)=>{
    if(!r.src)return;
@@ -3980,7 +4248,7 @@ const flowUI=(()=>{
  function refresh(){
   if(!ready||$('flow').hidden)return;
   const {mod,ring,drive,noise}=P.wiring;
-  const topology=JSON.stringify([P.wiring,P.inlets,P.motion.vca,P.operators]);
+  const topology=JSON.stringify([P.wiring,P.inlets,P.motion.vca,P.operators,P.knobs[31]]);
   if(wired!==topology){
    wired=topology;detailKey='';signature='';
    rewire(P.wiring);
@@ -4000,7 +4268,7 @@ const flowUI=(()=>{
    const active=e.enabled(k),near=(!e.solo||active)&&(e.from===selected||e.to===selected);
    if(mode===1)flags+=near&&active?'1':'0';
    if(mode===0&&e.type==='feedback'&&(e.to==='r1'||e.to==='r2')){
-    const regen=e.to==='r1'?k[13]*(P.knobs[31]?-1:1):k[33];
+    const regen=e.to==='r1'?k[13]*(P.knobs[31]===1?-1:1):k[33];
     text(e.read,(e.from===e.to?'Regen ':'')+unit(Math.round(regen),'%'));
    }
    if(e.active===active&&e.near===near)continue;
@@ -4197,7 +4465,7 @@ function showKnob(i){
  if(switches.includes(i)){
   el.innerHTML=txt+'<em>'+Array.from({length:control[i][2]+1},(_,n)=>'<i class="'+(n===v?'on':'')+'"></i>').join('')+'</em>';
   reads[i].textContent=i===5?v?'B ← A':'B free':i===6?v===0?'1 pair':stack[v]+' pairs':
-   i===29?v?'On gate':'Running':i===31?v?'− regen':'+ regen':i===39?v?'Crossfade':'Parallel':v?'Separate':'Together';
+   i===29?v?'On gate':'Running':i===31?(v<2?'Twin comb':'Body'):i===39?v?'Crossfade':'Parallel':v?'Separate':'Together';
   el.setAttribute('aria-label',controlName(i)+' '+txt);return;
  }
  reads[i].textContent=txt;
@@ -4217,6 +4485,7 @@ function adjust(i,v,keepPosition=false){
  if(i===36&&!P.knobs[35]){P.knobs[35]=1;showKnob(35)}
  if(!keepPosition)rackUI.align(i);
  P.knobs[i]=Math.round(clip(v,lo,hi));showKnob(i);
+ if(i===31)paintSwitches();
  if(i===17||i===18||i===35||i===36)updateSplit();
  rackUI.select(i);
  const block=signalBlock(i),reason=block||waitingHint(i);
@@ -4843,7 +5112,10 @@ function openJack(i){
 $('close').onclick=()=>$('modal').close();
 // A listening selection only. The instruments load the regular factory programs.
 const reworked=new Set([29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53,67,71,72,86,108,115,117]);
-let soundQuery='',soundGroup=location.hash==='#reworked'?'reworked':'';
+// Bunker door keeps the original twin comb for a softer tail.
+const bodyEdits=new Set(recipes.flatMap((r,i)=>r[1][31]>=2||programGroup(i)==='Mean kicks'?[i+1]:[]));
+const soundLinks={'#sounds':'','#reworked':'reworked','#bodies':'bodies','#kicks':'Mean kicks'};
+let soundQuery='',soundGroup=soundLinks[location.hash]||'';
 function findSound(e){
  e?.preventDefault();
  if($('modal').open)$('modal').close();
@@ -4864,6 +5136,7 @@ function findSound(e){
   <div id="soundResults"></div>
  </section>`);
  const search=$('soundSearch'),family=$('soundFamily'),mode=$('soundMode'),results=$('soundResults');
+ family.add(new Option('Body edits · '+bodyEdits.size,'bodies'));
  family.add(new Option('Reworked · '+reworked.size,'reworked'));
  for(const name of new Set(recipes.map((_,i)=>programGroup(i))))family.add(new Option(name,name));
  search.value=soundQuery;family.value=soundGroup;
@@ -4871,13 +5144,14 @@ function findSound(e){
  mode.onchange=()=>$('bankNote').textContent={
   module:'Keeps your modulation and inputs. Follow turns off.',
   sound:'Loads the sound and its modulation. Keeps CV 1–4, pattern, Hold and EXT IN.',
-  demo:'Auditions the pattern, Hold, Voice and example cables. Programs 147–152 demonstrate four CV inputs. File and live inputs stay connected.'
+  demo:family.value==='Mean kicks'?'Eight Forge kicks · 190 BPM. Choose a sound, then tap Loop or Hit.':
+   'Auditions the pattern, Hold, Voice and example cables. Programs 147–152 demonstrate four CV inputs. File and live inputs stay connected.'
  }[mode.value];
- mode.onchange();
  const rows=recipes.map(([name,knobs,routes,tip,wiring,opts],i)=>{
   const n=programNumber(i),group=programGroup(i),s=scenes[opts.scene??0];
   const cv=routes.map(([id,src])=>cvNames[src]+' '+(id===26?depthNames[wiring?.mod||0]:control[id][0]));
-  const tags=[group,n,name,tip,s.name,...cv];
+  const model=knobs[15]?(knobs[31]<2?'Twin comb':bodyNames[knobs[31]]):'';
+  const tags=[group,n,name,tip,s.name,model,...cv];
   if(opts.operators){
    const {one,two,slow,bank}=opts.operators;
    tags.push(modTypes[one],modTypes[two],['serial','parallel','mutual'][wiring.mod]);
@@ -4895,7 +5169,7 @@ function findSound(e){
   if(knobs[15])tags.push(wiringControls.ring.names[wiring?.ring||0]);
   if(opts.external)tags.push('EXT IN',opts.external===3?'saw':'BAMBAM');
   const row=document.createElement('button');row.dataset.program=n;
-  row.innerHTML='<span>'+n+'</span><div><b>'+name+'</b><small>'+tip.split('. ')[0]+'</small></div>'+
+  row.innerHTML='<span>'+n+'</span><div><b>'+name+'</b><small>'+(model?'<strong>'+model+'</strong> · ':'')+tip.split('. ')[0]+'</small></div>'+
    '<em>'+s.name+(opts.hold?' · Hold':'')+'</em>';
   if(i===activeRecipe)row.setAttribute('aria-current','true');
   row.onclick=()=>{
@@ -4914,11 +5188,11 @@ function findSound(e){
   return {row,group,text:tags.join(' ').toLowerCase()};
  });
  function filter(){
-  soundQuery=search.value;soundGroup=family.value;
+  soundQuery=search.value;soundGroup=family.value;mode.onchange();
   const terms=soundQuery.toLowerCase().trim().split(/\s+/);
   let count=0;
   for(const {row,group,text} of rows){
-   const match=soundGroup==='reworked'?reworked.has(+row.dataset.program):!soundGroup||group===soundGroup;
+   const match=soundGroup==='bodies'?bodyEdits.has(+row.dataset.program):soundGroup==='reworked'?reworked.has(+row.dataset.program):!soundGroup||group===soundGroup;
    row.hidden=!match||!terms.every(term=>text.includes(term));
    if(!row.hidden)count++;
   }
@@ -4947,9 +5221,9 @@ $('guide').onclick=()=>{
 <p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn XMOD 4 for Fold depth. Use the Monitor menu for AB solo.</p>
 <p><b>Tone.</b> EQ and VCF share three knobs and their incoming CV. Off bypasses both. VCF uses cutoff, resonance and a continuous low / band / high pass blend. Its mode is band pass at noon.</p>
 <p><b>Patch cables.</b> B V/oct replaces the pitch sequence for B. Sync resets A. EXT MOD replaces C in the two forward modes. RES IN replaces the resonator send. Those three audio jacks can take a probe, kick punch or the shared EXT bus before its fader. Set EXT Level to zero for an isolated send. RAW A and RAW B take the centre pair before levels and envelopes. RES OUT follows both return faders before Wet.</p>
-<p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
+<p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each return into the other body. Comb uses signed feedback. The other bodies limit crossfeed.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
-<p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
+<p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the body input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
 <p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. Press ENV repeatedly for ENV, E1 and E2. Press WAVE again for XMOD. On Voice and Stages, drag the trace to measure time and tap again to release.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn 1, 2 or 3 for Bank A, B or C. Tap a bank to preview it. Turn 4 for Shape C. Press 4 to use C Ratio as an LFO rate. The A and B pots set Shape A and Shape B.</p>
@@ -4960,7 +5234,7 @@ $('guide').onclick=()=>{
 <p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH and turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and AB together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. AB in Ring multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
-<p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
+<p><b>Body.</b> Wet blends in the sum of the independent R1 and R2 returns. Choose Comb + or − for delays, Pressure for punch, Throat for vowels, Skin for a drum head or Crush for three-band drive. Regen sets pressure on the four new bodies. Damp becomes Shape. R2 Tune offsets Ring Tune. Negative R2 Regen reverses feedback on combs or flips the second return on other bodies. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
 <p><b>EXT IN.</b> The external source and choke jack stay connected across patch loads. Load file plays a local loop from bar 1, using up to six seconds. Live input uses the browser’s audio device after you press Connect. Use headphones. Stop releases the input. Record 2 bars captures the monitor while it plays. To hear the external signal alone, choose Upper and zero Osc Bus, Noise and Strike. Set EXT Level and Wet to taste.</p>
 <p><b>Oscillators.</b> A carries the note. B adds a second pitch through the OSC B fader, and modulates A through MOD 1. B can do either job alone. Sync resets B to A. Unison repeats the same settings across one, three or five pairs.</p>
 <p><b>Three independent choices.</b> Module sets Harmony, faders, knobs, switches, trim and bypasses. Modulation sets the eight slots, envelopes, LFOs and strike source. CV 1–4 stay with the player. Sequencer supplies notes and kick hits. Check Follow module selection to load the matching modulation now and with each module selection. Loading a modulation separately turns follow off.</p>
@@ -5053,6 +5327,7 @@ function loadModule(ref,both=$('follow').checked,example=false){
   if(demo?.some(r=>r.src))P.motion.inputs=structuredClone(demo);
  }
  if(oneShot?.open)fitShot(activeRecipe);
+ if(example&&bodyEdits.has(activeRecipe+1))rackUI.choosePage('BODY');
  changed();
  const recipe=recipes[activeRecipe],scene=recipe[5].scene;
  let tip='';
@@ -5360,7 +5635,7 @@ let chokeSeen=0,chokeTimer,recording=false,loadID=0,inputProblem='';
 const inletMenus={bpitch:['pitch','B follows A until patched. Set a pitch relative to the pattern root before ratio and fine.'],
  syncIn:['sync','A resets at the rising edge. Internal Sync also locks B to A.','88 Hz pulse'],
  extPm:['pm','Replace C before MOD 2. Mutual A ↔ B keeps its internal feedback.','163 Hz sine'],
- resIn:['res','Replace the internal delay send. Res Out follows both return faders before Wet.','Noise burst']};
+ resIn:['res','Replace the internal body send. Res Out follows both return faders before Wet.','Noise burst']};
 for(const [id,[key,help,probe]] of Object.entries(inletMenus)){
  const el=$(id);el.title=help;
  const names=key==='pitch'?['Follow A',...Array.from({length:49},(_,i)=>'Root '+unit(i-24,' st'))]:
@@ -6185,9 +6460,9 @@ const rackUI=(()=>{
  };
  const encId=j=>encRow()[j];
  const rowTitle=()=>page+(shifted?' / SHIFT':'');
- const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'MOD 1',4:'B level',6:'Unison',10:'Osc bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'R1 sign',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
+ const shortNames={0:'Shape A',1:'B ratio',2:'B fine',3:'MOD 1',4:'B level',6:'Unison',10:'Osc bus',12:'Tune',22:'Noise',23:'Colour',24:'Length',25:'C ratio',28:'Self PM',30:'Bend ms',31:'Body',32:'R2 tune',33:'R2 regen',34:'R2',35:'EQ link',36:'High',37:'Ext in',38:'A level',39:'AB mix',40:'R1'};
  const routeNames=['B','Strike','Res','Tone','Drive','Sub'];
- const nameOf=i=>i>=CHORD?special(i).name:i===26||i===25&&P.operators.slow?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
+ const nameOf=i=>i>=CHORD?special(i).name:P.knobs[31]>=2&&i===33?'R2 press':i===26||i===25&&P.operators.slow?controlName(i):i>=MUTE?routeNames[i-MUTE]:i===TRIM?'Trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low':shortNames[i]||controlName(i);
  const fullName=i=>i>=CHORD?special(i).name:i>=MUTE?routeNames[i-MUTE]+' path':i===TRIM?'Upper trim':i===18&&!P.wiring.tone&&P.knobs[35]?'Low gain':controlName(i);
  const valueOf=i=>i>=CHORD?special(i).v:i>=MUTE?+!P.muted[i-MUTE]:i===TRIM?P.trim:P.knobs[i];
  const format=i=>i>=CHORD?special(i).text:i>=MUTE?(valueOf(i)?'ON':i>=MUTE+2&&i<=MUTE+4?'BYP':'OFF'):i===TRIM?unit(P.trim,'dB'):display(i,P.knobs[i]);
@@ -6387,6 +6662,11 @@ const rackUI=(()=>{
   return {routes:packRoutes(makeRoutes(motionPatterns[pattern])),env,lfo,...extra};
  };
  const wav=name=>waveNames.indexOf(name);
+ // Snap leaves the panel, cables, operator types and pitch offsets alone.
+ const {env:kickEnv}=kickMotion(296,38);
+ const snap={env:kickEnv,amp:1,routes:packRoutes(makeRoutes([
+  [8,7,47],[3,7,52],[0,6,38],[14,7,57],[15,7,-52]
+ ]))};
  // Read the v1 blocks without overwriting the old library. New saves use v2.
  function upgradeLibrary(saved){
   for(const scope of ['Voice','Motion','Routing','All']){
@@ -6421,7 +6701,8 @@ const rackUI=(()=>{
     ['Hinge','PD / Scan · slow C',{operators:{one:2,two:1,bank:1,shape:25,slow:1},44:wav('Hollow'),42:100}],
     ['Reverse','TZFM / PD · moving FM source',{operators:{...operators(),one:3,two:2},42:100,46:-21}],
     ['Chopper','AM / TZFM · bright sidebands',{operators:{...operators(),one:4,two:3},43:wav('Saw Teeth'),42:68}],
-    ['Press','Fold / AM · pulsing drive',{operators:{one:5,two:4,bank:1,shape:25,slow:1},42:100}]
+    ['Press','Fold / AM · pulsing drive',{operators:{one:5,two:4,bank:1,shape:25,slow:1},42:100}],
+    ['Knock','Tanh Body · reset · 24 ms drop',{43:wav('Tanh Body'),29:1,9:12,30:24}]
    ]},
    Body:{keys:'23 24 31 32 19 35 36 33 14'.split(' '),items:[
     ['Clean','Neutral damping · linked EQ',{}],
@@ -6431,7 +6712,11 @@ const rackUI=(()=>{
     ['Pipe','Hollow fourth · narrow peaks',{32:498,33:71,14:58,19:87}],
     ['Scream','Split EQ · upper peak boost',{23:76,24:69,32:611,33:-72,14:31,19:91,35:1,36:9}],
     ['Spring','Reversed first loop · flat second',{31:1,32:-377,33:69,14:48,19:66}],
-    ['Abyss','Long dark grain · sub octave',{23:24,24:88,32:-1200,33:-85,14:74,19:33}]
+    ['Abyss','Long dark grain · sub octave',{23:24,24:88,32:-1200,33:-85,14:74,19:33}],
+    ['Pressure','Chest hit · brief noise · fifth',{31:2,23:74,24:4,14:39,19:38,35:1}],
+    ['Throat','Open vowel · tight double',{31:3,32:-49,33:67,14:45}],
+    ['Skin','Bright head · loose fourth',{31:4,32:512,33:72,14:78}],
+    ['Crush','Three bands · forward bite',{31:5,32:379,33:82,14:63}]
    ]},
    Harmony:{keys:['harmony'],items:[
     ['Off','Unison follows Voice',{}],['Power','Root · fifth · octave',chordSet(1)],
@@ -6449,7 +6734,8 @@ const rackUI=(()=>{
     ['Kick duck','Kick follower pulls down Osc Bus',motionSet(4)],
     ['Rise','Two bars · pitch, MOD 1 and phase rise',motionSet(5,{},{},{beats:8,shape:2})],
     ['Fall','Two bars · pitch, bus, sub and PD A',motionSet(6,{},{},{beats:8,shape:2})],
-    ['Split VCA','Short A and AB · swelling B · gated Sub',motionSet(0,{attack:1,decay:90,sustain:9,release:65},{attack:92,decay:310},{},{vca:[1,2,1,0]})]
+    ['Split VCA','Short A and AB · swelling B · gated Sub',motionSet(0,{attack:1,decay:90,sustain:9,release:65},{attack:92,decay:310},{},{vca:[1,2,1,0]})],
+    ['Snap','296 ms hit · 38 ms pitch and PM drop',snap]
    ]},
    Routing:{keys:['10','trim','39','paths'],items:[
     ['Parallel','Add AB alongside the pair',{}],
@@ -6463,7 +6749,8 @@ const rackUI=(()=>{
    ['Undertow','Reese · abyss · kick duck',1,7,0,4,0],
    ['Cathedral','Vowels · glass · minor 9 · split',4,3,8,7,0],
    ['Hoist','Hoover · pipe · power · rise',6,4,1,5,0],
-   ['Blackout','Phase · spring · two-bar fall',2,6,0,6,1]
+   ['Blackout','Phase · spring · two-bar fall',2,6,0,6,1],
+   ['Demolition','Knock · pressure · snap',14,8,0,8,0]
   ],
   capture:()=>soundFields(P),
   apply:values=>{putFields(P,values);edited=modEdited=true;changed()},
@@ -6477,10 +6764,10 @@ const rackUI=(()=>{
    const tips=[],k=P.knobs,whole=scope==='All',body=scope==='Body';
    if(P.monitor>1)tips.push('Choose Voice monitor');
    if(scope==='Routing'&&!values.paths&&library.control(1).v>=2)tips.push('Unlock Paths on 3 for B and Drive');
-   if(body||whole&&values[32]){
+   if(body||whole&&(values[32]||values[31])){
     if(!k[15])tips.push('Raise Wet');
     if(!k[34]&&!k[40])tips.push('Raise R1 or R2');
-    else if(!k[34]&&values[32])tips.push('Raise R2');
+    else if(!k[34]&&values[32]&&(values[31]??0)<2)tips.push('Raise R2');
     if(!k[11]&&!k[37]&&!k[22]&&!k[38]&&!k[4]&&!k[27])tips.push('Raise Strike');
    }
    if(!body){
@@ -6688,7 +6975,7 @@ const rackUI=(()=>{
    modal('Wave bank','');
    wavePicker(i===BANK_A?0:SHAPE_B);
   }
-  else if(i===6)setParam(i,(valueOf(i)+1)%3);
+  else if(i===6||i===31)setParam(i,(valueOf(i)+1)%(control[i][2]+1));
   else if(i===TRIM){
    modal('Upper trim','<p>Adjust the upper output from −16 to +16 dB in half-decibel steps.</p>');
    const input=$('trim').cloneNode();input.id='rackTrim';input.value=P.trim;
@@ -6801,6 +7088,7 @@ const rackUI=(()=>{
    return rows;
   }
   const limits={
+   31:bodyNames.join(' / '),
    3:'0–100% · PM 0–7.41 rad',26:'0–100% · PM 0–5 rad',25:'0.25–8× A or 0.025–25.6 Hz',
    1:ratios.map(r=>r===4/3?'4/3':r).join(', ')+' × A or '+intervals.join(', ')+' st',
    6:stack.join(' / ')+' pairs',7:'0 to ±60 ct',24:'5 to '+Math.round(noiseMs(99))+' ms, then Gate',
@@ -6813,8 +7101,8 @@ const rackUI=(()=>{
    5:'Restart B at each A cycle. Phase controls note attacks separately',
    11:'Amount of the selected strike sent into Excite',
    12:'Tune R1 relative to A. R2 follows this setting plus its own offset',
-   13:'R1 feedback amount. R1 Sign sets polarity. In Cross, R2 feeds R1',
-   14:'Darken the repeats in both resonators',
+   13:'R1 feedback on combs, pressure on other bodies',
+   14:'Damp comb repeats or shape both returns (spread, vowel, brightness or tilt)',
    16:'EQ centre or VCF cutoff from 50 Hz to 12 kHz',
    17:'EQ spacing or VCF resonance from Q 0.58 to 8.74',
    18:'EQ gain or continuous LP to BP to HP filter mode. Centre selects BP',
@@ -6822,8 +7110,8 @@ const rackUI=(()=>{
    25:'Tune C or set its LFO speed. Mutual or EXT MOD parks C',
    26:'MOD selects C → B, C → A or delayed A → B. EXT MOD replaces C',
    28:'Signed phase feedback to A from the previous filtered Upper sample, before trim',
-   31:'Choose the polarity of feedback into R1',
-   33:'Signed R2 feedback. In Cross, R1 feeds R2',
+   31:'Body for both returns. Comb + or − sets R1 feedback polarity',
+   33:'Signed feedback on combs. Else R2 pressure with negative values flipping the return',
    35:'Link both gains to Bands, or split Bands and High Gain',
    37:'Amount of the external input sent into Excite',
    39:'Add the product, or fade out A and B as the AB fader rises',
@@ -7045,7 +7333,7 @@ const rackUI=(()=>{
    key.querySelector('title').textContent=({
     VOICE:'VOICE · Unison and tuning · SHIFT row for chords · SHIFT + VOICE for Recall',
     WAVE:'WAVE · Banks A, B and C · Press again for XMOD',
-    BODY:'BODY · Resonators · SHIFT for EQ and drive',
+    BODY:'BODY · Model and returns · SHIFT for EQ and drive',
     PATH:'PATH · Noise and levels · SHIFT + 1 for B mute'
    })[name];
   }
@@ -7067,7 +7355,7 @@ const rackUI=(()=>{
   if(ui.state==='unused'){node.removeAttribute('aria-disabled');node.tabIndex=0}
   const value=hand||thumb?position(i):valueOf(i);
   const block=signalBlock(i),hint=idleHint(i,block);
-  const state=[i,value,valueOf(i),P.operators.one,P.operators.two,P.operators.slow,(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,P.harmony.musical,!!P.motion.vca].join('/');
+  const state=[i,value,valueOf(i),P.operators.one,P.operators.two,P.operators.slow,(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[31],P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,P.harmony.musical,!!P.motion.vca].join('/');
   if(state===ui.state)return;
   ui.state=state;
   const [lo,hi]=range(i),v=(value-lo)/(hi-lo);
@@ -7709,14 +7997,15 @@ const rackUI=(()=>{
   if(inShot())setHint('Tap Hit to trigger a single note. Play other pitches under Inputs or change Gate to set the length.');
   if(panelDemo)setHint(recipes[activeRecipe][3]+' Drag a lever to change routes.');
   if(location.hash==='#instrument')setHint('Manual start · physical controls at initial positions. Digital controls resume in this browser.');
-  if(demoIndex>=180||location.hash==='#xmod')choosePage('XMOD');
+  if(demoIndex>=0&&bodyEdits.has(demoIndex+1))choosePage('BODY');
+  else if(demoIndex>=180||location.hash==='#xmod')choosePage('XMOD');
   if(location.hash==='#voice')choosePage('VOICE');
   if(location.hash==='#recall')toggleRecall();
   if(wiringDemo)setHint('Split pulse with four routing changes. Module Reload restores the factory connections.');
   if(innerWidth<680&&active)$('goScreen').click();
   initFullscreen();
  }
- return {library,armSound,busTip,muteTip,get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
+ return {library,choosePage,armSound,busTip,muteTip,get active(){return active},init,select,refresh,flash,align,holdPanel,updateToggle,fit,parameterGuide,parameterMap,readout};
 
 })();
 
@@ -7992,7 +8281,7 @@ $('stageShot').onclick=()=>{$('stageMore').click();$('oneShot').click()};
 art();buildSwitches();makeTaps();rackUI.init();changed();
 if(params.get('download')==='1')oneShot.toggle(true);
 if(location.hash==='#guide')$('guide').click();
-if(location.hash==='#sounds'||location.hash==='#reworked')findSound();
+if(location.hash in soundLinks)findSound();
 if(location.hash==='#harmony')expression();
 if(location.hash==='#rastouille'||new URLSearchParams(location.search).get('rastouille')==='1'){
  connectOutputs();

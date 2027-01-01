@@ -280,7 +280,7 @@ assert(rms(stemsFor(burst,bank)[1].subarray(24000))<1e-10);
 console.log(control.length+' controls · both feedback tails · phase reset · noise contour · five external inputs');
 const scan=process.argv.includes('--meter');
 const demos=new Map(),extended=new Map();
-assert.equal(all.length,16);
+assert.equal(all.length,17);
 assert.equal(all.filter(b=>b.score.once).length,1);
 for(const {score:s} of all){
  assert(s.key>=24&&s.key<=36&&s.bpm>=80&&s.bpm<=320);
@@ -291,8 +291,8 @@ for(const {score:s} of all){
   end=start+len;
  }
 }
-assert.equal(recipes.length,216);
-assert.equal(new Set(recipes.map(r=>r[0])).size,216);
+assert.equal(recipes.length,228);
+assert.equal(new Set(recipes.map(r=>r[0])).size,228);
 const slugs=recipes.map(r=>r[5].slug).filter(Boolean);
 assert.equal(new Set(slugs).size,slugs.length,'Listening links must be unique');
 // Underpass uses opposite depths from the same LFO for pitch and Wet.
@@ -326,6 +326,12 @@ assert.equal(book.recipes.length,factory.length);
 for(const [i,p] of factory.entries()){
  const {settings,readout,name}=book.recipes[i];
  assert.equal(name,recipes[i][0]);
+ assert.equal(settings[31],p.knobs[31],name+' body');
+ assert.equal(settings[48],p.trim,name+' trim');
+ for(const [key,value] of Object.entries(book.recipes[i].panel))
+  assert.equal(value.setting,value.switch?p.wiring[key]:p.knobs[key],name+' panel '+key);
+ for(const [j,env] of p.motion.env.entries())
+  for(const [key,value] of Object.entries(env))assert.equal(settings['env'+(j+1)+'.'+key],value,name);
  assert(!('gesture' in settings));
  for(const [key,value] of Object.entries(p.operators))assert.equal(settings['op.'+key],value,name);
  for(const [j,lfo] of p.motion.lfo.entries()){
@@ -347,6 +353,35 @@ for(const [i,p] of factory.entries()){
 for(const j of cvDestinations)assert(factory.some(p=>routeTo(p,j)),control[j][0]);
 for(const j of control.keys())assert(factory.some(p=>p.knobs[j]!==factory[0].knobs[j]),control[j][0]);
 console.log(factory.length*(factory.length-1),'ordered patch loads match · all 48 controls and 39 CV destinations used');
+// The kick bank needs only note gates. Listen without any backing or
+// sidechain, then check the corresponding dry attack and the untouched Sub.
+const kicks=recipes.flatMap((r,i)=>r[5].group==='Mean kicks'?[i]:[]);
+assert.deepEqual(kicks,[216,217,218,219,220,221,222,223]);
+assert.deepEqual(new Set(kicks.map(i=>recipes[i][1][31])),new Set([0,2,3,4,5]));
+for(const i of kicks){
+ const p=listeningPatch(i),name=recipes[i][0];
+ assert.equal(scenes[p.scene].name,'Kick line');
+ assert.equal(p.external,0);assert.equal(p.knobs[11],0);
+ assert.equal(p.motion.amp,1);
+ assert(p.motion.routes.every(r=>!connected(r)||r.src===6||r.src===7));
+ p.drums=0;p.scene=scenes.findIndex(s=>s.once);
+ const wet=capture(p,SR/2);
+ assert(peak(wet[4].subarray(0,2400))>.05,name+' attack');
+ assert(rms(wet[4].subarray(-2400))<.005,name+' tail');
+ p.muted[2]=true;
+ const dry=capture(p,SR/2);
+ assert(!equal(wet[4],dry[4]),name+' inaudible body');
+ assert(equal(wet[5],dry[5]),name+' altered Sub');
+}
+for(const type of [2,3,4,5]){
+ const programs=recipes.slice(0,216).filter(r=>r[1][31]===type);
+ assert.equal(programs.length,4);
+ const p=listeningPatch(216);
+ p.motion.routes=makeRoutes();p.knobs[31]=type;p.knobs[14]=0;
+ const a=capture(p)[4];p.knobs[14]=100;
+ assert(!equal(a,capture(p)[4]),'Shape '+type);
+}
+console.log('Eight independent kicks · four bodies · dry comparison · Sub isolation');
 // Processors and six noise patches used to silence the oscillators twice.
 // Compare the example audio with the old send, then lift each fader alone.
 const quietPairs=[24,47,52,55,60,72,...Array.from({length:25},(_,j)=>104+j)];
@@ -499,7 +534,7 @@ if(scan||process.argv.includes('--write')){
 const sampler=['underpass','vespers','pressure-valve','launch-rail','two-tone','glass-floor',
  'high-water','arc-flash','solvent','water-tower','talkback','black-box'];
 const harmonySampler=['iron-fifth','neon-rain','double-spring','relay-chatter','four-hands','stretch-marks'];
-assert.equal(extended.size,188);
+assert.equal(extended.size,200);
 assert.equal(demos.size,8);
 const audio=new Set(),clips=new Map();
 for(const [slug,p] of extended){
@@ -518,7 +553,7 @@ for(const [slug,p] of extended){
   }
  }
 }
-assert.equal(audio.size,188);
+assert.equal(audio.size,200);
 if(clips.size)for(const [list,name] of [[sampler,'128'],[harmonySampler,'harmony']]){
  const gap=Math.round(.12*SR);
  const mix=new Float32Array(list.reduce((n,slug)=>n+clips.get(slug).length+gap,0)-gap);

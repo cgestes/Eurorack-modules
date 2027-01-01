@@ -19,7 +19,7 @@ The five sound pages give each of the 37 digital settings one position. Hold **S
 | VOICE | Unison, Spread, Tune, B Fine | Chord, Voicing, Inversion, Stretch |
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
-| BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
+| BODY | Body, R2 tune, R2 Regen / Pressure, Damp / Shape | EQ Q, EQ link, High gain, Drive bypass |
 | PATH | Noise colour, Noise length, Osc bus, Upper trim | 1 · B on/off |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
@@ -31,6 +31,8 @@ The five sound pages give each of the 37 digital settings one position. Hold **S
 **WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
+
+**BODY** selects the model for R1 and R2 together. Turn 1 for Comb +, Comb −, Pressure, Throat, Skin or Crush. The two comb positions preserve the original feedback polarities. For the other models, Regen controls intensity, negative R2 pressure inverts its return and encoder 4 changes spread, vowel, brightness or drive tilt respectively. Raise Wet and at least one return fader to hear the result.
 
 **PATH** puts noise and levels on the main row. Hold **SHIFT** and press **1** to mute or restore B audio, B → A modulation and AB together. Raw B stays live. Use the **Strike** and **Sub** faders and the **Wet** knob for the other levels. Their CV inputs stay active at zero. The three audition buttons in Editor and Graph are temporary and reset when you return to Rack.
 
@@ -85,7 +87,7 @@ SYNC, EXT MOD and RES IN each accept a dedicated test signal, BAMBAM Punch or th
 
 ## Digital Recall
 
-The [patch book](../../prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 420 browser examples across Forge and BAMBAM.
+The [patch book](../../prototypes/patch-book.html#forge) lists the digital edits, physical positions and performance inputs for all 432 browser examples across Forge and BAMBAM.
 
 [Open Recall](../../prototypes/forge.html#recall). Try **Motion → Wobble** with A up and Tone on. Patch a CV into Drive and hold encoder 2 while a loop plays. Release to compare. The cable continues controlling Drive.
 
@@ -102,18 +104,20 @@ Each scope has its own eight browser-local user slots after the starters. A slot
 
 | Scope | Digital settings | Starters |
 |---|---|---|
-| All | One choice per block | Neutral, Foundry, Undertow, Cathedral, Hoist, Blackout |
-| Voice | Banks, XMOD, phase, PD, Mod Wave, Fold, B Fine, Sync, unison, spread and bend | Classic, Reese, Phase, Growl, Formants, Sync, Hoover, Fold, Hammer, Throat, Hinge, Reverse, Chopper, Press |
-| Body | Noise colour and length, resonator sign, damping and detune, R2 Regen, Q and band linking | Clean, Wood, Steel, Glass, Pipe, Scream, Spring, Abyss |
+| All | One choice per block | Neutral, Foundry, Undertow, Cathedral, Hoist, Blackout, Demolition |
+| Voice | Banks, XMOD, phase, PD, Mod Wave, Fold, B Fine, Sync, unison, spread and bend | Classic, Reese, Phase, Growl, Formants, Sync, Hoover, Fold, Hammer, Throat, Hinge, Reverse, Chopper, Press, Knock |
+| Body | Noise colour and length, body model, damping or shape and detune, R2 Regen, Q and band linking | Clean, Wood, Steel, Glass, Pipe, Scream, Spring, Abyss, Pressure, Throat, Skin, Crush |
 | Harmony | Ratio scale, chord, inversion, voicing, stretch and custom intervals | Off, Power, Minor, Major, Suspended, Diminished, Tritone, Minor 7, Minor 9, Cluster, Custom |
-| Motion | ENV 1–2, LFO 1–2, VCA sources and eight editable modulation slots | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA |
+| Motion | ENV 1–2, LFO 1–2, VCA sources and eight editable modulation slots | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA, Snap |
 | Routing | Osc Bus, Upper trim, AB mix, B mute and Drive bypass | Parallel, Crossfade, Carrier |
 
 **Tune** preserves transpose. **Levels** preserves Upper trim and Osc Bus. **Paths** preserves the B mute and Drive bypass. All protections start on. To let Carrier mute B, select Paths on encoder 3 and press to unlock it. The six physical levers, faders, pots, monitor taps, pattern, test signals, cable sources, assignments and depths stay live. Next applies at the rising gate in the audio engine. Stopped, held and one-shot voices load immediately.
 
-The last six Voice starters cover all six types on each path. Raise MOD 1 and MOD 2 to hear them. For the programmed knob positions and patterns, try the [36 full examples](../../prototypes/forge-modulation.html#bank).
+**Try it from the panel.** Hold SHIFT and press VOICE. Choose **All → Demolition** to load Knock, Pressure and Snap together. Trigger low notes. Raise A, Sub and R1, bring Wet above halfway and turn up Drive. Choose **Motion → Snap** alone to put the two kick envelopes and five modulation slots on your own oscillator setup. The physical controls and four jack assignments stay put.
 
-The **Init** button uses PM on both paths, Classic on A and B, Mod Wave at 100%, Osc Bus at 70%, Damp at 42% and R2 Regen at 55%. Browser example 001 keeps its original values for reproduction. The 216 examples and browser slots A–D remain separate from this page.
+The six Voice starters from Hammer through Press cover all six types on each path. Raise MOD 1 and MOD 2 to hear them. For the programmed knob positions and patterns, try the [36 full examples](../../prototypes/forge-modulation.html#bank).
+
+The **Init** button uses PM on both paths, Classic on A and B, Mod Wave at 100%, Osc Bus at 70%, Damp at 42% and R2 Regen at 55%. Browser example 001 keeps its original values for reproduction. The 228 examples and browser slots A–D remain separate from this page.
 
 ## Parts for a first fit
 

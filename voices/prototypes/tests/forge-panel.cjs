@@ -146,16 +146,16 @@ async function signalFeedback(page){
 async function checkPatchBook(page){
  const html=readFileSync(join(__dirname,'../patch-book.html'),'utf8');
  const book=JSON.parse(html.split('<script id="data" type="application/json">')[1].split('</script>')[0]).F;
- const {rows,routing}=await page.evaluate(()=>({
+ const {rows,library}=await page.evaluate(()=>({
   rows:rackUI.parameterMap().slice(4).flatMap(g=>g.rows),
-  routing:rackUI.library.bank.Routing.map(r=>r.name)
+  library:Object.fromEntries(Object.entries(rackUI.library.bank).map(([k,bank])=>[k,bank.map(r=>r.name)]))
  }));
  const extra=['op.one','op.two','op.bank','op.shape','op.slow','H.voicing','H.inversion','H.stretch'];
  for(const {id,name,where} of rows){
   const key=id>=160?extra[id-160]:String(id);
   assert.deepEqual(book.labels[key],[name,where],key);
  }
- assert.deepEqual(book.bank.Routing.map(r=>r.name),routing);
+ for(const [scope,names] of Object.entries(library))assert.deepEqual(book.bank[scope].map(r=>r.name),names,scope);
  for(const id of ['50','51','54']){
   assert(!(id in book.labels||id in book.init||book.blocks.Routing.includes(id)||book.locked.includes(id)));
   assert(book.recipes.every(r=>!(id in r.settings||id in r.readout||id in r.start)));
@@ -228,7 +228,15 @@ async function layers(page){
  await page.mouse.up();
  await page.tap('#shiftKey');
  await page.tap('#pageBODY');
- assert.deepEqual(await names(),['R1 SIGN','R2 TUNE','R2 REGEN','DAMP']);
+ assert.deepEqual(await names(),['BODY','R2 TUNE','R2 REGEN','DAMP']);
+ const priorType=await page.evaluate(()=>P.knobs[31]);
+ await page.locator('#enc0').press('Home');
+ for(const model of ['Comb −','Pressure','Throat','Skin','Crush','Comb +']){
+  await page.tap('#enc0');
+  assert.equal(await page.getAttribute('#enc0','aria-valuetext'),model);
+  assert.deepEqual((await names()).slice(2),model.startsWith('Comb')?['R2 REGEN','DAMP']:['R2 PRESS','SHAPE']);
+ }
+ if(priorType)await page.tap('#enc0');
  await page.tap('#shiftKey');
  assert.deepEqual(await names(),['Q','EQ LINK','HIGH GAIN','Drive path']);
  await page.tap('#envKey');

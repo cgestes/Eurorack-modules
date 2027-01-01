@@ -497,7 +497,7 @@ async function rastouille(page){
   }
   await page.goto('about:blank');await open(null,'sounds');
   await page.waitForSelector('#soundResults');
-  assert.equal(await page.locator('#soundResults button:visible').count(),216);
+  assert.equal(await page.locator('#soundResults button:visible').count(),228);
   await page.selectOption('#soundFamily',{label:'Reworked · 30'});
   assert.equal(await page.locator('#soundResults button:visible').count(),30);
   assert(await page.evaluate(()=>[...reworked].every(n=>{
