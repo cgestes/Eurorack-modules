@@ -36,16 +36,16 @@ function voiceMap(i,state){
  ][i];
  const scan=c?'':get('scan.start').startsWith('Frame ')?get('shape')+' · scan its own frames':
    get('scan.mode')==='Hold'&&number(i+'scan.start')===0?get('shape'):get('shape')+' → '+get('scan.target');
- const modal=c&&get('material')!=='Classic',air=c&&v.air;
- const source=modal?'Eight damped modes per head · Damping '+get('damping')+' · Inharm '+get('inharm')+'. A strike and 2.5 ms of filtered noise excite the bank.':c?'Partial ratios '+({Twin:'1, 1.467',Bell:'1, 2.01, 3.76',Plate:'1, 1.59, 2.71',Spring:'1, 1.071, 2.49'})[get('shape')]:
+ const air=c&&v.air;
+ const source=c?({Twin:'Partial ratios 1, 1.467',Bell:'Partial ratios 1, 2.01, 3.76',Plate:'Partial ratios 1, 1.59, 2.71',Spring:'Partial ratios 1, 1.071, 2.49','Square 6':'Six-oscillator TR-808 metallic square cluster','Clang FM':'Two-operator inharmonic metallic FM'})[get('shape')]:
    scan+' · '+get('scan.mode')+' from '+get('scan.start')+(get('scan.mode')==='Hold'?'':' to '+get('scan.end')+' in '+get('scan.time'));
  const start=series(card('ctrl',src,b?'Trigger → Gap → pitch':c?'Trigger → Delay':'Trigger → pitch sweep',timing,on),
-   c&&card('ctrl',src,'Variation '+get('vary'),'Each new hit can change strike level, pitch, noise grain, mode spacing and decay. The clock stays fixed.',on&&!!number('2vary')),
-   card('m',src,c?(modal?get('material'):get('shape'))+' resonators':'Wavetable per head',source,on&&!v.noiseOnly),
+   c&&card('ctrl',src,'Variation '+get('vary'),'Each new hit can change strike level, pitch, noise grain, burst timing and decay. The clock stays fixed.',on&&!!number('2vary')),
+   c&&card('ctrl',src,'Bend '+get('bend'),'Exponential pitch sweep into Ring at the strike. Tuned noise follows the sweep.',on&&!!number('2bend')),
+   card('m',src,c?get('shape')+' resonators':'Wavetable per head',source,on&&!v.noiseOnly),
    card('m',shape,'Stack '+get('stack')+' · Pre-fold '+get('fold'),(v.stack?get('count')+' heads at up to '+get('cents'):'Centre head only')+'. Pre-fold acts per head before summing.',on&&!v.noiseOnly));
  const noise=c&&series(card(air?'lr':'m',src,get('color')+' noise · '+param(1),'Seeded burst. This source is independent of the pitched Brown Noise table.',on&&!!number('c1')),
-   card(air?'lr':'m',src,'Air side '+get('noiseSide'),'Two seeded noise streams form a centre and a difference. Air side sets their balance.',on&&air),
-   card(air?'lr':'m',src,'Filter '+get('filterType')+' · '+get('cutoff'),'Res '+get('qRes')+' · Env '+get('envAmt')+' · '+get('envTime')+'. The sweep starts at C Delay.',on&&!!number('c1')&&get('filterType')!=='Off'),
+   card(air?'lr':'m',src,'Air side '+get('noiseSide'),'Two seeded noise streams form a centre and a difference. Air side also widens Comb and Burst.',on&&air),
    card('ctrl',shape,'Noise envelope','Attack '+value('2+attack')+' · Curve '+value('2+curve')+' · Tail '+value('2+tail')+' · Rattle '+value('2+rattle'),on&&!!number('c1')));
  const amp='Decay '+param(3)+' · '+(b?'Attack '+param(2):c?'Metal '+value('2+metal')+' · Close '+value('2+closeat')+' · Choke '+value('2+choke'):'0.28 ms attack');
  const clip='Drive '+get('drive')+' · '+get('clip');
@@ -55,13 +55,18 @@ function voiceMap(i,state){
    b?card('m',shape,'Formants '+value('1+formant'),number('1+formant')?'Two tracking bands → soft clip → blend with centre.':'Bypassed. B keeps its shaped centre.',on):'');
  const diff=series(card('side','spread','Spread '+get('pan')+(air?' + Air side':'')+' → p','Signed pan weights on the extra heads.'+(air?' Add the independent noise difference before Drive.':''),on&&(air||v.stack&&!!number(i+'pan'))),
    card('side',shape,air?'Stack + noise difference U':'Unison difference U','½ [drive(m + p) − drive(m − p)] × envelope × Level. '+(b?'Skips formants and Clean Sub.':'Uses the same Drive curve as the centre.'),on&&(air||v.stack&&!!number(i+'pan'))));
- const modulation=c?card('ctrl',shape,get('modType')+' · '+get('modSource')+' · '+get('modDepth'),(get('modSource').endsWith('sine')?'Pitch-tracking sine at '+get('modRatio')+'. ':'Actual shaped voice. B taps before Clean Sub. ')+'FM moves metal pitch. Ring and AM multiply both sums before Drive.',on&&get('modType')!=='Off'&&!!number('2modDepth'))+wire():'';
+ const sculpt=c?series(
+   card(air?'lr':'m',shape,'Burst '+get('burst'),'Multi-hit clap, flam and ratchet strikes before the tail. Air side adds L/R spread.',on&&!!number('2burst')),
+   card(air?'lr':'m',shape,'Comb '+get('comb')+' · Damp '+get('combDamp'),'Tuned feedback resonator pitched at Ring. Positive builds steel; negative builds hollow pipes.',on&&!!number('2comb')),
+   card(air?'lr':'m',shape,'Filter '+get('filterType')+' · '+get('cutoff'),'Whole-C resonant SVF · Res '+get('qRes')+' · Env '+get('envAmt')+' · '+get('envTime')+'.',on&&get('filterType')!=='Off'),
+   card(air?'lr':'m',shape,'Crush '+get('crush'),'Sample-rate decimation before Drive, with bit-step grit above 50%.',on&&!!number('2crush'))
+ )+wire():'';
  const sourcePair=parallel([mid,diff],true,false);
  const drySource=anchor?'V = sine + HP₂(HP₁(B − sine)). Both high-pass stages run at 155 Hz.':'V = '+l+' centre after local processing.';
  const phaseBranch=series(card('m','widen','Copy of V before Dry','Two 150 Hz high-pass sections → all-pass at 250, 700, 2k and 5.6k Hz.',v.widen),
    card('side','widen','Side Drive '+get('sideDrive')+' → Widen '+get('widen'),'Shape the phase copy, scale it, then apply Dry '+percent(v.dry)+'%.',v.widen));
  return intro('64 HP / mono FX · '+(on?'voice on':'voice silent'),tabs[k], 'Follow the two sums separately. The centre feeds the jack, dry copy and effects. Spread has its own difference signal.')+
-   flow((c?parallel([start,noise],false,true):start+wire())+modulation+card('m',src,c?'Metal + air · split the sums':'Split the stack into two sums',air?'The independent noise stream also feeds p.':'Each head contributes to m. With Air side off, only extra heads can contribute to p.',on)+
+   flow((c?parallel([start,noise],false,true):start+wire())+sculpt+card('m',src,c?'Metal + air · split the sums':'Split the stack into two sums',air?'The independent noise stream also feeds p.':'Each head contributes to m. With Air side off, only extra heads can contribute to p.',on)+
    sourcePair+'<div class="branchLabel">From the mono centre · three parallel taps</div>'+
    parallel([card('m','tap'+i,l+' OUT','Before Dry and FX'+(b?' and before Clean Sub.':'.'),on),
      card('m',mix,'Fold '+gains(i)[1]+'%','Mono send to F.',!!gains(i)[1]),

@@ -1,19 +1,18 @@
 // Adapt the shared 64 HP synth in this player only. The older comparison
 // panels and the stereo study still use the same factory sounds.
 export function texturePlayer({replace,read}){
+  replace("const layerShapes=[pitchedShapes,pitchedShapes,['Twin','Bell','Plate','Spring']];",
+    "const layerShapes=[pitchedShapes,pitchedShapes,['Twin','Bell','Plate','Spring','Square 6','Clang FM']];");
   replace('function noiseSource(color,ring){\n  let seed=127;',read('texture.js')+'\nfunction noiseSource(color,ring,seed=127){');
   replace('for(const q of p.channels)q.fxSide=100;',`for(const q of p.channels)q.fxSide=100;
   Object.assign(p.channels[2],textureDefaults);`);
   replace('function layer(i,q){','function layer(i,q,frame=null){');
-  replace('const sample=(t,dt,position)=>{\n    const x=i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);',`const modal=frame&&q.material?modalHead(q,frame,1,0):null;
-  if(modal)for(const h of heads)h.modal=modalHead(q,frame,h.r,h.phase);
-  const sample=(t,dt,position,head)=>{
-    const x=modal?head():i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);`);
-  replace('let m=sample(t,dt,position),s=0;', 'let m=sample(t,dt,position,modal),s=0;');
-  replace('sample(t*h.r+h.phase,dt*h.r,position);','sample(t*h.r+h.phase,dt*h.r,position,h.modal);');
+  replace('const x=i===2?metal(q.shape,tau*t):scanSample(q,t,dt,position);',
+    'const x=i===2?metalExtended(q.shape,tau*t):scanSample(q,t,dt,position);');
   replace('    out.m=amp*drive(m);',`    if(frame){
-      m*=frame.amp;
-      s=(s+frame.airSide)*frame.amp;
+      const processed=frame.process(seconds,m,s+frame.airSide);
+      m=processed.m;
+      s=processed.s;
     }
     out.m=amp*drive(m);`);
   replace('return [env*gate,ring/env*(1-noiseMix),air/env*noiseMix*hiss];',
@@ -26,7 +25,7 @@ export function texturePlayer({replace,read}){
   replace('const panActive=p.channels.some(', 'const panActive=!!(frame&&p.channels[2].noiseSide)||p.channels.some(');
   replace('const nextNoise=noiseSource(p.channels[2].color,fc);','const nextNoise=!frame&&noiseSource(p.channels[2].color,fc);');
   replace('const hiss=nextNoise();\n    const strike=t-lag*.001,z=strike*1000/dc;',`const strike=t-lag*.001,z=strike*1000/decayC;
-    if(frame)frame.tick(strike,a.m,bass.m,pitchA,cycles,ampA*ea,ampB*eb);
+    if(frame)frame.tick(strike);
     const hiss=frame?frame.hiss:nextNoise();
     const cPhase=frame?frame.ring*strike+frame.phase:fc*strike;
     const cLevel=frame?ampC*frame.level:ampC;`);

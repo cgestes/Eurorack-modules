@@ -108,7 +108,7 @@ summary b{font-size:13px}summary span,.where{font-size:12px}.field summary div{f
 <div class="sheetFoot"><strong id="status"></strong><span>Gains after trim · Match the lettered arrows above and below</span></div>
 </section>
 <aside id="inspector" aria-label="Block inspector">
-<div class="search"><div class="overline">Control reference <span>139 settings</span></div>
+<div class="search"><div class="overline">Control reference <span>137 settings</span></div>
 <select id="jump" aria-label="Choose a block"></select><input id="find" type="search" placeholder="Find a control or jack…" aria-label="Find a control or jack" autocomplete="off">
 <div id="matches" hidden></div></div><button id="return">↑ Back to diagram</button><div id="detail"></div>
 </aside>
@@ -133,14 +133,14 @@ for(let i=0;i<3;i++){
  const l=letters[i],v='abc'[i],keys=s=>s.split(' ').map(k=>i+k).join(' ');
  const gen=['Pitch sweeps down to the target note. Choose a wavetable and scan it through the attack. Stack adds symmetric detuned pairs around the centre oscillator.',
  'The bass starts after Gap. Reset, Glide and Legato change how pitch and the envelope move. Brown Noise is a pitched wavetable here. The clean sine tracks this pitch.',
- 'Resonators and a noise burst form the top layer. Stack adds resonators. Spread pans those extra voices. Air side adds an independent noise difference. Material selects an eight-mode bank per head. The filter shapes both noise streams. Vary changes the next strike on each hit.'][i];
+ 'Resonators and a noise burst form the top layer. Stack adds resonators. Spread pans those extra voices. Air side adds an independent noise difference and widens Comb and Burst. Bend sweeps pitch at the strike. Vary changes the next strike on each hit.'][i];
  define('src'+i,l+' · '+names[i],'01 / Source',gen,
-   [v+'0 '+v+'1',keys('shape count stack cents pan'),i===2?'c2 2color 2material 2damping 2inharm 2vary 2filterType 2cutoff 2qRes 2envAmt 2envTime 2noiseSide':keys('scan.start scan.mode scan.end scan.time scan.target'),i===1?'1+slide 1+interval 1+glide':''].join(' '),'shape'+i+' spread mix'+i+' widen');
+   [v+'0 '+v+'1',keys('shape count stack cents pan'),i===2?'c2 2color 2bend 2vary 2noiseSide':keys('scan.start scan.mode scan.end scan.time scan.target'),i===1?'1+slide 1+interval 1+glide':''].join(' '),'shape'+i+' spread mix'+i+' widen');
  define('shape'+i,l+' · Local shaping','02 / Voice',
   ['Pre-fold bends each pitched wave before the voices sum. Clip chooses the saturator, Drive sets its strength. Pitch Decay and Decay shape different envelopes.',
   'Local Drive shapes the centre and the stacked difference. Only the centre goes through the moving vowel filters. This feeds B OUT and both effects. The dry copy can then receive clean bass correction before Widen.',
-  'Pre-fold acts on the resonators. FM changes the pitch of the metal. AM and Ring act on the combined metal and noise before Drive. Shape the two tails independently and use Close and Choke for a short hat.'][i],
-  keys('fold clip drive')+' '+(i===2?'c3 c4 2modSource 2modType 2modDepth 2modRatio 2+metal 2+tail 2+attack 2+curve 2+rattle 2+closeat 2+choke':v+'2 '+v+'3 '+v+'4'+(i===1?' 1+formant 1+vstart 1+vend 1+vtime 1+resonance':'')),
+  'Pre-fold acts on the resonators. Burst, Comb, Filter and Crush sculpt the combined metal and noise before Drive. Shape the two tails independently and use Close and Choke for a short hat.'][i],
+  keys('fold clip drive')+' '+(i===2?'c3 c4 2burst 2comb 2combDamp 2filterType 2cutoff 2qRes 2envAmt 2envTime 2crush 2+metal 2+tail 2+attack 2+curve 2+rattle 2+closeat 2+choke':v+'2 '+v+'3 '+v+'4'+(i===1?' 1+formant 1+vstart 1+vend 1+vtime 1+resonance':'')),
   'src'+i+' spread tap'+i+' mix'+i);
  define('tap'+i,l+' OUT · Mono','02 / Voice jack','The jack takes only the centre after '+names[i]+' shaping, envelope and Level. Spread already has a separate path. The jack precedes Dry / Dist, Widen and both effect sends.'+(i===1?' B OUT includes the vowel filter and precedes clean sine restoration.':''),v+'4 '+i+'drive '+i+'voiceOn','shape'+i+' spread mix'+i+' out','Patch this to an external delay or filter. For the widened sound, use L/M and R together.');
  define('mix'+i,l+' · Voice mixer','03 / Routing','Dry / Dist sets the dry gain and the send to distortion. Fold / Grind divides that send between the two shared processors. At noon both sides run at the full trim. FX bypass restores Dry. ON mutes the layer.',
@@ -205,7 +205,7 @@ function paths(){
  const f=mix.some(g=>g[1])&&number('f5')>0,g=mix.some(g=>g[2])&&number('g5')>0;
  const voices=mix.map(([dry],i)=>{
    const noiseOnly=i===2&&number('c1')===100;
-   const air=i===2&&number('c1')>0&&number('2noiseSide')>0;
+   const air=i===2&&number('2noiseSide')>0&&(number('c1')>0||!!number('2comb')||!!number('2burst'));
    const stack=!noiseOnly&&number(i+'count')>1&&number(i+'stack')>0;
    return {dry,noiseOnly,stack,air,spread:!!(dry&&(air||stack&&number(i+'pan'))),widen:!!(dry&&number(i+'widen'))};
  });
@@ -255,7 +255,7 @@ function draw(){
  for(let i=0;i<3;i++){
    const l=letters[i],y=92+126*i,v='abc'[i],c=colour[i],on=live[i];
    s+=edge('M119 '+y+'H138','ctrl',on)+edge('M286 '+y+'H315','',on)+edge('M459 '+y+'H495','',on);
-   const source=i===2&&value('2material')!=='Classic'?value('2material'):value(i+'shape');
+   const source=value(i+'shape');
    const title=source+' · '+value(v+'0');
    const split=title.length>17?source.lastIndexOf(' '):-1;
    const sourceLabel=split<0?waveform(i,31,46)+text(73,74,title,'note','middle',137):

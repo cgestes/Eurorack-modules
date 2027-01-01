@@ -160,16 +160,15 @@ function makeVoicePages(i){
  const timing=[['a0','a1'],['b0','b1'],['2vary','c2']][i];
  const rows=[
    row('shape','count'),
-   row('clip','levels.0',...(c?['color']:[])),
+   row('clip','levels.0',...(c?['color','crush']:[])),
    c?moreRows[2]:row('scan.mode','scan.target','scan.end','scan.time'),
    row('widen','sideDrive','pan',...(c?['noiseSide']:[])),
    [...timing,...row('stack','cents')],
    b?moreRows[0]:null, b?moreRows[1]:null, c?moreRows[3]:null,
    ['@bpm','@profile','r5','1anchor'],
    ['0fxSide','1fxSide','2fxSide','@sagLink'],
-   c?row('material','damping','inharm'):null,
-   c?row('filterType','cutoff','qRes','envAmt','envTime'):null,
-   c?row('modSource','modType','modDepth','modRatio'):null
+   c?row('comb','combDamp','bend','burst'):null,
+   c?row('filterType','cutoff','qRes','envAmt','envTime'):null
  ];
  // Preserve the saved assignment browser order independently of navigation.
  const fields=row('shape','count','stack','cents','pan','clip','levels.0',c?'color':'fold',

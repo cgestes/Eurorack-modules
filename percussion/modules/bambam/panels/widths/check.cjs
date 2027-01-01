@@ -444,8 +444,7 @@ async function audibleTargets(page){
         }
         if(k.endsWith('fxSide')||k==='@sagLink')p.stereoFX=true;
         if(textureGroups.some(g=>g[3].includes(k.slice(1)))&&k[0]==='2'){
-          Object.assign(p.channels[2],{material:1,filterType:2,envAmt:62,modSource:2,modType:2,modDepth:77});
-          p.b[1]=0;
+          Object.assign(p.channels[2],{comb:75,combDamp:35,bend:18,burst:48,crush:40,filterType:2,envAmt:62});
         }
         linkFracasPots(p);
         if(k.startsWith('1+'))Object.assign(p.mods,{formant:55,slide:1,glide:75,interval:7});
@@ -463,7 +462,7 @@ async function audibleTargets(page){
     return bad;
   });
   assert.deepEqual(failed,[]);
-  console.log('All 139 settings changed stereo samples on an active route, including the four switches');
+  console.log('All 137 settings changed stereo samples on an active route, including the four switches');
 }
 async function externalDelay(page,part){
   // Double Side opens the shared stereo sends, then returns to the selected voice.
@@ -516,7 +515,7 @@ async function externalDelay(page,part){
   // favourite intact, including those imported from older player versions.
   assert(await page.evaluate(()=>{
     const retired=['0+sendA','1+sendB','2+sendC','0+division','0+feedback','0+highpass','0+lowpass','0+echo'];
-    if(targets.length!==78||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
+    if(targets.length!==76||retired.some(k=>k in defs||targets.includes(k)||k.slice(2) in p.mods))return false;
     if([...levers].some(k=>targets.includes(k)))return false;
     const saved=['b0','a1','c2','1+glide','2+tail','0clip','1shape','2vary','2widen'];
     for(const key of [storeKey,'bambam.strips.v1','bambam.play.v2','bambam.play.v1']){
@@ -592,7 +591,7 @@ async function subAndAssignments(page){
   await page.evaluate(()=>choose(0));
   await page.click('#parameters');
   await page.waitForSelector('#parameterRows tr');
-  assert.equal(await page.textContent('#mapCount'),'139 / 139');
+  assert.equal(await page.textContent('#mapCount'),'137 / 137');
   assert.deepEqual(await page.evaluate(()=>{
     const bad=[],rows=mapRows();
     if(new Set(rows.map(r=>r[2])).size!==settings.length)bad.push('ambiguous name');
@@ -617,7 +616,7 @@ async function subAndAssignments(page){
   // Cross-check the no-screen list against the actual 64 HP controls, including
   // the alternate functions on the ten shared processor shafts.
   await page.selectOption('#parameterAccess','panel');
-  assert.equal(await page.textContent('#mapCount'),'61 / 139');
+  assert.equal(await page.textContent('#mapCount'),'61 / 137');
   assert(await page.isHidden('#destination'));
   const keys=await page.locator('#parameterRows tr:visible').evaluateAll(rows=>rows.map(tr=>tr.dataset.key));
   assert.deepEqual([...keys].sort(),await page.evaluate(()=>{
@@ -634,10 +633,10 @@ async function subAndAssignments(page){
   const csv=fs.readFileSync(await file.path(),'utf8');
   assert.deepEqual(csv.split('\r\n').slice(1).map(line=>line.split('"')[1]),keys);
   await page.selectOption('#parameterSection','SAG');
-  assert.equal(await page.textContent('#mapCount'),'3 / 139');
+  assert.equal(await page.textContent('#mapCount'),'3 / 137');
   await page.selectOption('#parameterSection','');
   await page.fill('#findParameter','sub level');
-  assert.equal(await page.textContent('#mapCount'),'1 / 139');
+  assert.equal(await page.textContent('#mapCount'),'1 / 137');
   const row=page.locator('#parameterRows [data-key="1subLevel"]');
   assert.equal(await row.locator('button').count(),0);
   assert.match(await row.textContent(),/Panel only/);
@@ -646,7 +645,7 @@ async function subAndAssignments(page){
   await page.fill('#findParameter','no matching parameter');
   assert(await page.isDisabled('#exportMap'));
   await page.fill('#findParameter','');
-  assert.equal(await page.textContent('#mapCount'),'78 / 139');
+  assert.equal(await page.textContent('#mapCount'),'76 / 137');
   await page.selectOption('#parameterAccess','');
   await page.fill('#findParameter','widen');
   const digital=page.locator('#parameterRows [data-key="1widen"] button');

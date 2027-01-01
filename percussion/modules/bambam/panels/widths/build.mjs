@@ -186,9 +186,9 @@ replace("for both pitches, Sweep, Gap and C Delay.", "to tune the selected voice
 // Side edits one voice. Side twice opens the shared Stereo FX page.
 replace(",'sendB'].includes(k)", "].includes(k)");
 replace(",'sendC'].includes(k)", "].includes(k)");
-replace("'Choke','Sends','Echo','Sag'", "'Choke','Setup','Stereo FX','Material','Filter','Modulation'");
+replace("'Choke','Sends','Echo','Sag'", "'Choke','Setup','Stereo FX','Sculpt','Filter'");
 insert('const physicalPage=n=>', 'const modesInfo=',`const setupPage=names.indexOf('Setup'),stereoPage=names.indexOf('Stereo FX'),toolPages=[6,7,3,8];
-const pageFamilies=[[0,setupPage],[1,11],[2,12],[3,6,8],[4,stereoPage],[5,7,13]];
+const pageFamilies=[[0,setupPage],[1,11],[2,12],[3,6,8],[4,stereoPage],[5,7]];
 const physicalPage=n=>pageFamilies.findIndex(f=>f.includes(n));
 const moreRows=extensionPages.map(([,fields])=>fields.map(extraKey));
 `);

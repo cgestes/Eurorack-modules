@@ -2,7 +2,7 @@
 
 [Find a sound by control](../../../prototypes/bambam-widths.html#parameters) · [Stereo FX](../../../prototypes/bambam-widths.html#bank-stereo) · [Texture](../../../prototypes/bambam-widths.html#bank-texture) · [Live](../../../prototypes/bambam-widths.html#bank-live)
 
-In the parameter map, search a control and choose **Load example**. Start Loop, then move the control. Loading replaces your edits. The map contains 252 examples across 139 controls. Each discrete choice has its own entry. Continuous controls have one starting point each. Some sounds demonstrate several controls.
+In the parameter map, search a control and choose **Load example**. Start Loop, then move the control. Loading replaces your edits. Each discrete choice has its own entry across all 137 controls. Continuous controls have one starting point each. Some sounds demonstrate several controls.
 
 The test recalls the preset, moves one control and measures the difference between the two stereo renders. The difference must reach 1% of the original RMS level. This catches inactive settings, such as a ratio on an audio modulator. It measures a signal change. It cannot predict how obvious the change will be by ear.
 
@@ -39,31 +39,31 @@ The [bank test](../tests/stereo-bank.cjs) compares the stereo waveforms at equal
 
 ## Texture combinations · 141–160
 
-All eight ratios appear on both sine sources. All four sources drive AM, Ring and FM across this bank and the earlier studies. Audio sources follow the voice waveform directly. Ratio only affects the sine sources.
+Comb resonators, pitch bends, multi-hit claps/ratchets, sample-rate crush, whole-C filtering, stereo noise, variation and the six C sources (`Twin`, `Bell`, `Plate`, `Spring`, `Square 6`, `Clang FM`) combine across these five pages.
 
 | Page | Listening order | Listen for |
 |---|---|---|
-| Struck surfaces | [141 Maillons](../../../prototypes/bambam-widths.html?texture=1#maillons) · [142 Beton](../../../prototypes/bambam-widths.html?texture=1#beton) · [143 Charley](../../../prototypes/bambam-widths.html?texture=1#charley) · [144 Eclipse](../../../prototypes/bambam-widths.html?texture=1#eclipse) | Chain, Concrete, choked Cymbal and a moving notch |
-| Four beats | [145 Ascenseur](../../../prototypes/bambam-widths.html?texture=1#ascenseur) · [146 Sous sol](../../../prototypes/bambam-widths.html?texture=1#sous-sol) · [147 Portique](../../../prototypes/bambam-widths.html?texture=1#portique) · [148 Tunnel](../../../prototypes/bambam-widths.html?texture=1#tunnel) | Glide retriggers B. Legato holds it through both bends. Let each run for four beats. |
-| Wide punches | [149 Enclume](../../../prototypes/bambam-widths.html?texture=1#enclume) · [150 Essaim](../../../prototypes/bambam-widths.html?texture=1#essaim) · [151 Butoir](../../../prototypes/bambam-widths.html?texture=1#butoir) · [152 Arc bleu](../../../prototypes/bambam-widths.html?texture=1#arc-bleu) | Stacked attacks, scanning A and stereo distortion |
-| Harmonic grit | [153 Grillage](../../../prototypes/bambam-widths.html?texture=1#grillage) · [154 Turbine](../../../prototypes/bambam-widths.html?texture=1#turbine) · [155 Lames](../../../prototypes/bambam-widths.html?texture=1#lames) · [156 Diapason](../../../prototypes/bambam-widths.html?texture=1#diapason) | 4× and 8× modulators, then a glass rim shifted by Ring |
-| Audio rate | [157 Guillotine double](../../../prototypes/bambam-widths.html?texture=1#guillotine-double) · [158 Marteau](../../../prototypes/bambam-widths.html?texture=1#marteau) · [159 Soufflet](../../../prototypes/bambam-widths.html?texture=1#soufflet) · [160 Broyage](../../../prototypes/bambam-widths.html?texture=1#broyage) | All five stages with A Ring, A FM, B AM and B FM respectively |
+| Claps & percussion | [141 Maillons](../../../prototypes/bambam-widths.html?texture=1#maillons) · [142 Beton](../../../prototypes/bambam-widths.html?texture=1#beton) · [143 Charley](../../../prototypes/bambam-widths.html?texture=1#charley) · [144 Eclipse](../../../prototypes/bambam-widths.html?texture=1#eclipse) | Stereo clap-ratchet, bent concrete tom, choked 808 hat and comb notch swell |
+| Four beats | [145 Ascenseur](../../../prototypes/bambam-widths.html?texture=1#ascenseur) · [146 Sous sol](../../../prototypes/bambam-widths.html?texture=1#sous-sol) · [147 Portique](../../../prototypes/bambam-widths.html?texture=1#portique) · [148 Tunnel](../../../prototypes/bambam-widths.html?texture=1#tunnel) | Glide retriggers B. Legato holds it through both bends under combs, bends and crush. |
+| Wide punches | [149 Enclume](../../../prototypes/bambam-widths.html?texture=1#enclume) · [150 Essaim](../../../prototypes/bambam-widths.html?texture=1#essaim) · [151 Butoir](../../../prototypes/bambam-widths.html?texture=1#butoir) · [152 Arc bleu](../../../prototypes/bambam-widths.html?texture=1#arc-bleu) | Bent anvil knock, notched clap burst, glass-comb rim and crushed 3-octave laser zap |
+| Harmonic grit | [153 Grillage](../../../prototypes/bambam-widths.html?texture=1#grillage) · [154 Turbine](../../../prototypes/bambam-widths.html?texture=1#turbine) · [155 Lames](../../../prototypes/bambam-widths.html?texture=1#lames) · [156 Diapason](../../../prototypes/bambam-widths.html?texture=1#diapason) | Crushed stereo comb, upward turbine bend, 808 ratchet and undamped FM comb |
+| Claps, pipes & grit | [157 Guillotine double](../../../prototypes/bambam-widths.html?texture=1#guillotine-double) · [158 Marteau](../../../prototypes/bambam-widths.html?texture=1#marteau) · [159 Soufflet](../../../prototypes/bambam-widths.html?texture=1#soufflet) · [160 Broyage](../../../prototypes/bambam-widths.html?texture=1#broyage) | Flammed 808 notch, bent hollow snare, wide offbeat clap and full-chain brostep |
 
 [Trace Broyage through the stereo effects](../../../prototypes/bambam-64-flow.html#160/stereoFX/stereo). The table uses each sound’s own FX Side and SAG Link settings. Switch to Mono FX in the guide to compare the centre.
 
 
 ## Texture studies · 129–140
 
-[Open Texture](../../../prototypes/bambam-widths.html?texture=1#guillotine) or [browse the Texture family](../../../prototypes/bambam-widths.html#bank-texture). The first ten sounds each use one new feature. The final two combine all five. Loop a sound, compare A and B, then turn individual stages on or off. The comparison keeps the patch levels, with no loudness matching.
+[Open Texture](../../../prototypes/bambam-widths.html?texture=1#guillotine) or [browse the Texture family](../../../prototypes/bambam-widths.html#bank-texture). The first ten sounds isolate each texture stage. The final two combine all six. Loop a sound, compare A and B, then turn individual stages on or off. The comparison keeps the patch levels, with no loudness matching.
 
 | Feature | First patch | Second patch |
 |---|---|---|
-| Noise filter | [129 Guillotine](../../../prototypes/bambam-widths.html?texture=1#guillotine) · falling band-pass hat | [130 Vapeur](../../../prototypes/bambam-widths.html?texture=1#vapeur) · opening pink wash |
-| Material | [131 Porcelaine](../../../prototypes/bambam-widths.html?texture=1#porcelaine) · glass rim | [132 Ferraille](../../../prototypes/bambam-widths.html?texture=1#ferraille) · loose scrap |
-| Cross-modulation | [133 Rotor](../../../prototypes/bambam-widths.html?texture=1#rotor) · ring modulation by B | [134 Torsion](../../../prototypes/bambam-widths.html?texture=1#torsion) · FM tracking A |
-| Stereo noise | [135 Poussiere](../../../prototypes/bambam-widths.html?texture=1#poussiere) · white hat | [136 Embruns](../../../prototypes/bambam-widths.html?texture=1#embruns) · tuned wash |
-| Variation | [137 Cliquet](../../../prototypes/bambam-widths.html?texture=1#cliquet) · metallic ratchet | [138 Braises](../../../prototypes/bambam-widths.html?texture=1#braises) · loose shaker |
-| All five with Stereo FX | [139 Forge froide](../../../prototypes/bambam-widths.html?texture=1&stereo=1#forge-froide) · Frenchcore | [140 Machinerie](../../../prototypes/bambam-widths.html?texture=1&stereo=1#machinerie) · brostep |
+| Voice filter | [129 Guillotine](../../../prototypes/bambam-widths.html?texture=1#guillotine) · falling band-pass 808 hat | [130 Vapeur](../../../prototypes/bambam-widths.html?texture=1#vapeur) · opening pink wash |
+| Comb resonator | [131 Porcelaine](../../../prototypes/bambam-widths.html?texture=1#porcelaine) · positive glass-steel pipe | [132 Ferraille](../../../prototypes/bambam-widths.html?texture=1#ferraille) · negative hollow tube |
+| Bend & burst | [133 Rotor](../../../prototypes/bambam-widths.html?texture=1#rotor) · pitch-snapped FM snare/zap | [134 Torsion](../../../prototypes/bambam-widths.html?texture=1#torsion) · four-hit clap burst |
+| Stereo noise | [135 Poussiere](../../../prototypes/bambam-widths.html?texture=1#poussiere) · wide white hat | [136 Embruns](../../../prototypes/bambam-widths.html?texture=1#embruns) · tuned cymbal wash |
+| Crush & vary | [137 Cliquet](../../../prototypes/bambam-widths.html?texture=1#cliquet) · 12-bit crushed 808 hit | [138 Braises](../../../prototypes/bambam-widths.html?texture=1#braises) · loose varying shaker |
+| All six with Stereo FX | [139 Forge froide](../../../prototypes/bambam-widths.html?texture=1&stereo=1#forge-froide) · Frenchcore | [140 Machinerie](../../../prototypes/bambam-widths.html?texture=1&stereo=1#machinerie) · brostep |
 
 The new studies are browser-only. MIDI programs 0–127, the Teensy bank and the earlier WAV archives retain their original ordering. Slots 1–140 recall Mono FX. The two links above enable Stereo FX for comparison. Later patches can recall stereo sends directly.
 

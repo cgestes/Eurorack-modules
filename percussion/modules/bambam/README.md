@@ -20,9 +20,9 @@ The 16 Stereo movements use the edited kick, including Stereo FX and SAG Link. T
 
 Search the parameter map, then choose **Load example**. Each selector has an example per position. For continuous controls, the example gives you a patch where turning that control changes the output. Loading replaces the current edits.
 
-**[Try all five C additions on Forge froide](../../prototypes/bambam-widths.html?texture=1&stereo=1#forge-froide)** · [Brostep on Machinerie](../../prototypes/bambam-widths.html?texture=1&stereo=1#machinerie) · [Trace the texture voice](../../prototypes/bambam-64-flow.html#140/src2/c)
+**[Try all six C texture stages on Forge froide](../../prototypes/bambam-widths.html?texture=1&stereo=1#forge-froide)** · [Brostep on Machinerie](../../prototypes/bambam-widths.html?texture=1&stereo=1#machinerie) · [Trace the texture voice](../../prototypes/bambam-64-flow.html#140/src2/c)
 
-Open **Texture** in the toolbar or **More → Texture** on a phone. Choose one of the [32 studies](docs/PATCHES.md), start Loop and compare **A · Bypass** with **B · Edited**. A bypasses only the five new stages. B restores the edited sound. Each On key parks one stage while keeping its settings. **Panel** returns to the edited sound. Selecting another patch recalls its factory values.
+Open **Texture** in the toolbar or **More → Texture** on a phone. Choose one of the [32 studies](docs/PATCHES.md), start Loop and compare **A · Bypass** with **B · Edited**. A bypasses all six texture stages at once. B restores the edited sound. Each On key parks one stage while keeping its settings. **Panel** returns to the edited sound. Selecting another patch recalls its factory values.
 
 **[Play three-way SAG](../../prototypes/bambam-fracas.html#sag-bite)** · [Stereo comparison](audio/SAG-three-way.wav) · [Both returns](../../prototypes/bambam-fracas.html#sag-chain) · [Bite-only test](audio/SAG-Bite.wav) · [28 HP panel](panels/sag-pots.png) · [Placement A/B](audio/SAG-placement.wav) · [Tabasseur comparison](docs/SAG.md#does-it-match-tabasseur) · [Offline kit](downloads/BAMBAM-Fracas.zip)
 
@@ -141,7 +141,7 @@ The audio file plays each patch with B fully wet, or C for Rust veil. Each route
 
 **[Trace the signal](../../prototypes/bambam-64-flow.html)** · [Reanimated](../../prototypes/bambam-64-flow.html#17/widen) · [Scie circulaire](../../prototypes/bambam-64-flow.html#93/spread) · [Chromium](../../prototypes/bambam-64-flow.html#124/local) · [Warehouse 92](../../prototypes/bambam-64-flow.html#97/grind) · [One-page diagram](signal-flow/BAMBAM-64-flow.pdf) · [Preview](signal-flow/BAMBAM-64-flow.png)
 
-Choose a factory patch and click a block or jack. Each row gives the setting, panel location and available CV. Expand it for the range and playing notes. The guide reads all 139 settings from the 64 HP instrument. Its two balance sliders explore routing locally without changing audio or the player's stored settings.
+Choose a factory patch and click a block or jack. Each row gives the setting, panel location and available CV. Expand it for the range and playing notes. The guide reads all 137 settings from the 64 HP instrument. Its two balance sliders explore routing locally without changing audio or the player's stored settings.
 
 **A, B and C OUT are mono.** They tap each voice after local processing and Level, before Dry / Dist. B OUT precedes Clean Sub. F and G OUT are mono after the return levels. For stereo, patch L/M and R. L/M alone is intended to give the centre mix.
 

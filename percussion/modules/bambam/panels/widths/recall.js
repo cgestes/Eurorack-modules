@@ -28,11 +28,11 @@ const library=(()=>{
   ]},
   Texture:{keys:layer(2),items:[
    ['Air','White hiss · high pass',{'2color':1,'2filterType':3,'2cutoff':4800,'2+tail':155,'2+metal':32}],
-   ['Glass','Bright bell · slow metal decay',{'2shape':1,'2material':2,'2damping':19,'2inharm':32,'2+metal':184,'2+tail':19}],
-   ['Scrap','Dented plate · scattered impacts',{'2shape':2,'2material':7,'2vary':31,'2+rattle':72,'2color':3}],
-   ['Spring','Elastic modes · long decay',{'2shape':3,'2material':4,'2damping':23,'2inharm':76,'2+metal':210}],
-   ['Chain','Chain links · timed choke',{'2material':3,'2+rattle':89,'2vary':55,'2+closeat':144,'2+choke':27}],
-   ['Cross','Steel · cross-modulated by A',{'2material':1,'2modType':2,'2modSource':1,'2modDepth':84}],
+   ['Glass','FM clang · bright steel comb',{'2shape':5,'2comb':86,'2combDamp':14,'2+metal':184,'2+tail':19}],
+   ['Scrap','Hollow comb · crushed impacts',{'2shape':2,'2comb':-80,'2combDamp':42,'2crush':44,'2vary':31,'2+rattle':72,'2color':3}],
+   ['Spring','Elastic comb · rising bend',{'2shape':3,'2comb':88,'2combDamp':20,'2bend':-16,'2+metal':210}],
+   ['Chain','808 cluster · choked burst',{'2shape':4,'2burst':46,'2+rattle':78,'2vary':55,'2+closeat':144,'2+choke':27}],
+   ['Clap','Four-hit burst · crushed snap',{'2color':1,'2burst':56,'2bend':18,'2crush':32,'2filterType':2,'2cutoff':1900,'2qRes':54}],
    ['Rattle','Pink noise · falling band pass',{'2color':2,'2+rattle':92,'2filterType':2,'2cutoff':1750,'2qRes':67,'2envAmt':63,'2envTime':140}],
    ['Steam','Slow white swell · high pass',{'2color':1,'2+attack':85,'2+curve':2,'2+tail':250,'2filterType':3,'2cutoff':2700}]
   ]},
@@ -84,7 +84,7 @@ const library=(()=>{
    else if(!p['abc'[i]][4])tips.push('Raise '+name+' Level');
    else if(!p.channels[i].levels.some(Boolean))tips.push('Raise '+name+' trim');
    else if(i===2&&v['2color']===1&&!p.c[1])tips.push('Turn C toward noise');
-   else if(i===2&&v['2material']&&p.c[1]===100)tips.push('Turn C toward metal');
+   else if(i===2&&v['2bend']&&!v['2burst']&&p.c[1]===100&&v['2color']!==0)tips.push('Turn C toward metal');
   }
   if(whole||scope==='Space'){
    if(mono)tips.push('Switch to stereo');
@@ -102,7 +102,7 @@ const library=(()=>{
    ['Saw mill','Crush · zaag · chain · side drive',6,2,4,2],
    ['Scrapyard','Hydraulic · growl · scrap · dirty',7,6,2,3],
    ['Tunnel','Knock · reese · steam · cinema',4,3,7,7],
-   ['Cross talk','Laser · vowels · cross · split',5,4,5,4]
+   ['Clap talk','Laser · vowels · clap · split',5,4,5,4]
   ],protections:{Tune:['a0','b0'],Time:['a1','b1','c2'],Levels:['0levels.0','1levels.0','2levels.0','1anchor']},
   repaint:()=>{const el=document.activeElement;drawFace(el?.closest('#device .control')?.dataset.n)}
  });

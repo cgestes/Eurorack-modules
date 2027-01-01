@@ -50,7 +50,7 @@
  #textureLab .txListen{padding:6px 0}
  #txWave{height:36px}
  #textureLab .txWork{grid-template-columns:198px minmax(0,1fr);gap:8px}
- #txModules button{min-height:38px;padding:0 7px}
+ #txModules button{min-height:34px;padding:0 7px}
  #txModules .txEnable{min-width:37px}
  #txModules button small{margin-right:5px;font-size:10px}
  #txEditor{padding:9px 12px}
@@ -85,7 +85,7 @@
 @media(orientation:landscape) and (max-height:355px) and (min-width:601px){
  #textureLab{padding:5px 9px}
  #textureLab .txListen{padding:4px 0}
- #txModules button{min-height:32px}
+ #txModules button{min-height:28px}
  #txEditor{padding:5px 9px}
  #txEditor .txTitle{margin:0}
  #txFields label{font-size:11px}

@@ -14,9 +14,9 @@ async function coverage(){
    if(!process.argv.includes('--write')){
      await page.evaluate(()=>$('#parameterMap').open=true);
      await page.waitForSelector('#parameterRows .example');
-     assert.equal(await page.locator('#parameterRows .example').count(),139);
-     await page.locator('#parameterRows [data-key="2material"] .example').selectOption('141');
-     assert.deepEqual(await page.evaluate(()=>[p.name,get('2material')]),['Maillons',3]);
+     assert.equal(await page.locator('#parameterRows .example').count(),137);
+     await page.locator('#parameterRows [data-key="2shape"] .example').selectOption('129');
+     assert.deepEqual(await page.evaluate(()=>[p.name,get('2shape')]),['Guillotine',4]);
    }
    await page.evaluate(()=>{
      for(let i=0;i<3;i++){
@@ -72,16 +72,17 @@ async function coverage(){
            if((k.endsWith('scan.time')||k.endsWith('scan.end'))&&q.scan.mode==='hold')continue;
            if(k.endsWith('sideDrive')&&!q.widen)continue;
            if(k.endsWith('clip')&&!q.drive||k.endsWith('count')&&!q.stack)continue;
-           if(k==='2modRatio'&&(!q.modType||q.modSource<2)||k==='2modSource'&&!q.modType)continue;
+           if(k==='2combDamp'&&!q.comb)continue;
+           if((k==='2cutoff'||k==='2qRes'||k==='2envAmt'||k==='2envTime')&&!q.filterType)continue;
+           if(k==='2envTime'&&!q.envAmt)continue;
            if(k==='@profile'&&!patch.fonderie)continue;
            if((k==='@sagLink'||k.endsWith('fxSide'))&&!patch.stereoFX)continue;
            if(k.startsWith('r')&&!patch.fonderie||/^f[0-4]/.test(k)&&patch.fonderie)continue;
            if(k.startsWith('h')&&!patch.splitGrind||/^g[0-4]/.test(k)&&patch.splitGrind)continue;
            let alt=x===min?max:min;
            if(k.endsWith('scan.target'))alt=q.shape;
-           if(k==='2modRatio')alt=x===2?7:2;
            if(k==='2+closeat')alt=0;
-           if(k==='1+interval'||k==='2envAmt'||k==='0+sag')alt=0;
+           if(k==='1+interval'||k==='2envAmt'||k==='2comb'||k==='2bend'||k==='0+sag')alt=0;
            if(k==='@bpm')alt=x>160?125:220;
            candidates.push({i,alt});
          }

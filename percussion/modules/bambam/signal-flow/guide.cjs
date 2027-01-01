@@ -29,7 +29,7 @@ async function collect(page){
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const {fields,patches,driveProfiles,law}=await collect(page);
-    assert.equal(fields.length,139);
+    assert.equal(fields.length,137);
     assert.equal(patches.length,204);
     assert(patches.every(p=>p.values.every(v=>v&&!/undefined|NaN/.test(v))));
     checkSag();
@@ -140,7 +140,7 @@ async function collect(page){
     if(errors.length)throw Error(errors.join('\n'));
     await page.waitForSelector('[data-id="widen"]',{timeout:3000});
     const counts=await page.evaluate(()=>[Object.keys(nodes).length,new Set(Object.values(nodes).flatMap(n=>n.keys)).size]);
-    assert.equal(counts[1],139);
+    assert.equal(counts[1],137);
     const links=page.locator('#drawing [data-id]');
     const ids=await links.evaluateAll(xs=>xs.map(n=>n.dataset.id));
     assert.deepEqual([...new Set(ids)].sort(),await page.evaluate(()=>Object.keys(nodes).sort()));
@@ -228,7 +228,7 @@ async function collect(page){
     assert.equal(await page.evaluate(()=>value('@stereoFX')),'Mono');
     await page.goto(pathToFileURL(target).href+'#140/src2/c');
     await page.waitForFunction(()=>patch===139&&view==='c');
-    for(const text of ['Variation 63%','Spring resonators','Filter HP','Ring · B audio','Air side 93%'])
+    for(const text of ['Variation 63%','Clang FM resonators','Comb -78%','Burst 44%','Filter HP','Crush 36%','Air side 93%'])
       assert((await page.innerText('#depth')).includes(text),text);
     await page.goto(pathToFileURL(target).href+'#124/wet/stereo/twin/wet');
     await page.waitForSelector('#depth .readings');

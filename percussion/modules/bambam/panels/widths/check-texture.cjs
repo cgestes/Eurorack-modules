@@ -9,20 +9,17 @@ const base=live?'https://cgestes.github.io/Eurorack-modules/prototypes/percussio
 const src=fs.readFileSync(file,'utf8').split('<script id="synth">')[1].split('</script>')[0];
 const {patchAt,renderMix,textureDefaults,firstTextureSound,afterTexture,soundNames,soundId,textureFrame}=Function(src+';return {patchAt,renderMix,textureDefaults,firstTextureSound,afterTexture,soundNames,soundId,textureFrame}')();
 const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-const effects=['filterType','material','modType','noiseSide','vary'];
+const effects=['filterType','comb','bend','burst','crush','noiseSide','vary'];
+const studyEffects=[['filterType'],['filterType'],['comb'],['comb'],['bend'],['burst'],['noiseSide'],['noiseSide'],['crush'],['vary'],effects,effects];
 function audio(){
   assert.equal(firstTextureSound,128);
   assert.equal(afterTexture,160);
   assert.equal(soundNames.length,204);
-  const combinations=new Set(),ratios=new Set();
-  const hits=new Set();
+  const shapes=new Set(),hits=new Set();
   for(let i=128;i<afterTexture;i++){
     const p=patchAt(i),q=p.channels[2];
-    if(i<140)assert.deepEqual(effects.filter(k=>q[k]),i<138?[effects[(i-128)>>1]]:effects);
-    if(q.modType){
-      combinations.add(q.modSource+'-'+q.modType);
-      if(q.modSource>=2)ratios.add(q.modSource+'-'+q.modRatio);
-    }
+    if(i<140)assert.deepEqual(effects.filter(k=>q[k]),studyEffects[i-128],p.name);
+    shapes.add(q.shape);
     const render=opts=>renderMix({...p,...opts},{captureLayers:true,cycle:true});
     const dry=render({textureBypass:true}),wet=render(),second=render({textureHit:1});
     hits.add(Buffer.from(wet.left.buffer).toString('base64'));
@@ -48,8 +45,7 @@ function audio(){
     assert.deepEqual(renderMix(patchAt(i),{cycle:true}).left,wet.left);
   }
   assert.equal(hits.size,32);
-  assert.equal(combinations.size,12);
-  assert.equal(ratios.size,16);
+  assert.equal(shapes.size,6);
   for(let i=160;i<164;i++){
     const p=patchAt(i),m=renderMix(p);
     assert(m.left.every((x,j)=>Math.max(Math.abs(x),Math.abs(m.right[j]))<=.981));
@@ -67,7 +63,7 @@ function audio(){
   const air=textureFrame(q,2910,80,1,0);
   let ll=0,lr=0,rr=0;
   for(let j=0;j<32000;j++){
-    air.tick(j/192000,0,0,0,0,0,0);
+    air.tick(j/192000);
     const l=air.hiss+air.diff,r=air.hiss-air.diff;
     ll+=l*l;rr+=r*r;lr+=l*r;
   }
@@ -80,25 +76,26 @@ function audio(){
   p.stereo[0]=0;
   const zero=renderMix({...p,stereoFX:true});
   assert(same(zero.left,zero.right)); // +0 and −0 are the same audio sample.
-  const rotor=patchAt(132);
-  rotor.on[1]=false;
-  assert(renderMix(rotor,{captureLayers:true}).taps[2].every(v=>v===0),'Ring with no modulator');
-  rotor.channels[2].modType=3;
-  const isolated=renderMix(rotor);
-  rotor.channels[2].modType=0;
-  assert(same(isolated.audio,renderMix(rotor).audio),'No FM shift without a source');
+  // Verify Filter shapes pure metal (Noise = 0%), not just noise.
+  const metalOnly=patchAt(130);
+  metalOnly.c[1]=0;
+  Object.assign(metalOnly.channels[2],textureDefaults);
+  const rawMetal=renderMix(metalOnly);
+  Object.assign(metalOnly.channels[2],{filterType:1,cutoff:800,qRes:65,envAmt:40,envTime:45});
+  assert(!same(rawMetal.left,renderMix(metalOnly).left),'Whole-C filter on pure metal');
+  // Verify extreme combined settings stay finite and distinct across comb polarities & sources.
   const extreme=patchAt(139),c=extreme.channels[2];
-  Object.assign(c,{modType:3,modDepth:100,damping:0,inharm:100,qRes:100,noiseSide:100,vary:100,envAmt:100,cutoff:16000});
+  Object.assign(c,{comb:100,combDamp:0,bend:36,burst:100,crush:100,qRes:100,noiseSide:100,vary:100,envAmt:100,cutoff:16000});
   extreme.c[0]=4200;
   const modes=new Set();
-  for(let material=1;material<8;material++){
-    c.material=material;c.filterType=1+material%4;
+  for(let shape=0;shape<6;shape++){
+    c.shape=shape;c.comb=shape%2?-100:100;c.filterType=1+shape%4;
     const w=renderMix({...extreme,stereoFX:true,textureHit:7});
     assert(w.audio.every(Number.isFinite));
     modes.add(Buffer.from(w.left.buffer).toString('base64'));
   }
-  assert.equal(modes.size,7);
-  console.log('36 distinct programs, 12 modulation combinations, 16 sine ratios, five independent bypasses, variation, source isolation, seven materials, noise correlation and mono sums passed.');
+  assert.equal(modes.size,6);
+  console.log('36 distinct programs, 6 C sources, whole-C filter, comb/bend/burst/crush/air/vary bypasses, variation, noise correlation and mono sums passed.');
 }
 async function ui(){
   const browser=mobile?await webkit.launch():await chromium.launch({channel:'chrome',args:['--disable-audio-output']});
@@ -112,12 +109,12 @@ async function ui(){
     await t.goto(base+'?texture=1&stereo=1&v='+Date.now()+'#forge-froide');
     await t.waitForSelector('#textureLab[open]');
     assert.equal(await t.locator('#txPatch option').count(),32);
-    assert.equal(await t.locator('#txModules [aria-pressed=true]').count(),5);
+    assert.equal(await t.locator('#txModules [aria-pressed=true]').count(),6);
     assert.equal(await t.getAttribute('#txFX','aria-pressed'),'true');
-    const active=()=>t.evaluate(()=>[p.name,p.textureBypass||false,...p.channels.map(q=>q.material??0)]);
-    await press('#txOriginal');assert.deepEqual(await active(),['Forge froide',true,0,0,1]);
-    await press('#txEdit');assert.deepEqual(await active(),['Forge froide',false,0,0,1]);
-    for(let i=0;i<5;i++){
+    const active=()=>t.evaluate(()=>[p.name,p.textureBypass||false,...p.channels.map(q=>q.comb??0)]);
+    await press('#txOriginal');assert.deepEqual(await active(),['Forge froide',true,0,0,76]);
+    await press('#txEdit');assert.deepEqual(await active(),['Forge froide',false,0,0,76]);
+    for(let i=0;i<6;i++){
       const button='#txModules>div:nth-child('+(i+1)+') .txEnable';
       for(const value of ['false','true']){
         await press(button);assert.equal(await t.getAttribute(button,'aria-pressed'),value);
@@ -142,15 +139,17 @@ async function ui(){
     await t.locator('[data-tex="2envAmt"]').fill('10000');
     assert.deepEqual(await t.evaluate(()=>[p.channels[2].filterType,get('2envAmt')]),[4,100]);
     await press('#txPanel');
-    for(const [name,index] of [['Voice',11],['Shape',12],['Tune',13]]){
+    for(const [name,index] of [['Voice',11],['Shape',12]]){
       await press(control(name));await press(control(name));
       assert.equal(await t.evaluate(()=>bank),index);
     }
+    await press(control('Shape'));
+    assert.match(await t.textContent('#device .encoderRow'),/CRUSH/);
     await press(control('Side'));
     assert.match(await t.textContent('#device .encoderRow'),/AIR SIDE/);
     if(mobile)await press('#stageMore');
     await press('#textureOpen');
-    await t.selectOption('#txPatch','136');
+    await t.selectOption('#txPatch','137');
     assert.equal(await t.evaluate(()=>p.channels[2].filterType),0);
     if(!mobile){
       await press('#txLoop');

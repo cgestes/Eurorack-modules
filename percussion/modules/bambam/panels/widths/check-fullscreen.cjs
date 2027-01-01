@@ -80,15 +80,19 @@ async function screenControls(page){
  await slot(2).press('Home');await slide(slot(2),55,0);
  assert(await page.evaluate(v=>get('1+glide')>defs['1+glide'].min&&get('a0')===v,pitch));
  await key('Edit C');
- assert.equal(await page.evaluate(()=>names[bank]),'Modulation');
- await key('Tune');
+ assert.equal(await page.evaluate(()=>names[bank]),'Tune');
  assert.deepEqual(await row(),['C VARY','C DELAY','C STACK','C DETUNE']);
  const before=await page.evaluate(()=>get('c2'));
  await slide(slot(1),before>50?-70:70,0);
  assert(await page.evaluate(v=>get('c2')!==v,before));
  // Edit preserves the page key and depth, even through a voice without that depth.
- await key('Tune');
- for(const [letter,n] of [['C',13],['A',5],['B',7],['C',13]]){
+ for(const [letter,n] of [['A',5],['B',7],['C',5],['B',7]]){
+   await key('Edit '+letter);
+   assert.equal(await page.evaluate(()=>bank),n);
+ }
+ await key('Edit C');
+ await key('Voice');await key('Voice');
+ for(const [letter,n] of [['C',11],['A',1],['B',1],['C',11]]){
    await key('Edit '+letter);
    assert.equal(await page.evaluate(()=>bank),n);
  }
@@ -112,7 +116,7 @@ async function screenControls(page){
  for(const layer of [0,1,2]){
    await key('Edit '+'ABC'[layer]);
    const families={
-     Play:[0,9],Tune:[[5],[5,7],[5,13]][layer],
+     Play:[0,9],Tune:[[5],[5,7],[5]][layer],
      Voice:layer===2?[1,11]:[1],Shape:layer===2?[2,12]:[2],
      Scan:[[3],[3,6],[3,8]][layer],Side:[4,10]
    };
@@ -147,14 +151,14 @@ async function screenControls(page){
    assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
  }
  await key('Voice');await key('Voice');
- assert.equal(await page.evaluate(()=>names[bank]),'Material');
+ assert.equal(await page.evaluate(()=>names[bank]),'Sculpt');
  const viewBefore=await page.evaluate(()=>view);
  await key('View');await slide(page.locator('#reader svg'),55,0);
  assert(await page.evaluate(v=>view!==v&&bank===11&&cursor!==null&&running,viewBefore));
  assert.match(await page.textContent('#readerHelp'),/release/);
  await page.locator('#reader .trace').press('Enter');
  assert(await page.evaluate(()=>cursor===null));
- assert.match(await page.textContent('#readerHelp'),/Material/);
+ assert.match(await page.textContent('#readerHelp'),/Sculpt/);
  const final=await state();
  await page.tap('#shut');await page.waitForSelector('#reader',{state:'hidden'});
  assert.equal(await state(),final);await check(page);
@@ -162,7 +166,7 @@ async function screenControls(page){
  await page.tap('#device [aria-label="Voice"]');
  await page.tap('#device .trace');
  await key('Voice');
- assert.equal(await page.evaluate(()=>names[bank]),'Material');
+ assert.equal(await page.evaluate(()=>names[bank]),'Sculpt');
  await page.tap('#shut');
  await page.tap('#stageMore');
  const physical=()=>page.evaluate(()=>[...settings.filter(k=>!targets.includes(k)).map(k=>get(k)),...shafts,...slots,preset,mono]);
@@ -442,7 +446,7 @@ async function check(page){
     await page.goto(url+'#panel-only');
     await page.waitForSelector('#parameterMap[open] #parameterRows tr:visible');
     assert.equal(await stage(),0);
-    assert.equal(await page.textContent('#mapCount'),'61 / 139');
+    assert.equal(await page.textContent('#mapCount'),'61 / 137');
     assert.equal(await page.locator('#parameterRows tr:visible').count(),61);
     for(const [w,h] of [[390,844],[844,390]]){
       await size(w,h);
@@ -450,7 +454,7 @@ async function check(page){
         Math.abs($('#parameterMap').getBoundingClientRect().top)<3);
     }
     await page.goto(url+'#parameters');
-    await page.waitForFunction(()=>$('#mapCount').textContent==='139 / 139');
+    await page.waitForFunction(()=>$('#mapCount').textContent==='137 / 137');
     await page.goto(url+'?core=42');
     assert.equal(await stage(),0);
     assert.equal(await page.locator('#showStage').isVisible(),false);

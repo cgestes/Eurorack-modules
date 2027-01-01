@@ -1,25 +1,26 @@
 function textureTab(i){
   if(!texturePreset(i))return 0;
   if(additions[i-20].tab!=null)return additions[i-20].tab;
-  return i>=firstTextureSound+10?2:Math.floor((i-firstTextureSound)/2);
+  const offset=i-firstTextureSound;
+  return offset>=12?1:Math.floor(offset/2);
 }
 function initTextureLab(){
  const lab=$('#textureLab'),patch=$('#txPatch'),modules=$('#txModules'),fields=$('#txFields');
  const canvas=$('#txWave'),ctx=canvas.getContext('2d');
- const toggles=['2filterType','2material','2modType','2noiseSide','2vary'];
-
+ const toggles=[['2filterType'],['2comb'],['2bend','2burst'],['2crush'],['2noiseSide'],['2vary']];
  const descriptions=[
-   'The envelope starts at C Delay. Positive Env sweeps down to Cutoff. Negative sweeps up.',
-   'Ring tunes eight vibrating modes per head. Raise Damping to shorten the bright overtones.',
-   'AM moves the gain. Ring multiplies the strike. FM bends the metal. Use a sine source to change Ratio.',
-   'Air side adds a second noise stream before Drive. Width controls the output. Stereo FX carries it through distortion.',
-   'Loop to hear changes in pitch, strike level, noise and decay. The clock, A and B stay fixed.'
+   'Filters the full C voice (metal, noise and comb) before Drive. Positive Env sweeps down to Cutoff; negative sweeps up.',
+   'Tuned feedback resonator pitched at Ring. Positive builds steel and strings; negative builds hollow odd-harmonic pipes.',
+   'Bend sweeps C pitch at the strike (snares, toms, zaps). Burst adds rapid clap, flam and ratchet strikes before the tail.',
+   'Sample-rate decimation before Drive, with subtle bit-step grit above 50%. Keeps stereo noise and stereo comb wide.',
+   'Air side adds an independent noise stream before Drive and widens Comb and Burst. Width controls the output; Stereo FX carries it wet.',
+   'Loop to hear changes in pitch, strike level, noise, burst timing and decay. The clock, A and B stay fixed.'
  ];
- const controls=[['c1'],['c0','c1','c3'],['c0','c1'],['c1','s0','2fxSide'],['c0','c1','c3']];
+ const controls=[['c1','2shape'],['c0','c1','c3'],['c0','c1','2shape'],['c1','2color'],['c1','s0','2fxSide'],['c0','c1','c3']];
  let tab,parked;
  function reset(i){
    tab=textureTab(i);
-   parked=[2,1,2,85,65];
+   parked=[[2],[72],[-18,52],[45],[85],[65]];
  }
  function trace(){
    if(!lab.open||!sound)return;
@@ -44,6 +45,7 @@ function initTextureLab(){
      ctx.stroke();
    }
  }
+ function moduleActive(i){return toggles[i].some(k=>!!get(k))}
  function sync(){
    if(!lab.open)return;
    function mark(id,on,text){
@@ -57,7 +59,7 @@ function initTextureLab(){
    mark('#txFX',p.stereoFX,p.stereoFX?'Stereo FX':'Mono FX');
    mark('#txMono',mono);
    for(const [i,row] of [...modules.children].entries()){
-     const on=!!get(toggles[i]);
+     const on=moduleActive(i);
      row.classList.toggle('active',i===tab);
      row.firstChild.setAttribute('aria-current',String(i===tab));
      mark(row.lastChild,on,on?'On':'Off');
@@ -68,16 +70,13 @@ function initTextureLab(){
      el.setAttribute('aria-valuetext',format(k));
      const out=el.parentElement.querySelector('output');
      if(out)out.value=format(k);
-     el.disabled=k==='2modRatio'&&get('2modSource')<2;
    }
    const warning=!p.on[2]||!p.c[4]?'C is muted. Raise Level and enable C on the panel.':
-     (tab===0||tab===3)&&!p.c[1]?'Raise Noise to hear the noise path.':
-     tab===1&&p.c[1]===100?'Lower Noise to hear the material.':
-     tab===2&&get('2modType')&&(!(get('2modSource')%2?p.on[0]&&p.a[4]:p.on[1]&&p.b[4]))?'This source is silent. Enable it or choose another voice.':
-     tab===2&&get('2modType')===3&&p.c[1]===100?'Lower Noise to hear FM on the metal.':
-     tab===3&&(!p.stereo[0]||mono)?'Raise Width and turn off Mono to hear stereo noise.':'';
+     tab===4&&!p.c[1]&&!get('2comb')&&!get('2burst')?'Raise Noise (or enable Comb or Burst) to hear Air side.':
+     tab===2&&get('2bend')&&!get('2burst')&&p.c[1]===100&&p.channels[2].color!==0?'Lower Noise or pick Tuned noise to hear Pitch Bend.':
+     tab===4&&(!p.stereo[0]||mono)?'Raise Width and turn off Mono to hear stereo noise.':'';
    $('#txHint').textContent=warning||descriptions[tab];
-   $('#txState').textContent=bypass?'A · All five additions bypassed':p.bpm+' BPM · '+(preset>=firstTextureSound?notes[preset]:'Edits stay on the panel.');
+   $('#txState').textContent=bypass?'A · All texture stages bypassed':p.bpm+' BPM · '+(preset>=firstTextureSound?notes[preset]:'Edits stay on the panel.');
  }
  function change(key,v){
    p.textureBypass=false;
@@ -91,11 +90,11 @@ function initTextureLab(){
    edit=2;selectBank(bank);previousPage=-1;
    drawFace();
    $('#txEditor h3').textContent=title;
-   $('#txEditor .txTitle span').textContent=controlLocation(toggles[i]);
+   $('#txEditor .txTitle span').textContent=controlLocation(toggles[i][0]);
    fields.replaceChildren();
    for(const key of [...keys.map(k=>'2'+k),...controls[i]]){
      const d=defs[key],label=document.createElement('label');
-     const name=key==='2fxSide'?'C FX Side':key==='2inharm'?'Inharmonicity':key==='2qRes'?'Resonance':key==='2envTime'?'Env decay':key==='2vary'?'Variation':d.label;
+     const name=key==='2fxSide'?'C FX Side':key==='2combDamp'?'Comb damp':key==='2qRes'?'Resonance':key==='2envTime'?'Env decay':key==='2vary'?'Variation':d.label;
      const text=document.createElement('span');text.textContent=name;
      const el=document.createElement(d.options?'select':'input');
      if(d.options){
@@ -118,9 +117,17 @@ function initTextureLab(){
     power.className='txEnable';
     power.setAttribute('aria-label','Enable '+title);
     power.onclick=()=>{
-      const k=toggles[i],v=get(k);
-      if(v)parked[i]=v;
-      change(k,v?0:parked[i]);display(i);
+      const keys=toggles[i],on=moduleActive(i);
+      if(on){
+        parked[i]=keys.map(k=>get(k));
+        for(const k of keys)set(k,0);
+      }else{
+        const restore=parked[i].some(Boolean)?parked[i]:keys.map((_,j)=>j?0:50);
+        keys.forEach((k,j)=>set(k,restore[j]));
+      }
+      p.textureBypass=false;
+      for(const k of keys)panelWipers.delete(shaftID(k));
+      drawFace();refresh();display(i);
     };
     row.append(select,power);modules.append(row);
  });
