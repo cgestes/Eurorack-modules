@@ -178,9 +178,9 @@ async function check(browser,forge){
   const matrix=await page.evaluate(()=>{
    P.motion.routes=makeRoutes([['chord',9,-37],[3,8,7],[3,6,-13],['interval',7,54]]);
    lib.turn(3,0);lib.hold(3);lib.press(3);
-   const key='modularcore.forge.library.1',store=JSON.parse(localStorage.getItem(key));
+   const key='modularcore.forge.library.',store=JSON.parse(localStorage.getItem(key+'2'));
    store.Motion[1]={...store.Motion[0],gesture:2};delete store.Motion[1].routes;
-   localStorage.setItem(key,JSON.stringify(store));
+   localStorage.setItem(key+'1',JSON.stringify(store));localStorage.removeItem(key+'2');
    return P.motion.routes;
   });
   await page.reload();await init();await open();

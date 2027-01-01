@@ -113,7 +113,8 @@ async function screenControls(page){
  assert.equal(await field(2).getAttribute('aria-valuenow'),await page.getAttribute('#enc2','aria-valuenow'));
  const row=()=>Promise.all([0,1,2,3].map(i=>field(i).getAttribute('aria-label')));
  await page.tap('#scopeShift');
- assert.deepEqual(await row(),['B path','Strike path','Res path','Sub path']);
+ assert.equal(await field(0).getAttribute('aria-label'),'B path');
+ for(let i=1;i<4;i++)assert(await field(i).isHidden());
  const muted=await page.evaluate(()=>P.muted[0]);
  await field(0).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
  await field(0).tap();

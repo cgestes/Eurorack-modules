@@ -128,7 +128,77 @@ async function signalFeedback(page){
  await page.click('#pagePATH');assert.equal(await tip(),'B muted · Shift + Enc 1');
  await page.click('#shiftKey');assert.equal(await tip(),'B muted · Enc 1');
  await page.click('#enc0');assert.doesNotMatch(await tip(),/muted/);
+ const saved=await page.evaluate(()=>structuredClone(P));
+ for(const id of ['enc1','enc2','enc3']){
+  const encoder=page.locator('#'+id);
+  assert.equal(await encoder.getAttribute('aria-disabled'),'true');
+  const {x,y,width,height}=await encoder.boundingBox();
+  await page.mouse.click(x+width/2,y+height/2);
+  await encoder.press('Home');await encoder.press('Enter');
+ }
+ assert.deepEqual(await page.evaluate(()=>P),saved);
+ await page.click('#shiftKey');
+ assert.equal(await page.locator('[data-part=encoder][aria-disabled=true]').count(),0);
+ assert.equal(await page.getAttribute('#enc2','aria-label'),'OSC BUS');
  console.log('Fader lamps and recovery hints for CV, monitor taps, mutes, Fade, wet, EXT, tone and envelopes passed');
+}
+
+async function checkPatchBook(page){
+ const html=readFileSync(join(__dirname,'../patch-book.html'),'utf8');
+ const book=JSON.parse(html.split('<script id="data" type="application/json">')[1].split('</script>')[0]).F;
+ const {rows,routing}=await page.evaluate(()=>({
+  rows:rackUI.parameterMap().slice(4).flatMap(g=>g.rows),
+  routing:rackUI.library.bank.Routing.map(r=>r.name)
+ }));
+ const extra=['op.one','op.two','op.bank','op.shape','op.slow','H.voicing','H.inversion','H.stretch'];
+ for(const {id,name,where} of rows){
+  const key=id>=160?extra[id-160]:String(id);
+  assert.deepEqual(book.labels[key],[name,where],key);
+ }
+ assert.deepEqual(book.bank.Routing.map(r=>r.name),routing);
+ for(const id of ['50','51','54']){
+  assert(!(id in book.labels||id in book.init||book.blocks.Routing.includes(id)||book.locked.includes(id)));
+  assert(book.recipes.every(r=>!(id in r.settings||id in r.readout||id in r.start)));
+ }
+}
+
+async function pathRecall(page){
+ const key='modularcore.forge.library.';
+ const initial=await page.evaluate(()=>structuredClone(P));
+ await page.click('#toEditor');
+ for(const i of [1,2,5])await page.click('#bypass'+i);
+ assert.deepEqual(await page.evaluate(()=>P.muted),[false,true,true,false,false,true]);
+ assert.deepEqual(await page.evaluate(()=>capture(P).sound.muted),initial.muted);
+ await page.click('#toRack');
+ assert.deepEqual(await page.evaluate(()=>P),initial);
+ // Old Routing and All slots stored [B, Strike, Res, Drive, Sub].
+ await page.evaluate(key=>{
+  const lib=rackUI.library;lib.toggle();lib.hold(3);lib.press(3);lib.close();
+  const old=JSON.parse(localStorage.getItem(key+'2'));
+  old.All[0].paths=[false,true,true,true,true];
+  old.Routing[0]={10:77,trim:0,39:1,paths:[true,true,true,false,true]};
+  localStorage.setItem(key+'1',JSON.stringify(old));localStorage.removeItem(key+'2');
+  const a=capture(P);a.sound.muted=[true,true,true,false,false,true];
+  localStorage.setItem(memoryKey,JSON.stringify([a,null,null,null]));
+ },key);
+ await page.reload();await page.waitForSelector('#enc0');
+ assert.deepEqual(await page.evaluate(()=>slots[0].sound.muted),[true,false,false,false,false,false]);
+ const results=await page.evaluate(()=>{
+  const lib=rackUI.library;lib.toggle();
+  lib.turn(2,3);lib.press(2); // Unlock Paths.
+  lib.turn(1,lib.bank.All.length);lib.press(1);
+  const all=P.muted.slice();
+  lib.turn(0,lib.scopes.indexOf('Routing'));
+  const names=lib.bank.Routing.map(x=>x.name);
+  lib.turn(1,names.length);lib.press(1);
+  lib.hold(3);lib.press(3);lib.close();
+  return {all,routing:P.muted,names,ab:P.knobs[39]};
+ });
+ assert.deepEqual(results,{all:[false,false,false,false,true,false],routing:[true,false,false,false,false,false],
+  names:['Parallel','Crossfade','Carrier'],ab:1});
+ const versions=await page.evaluate(key=>[1,2].map(n=>JSON.parse(localStorage.getItem(key+n)).Routing[0].paths),key);
+ assert.deepEqual(versions,[[true,true,true,false,true],[true,false]]);
+ console.log('Temporary editor mutes and legacy All, Routing and A–D settings passed');
 }
 
 async function layers(page){
@@ -173,7 +243,7 @@ async function layers(page){
  assert.deepEqual(await names(),[1,2,3,4].map(i=>'CV '+i+' depth'));
  await page.tap('#shiftKey');assert.deepEqual(await names(),['CV 1','CV 2','CV 3','CV 4']);
  await page.click('#guide');
- assert.equal(await page.locator('[data-setting]').count(),69);
+ assert.equal(await page.locator('[data-setting]').count(),66);
  await page.fill('#findSetting','upper trim');
  assert.equal(await page.locator('[data-setting]:visible').count(),1);
  assert.match(await page.textContent('[data-setting="48"]'),/PATH 4/);
@@ -246,8 +316,8 @@ async function pickup(page){
  // The displayed parameter map and Init must agree about ownership.
  const ids=await page.evaluate(()=>rackUI.parameterMap().slice(4).flatMap(g=>g.rows.map(r=>r.id)));
  const fixed=await page.evaluate(()=>[...$('metal').querySelectorAll('[data-part=pot],[data-part=fader]')].map(e=>+e.id.match(/\d+/)[0]));
- assert.equal(new Set(ids).size,40);
- assert.deepEqual(ids.sort((a,b)=>a-b),[...Array.from({length:56},(_,i)=>i).filter(i=>i!==52&&!fixed.includes(i)),160,161,162,163,164,165,166,167]);
+ assert.equal(new Set(ids).size,37);
+ assert.deepEqual(ids.sort((a,b)=>a-b),[...Array.from({length:56},(_,i)=>i).filter(i=>![50,51,52,54].includes(i)&&!fixed.includes(i)),160,161,162,163,164,165,166,167]);
  await page.evaluate(()=>{
   P.motion.inputs[2]={src:6,volts:3.75,depth:-77,dest:7};
   P.motion.routes=makeRoutes([[0,6,-60]]);P.trim=-9;P.muted.fill(true);
@@ -258,7 +328,7 @@ async function pickup(page){
   const expected=structuredClone(P),base=digitalInit();
   ids.filter(i=>i<48).forEach(i=>expected.knobs[i]=base.knobs[i]);
   for(const key of ['motion','trim','muted','harmony'])expected[key]=base[key];
-  expected.muted[3]=P.muted[3];
+  for(const i of [1,2,3,5])expected.muted[i]=P.muted[i];
   expected.motion.inputs=structuredClone(P.motion.inputs);
   return expected;
  },ids);
@@ -299,6 +369,9 @@ async function pickup(page){
    await page.waitForTimeout(140);
    await page.screenshot({path:join(__dirname,'../media/forge-panel.png'),clip:{x:0,y:0,width:1440,height:888}});
   }
+  await checkPatchBook(page);
+  await pathRecall(page);
+  await page.reload();await ready();
   await signalFeedback(page);
   await page.reload();await ready();
   await layers(page);
@@ -403,14 +476,14 @@ async function pickup(page){
     ['WAVE',[43,44,162,163,45,46,164,29]],
     ['WAVE',[160,161,42,47,9,30,5,39]],
     ['BODY',[31,32,33,14,19,35,36,53]],
-    ['PATH',[23,24,10,48,49,50,51,54]]]){
+    ['PATH',[23,24,10,48,49]]]){
     press('page'+name);
     row.slice(0,4).forEach((id,n)=>endpoints($('enc'+n),id));
     press('shiftKey');row.slice(4).forEach((id,n)=>endpoints($('enc'+n),id));press('shiftKey');
    }
    return seen.size;
   });
-  assert.equal(edited,63);console.log('126 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
+  assert.equal(edited,60);console.log('120 endpoints including trim and bypasses, real drags, precision entry, routing and editor sync passed');
   // A retired PLAY map must never move the fixed VOICE settings or erase stored data.
   await page.evaluate(()=>localStorage.setItem('modularcore.forge.play.6','[7,6,6,6,7,6,6,6]'));
   await page.reload();await ready();await click('pageVOICE');
@@ -470,7 +543,7 @@ async function pickup(page){
   await page.goto(pathToFileURL(join(__dirname,'../forge.html')).href+'#guide');
   for(const width of [320,390,680,720,1280]){
    await page.setViewportSize({width,height:820});
-   assert(await page.evaluate(()=>$('modal').open&&$('modal').scrollWidth<=$('modal').clientWidth+1&&$('guideGroups').querySelectorAll('[data-setting]').length===69));
+   assert(await page.evaluate(()=>$('modal').open&&$('modal').scrollWidth<=$('modal').clientWidth+1&&$('guideGroups').querySelectorAll('[data-setting]').length===66));
   }
   await page.fill('#findSetting','upper trim');
   assert.equal(await page.locator('[data-setting]:visible').count(),1);

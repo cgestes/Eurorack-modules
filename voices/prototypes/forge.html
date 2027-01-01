@@ -543,6 +543,7 @@ button.lane:focus-visible{outline-offset:-2px}
 #metal .blocked .thumb rect[fill="url(#faderLight)"]{fill:#4c4540;stroke:#997747}
 .fader.blocked .cap:after{background:#997747;box-shadow:none}
 #metal .pressFace{fill:#4a3922}
+#metal [data-part=encoder][aria-disabled=true]{opacity:.42;cursor:default}
 #metal.busGuide #pagePATH .pressFace,#metal [aria-pressed=true] .pressFace,#metal .lit .pressFace{fill:#ffd17e;filter:drop-shadow(0 0 .64px #ffae46)}
 #metal .pressed .pressFace{fill:#ffc06d}
 #metal [data-stop]:hover text{fill:#ffc362}
@@ -3539,6 +3540,10 @@ function routeDetail(src){
  if(!l)return cvNames[src];
  return cvNames[src]+'<small>'+lfoNames[l.shape]+' · '+(l.sync?+l.beats.toFixed(3)+' bt':l.hz+' Hz')+'</small>';
 }
+// Strike, Res and Sub can be silenced temporarily in Editor and Graph.
+// Never let an audition override a fader or its CV on the rack.
+const auditionOnly=[1,2,5];
+const savedMutes=muted=>muted.map((v,i)=>!auditionOnly.includes(i)&&v);
 const mutedLabels=["Mute B","Mute strike","Bypass res","Bypass tone","Bypass drive","Mute sub"];
 const tapColors=[colors[0],colors[1],colors[1],colors[2],colors[2],colors[3]];
 function setHint(text){$('hint').textContent=text}
@@ -4058,7 +4063,8 @@ function makeTaps(){
   $('taps').append(div);trace.push(div.querySelector('canvas').getContext('2d'));
   $('solo'+i).onclick=()=>toggleMonitor(i+2);
   $('bypass'+i).onclick=()=>{
-   P.muted[i]=!P.muted[i];edit();
+   P.muted[i]=!P.muted[i];
+   if(auditionOnly.includes(i))changed();else edit();
    setHint((P.muted[i]?'Removed · ':'Restored · ')+['B audio, B → A modulation and A × B','Strike excitation','Tuned feedback return','The two EQ bands','Saturation, leaving the high-pass active','Sine sub'][i]);
   };
  });
@@ -4935,7 +4941,7 @@ $('guide').onclick=()=>{
 <p><b>Modulation.</b> Press CV twice for eight shared slots. Turn 1–4 for slot, source, destination and signed depth (±100%). Press 1 to see all slots. SHIFT + press 4 clears the selected slot. Each LFO sends one waveform everywhere. Multiple slots can move the same control and their amounts add. CV 1–4 remain patched through recall. A–D save the module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH for noise colour, noise length, Osc Bus and trim. Hold SHIFT on PATH to mute B, Strike, the resonator return or Sub. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH for noise colour, noise length, Osc Bus and trim. Hold SHIFT on PATH and press 1 to mute B, MOD 1 and AB together. Use the Strike and Sub faders and the Wet knob for their levels. Their editor mutes are temporary and clear when you return to Rack. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Knobs, sliders and switches follow each preset. Enable Pickup to simulate passive hardware. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
 <p><b>Mod.</b> B → A always uses MOD 1. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
 <p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn XMOD 4 for Fold depth. Use the Monitor menu for AB solo.</p>
@@ -5118,7 +5124,7 @@ function upgradeModulation(sound){
  delete m.gesture;delete sound.cv;delete sound.depth;delete sound.rate;
  return notes;
 }
-const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,inlets,motion,...sound})=>({sound:structuredClone({...sound,motion:soundMotion(motion)}),index:activeRecipe});
+const capture=({scene,hold,drums,kickLevel,monitor,root,gateMode,external,choke,inlets,motion,...sound})=>({sound:structuredClone({...sound,muted:savedMutes(sound.muted),motion:soundMotion(motion)}),index:activeRecipe});
 let slots=[null,null,null,null],storing=false;
 try{
  let raw=localStorage.getItem(memoryKey);
@@ -5133,6 +5139,7 @@ try{
     if(![a.cv,a.depth].every(x=>Array.isArray(x)&&x.length===n))return null;
    }
    upgradeSound(a);
+   a.muted=savedMutes(a.muted);
    a.harmony??=harmonyDefaults();a.motion=soundMotion(a.motion??motionDefaults());a.motion.vca??=null;
    if(a.cv)q.warnings=upgradeModulation(a);
    if(!validRoutes(a.motion.routes))return null;
@@ -5243,6 +5250,7 @@ function renderComparison(){
   row('Panel',controlName(i),display(i,v),display(i,want,target.harmony,target.wiring.tone,target.operators),v===want,()=>P.knobs[i]=want);
  });
  P.muted.forEach((v,i)=>{
+  if(auditionOnly.includes(i))return;
   const want=target.muted[i];
   row('Signal path',mutedLabels[i],v?'Yes':'No',want?'Yes':'No',v===want,()=>P.muted[i]=want);
  });
@@ -6094,9 +6102,8 @@ const rackUI=(()=>{
  const ivory='#f7f5eb',amber='#f2c168',mint='#78ebce',red='#ff916c',ice='#a5c7ff';
  const pots=[[0,SHAPE_B,1,3,25,26,28],[12,13,15,16,17,18,20]];
  const TRIM=control.length,MUTE=TRIM+1,CHORD=MUTE+6;
- // TONE already has an OFF detent. Keep the editor's audition bypass
- // out of the panel.
- const pathIds=[0,1,2,4,5].map(i=>MUTE+i);
+ // Keep the original control IDs for B and Drive. Tone has its own OFF detent.
+ const pathIds=[MUTE,MUTE+4];
  const views=['Voice','Stages','Levels','EQ','CV','Routes','Waves'];
  const ROUTES=views.indexOf('Routes'),WAVES=views.indexOf('Waves');
  // The LCD, key legends, parameter guide and encoder gestures share this map.
@@ -6110,7 +6117,7 @@ const rackUI=(()=>{
   WAVE:{main:[BANK_A,BANK_B,OP+2,OP+3, PD_A,PD_B,OP+4,29],view:WAVES},
   XMOD:{main:[OP,OP+1,PM_WAVE,FOLD, 9,30,5,39],view:WAVES,key:'WAVE'},
   BODY:{main:[31,32,33,14, 19,35,36,MUTE+4],view:views.indexOf('EQ')},
-  PATH:{main:[23,24,10,TRIM, MUTE,MUTE+1,MUTE+2,MUTE+5],view:ROUTES}
+  PATH:{main:[23,24,10,TRIM, MUTE],view:ROUTES}
  };
  const pageKeys=Object.keys(pages).filter(name=>!pages[name].key);
  const slotLabel=j=>j<4?String(j+1):'SHIFT + '+(j-3);
@@ -6380,21 +6387,24 @@ const rackUI=(()=>{
   return {routes:packRoutes(makeRoutes(motionPatterns[pattern])),env,lfo,...extra};
  };
  const wav=name=>waveNames.indexOf(name);
- // Upgrade complete Voice, Motion and All snapshots before Recall checks the fields.
- try{
-  const key='modularcore.forge.library.1',raw=localStorage.getItem(key),saved=JSON.parse(raw);
-  let migrated=false;
-  for(const scope of ['Voice','Motion','All'])for(const slot of saved?.[scope]||[]){
-   if(!slot||typeof slot!=='object')continue;
-   if(scope!=='Motion'&&!('operators' in slot)){slot.operators=operators();migrated=true}
-   if(scope!=='Voice'&&'gesture' in slot){upgradeBlock(slot);migrated=true}
+ // Read the v1 blocks without overwriting the old library. New saves use v2.
+ function upgradeLibrary(saved){
+  for(const scope of ['Voice','Motion','Routing','All']){
+   if(!Array.isArray(saved?.[scope]))continue;
+   for(const slot of saved[scope]){
+    if(!slot||typeof slot!=='object')continue;
+    if((scope==='Voice'||scope==='All')&&!('operators' in slot))slot.operators=operators();
+    if(scope==='Motion'||scope==='All')upgradeBlock(slot);
+    if((scope==='Routing'||scope==='All')&&Array.isArray(slot.paths)&&slot.paths.length===5){
+     // Previous order was B, Strike, Res, Drive, Sub.
+     slot.paths=[slot.paths[0],slot.paths[3]];
+    }
+   }
   }
-  if(migrated){
-   localStorage.setItem(key+'.beforeSlots',raw);localStorage.setItem(key,JSON.stringify(saved));
-  }
- }catch{}
+  return saved;
+ }
  const library=soundLibrary({
-  instrument:'forge',defaults:soundFields(digitalInit()),
+  instrument:'forge',version:2,upgrade:upgradeLibrary,defaults:soundFields(digitalInit()),
   protections:{Tune:['8'],Levels:['10','trim'],Paths:['paths']},
   blocks:{
    Voice:{keys:'operators 43 44 42 45 5 2 47 46 6 7 29 8 9 30'.split(' '),items:[
@@ -6444,10 +6454,7 @@ const rackUI=(()=>{
    Routing:{keys:['10','trim','39','paths'],items:[
     ['Parallel','Add AB alongside the pair',{}],
     ['Crossfade','AB fades out the direct pair',{39:1}],
-    ['Dry','Bypass the resonators',{paths:[false,false,true,false,false]}],
-    ['Bare','Bypass resonators and drive',{paths:[false,false,true,true,false]}],
-    ['Upper','Mute the Sub path',{paths:[false,false,false,false,true]}],
-    ['Carrier','Mute the B path',{paths:[true,false,false,false,false]}]
+    ['Carrier','Mute B, MOD 1 and AB',{paths:[true,false]}]
    ]}
   },
   kits:[
@@ -6469,9 +6476,8 @@ const rackUI=(()=>{
   hints:(scope,values)=>{
    const tips=[],k=P.knobs,whole=scope==='All',body=scope==='Body';
    if(P.monitor>1)tips.push('Choose Voice monitor');
-   if(scope==='Routing'&&!values.paths&&library.control(1).v>=2)tips.push('Unlock Paths on 3 for mutes');
+   if(scope==='Routing'&&!values.paths&&library.control(1).v>=2)tips.push('Unlock Paths on 3 for B and Drive');
    if(body||whole&&values[32]){
-    if(P.muted[2]&&!values.paths)tips.push('Enable Res path');
     if(!k[15])tips.push('Raise Wet');
     if(!k[34]&&!k[40])tips.push('Raise R1 or R2');
     else if(!k[34]&&values[32])tips.push('Raise R2');
@@ -6523,7 +6529,8 @@ const rackUI=(()=>{
    const saved=JSON.parse(localStorage.getItem(key));
    if(saved?.values?.length===digital.length){
     digital.forEach((id,j)=>P.knobs[id]=saved.values[j]);
-    for(const field of ['muted','trim','harmony','exciter'])P[field]=saved[field];
+    if(saved.muted?.length===6)P.muted=savedMutes(saved.muted);
+    for(const field of ['trim','harmony','exciter'])P[field]=saved[field];
     P.operators=readOperators(saved.operators);
     const m=soundMotion(saved.motion);
     if('gesture' in m){m.routes=makeRoutes(motionPatterns[m.gesture]);delete m.gesture}
@@ -6535,7 +6542,7 @@ const rackUI=(()=>{
   const persist=()=>{
    const {muted,trim,harmony,motion,exciter}=P;
    const values=digital.map(i=>P.knobs[i]);
-   try{localStorage.setItem(key,JSON.stringify({values,operators:P.operators,muted,trim,harmony,motion:soundMotion(motion),exciter}))}catch{}
+   try{localStorage.setItem(key,JSON.stringify({values,operators:P.operators,muted:savedMutes(muted),trim,harmony,motion:soundMotion(motion),exciter}))}catch{}
   };
   window.addEventListener('pagehide',persist);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist()});
@@ -6698,12 +6705,12 @@ const rackUI=(()=>{
   const turn=(i,v)=>absolute?moveControl(i,v):setParam(i,v,true);
   let drag,pendingTap=null;
   const mod=()=>{
-   const i=knob();
+   const i=knob();if(i==null)return;
    if(cvDestinations.includes(i))modDialog(i);else pressValue(i);
   };
   node.oncontextmenu=e=>{e.preventDefault();drag=null;mod()};
   node.onpointerdown=e=>{
-   if(e.button!==0||drag)return;
+   if(e.button!==0||drag||knob()==null)return;
    pendingTap=null;
    node.setPointerCapture(e.pointerId);
    const i=knob(),mm=fader?node.getScreenCTM().d:1;
@@ -6747,10 +6754,11 @@ const rackUI=(()=>{
   node.onclick=e=>{
    const i=e.detail===0?knob():pendingTap;
    pendingTap=null;
-   if(i!==null)pressValue(i);
+   if(i!=null)pressValue(i);
   };
   node.onkeydown=e=>{
-   const i=knob(),[lo,hi]=range(i);
+   const i=knob();if(i==null)return;
+   const [lo,hi]=range(i);
    if(['Enter',' '].includes(e.key))e.shiftKey?mod():pressValue(i);
    else if(e.key==='Home'||e.key==='End')turn(i,e.key==='Home'?lo:hi);
    else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
@@ -6820,11 +6828,11 @@ const rackUI=(()=>{
    37:'Amount of the external input sent into Excite',
    39:'Add the product, or fade out A and B as the AB fader rises',
    [SHAPE_B]:'Scan the B bank before the B fader, AB operator and Mod Wave blend',
-   [TRIM]:'Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged'
+   [TRIM]:'Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged',
+   [MUTE]:'Mute B audio, B → A modulation and AB together. Raw B stays live',
+   [MUTE+4]:'Bypass saturation while keeping the output filters active'
   };
-  const paths=['Mute B audio, B → A modulation and AB together','Mute the strike input independently of the backing',
-   'Bypass the return while the delay memories keep running','Bypass EQ or VCF',
-   'Bypass saturation while keeping the output filters active','Mute the clean sine output'];
+
   function row(rows,id,where){
    if(id===CHORD){
     rows.push({id,where,name:'Chord',options:chordNames.join(' / '),cv:'—',
@@ -6855,7 +6863,7 @@ const rackUI=(()=>{
     limits[id]||(id===BANK_A||id===BANK_B?waveNames.join(' / '):range(id).map(v=>display(id,v)).join(isBinary(id)?' / ':' to '));
    const jack=jackOrder.find(k=>(extraJacks[k]||jackSpecs[k])[1]===id);
    const cv=!cvDestinations.includes(id)?'—':jack===undefined?'Virtual':fit.find(o=>o.id==='socket'+jack).title;
-   const detail=bypass?paths[id-MUTE]:roles[id]||control[id][3];
+   const detail=roles[id]||control[id][3];
    rows.push({id,where,name,options,cv,detail,value:format(id)});
   }
   const faders=group('Faders');
@@ -6882,7 +6890,7 @@ const rackUI=(()=>{
   const head=[...guideRows,...Object.entries(extraPages),['MOD<br>CV ×2',[SLOT,slotControl(0),slotControl(0)+1,slotControl(0)+2]]].map(([name,ids])=>{
    const cells=ids.slice(0,4).map((id,j)=>{
     const label=nameOf(id);
-    const alt=ids.length===4?(j===3?'Press to clear':''):nameOf(ids[j+4]);
+    const alt=ids.length===4?(j===3?'Press to clear':''):ids[j+4]==null?'':nameOf(ids[j+4]);
     return '<div>'+label+'<small>'+alt+'</small></div>';
    });
    return '<div class="guideRow"><strong>'+name+'<small>⇧</small></strong>'+cells.join('')+'</div>';
@@ -6911,6 +6919,7 @@ const rackUI=(()=>{
    <p><b>SHIFT + VOICE opens Recall.</b> Use 1 for a scope, 2 to browse, 3 for timing and protections, 4 for your slot. Hold 2 to audition and release to return. Press 2 to load. Press 4 to cancel or compare. Hold 4 and press again to save. VOICE exits. Inputs and physical positions stay live.</p>
    <p><b>Four push encoders.</b> Hold SHIFT for the gold row of four or tap to latch it. VOICE groups tuning and unison. Press VOICE, then SHIFT for chord settings. Init keeps panel positions, CV assignments, depths and cables.</p>
    <div class="encoderGuide"><div class="guideRow"><strong>KEY</strong><span>1</span><span>2</span><span>3</span><span>4</span></div>${head}</div>
+   <p><b>PATH.</b> SHIFT + press 1 mutes or restores B, MOD 1 and AB together. Raw B stays live. Use Strike, Wet and Sub for the other levels.</p>
    <p><b>WAVE.</b> Use 1–3 for banks A, B and C. Press a bank for a preview. Turn 4 for Shape C and press it to switch between audio and LFO. SHIFT puts PD A and B under their banks and C range under Bank C.</p>
    <p><b>WAVE ×2 · XMOD.</b> Turn 1 and 2 to set each modulation type. Turn 3 for Mod Wave and 4 for the separate AB Fold depth. Set the TONE lever to OFF to bypass it.</p>
    <p><b>ENV</b> cycles A / B / AB / Sub assignments, ENV 1 and ENV 2. SHIFT selects wave and rate for both LFOs or the trigger, contour, amp source and curve. The amp source controls noise when VCAs are independent, otherwise all voices. Kick always uses AD. <b>CV</b> adjusts four signed depths. Hold SHIFT to assign destinations. Press to restore one printed target at the current depth. Tap a jack or screen row for sources and Reset CV 1–4. <b>CV again</b> opens eight modulation slots. Press 1 to see all slots or SHIFT + press 4 to clear the selected slot. VIEW cycles all seven displays, including Levels. CHOKE cuts both tails.</p>
@@ -6929,7 +6938,7 @@ const rackUI=(()=>{
   const tip=page==='MOD'?'Press 1 for all slots · SHIFT + press 4 to clear · CV for jacks':page==='XMOD'?modSummary()+' · WAVE for banks':
    page==='VOICE'?(shifted?'Press Chord for Harmony':'SHIFT for chord settings · SHIFT + VOICE for Recall'):
    page==='WAVE'?(shifted?'PD A and B · C range · phase reset':'Press a bank to preview · WAVE again for XMOD'):
-   page==='PATH'?(shifted?'Press to mute or restore · Res bypass keeps Res Out live':'SHIFT for B, Strike, Res and Sub mutes'):
+   page==='PATH'?(shifted?'Press 1 to mute or restore B, MOD 1 and AB':'SHIFT + press 1 for B mute'):
    page==='ENV'?(shifted?'Press for LFO settings':'Press ENV for the first contour'):
    page==='CV'?'Turn for depth · SHIFT to assign · Press to restore · CV again for mod slots':'SHIFT for the second row';
   setHint(library.open?'Recall · Turn 1 for scope · Hold 2 to audition · Press VOICE to exit':rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
@@ -7037,7 +7046,7 @@ const rackUI=(()=>{
     VOICE:'VOICE · Unison and tuning · SHIFT row for chords · SHIFT + VOICE for Recall',
     WAVE:'WAVE · Banks A, B and C · Press again for XMOD',
     BODY:'BODY · Resonators · SHIFT for EQ and drive',
-    PATH:'PATH · Noise and levels · SHIFT for mutes'
+    PATH:'PATH · Noise and levels · SHIFT + 1 for B mute'
    })[name];
   }
   jackOrder.forEach(id=>{
@@ -7047,6 +7056,15 @@ const rackUI=(()=>{
  }
  function syncControl(ui,i){
   const {node,hand,thumb}=ui;
+  if(i==null){
+   if(ui.state==='unused')return;
+   ui.state='unused';
+   node.setAttribute('aria-disabled','true');node.tabIndex=-1;
+   node.setAttribute('aria-label','Unassigned');node.querySelector('title').textContent='Unassigned';
+   for(const key of ['description','valuenow','valuetext','valuemin','valuemax'])node.removeAttribute('aria-'+key);
+   return;
+  }
+  if(ui.state==='unused'){node.removeAttribute('aria-disabled');node.tabIndex=0}
   const value=hand||thumb?position(i):valueOf(i);
   const block=signalBlock(i),hint=idleHint(i,block);
   const state=[i,value,valueOf(i),P.operators.one,P.operators.two,P.operators.slow,(i>=RCL||i>=LFO&&i<DEPTH)?nameOf(i)+format(i):'',P.knobs[35],P.wiring.mod,P.wiring.tone,P.inlets.pm,hint,P.harmony.musical,!!P.motion.vca].join('/');
@@ -7140,7 +7158,7 @@ const rackUI=(()=>{
   return 'Bus 0% · '+(page==='PATH'&&!library.open?'Release Shift → ':'PATH → ')+target;
  }
  function muteTip(index){
-  if(index===3)return 'Editor · Restore tone';
+  if(index===3||auditionOnly.includes(index))return 'Editor · Restore '+routeNames[index].toLowerCase();
   const name=routeNames[index],id=MUTE+index;
   if(!active)return name+' muted · restore '+name;
   const [key,p]=Object.entries(pages).find(([,p])=>p.main.includes(id));
@@ -7327,6 +7345,13 @@ const rackUI=(()=>{
   fill(0,389,950,151,shifted?'#302617':'#0d2325');
   for(let j=0;j<4;j++){
    const id=encId(j),x=475+(j-1.5)*205;
+   if(id==null){
+    // PATH has a single shifted switch. Show its scope in the spare space.
+    fill(x-103,401,2,126,'#604e34');
+    textLCD(x+205,442,'B audio  /  MOD 1  /  AB',amber,30,'center',548);
+    textLCD(x+205,494,'Raw B stays live',ivory,25,'center',548);
+    break;
+   }
    const idle=id===6&&m.chord||id>=VOICING&&id<=STRETCH&&!m.chord||[OP+2,OP+3,OP+4].includes(id)&&(P.wiring.mod===2||P.inlets.pm);
    const c=idle?'#93aba7':id===OP+2||id===OP+3?colors[1]:tintFor(id);
    if(j)fill(x-103,401,2,126,shifted?'#604e34':'#34504c');
@@ -7342,7 +7367,7 @@ const rackUI=(()=>{
    const alt=encRow(!shifted)[j];
    const other=library.open?['Choose block','Press / hold','Press to toggle','A/B · hold save'][j]:
     page==='MOD'?['All slots',lfoNames[P.motion.lfo[P.motion.routes[selectedSlot].src-8]?.shape]||'Edit','Edit','⇧ Clear'][j]:
-    (shifted?'↩ ':'⇧ ')+(page==='CV'?format(alt):nameOf(alt));
+    alt==null?'':(shifted?'↩ ':'⇧ ')+(page==='CV'?format(alt):nameOf(alt));
    textLCD(x,522,other,shifted?'#e1cda8':'#a7c4c2',22,'center',174);
   }
   const routeText=page==='XMOD'?' · '+modSummary():view===ROUTES?' · '+Object.entries(wiringControls).map(([id,s])=>id+' '+s.names[P.wiring[id]]).join(' · '):'';
@@ -7420,7 +7445,7 @@ const rackUI=(()=>{
   ][view];
  }
  function wireScreen(){
-  for(let j=0;j<4;j++)screenField(()=>encId(j),65+j*205,389,205,151,()=>true);
+  for(let j=0;j<4;j++)screenField(()=>encId(j),65+j*205,389,205,151,()=>encId(j)!=null);
   channelIds.forEach((id,j)=>screenField(id,24+100*j,57,100,266,()=>view===2,i=>precise(i)));
   [0,SHAPE_B,OP+3].forEach((id,j)=>screenField(id,25+300*j,60,300,262,()=>view===WAVES&&page!=='XMOD',i=>j===2?openCBank():precise(i)));
   screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
@@ -7630,6 +7655,10 @@ const rackUI=(()=>{
  const movable=[];
  function layout(show,graph=false){
   active=show&&!graph;
+  if(active&&auditionOnly.some(i=>P.muted[i])){
+   P.muted=savedMutes(P.muted);
+   changed();
+  }
   $('operatorBar').hidden=show;
   $('routeBar').hidden=active;
   if(graph)$('flow').before($('routeBar'));else $('module').prepend($('routeBar'));

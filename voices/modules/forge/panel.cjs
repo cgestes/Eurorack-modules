@@ -8,8 +8,8 @@ const write=process.argv.includes('--write');
 const fields=['id','type','title','model','x','y','w','h','cw','ch','rw','rh','dx','dy','action'];
 function parameterReference(groups){
  const settings=groups.flatMap(g=>g.rows);
- assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array.from({length:56},(_,i)=>i).filter(i=>i!==52),160,161,162,163,164,165,166,167,'mod','ring','drive','noise','ab','tone']));
- assert.equal(settings.length,69);
+ assert.deepEqual(new Set(settings.map(s=>s.id)),new Set([...Array.from({length:56},(_,i)=>i).filter(i=>![50,51,52,54].includes(i)),160,161,162,163,164,165,166,167,'mod','ring','drive','noise','ab','tone']));
+ assert.equal(settings.length,66);
  assert.equal(settings.filter(s=>s.cv!=='—').length,39);
  assert.equal(settings.filter(s=>!['—','Virtual'].includes(s.cv)).length,9);
  const file=join(__dirname,'docs/parameters.md'),source=fs.readFileSync(file,'utf8');
@@ -21,7 +21,7 @@ function parameterReference(groups){
  const doc=[intro,...tables].join('\n\n')+'\n';
  if(write)fs.writeFileSync(file,doc);
  else assert.equal(source,doc,'Parameter reference out of date');
- console.log('69 front-panel settings, 39 destinations, nine fixed and four assignable CV jacks checked');
+ console.log('66 front-panel settings, 39 destinations, nine fixed and four assignable CV jacks checked');
 }
 function checkMap(rows){
  const check=(v,msg)=>assert(v,msg);
@@ -76,7 +76,7 @@ function checkMap(rows){
    if(o.type==='encoder')action='push';
    if(o.type==='key')action=({SHIFT:'hold or tap to lock',VOICE:'unison and pitch / Shift chords / Shift + Voice recall',CHOKE:'clear both tails',
     ENV:'VCA then ENV 1 and 2',CV:'depth / Shift destination / push restore',VIEW:'cycle displays',WAVE:'banks A B C / again for XMOD',
-    BODY:'resonators / Shift EQ and drive',PATH:'noise and levels / Shift mutes'})[o.title];
+    BODY:'resonators / Shift EQ and drive',PATH:'noise and levels / Shift 1 B mute'})[o.title];
    if(el&&el.dataset.part){
     const t=el.transform.baseVal.getItem(0).matrix;
     if(Math.hypot(o.x-t.e,o.y-t.f)>.001)throw Error('Control centre '+o.id);

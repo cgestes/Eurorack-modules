@@ -12,7 +12,7 @@ Nine faders, fourteen pots and six maintained levers put 29 settings under your 
 
 In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH** and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
 
-The five sound pages give each of the 40 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
+The five sound pages give each of the 37 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
@@ -20,7 +20,7 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
 | BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
-| PATH | Noise colour, Noise length, Osc bus, Upper trim | B, Strike, Res, Sub mutes |
+| PATH | Noise colour, Noise length, Osc bus, Upper trim | 1 · B on/off |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
@@ -32,9 +32,9 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
 
-**PATH** puts noise and levels on the main row. Hold **SHIFT** and press 1–4 to mute or restore B, Strike, the resonator return or Sub without changing levels or modulation. Muting B also stops B → A and AB. Bypassing the resonators leaves Res Out and the delay tails running.
+**PATH** puts noise and levels on the main row. Hold **SHIFT** and press **1** to mute or restore B audio, B → A modulation and AB together. Raw B stays live. Use the **Strike** and **Sub** faders and the **Wet** knob for the other levels. Their CV inputs stay active at zero. The three audition buttons in Editor and Graph are temporary and reset when you return to Rack.
 
-**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, B mute, Drive bypass, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
@@ -107,9 +107,9 @@ Each scope has its own eight browser-local user slots after the starters. A slot
 | Body | Noise colour and length, resonator sign, damping and detune, R2 Regen, Q and band linking | Clean, Wood, Steel, Glass, Pipe, Scream, Spring, Abyss |
 | Harmony | Ratio scale, chord, inversion, voicing, stretch and custom intervals | Off, Power, Minor, Major, Suspended, Diminished, Tritone, Minor 7, Minor 9, Cluster, Custom |
 | Motion | ENV 1–2, LFO 1–2, VCA sources and eight editable modulation slots | Static, Pluck, Wobble, Growl, Kick duck, Rise, Fall, Split VCA |
-| Routing | AB mix and digital path switches | Parallel, Crossfade, Dry, Bare, Upper, Carrier |
+| Routing | Osc Bus, Upper trim, AB mix, B mute and Drive bypass | Parallel, Crossfade, Carrier |
 
-**Tune** preserves transpose. **Levels** preserves Upper trim and Osc Bus. **Paths** preserves the B, Strike, resonator, Drive and Sub enables. All start on. To load the bypasses in Dry or Bare, select Paths on encoder 3 and press to unlock it. The six physical levers, faders, pots, monitor taps, pattern, test signals, cable sources, assignments and depths stay live. Next applies at the rising gate in the audio engine. Stopped, held and one-shot voices load immediately.
+**Tune** preserves transpose. **Levels** preserves Upper trim and Osc Bus. **Paths** preserves the B mute and Drive bypass. All protections start on. To let Carrier mute B, select Paths on encoder 3 and press to unlock it. The six physical levers, faders, pots, monitor taps, pattern, test signals, cable sources, assignments and depths stay live. Next applies at the rising gate in the audio engine. Stopped, held and one-shot voices load immediately.
 
 The last six Voice starters cover all six types on each path. Raise MOD 1 and MOD 2 to hear them. For the programmed knob positions and patterns, try the [36 full examples](../../prototypes/forge-modulation.html#bank).
 

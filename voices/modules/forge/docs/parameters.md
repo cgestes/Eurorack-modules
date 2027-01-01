@@ -2,11 +2,11 @@
 
 [Find a setting in the player](../../../prototypes/forge.html#guide) · [Play Forge](../../../prototypes/forge.html) · [Panel and parts](../README.md) · [Signal flow and patches](../../../FORGE.md)
 
-The front panel maps **69 settings**. The tables below also cover the envelope, LFO and CV pages.
+The front panel maps **66 settings**. The tables below also cover the envelope, LFO and CV pages.
 
 ## The nine keys
 
-The five sound pages give each of the 40 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
+The five sound pages give each of the 37 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
 
 | Page | Encoders 1–4 | SHIFT + 1–4 |
 |---|---|---|
@@ -14,7 +14,7 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
 | BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
-| PATH | Noise colour, Noise length, Osc bus, Upper trim | B, Strike, Res, Sub mutes |
+| PATH | Noise colour, Noise length, Osc bus, Upper trim | 1 · B on/off |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
@@ -26,9 +26,9 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
 
-**PATH** puts noise and levels on the main row. Hold **SHIFT** and press 1–4 to mute or restore B, Strike, the resonator return or Sub without changing levels or modulation. Muting B also stops B → A and AB. Bypassing the resonators leaves Res Out and the delay tails running.
+**PATH** puts noise and levels on the main row. Hold **SHIFT** and press **1** to mute or restore B audio, B → A modulation and AB together. Raw B stays live. Use the **Strike** and **Sub** faders and the **Wet** knob for the other levels. Their CV inputs stay active at zero. The three audition buttons in Editor and Graph are temporary and reset when you return to Rack.
 
-**Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
+**Init** in the toolbar (More in fullscreen) resets digital sound values, B mute, Drive bypass, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
 Press ENV to assign Gate, ENV 1, ENV 2 or On to each VCA. Press ENV again to edit ENV 1, then ENV 2. Press a contour encoder for trigger and shape. Sustain and release apply to gate ADSR. Kick triggers use AD. Amp source controls all voices until a VCA is assigned separately, then it controls noise. On CV, turn to adjust signed depth or hold SHIFT and turn to change the destination. Press an encoder to restore its printed destination and keep the depth. Tap a jack or the corresponding screen row to patch its source. VIEW cycles all seven displays, including Levels. CHOKE clears both delay memories.
 
@@ -53,7 +53,7 @@ Rise and Fall start with an eight-beat rising ramp. Fall uses four slots for the
 
 ## What changes with a patch
 
-- **Module** recalls the 69 panel settings and custom harmony values. The simulated controls follow the loaded sound. Enable **Pickup** to test a panel with passive controls. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
+- **Module** recalls the 66 panel settings and custom harmony values. The simulated controls follow the loaded sound. Enable **Pickup** to test a panel with passive controls. Move a fader or pot through its recalled value to take over. A changed lever takes over at the next detent. A star on Routes marks a mismatch.
 - **Modulation** recalls eight slots with a source, destination and signed depth each plus both envelope and LFO configurations, the amplitude source and Strike source. Follow links this recall to the module selection. Loading a modulation separately turns Follow off.
 - **CV 1–4** belong to player configuration. The printed targets are PD A, PD B, Fold and Drive at +35%. The browser remembers edited targets and depths independently of sounds. Ordinary recall, Compare and Init leave the four jacks alone.
 - **Store A–D** saves module and modulation together. Tap a slot to recall both. Choose a slot in just one menu to recall that part independently with Follow off.
@@ -229,7 +229,4 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 | PATH 2 | LENGTH | 5 to 986 ms, then Gate | Virtual | Noise decay after each note. Turn fully up to sustain for the whole gate |
 | PATH 3 | OSC BUS | 0% to 100% | Virtual | Overall level of A, B and their product before the resonators |
 | PATH 4 | Upper trim | −16 to +16 dB in 0.5 dB steps | — | Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged |
-| PATH SHIFT + 1 | B path | On / Off | — | Mute B audio, B → A modulation and AB together |
-| PATH SHIFT + 2 | Strike path | On / Off | — | Mute the strike input independently of the backing |
-| PATH SHIFT + 3 | Res path | On / Bypass | — | Bypass the return while the delay memories keep running |
-| PATH SHIFT + 4 | Sub path | On / Off | — | Mute the clean sine output |
+| PATH SHIFT + 1 | B path | On / Off | — | Mute B audio, B → A modulation and AB together. Raw B stays live |

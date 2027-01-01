@@ -235,10 +235,12 @@ async function checkJackMemory(page){
   localStorage.removeItem('modularcore.forge.cv.1');
   const legacy=JSON.parse(localStorage.getItem('modularcore.forge.instrument.1'));
   legacy.motion.inputs=rows;
+  legacy.muted=[true,true,true,false,true,true]; // Stored before Strike, Res and Sub became audition-only.
   localStorage.setItem('modularcore.forge.instrument.1',JSON.stringify(legacy));
  },live);
  await page.reload();await page.waitForFunction(()=>info.outputs);
  assert.deepEqual(await read(),live.map(r=>({...r,src:0,volts:0})));
+ assert.deepEqual(await page.evaluate(()=>P.muted),[true,false,false,false,true,false]);
  console.log('Jack normals, independent assignments, Init, A–D and power cycle passed');
 }
 dsp();browserTest().catch(e=>{console.error(e);process.exitCode=1});
