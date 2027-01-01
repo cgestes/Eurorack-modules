@@ -52,12 +52,12 @@ const player=pathToFileURL(join(__dirname,'../../../../prototypes/bambam-widths.
   const key=name=>page.locator('#readerPages').getByRole('button',{name}).click();
   assert.deepEqual(await page.evaluate(()=>pageKeys()),['0scan.mode',null,'0scan.end','0scan.time']);
   assert.equal(await e.nth(1).getAttribute('aria-disabled'),'true');
-  await key('Voice');await e.nth(0).press('Home');await key('Scan');
+  await key('Tune');await e.nth(2).press('Home');await key('Scan');
   assert.deepEqual(await page.evaluate(()=>pageKeys()),['0scan.mode','0scan.target','0scan.end','0scan.time']);
   await e.nth(1).press('End');
-  await key('Voice');await e.nth(0).press('End');await key('Scan');
+  await key('Tune');await e.nth(2).press('End');await key('Scan');
   assert.equal(await e.nth(1).getAttribute('aria-disabled'),'true');
-  await key('Side');await e.nth(2).press('End');
+  await key('Voice');await e.nth(3).press('End');
   assert.deepEqual(await page.evaluate(()=>[get('0pan'),get('0scan.target')]),[100,19]);
   assert.equal(await page.evaluate(()=>shifted),false);
   await page.click('#shut');

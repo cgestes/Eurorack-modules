@@ -928,8 +928,8 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p><b>Fullscreen.</b> Turn a phone sideways or tap Fullscreen on the 64 HP page. In landscape, Loop and More sit above M1–M4. Tap the mint corners between them to hide browser controls. On iPhone, use Safari’s page menu → Hide Toolbar or launch from the Home Screen as a web app. Tap the gold triangle to loop and the square to stop. If it says Wait, audio is starting. Tap More for the patch arrows, volume, Init and Exit. Each button responds to taps on its icon or label. Touch the panel to close the menu. Drag up or right to increase a knob, down or left to decrease it. Its value appears over the jacks.</p>
 <p><b>Finish</b> changes the artwork on the 64 HP panel and its print. Try switching with a loop running and Plug test on. The default <b>Bands</b> finish carries the screen colours down the voice strips. Punch has a coral spike, Bass an amber sine and Texture a mint noise burst. One, two or three dashes mark the corresponding jacks. <b>Signals</b> keeps the coloured scales on a black background. <b>Etched</b> uses gold and white waveforms. <b>Original</b> restores the plain gold scales.</p>
 <p><b>Matrix · 64 HP</b> puts all voices, effects and controls on one faceplate. M1–M4 sit above their assignments and pickup arrows. Four silver encoders line up with the bottom row of the screen. Press <b>Edit A, B or C</b> to switch voices on the current page. Shift stays where you left it. Setup, Stereo FX and Travel keep their global controls.</p>
-<p><b>Tune</b> puts A Pitch and Sweep, B Pitch and Gap, or C Vary and Delay on the first two encoders. Press Pitch, Sweep, Gap or Delay to type a value. The Ring pot sets C pitch.</p>
-<p><b>Voice</b> sets Source, Voices, Stack and Detune. One voice plays the centre alone. Choose 3, 5, 7 or 9 to add pairs. Stack mixes them in, Detune sets their pitch spacing and Spread on Side pans them. Parentheses mark settings saved for the next time you add pairs. You can still edit them. Widen works even on one voice. <b>Shape</b> sets Clip and Trim, plus Color and Crush on C. <b>Side</b> sets Widen, Side Drive and Spread. On C the fourth encoder adjusts Air side. A dash means that encoder is inactive.</p>
+<p><b>Tune</b> puts A Pitch and Sweep, B Pitch and Gap, or C Vary and Delay on the first two encoders. Turn encoder 3 to select the source waveform on A or B, or the resonator on C. Press Pitch, Sweep, Gap or Delay to type a value. The Ring pot sets C pitch.</p>
+<p><b>Voice</b> sets Voices, Stack, Detune and Spread. One voice plays the centre alone. Choose 3, 5, 7 or 9 to add pairs. Stack mixes them in, Detune sets their pitch spacing and Spread pans them. Parentheses mark settings saved for the next time you add pairs. You can still edit them. Widen works even on one voice. <b>Shape</b> sets Clip and Trim, plus Color and Crush on C. <b>Side</b> sets Widen and Side Drive. On C the fourth encoder adjusts Air side. A dash means that encoder is inactive.</p>
 <p><b>Scan</b> on A and B gives Mode, Target, End and Time. A wavetable uses its own frames, so encoder 2 shows the bank size and stays inactive. The Position pot sets the start. Press Scan again on B for Vowels. On C press Scan for Envelope and again for Choke.</p>
 <p><b>Shift</b> switches all four encoders on Travel. A small ⇧ on encoder 4 marks the extra control on B Vowels (Formant), C Envelope (Rattle) and C Filter (Env time). Only the changed readouts turn amber. Hold Shift or tap to latch. Changing pages clears the latch. Hold Alt for fine encoder drags.</p>
 <p><b>Global pages.</b> Press Travel twice for Setup. E1 sets Tempo, E3 adjusts Bite Cut and E4 toggles Clean sub. Fonderie uses the fixed Frenchcore drive. Press Side twice for Stereo FX with all three FX Side levels and SAG Link.</p>
@@ -4593,7 +4593,7 @@ for(let i=0;i<3;i++){
  add('drive','Drive',0,100,'%','Local saturation before the three paths. Zero preserves the original shaping.');
  choose('shape','Source',layerShapes[i],i===2?'Select the resonator model.':'Tabasseur banks scan 65 frames. Other sources morph between two shapes.');
  choose('count','Voices',[1,3,5,7,9],'One plays the centre alone. Choose 3, 5, 7 or 9 and raise Stack to hear detuned pairs.');
- add('stack','Stack',0,100,'%','Fade in the detuned pairs. At zero only the center voice plays. Choose at least three Voices on encoder 2 to hear Stack and Detune.');
+ add('stack','Stack',0,100,'%','Fade in the detuned pairs. At zero only the center voice plays. Choose at least three Voices on encoder 1 to hear Stack and Detune.');
  add('cents','Detune',0,50,' ct','Set the outer pair’s pitch offsets. Single voices stay centered.');
  add('pan','Spread',0,100,'%','Pan the extra voices on this layer’s Direct path.');
  add('widen','Widen',0,100,'%','Blend in the phase-shifted signal after Side Drive. Works with one voice. Keep some dry signal and raise Width.');
@@ -5029,11 +5029,11 @@ function makeVoicePages(i){
  const c=i===2,b=i===1;
  const timing=[['a0','a1'],['b0','b1'],['2vary','c2']][i];
  const rows=[
-   row('shape','count','stack','cents'),
+   row('count','stack','cents','pan'),
    row('clip','levels.0',...(c?['color','crush']:[])),
    c?moreRows[2]:row('scan.mode','scan.target','scan.end','scan.time'),
-   row('widen','sideDrive','pan',...(c?['noiseSide']:[])),
-   timing,
+   [...row('widen','sideDrive'),null,c?'2noiseSide':null],
+   [...timing,i+'shape'],
    b?moreRows[0]:null, b?moreRows[1]:null, c?moreRows[3]:null,
    ['@bpm',null,'r5','1anchor'],
    ['0fxSide','1fxSide','2fxSide','@sagLink'],
@@ -5773,11 +5773,11 @@ function description(c){
  ][view]};
  if(action==='page')return {name:names[i],value:i?layers[edit]:'Favorites',help:i===3&&edit===2?'Set independent metal and noise envelopes. Press Scan again for Choke.':[
    'Press Play twice for Setup. Hold an encoder to assign it to M1–M4.',
-  'Set the source, voice count and unison. The screen lists all five controls in order.',
-  'Change saturation and spread. On C this includes noise color.',
+  'Set Voices, Stack, Detune and Spread.',
+  'Set Clip and the dry trim. On C, also set Color and Crush.',
   'B opens Formants on a second press. C opens the envelope, then Choke.',
   'Widen a single voice or a stack. Side Drive saturates only this layer’s phase-shifted copy. Widen controls the amount afterward.',
-  'Tune the selected voice. Press Pitch, Sweep, Gap or Delay for numeric entry.'
+  'Set pitch or timing and choose the source with encoder 3. Press Pitch, Sweep, Gap or Delay for numeric entry.'
  ][i]};
  if(type==='jack')return {name:label,value:c.output?'Audio out':'Input',help:jackInfo[label]};
  if(action==='edit')return {name:'Edit '+letters[i],value:layers[i],help:mapping&&!learning()?'Now turn the selected encoder to choose a destination.':bank?'The numbered encoders follow the selected layer and page.':'Choose Voice, Shape, Scan or Side to edit this layer. Play assignments stay put.'};

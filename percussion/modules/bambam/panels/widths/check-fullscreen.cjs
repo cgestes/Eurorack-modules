@@ -102,7 +102,11 @@ async function screenControls(page){
    for(const letter of 'ABC'){
      await key('Edit '+letter);
      assert.deepEqual(await page.evaluate(()=>[travel.open?0:bank,shifted,letters[edit]]),[n,true,letter]);
-     if(n===4)assert.deepEqual((await row()).slice(0,3),['WIDEN','SIDE DRIVE','SPREAD'].map(k=>letter+' '+k));
+     if(n===4){
+       assert.deepEqual((await row()).slice(0,2),['WIDEN','SIDE DRIVE'].map(k=>letter+' '+k));
+       assert.equal(await slot(2).getAttribute('aria-disabled'),'true');
+       assert.equal(await slot(3).getAttribute('aria-disabled'),String(letter!=='C'));
+     }
      else assert.deepEqual(await row(),globalRow);
    }
    await key('Shift');
@@ -126,8 +130,11 @@ async function screenControls(page){
        assert.deepEqual(await page.evaluate(()=>[edit,travel.open?0:bank,shifted]),[layer,n,false]);
        assert.equal(await page.textContent('#readerPages [data-action=page][aria-pressed=true]'),label);
        const normal=await row();
-       if(n===1)assert.deepEqual(normal,['SOURCE','VOICES','STACK','DETUNE'].map(s=>'ABC'[layer]+' '+s));
-       if(n===5)for(const i of [2,3])assert.equal(await slot(i).getAttribute('aria-disabled'),'true');
+       if(n===1)assert.deepEqual(normal,['VOICES','STACK','DETUNE','SPREAD'].map(s=>'ABC'[layer]+' '+s));
+       if(n===5){
+         assert.equal(normal[2],'ABC'[layer]+' SOURCE');
+         assert.equal(await slot(3).getAttribute('aria-disabled'),'true');
+       }
        await key('Shift');
        const alt=await row();
        const extra=n===6?['B FORMANT','1+formant']:n===12?['C ENV TIME','2envTime']:

@@ -505,9 +505,11 @@ async function externalDelay(page,part){
   for(const [i,letter] of ['A','B','C'].entries()){
     await part('Voice').click();
     await part('Edit '+letter).click();
+    assert.deepEqual(await page.evaluate(()=>pageKeys()),[i+'count',i+'stack',i+'cents',i+'pan']);
+    assert.deepEqual(await page.evaluate(()=>['shape','pan'].map(k=>controlLocation(edit+k))),[letter+' Tune E3',letter+' Voice E4']);
     for(let n=0;n<3;n++){
       await part('Side').click();
-      assert.deepEqual(await page.evaluate(()=>pageKeys()),n===1?['0fxSide','1fxSide','2fxSide','@sagLink']:[i+'widen',i+'sideDrive',i+'pan',i===2?'2noiseSide':null]);
+      assert.deepEqual(await page.evaluate(()=>pageKeys()),n===1?['0fxSide','1fxSide','2fxSide','@sagLink']:[i+'widen',i+'sideDrive',null,i===2?'2noiseSide':null]);
     }
   }
   for(const [button,tab] of [['Scan',3],['Scan',0],['Tune',1],['Travel',null]]){
@@ -748,9 +750,9 @@ async function matrixShift(page,board,part){
   const gap=await page.evaluate(()=>get('b1'));
   await shift.click();
   assert.equal(await shift.getAttribute('aria-pressed'),'true');
-  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['b0','b1',null,null]);
+  assert.deepEqual(await page.evaluate(()=>m.controls.filter(c=>c.dial==='slot').map(assigned)),['b0','b1','1shape',null]);
   await part('Edit C').click();
-  assert.deepEqual(await page.evaluate(()=>pageKeys()),['2vary','c2',null,null]);
+  assert.deepEqual(await page.evaluate(()=>pageKeys()),['2vary','c2','2shape',null]);
   await shift.click();
   assert.match(await board.locator('.encoderRow').textContent(),/C DELAY/);
   const delay=board.locator('[data-type=encoder]').nth(1);
@@ -984,7 +986,7 @@ async function matrixShift(page,board,part){
   assert.equal(await page.evaluate(()=>get('a0')),64.2);
   assert.equal(await byType(36,'encoder').nth(4).getAttribute('aria-disabled'),'true');
   await ctl(36,'Voice').click();
-  await byType(36,'encoder').nth(1).press('Shift+Enter');
+  await byType(36,'encoder').nth(0).press('Shift+Enter');
   await byType(42,'encoder').nth(3).press('Enter');
   assert.equal(await page.evaluate(()=>slots[8]),'0count');
   const before=await page.evaluate(()=>shafts[3]);

@@ -171,11 +171,11 @@ function makeVoicePages(i){
  const c=i===2,b=i===1;
  const timing=[['a0','a1'],['b0','b1'],['2vary','c2']][i];
  const rows=[
-   row('shape','count','stack','cents'),
+   row('count','stack','cents','pan'),
    row('clip','levels.0',...(c?['color','crush']:[])),
    c?moreRows[2]:row('scan.mode','scan.target','scan.end','scan.time'),
-   row('widen','sideDrive','pan',...(c?['noiseSide']:[])),
-   timing,
+   [...row('widen','sideDrive'),null,c?'2noiseSide':null],
+   [...timing,i+'shape'],
    b?moreRows[0]:null, b?moreRows[1]:null, c?moreRows[3]:null,
    ['@bpm',null,'r5','1anchor'],
    ['0fxSide','1fxSide','2fxSide','@sagLink'],

@@ -193,7 +193,7 @@ replace("bank===5?'ABC / ':","");
 replace("bank===5||!bank?cool:tones[edit]","globalPages.includes(bank)?cool:tones[edit]");
 replace("i===5?'A + B + C':i?layers[edit]", "i?layers[edit]");
 replace("bank===5?'Tune always shows all three layers. Select a sound page to edit this layer.':","");
-replace("A Pitch and Sweep, B Pitch and Gap, then C Delay. Press any of the five encoders to type a value.", "Tune the selected voice. Press Pitch, Sweep, Gap or Delay for numeric entry.");
+replace("A Pitch and Sweep, B Pitch and Gap, then C Delay. Press any of the five encoders to type a value.", "Set pitch or timing and choose the source with encoder 3. Press Pitch, Sweep, Gap or Delay for numeric entry.");
 replace("for both pitches, Sweep, Gap and C Delay.", "to tune the selected voice. Edit A, B or C without leaving the page.");
 
 // Side edits one voice. Side twice opens the shared Stereo FX page.
@@ -312,7 +312,8 @@ insert('function pageKeys(){', 'function assigned(c){', 'function pageKeys(){ret
 replace('Press Play twice for SAG and Time, plus the three dry trims.', 'Press Play twice for Setup.');
 replace('Release the silver encoder to return to Play.', 'Release the silver encoder to return to the home page.');
 replace("if(mode!=='once'||!bank||learning()", "if(mode!=='once'||!bank||(travel.available()&&bank===5)||learning()");
-replace('Change saturation, spread and dry trim.', 'Change saturation and spread.');
+replace('Set the source, voice count and unison. The screen lists all five controls in order.', 'Set Voices, Stack, Detune and Spread.');
+replace('Change saturation, spread and dry trim. On C this includes noise color.', 'Set Clip and the dry trim. On C, also set Color and Crush.');
 replace('<button id="reset">Reset</button>', '<button id="reset" title="Reload the full simulation preset">Reload preset</button>');
 insert('function selectBank(n){','function finishTurn(index){',`function selectBank(n){
  resetMatrixShift();
@@ -437,7 +438,7 @@ replace("choose('count','Voices',[3,5,7,9]", "choose('count','Voices',[1,3,5,7,9
 replace("if(k==='count')return (x-3)/2;", "if(k==='count')return (x-1)/2;");
 replace("if(k==='count')v=v*2+3;", "if(k==='count')v=v*2+1;");
 replace('Choose the total voices when Stack is raised. At zero Stack the center plays alone.', 'One plays the centre alone. Choose 3, 5, 7 or 9 and raise Stack to hear detuned pairs.');
-replace('Edit → Voices chooses the stack size.', 'Choose at least three Voices on encoder 2 to hear Stack and Detune.');
+replace('Edit → Voices chooses the stack size.', 'Choose at least three Voices on encoder 1 to hear Stack and Detune.');
 dropLine(' patch.channels.forEach(q=>{if(q.count===1)');
 replace(' Preserve single-voice sounds with Stack at zero.', '');
 // Parentheses mark saved pair settings that currently have no audible effect.
