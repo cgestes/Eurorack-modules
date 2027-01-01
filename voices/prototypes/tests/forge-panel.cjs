@@ -312,7 +312,7 @@ async function pickup(page){
   await click('play');await page.waitForFunction(()=>running&&workletReady&&info.total>15000);
   await page.evaluate(()=>window.initialNode=playing.node);
   await click('view');
-  await click('glass');await click('freeze');
+  await click('glass');await click('scopeLarge');
   const frozen=await page.textContent('#measure');
   assert.match(frozen,/Upper/);
   const time=await page.evaluate(()=>info.total);

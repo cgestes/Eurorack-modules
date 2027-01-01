@@ -533,74 +533,49 @@ button.lane:focus-visible{outline-offset:-2px}
 #rackIO{container-type:inline-size}
 #rackIO .xFoot{padding-bottom:6px;gap:6px;flex-wrap:wrap}
 /* The touch targets stay put while the LCD repaints underneath them. */
-#scopeDialog{--rail:clamp(246px,29vw,310px);--gap:10px;width:min(97vw,1280px,calc(163dvh + var(--rail) - 36px));max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;padding:14px;overflow:auto;background:#111b1d;border-color:#485957;color:#f5f2e7}
-#scopeDialog[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:14px;align-items:center}
+#scopeDialog{
+ --gap:clamp(5px,1.8dvh,14px);--row:clamp(46px,14dvh,72px);--info:18px;
+ --bottom:max(var(--gap),env(safe-area-inset-bottom));
+ --lcd:calc((98dvh - var(--row) - var(--info) - 3 * var(--gap) - var(--bottom) - 3px) * 950 / 540);
+ width:min(97vw,calc(clamp(406px,var(--lcd),920px) + 2 * var(--gap)));
+ max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;
+ overflow:auto;padding:var(--gap) var(--gap) var(--bottom);background:#121516;color:#f5f2e7;border:1px solid #44494a;
+}
+#scopeDialog[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);outline:none}
 #scopeDialog::backdrop{background:#050a0de6}
-#scopePane{position:relative;isolation:isolate;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #41635c}
+#scopePane{width:min(100%,var(--lcd));justify-self:center;position:relative;isolation:isolate;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #41635c}
 #scopeLarge{touch-action:none;cursor:crosshair}
 #scopePane .touchValue{position:absolute;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-3px}
 #scopePane .touchValue:is(:focus-visible,.editing){background:#78ebce14;box-shadow:inset 0 0 0 2px #78ebce;border-radius:5px}
 @media(hover:hover){#scopePane .touchValue:hover{background:#78ebce12}}
-#measure{display:block;min-height:1.4em;color:#a4c7c1;text-align:center;font:12px/1.4 var(--mono);margin-top:10px;overflow-wrap:anywhere}
-#scopeDock{display:grid;min-width:0;gap:var(--gap);align-content:center}
-#scopeDock .scopeHead{display:flex;align-items:center;gap:5px}
-#scopeDock h2{flex:1;font:700 16px var(--mono);letter-spacing:.13em}
-#scopeDock .scopeHead button{width:38px;font:20px/1 var(--mono)}
-#scopeDock .scopeHead #scopeInit{width:50px;font-size:12px;color:#ffd58a}
-#scopeDock .scopeHead #scopeClose{margin-left:5px;color:#f6ddd1}
-#scopePatch{font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b5cbc7}
-#scopeKeys,#scopeTransport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-#scopeTransport:has(#freeze[hidden]) #scopeView{grid-column:span 2}
-#scopeKeys{border-top:1px solid #344647;padding-top:var(--gap)}
-#scopeDock :is(.scopeHead,.scopeGrid) button{font-weight:700;font-size:12px;min-height:42px;padding:4px 1px;background:#1f3033;border:1px solid #435456;color:#e3eae6;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#scopeDock .scopeHead button{font-size:20px;min-height:36px}
-#scopeDock #scopeShift{grid-row:span 2;touch-action:none;color:#f2c168;border-color:#967a4a;background:#302a20;font:700 12px var(--mono)}
-#scopeDock #scopeShift::before{content:'⇧';display:block;font:21px/1.1 var(--mono);margin-bottom:3px}
-#scopeDock #scopeShift[aria-pressed=true]{color:#241906;background:#f2c168;border-color:#ffdb93}
-#scopeKeys button[data-key]{font-family:var(--mono);letter-spacing:.04em}
-#scopeDock #scopeTransport button{font-size:clamp(11px,1.4vw,12px)}
-#scopeDock :is(.scopeHead,.scopeGrid) button:is([aria-pressed=true],.lit){color:#191816;background:#f2c168;border-color:#ffd58a}
-#scopeDock #scopePlay{background:#8ae0c6;color:#0c2821;border-color:#8ae0c6}
-#scopeDock #scopePlay[aria-pressed=true]{background:#ff9677;color:#251612;border-color:#ff9677}
-#scopeDock button:active{filter:brightness(1.35)}
-#scopeDock #routeBar{min-width:0;margin:0;background:#0b1416;border-color:#344647}
-#scopeDock #routeBar>div{grid-template-columns:1fr;padding:7px;gap:5px}
-#scopeDock #routeBar button{padding:7px 2px}
-#scopeDock #routeBar strong{width:42px;font-size:11px}
-@media(max-height:610px){
- #scopeDialog[open]{--gap:6px;padding:7px;gap:10px}
- #scopeDock :is(.scopeHead,.scopeGrid) button{min-height:clamp(30px,10.5dvh,42px)}
- #scopeDock .scopeHead button{min-height:30px}
- #scopeDock #routeBar>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:5px}
- #scopeDock #routeBar section{display:grid;grid-template-columns:1fr;gap:2px}
- #scopeDock #routeBar strong{width:auto;font-size:10px;line-height:1}
- #scopeDock #routeBar button{padding:0 1px;min-height:clamp(21px,7.8dvh,34px);font-size:clamp(9px,1.3vw,11px)}
- #scopeDialog{--rail:clamp(246px,33vw,320px)}
- #measure{font-size:11px;margin-top:6px}
+#measure{height:var(--info);text-align:center;color:#a6cec5;font:clamp(10px,1.4vw,14px)/var(--info) var(--mono)}
+#scopeDock{display:flex;align-items:center;gap:var(--gap)}
+#scopeKeys{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#scopeDock button{padding:0;background:none;color:#eee9de;border:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#scopeDock #scopeClose{width:44px;height:44px;font:26px/1 var(--mono);color:#c3cbca;border-radius:0;border-left:1px solid #424646}
+#scopeKeys button{
+ display:grid;justify-items:center;align-content:center;gap:5px;height:var(--row);
+ font:700 clamp(10px,1.6vw,14px)/1 var(--mono);letter-spacing:.03em;
 }
+#scopeKeys button::after{
+ content:'';box-sizing:border-box;width:clamp(26px,8.5dvh,42px);aspect-ratio:1;border:2px solid #151616;border-radius:50%;
+ background:radial-gradient(circle at 50% 30%,#424341,#191b1c 78%);
+ box-shadow:inset 0 0 0 1px #ffffff42,0 0 0 1px #000,0 2px 3px #000a;
+}
+#scopeKeys #scopeShift{touch-action:none;color:#f2c168}
+#scopeKeys button[aria-pressed=true]{color:#f2c168}
+#scopeKeys button[aria-pressed=true]::after{background:#f2c168;box-shadow:0 0 0 1px #f2c168,inset 0 0 0 1px #fff5,0 0 9px #080907}
+#scopeDock button:active{transform:translateY(1px);filter:brightness(1.3)}
+#scopeDock button:focus-visible{outline:2px solid #80f5d6}
 @media(max-height:330px){
- #scopeDialog[open]{--gap:4px;padding:4px}
- #scopeDock :is(.scopeHead,.scopeGrid) button{min-height:26px;padding:2px 0}
- #scopeDialog #scopePatch{display:none}
- #scopeDock #routeBar>div{padding:3px;gap:2px 6px}
- #scopeDock #routeBar strong{font-size:9px}
- #scopeDock #routeBar button{min-height:20px}
+ #scopeKeys button{gap:3px;font-size:10px;letter-spacing:0}
+ #measure{font-size:9px;letter-spacing:-.03em}
+ #scopeDock{gap:0}
 }
-@media(max-width:540px),(orientation:portrait) and (max-width:900px){
- #scopeDialog[open]{width:min(96vw,740px);padding:10px;grid-template-columns:minmax(0,1fr);gap:10px}
- #scopeDock{grid-row:2}
- #scopeDock #routeBar>div{grid-template-columns:minmax(0,1fr);gap:4px}
- #scopeDock #routeBar section{display:flex;gap:6px}
- #scopeDock #routeBar button{font-size:12px;min-height:32px}
- #scopeDock #routeBar strong{width:42px}
- #measure{font-size:11px}
-}
-@media(max-width:540px) and (max-height:740px){
- #scopeDock #routeBar>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:5px}
- #scopeDock #routeBar section{display:grid;grid-template-columns:1fr;gap:2px}
- #scopeDock #routeBar strong{font-size:10px;line-height:1}
- #scopeDock #routeBar button{padding:1px;min-height:26px;font-size:10px}
- #measure{margin-top:5px}
+@media(orientation:portrait),(max-width:460px) and (min-height:400px){
+ #scopeDialog{padding:8px;gap:10px}
+ #scopeKeys{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}
+ #measure{height:36px;font-size:11px}
 }
 #options select{padding:7px;grid-column:span 2}
 #modal:has(.playAssignment){width:min(94vw,760px);max-width:94vw;padding:16px}
@@ -783,7 +758,7 @@ button.lane:focus-visible{outline-offset:-2px}
  .flowRoute small{font-size:10px}
  #flowValues{gap:4px}
 }
-/* Direct selectors shared by the enlarged screen, graph and editor. */
+/* Direct selectors shared by the graph and editor. */
 #routeBar{container-type:inline-size;margin:0 0 10px;border:1px solid #44484a;border-radius:8px;background:#191d1f}
 .flowMode #routeBar{margin:0;border-radius:0;border-block:0}
 #routeBar>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:10px 14px}
@@ -871,7 +846,7 @@ button.lane:focus-visible{outline-offset:-2px}
   .fullRack #rackBar :is(button,select){padding-inline:6px;font-size:12px}
   .fullRack #rackLevel small{display:none}
   .fullRack #rackRecipe{order:-1;flex-basis:100%}
-  .fullRack #rackLevel{flex:1}
+  .fullRack #rackLevel{flex:1;min-width:94px}
   .fullRack #rackLevel input{min-width:45px;width:100%}
  }
  @container(max-width:680px){
@@ -1230,22 +1205,12 @@ button.lane:focus-visible{outline-offset:-2px}
 </main>
 <div id="value" hidden></div>
 <dialog id="modal"><div class="split"><h2 id="modalName"></h2><button id="close" aria-label="Close">✕</button></div><div id="details"></div><div id="options"></div></dialog>
-<dialog id="scopeDialog" aria-label="Forge touchscreen">
- <div>
-  <div id="scopePane"><canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen"></canvas></div>
-  <output id="measure"></output>
- </div>
+<dialog id="scopeDialog" aria-label="Forge touchscreen" autofocus>
+ <div id="scopePane"><canvas id="scopeLarge" width="950" height="540" tabindex="0" aria-label="Instrument screen"></canvas></div>
+ <output id="measure"></output>
  <div id="scopeDock">
-  <div class="scopeHead"><h2>FORGE</h2><button id="scopeInit" title="Reset encoder settings and keep the panel and patch cables">Init</button><button id="scopePrev" aria-label="Previous patch">‹</button><button id="scopeNext" aria-label="Next patch">›</button><button id="scopeClose" aria-label="Close screen" autofocus>×</button></div>
-  <div id="scopePatch"></div>
-  <div id="scopeTransport" class="scopeGrid" role="group" aria-label="Playback and display">
-   <button id="scopePlay">▶ Loop</button><button data-key="chokeKey">Choke</button><button id="scopeView">View ↻</button><button id="freeze">Freeze</button>
-  </div>
-  <div id="scopeKeys" class="scopeGrid" role="group" aria-label="Encoder pages">
-   <button id="scopeShift" aria-label="Shift">SHIFT</button>
-   <button data-key="pagePLAY">PLAY</button><button data-key="envKey">ENV</button><button data-key="cvKey">CV</button>
-   <button data-key="pageWAVE">WAVE</button><button data-key="pageBODY">BODY</button><button data-key="pagePATH">PATH</button>
-  </div>
+  <div id="scopeKeys" role="group" aria-label="Display and encoder pages"></div>
+  <button id="scopeClose" aria-label="Close screen">×</button>
  </div>
 </dialog>
 <script id="core">
@@ -4512,7 +4477,7 @@ $('guide').onclick=()=>{
 <p><b>Modulation.</b> Each of the 39 CV destinations remembers a source and depth from −100% to +100%. Choose a sine, triangle, rising ramp, note decay, kick envelope or either custom ENV or LFO. LFO cycle and Strike source also follow modulation. A–D store module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press PATH to see the six connections. Tap the screen to select any position. The meters show the second phase send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. PM 1 sets B → A. PM 2 follows MOD. Press PATH to see the six connections. The panel switches set the routes. The meters show the second phase send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Knobs, sliders and switches follow each preset. Enable Pickup to simulate passive hardware. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
 <p><b>Mod.</b> B → A always uses PM Index. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
 <p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn PLAY 4 or press WAVE 3 for Fold depth. Use the Monitor menu for AB solo.</p>
@@ -4521,7 +4486,7 @@ $('guide').onclick=()=>{
 <p><b>Res.</b> Parallel sends the same signal to both lines. Series feeds R1 into R2 before the R1 fader. Cross feeds each damped return into the other delay using the receiving delay’s signed Regen.</p>
 <p><b>Drive.</b> Pre saturates Excite before the dry split. Mid saturates the Wet blend before Tone. Post saturates after Tone. The output filters and Self PM tap stay after all three positions.</p>
 <p><b>Noise.</b> Audio joins Excite. PM bends oscillator A instead. Wet only feeds the delay input after the dry split. Raise Noise and Wet, then try changing RES. Strike’s short burst stays independent.</p>
-<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. The Voice and Stages traces retain their time cursors.</p>
+<p><b>Touchscreen.</b> Tap the display. Slide a value up or right to increase it, down or left to decrease it. Tap for the panel press action. Hold PLAY to assign favourites. Hold or latch SHIFT to swap all four values. You can also drag a meter, wave, EQ curve, routing row or CV depth. Press ENV repeatedly for ENV, E1 and E2. Press PATH again for Voice. On Voice and Stages, drag the trace to measure time and tap again to release.</p>
 <p><b>54 HP rack.</b> Drag a pot, fader or push encoder up and down. The computer’s Shift key slows drags. Tap a knob or a fader cap for an exact value, right-click for CV. Tap a jack to patch it or listen at an output. View cycles the screen. Tap the glass for a larger display. Freeze a waveform to inspect one instant while the voice keeps running.</p>
 <p><b>Wave.</b> Turn encoders 1 and 2 to choose a bank independently for A and B. Tap either encoder or Shape knob for the bank picker and its live waveform. Drag the black Shape knobs or patch A SHP and B SHP to scan. Encoder 4 adjusts B Fine. The PM 1 knob sets PM Index.</p>
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
@@ -5641,12 +5606,10 @@ const rackUI=(()=>{
   changed();
   refresh();
   setHint('Encoder settings initialised · panel and inputs preserved');
-  for(const id of ['scopeInit','initEncoders']){
-   const key=$(id);
-   key.textContent='Init ✓';
-   clearTimeout(key.feedback);
-   key.feedback=setTimeout(()=>key.textContent='Init',1200);
-  }
+  const key=$('initEncoders');
+  key.textContent='Init ✓';
+  clearTimeout(key.feedback);
+  key.feedback=setTimeout(()=>key.textContent='Init',1200);
  }
  // A no-preset power cycle. Physical pots, faders and levers stay at their starting
  // positions in this simulation. Only the hidden controls are retained on this link.
@@ -6094,6 +6057,7 @@ const rackUI=(()=>{
   play.oncontextmenu=e=>e.preventDefault();
   play.onlostpointercapture=()=>clearTimeout(mapTimer);
  }
+ const panelKeys=[['shiftKey','SHIFT'],['chokeKey','CHOKE'],['view','VIEW'],['envKey','ENV'],['cvKey','CV'],...Object.keys(pages).map(name=>['page'+name,name])];
  function createPanel(){
   const face=$('metal');
   face.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -6106,8 +6070,7 @@ const rackUI=(()=>{
   ['mod','ab','noise','ring','tone','drive'].forEach((id,n)=>s+=routeToggle(id,120.4+16.35*(n%3),21.1+20.75*Math.floor(n/3)));
   pots.forEach((row,n)=>row.forEach((i,j)=>s+=pot(i,12.9+23.2*j,60.1+20.1*n)));
   for(let j=0;j<4;j++)s+=pot(null,218.57+(j-1.5)*20.5,85.1,j);
-  const keys=[['shiftKey','SHIFT'],['chokeKey','CHOKE'],['view','VIEW'],['envKey','ENV'],['cvKey','CV'],...Object.keys(pages).map(name=>['page'+name,name])];
-  keys.forEach(([id,label],n)=>s+=key(id,170.3+11.935*n,97.75,label));
+  panelKeys.forEach(([id,label],n)=>s+=key(id,170.3+11.935*n,97.75,label));
   jackOrder.forEach((id,j)=>s+=jack(id,j));
   face.innerHTML=s;
   $('barePanel').onclick=()=>{
@@ -6211,9 +6174,9 @@ const rackUI=(()=>{
  }
  function flash(){
   if(!active)return;
-  const keys=[$('chokeKey'),$('scopeTransport').querySelector('[data-key=chokeKey]')];
-  keys.forEach(el=>el.classList.add('lit'));clearTimeout(flashTimer);
-  flashTimer=setTimeout(()=>keys.forEach(el=>el.classList.remove('lit')),100);
+  const key=$('chokeKey');
+  key.classList.add('lit');clearTimeout(flashTimer);
+  flashTimer=setTimeout(()=>key.classList.remove('lit'),100);
  }
 
 
@@ -6442,21 +6405,8 @@ const rackUI=(()=>{
   $('lcd').setAttribute('aria-label',views[view]+' · '+rowTitle()+' · '+read+routeText+(warning?' · '+warning:''));
   if($('scopeDialog').open){
    large.drawImage($('lcd'),0,0);
-   $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a waveform to freeze and measure. Use arrows to move the cursor.':''));
-   $('freeze').hidden=!wave;$('freeze').textContent=frozen?'Release':'Freeze';
-   $('scopePlay').textContent=inShot()?'Hit':running?'■ Stop':'▶ Loop';
-   $('scopeView').textContent=wave?'View ↻':'View · '+views[view];
+   $('scopeLarge').setAttribute('aria-label',$('lcd').getAttribute('aria-label')+(wave?' · Tap a trace to freeze or release. Drag or use arrows to measure.':''));
    syncScreen();
-  }
- }
- // Keep the six switches in the dock across views. In particular, PATH
- // must stay under the finger when a second press selects the Voice row.
- function zoomRoutes(){
-  const dlg=$('scopeDialog'),bar=$('routeBar'),show=dlg.open;
-  if(show&&!dlg.contains(bar)){
-   $('scopeDock').append(bar);bar.hidden=false;
-  }else if(!show&&dlg.contains(bar)){
-   $('module').prepend(bar);bar.hidden=true;
   }
  }
  function setView(index){
@@ -6470,7 +6420,7 @@ const rackUI=(()=>{
   drawDisplay();
  }
  function zoomScreen(){
-  $('scopeDialog').showModal();zoomRoutes();drawDisplay();
+  $('scopeDialog').showModal();drawDisplay();
  }
  function freeze(index){
   if(view>=2)return;
@@ -6493,22 +6443,18 @@ const rackUI=(()=>{
    if(ui.node.hidden===show)ui.node.hidden=!show;
    if(show)syncControl(ui,target());
   }
-  $('scopeShift').setAttribute('aria-pressed',shifted);
-  for(const key of $('scopeDock').querySelectorAll('button[data-key]')){
+  for(const key of $('scopeKeys').children){
    const on=$(key.dataset.key).getAttribute('aria-pressed');
    if(on!==null)key.setAttribute('aria-pressed',on);
   }
-  const patch=$('recipe').selectedOptions[0]?.text||'';
-  if($('scopePatch').textContent!==patch)$('scopePatch').textContent=patch;
-  $('scopePlay').setAttribute('aria-pressed',running&&!inShot());
   if(!frozen)$('measure').textContent=[
-   'Drag a value to edit · Drag the trace to measure',
-   'Drag a value to edit · Drag a trace to measure',
+   'Drag the trace to measure · Tap to release',
+   'Drag a trace to measure · Tap to release',
    'Drag a meter or a value · Tap for options',
-   'Slide the curve for frequency · Drag a value to edit',
+   'Slide the curve to change frequency',
    'Drag a row for depth · Tap to patch',
-   'Drag a row to edit · Tap a switch to reroute',
-   'Slide a wave to shape it · Drag or tap the values'
+   'Drag to edit · Route with the panel switches',
+   'Slide a wave · Drag or tap a value'
   ][view];
  }
  function wireScreen(){
@@ -6518,24 +6464,33 @@ const rackUI=(()=>{
   screenField(16,25,60,900,262,()=>view===3,i=>precise(i));
   for(let j=0;j<6;j++)screenField(()=>routeValues[j],20,60+43*j,910,43,()=>view===ROUTES,i=>precise(i));
   for(let j=0;j<5;j++)screenField(()=>depthRows[j],20,62+j*50,910,50,()=>view===4&&j<depthRows.length);
-  for(const key of $('scopeDock').querySelectorAll('button[data-key]')){
-   const original=$(key.dataset.key);
-   key.onclick=()=>original.onclick();
-   if(original.id==='pagePLAY')bindPlayHold(key);
+  // Preserve panel order and use the panel handlers, including repeated
+  // ENV / PATH presses, momentary Shift and long-press PLAY assignments.
+  for(const [id,label] of panelKeys){
+   if(id==='chokeKey')continue;
+   const key=document.createElement('button'),original=$(id);
+   key.textContent=label;key.dataset.key=id;
+   $('scopeKeys').append(key);
+   if(id==='shiftKey'){
+    key.id='scopeShift';
+    wireShift(key,$('scopeDialog'));
+   }else{
+    key.onclick=()=>original.onclick();
+    if(id==='pagePLAY')bindPlayHold(key);
+   }
   }
-  wireShift($('scopeShift'),$('scopeDialog'));
-  $('scopePrev').onclick=()=>$('prevPatch').click();
-  $('scopeNext').onclick=()=>$('nextPatch').click();
  }
  function setupScreen(){
   wireScreen();
   $('glass').onclick=$('scopeZoom').onclick=zoomScreen;
   $('scopeClose').onclick=()=>$('scopeDialog').close();
-  $('scopeDialog').onclose=()=>{releaseShift(true);frozen=null;zoomRoutes();drawDisplay()};
-  $('scopeView').onclick=nextView;$('scopePlay').onclick=toggle;
-  $('freeze').onclick=()=>{if(frozen){frozen=null;drawDisplay()}else freeze(view?64:512)};
+  $('scopeDialog').onclose=()=>{releaseShift(true);frozen=null;drawDisplay()};
   const canvas=$('scopeLarge');
+  let release=null;
+  function unfreeze(){frozen=null;drawDisplay()}
   canvas.onpointerdown=e=>{
+   if(view>=2||e.button!==0||!e.isPrimary)return;
+   release=frozen?{x:e.clientX,y:e.clientY}:null;
    canvas.setPointerCapture(e.pointerId);
    inspect(e);
   };
@@ -6543,10 +6498,17 @@ const rackUI=(()=>{
    const r=canvas.getBoundingClientRect();
    freeze(((e.clientX-r.left)*950/r.width-24)/902*(view?127:1023));
   }
-  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))inspect(e)};
+  canvas.onpointermove=e=>{
+   if(!canvas.hasPointerCapture(e.pointerId))return;
+   if(release&&Math.hypot(e.clientX-release.x,e.clientY-release.y)>5)release=null;
+   inspect(e);
+  };
+  canvas.onpointerup=e=>{
+   if(canvas.hasPointerCapture(e.pointerId)&&release)unfreeze();
+  };
   canvas.onkeydown=e=>{
    if(view>=2)return;
-   if(e.key==='Enter')$('freeze').click();
+   if(e.key==='Enter'){if(frozen)unfreeze();else freeze(view?64:512)}
    else if(e.key==='ArrowRight'||e.key==='ArrowLeft')freeze((frozen?cursor:view?64:512)+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?10:1));
    else return;
    e.preventDefault();
@@ -6615,6 +6577,7 @@ const rackUI=(()=>{
    bare=$('plate').classList.contains('bare');
    if(bare)$('barePanel').click();
    expand.hidden=!available();
+   $('stageShot').before($('initEncoders'));
    root.classList.add('fullRack');patchRast();dockShotKeys();
    window.scrollTo(0,0);
    fitStage(true);resize.observe($('plate'));
@@ -6624,6 +6587,7 @@ const rackUI=(()=>{
    if(!inStage())return;
    automatic=false;
    menu(false);resize.disconnect();
+   $('playMap').before($('initEncoders'));
    root.classList.remove('fullRack');patchRast();dockShotKeys();fitStage(false);
    if(bare)$('barePanel').click();
    rail.setAttribute('aria-label',railLabel);
@@ -6718,7 +6682,7 @@ const rackUI=(()=>{
   };
   $('plugTest').onclick=()=>$('plugTest').setAttribute('aria-pressed',$('metal').classList.toggle('plugged'));
   $('playMap').onclick=mapPlay;
-  $('scopeInit').onclick=$('initEncoders').onclick=initEncoders;
+  $('initEncoders').onclick=initEncoders;
   $('toRack').onclick=()=>layout(true);
   $('toEditor').onclick=()=>layout(false);
   $('toGraph').onclick=()=>layout(true,true);

@@ -19,10 +19,11 @@ async function screenControls(page){
    await page.mouse.move(x+dx,y+dy,{steps:5});await page.mouse.up();
   }
  };
- const key=name=>page.locator('#readerDock').getByRole('button',{name,exact:true}).tap();
+ const key=name=>page.locator('#reader').getByRole('button',{name,exact:true}).tap();
  const slot=i=>page.locator('#readerSlots .control').nth(i);
  const macro=i=>page.locator('#readerMacros .control').nth(i);
  const state=()=>page.evaluate(()=>JSON.stringify(p));
+ await page.tap('#stagePlay');await page.waitForFunction(()=>running&&player.current);
  const original=await state();
  await slide(page.locator('#device .trace'),30,0);
  assert(await page.evaluate(()=>cursor!==null&&!$('#reader').open));
@@ -32,8 +33,27 @@ async function screenControls(page){
   await page.setViewportSize({width,height});
   assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
  }
- await page.tap('#scopeLoop');await page.waitForFunction(()=>running&&player.current);
- await key('Moves');
+ assert.deepEqual(await page.locator('#reader button').allTextContents(),
+   ['×','Edit A','Edit B','Edit C','View','Shift','Play','Tune','Voice','Shape','Scan','Side']);
+ if(touch){
+   // A thumb on Shift and a second finger on Side must act once, even
+   // when the browser never synthesizes a click for the second finger.
+   const chord=async(root,expected)=>{
+     const point=async(name,id)=>{
+       const {x,y,width,height}=await page.locator(root+' [aria-label="'+name+'"]').boundingBox();
+       return {id,x:x+width/2,y:y+height/2};
+     };
+     const thumb=await point('Shift',1),finger=await point('Side',2);
+     const send=(type,...touchPoints)=>touch.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints});
+     await send('Start',thumb);await send('Start',thumb,finger);
+     assert.deepEqual(await page.evaluate(()=>[travel.open,shifted]),[expected,true]);
+     await send('End',finger);await send('End');
+     assert.deepEqual(await page.evaluate(()=>[travel.open,shifted]),[expected,false]);
+   };
+   await chord('#reader',true);await page.tap('#shut');
+   await chord('#device',false);await page.tap('#device .trace');
+ }
+ await key('Shift');await key('Side');
  const move=page.locator('#readerMode .control');
  await slide(move,26,0);
  assert.deepEqual(await page.evaluate(()=>[travel.name(),!!travel.active()]),['Alternate',false]);
@@ -59,50 +79,60 @@ async function screenControls(page){
  await macro(0).press('Home');
  await slide(macro(0),60,0);
  assert(await page.evaluate(v=>get(slots[pageSize])>0&&shafts[0]===v,shaft));
- // Direct access to every page, without cycling past another page.
- for(const [layer,nums] of [[0,[]],[1,[6,7]],[2,[12,13,8,14]]]){
+ // The same physical key must step its whole family, in the same order,
+ // including the voice-dependent Scan and Tune pages.
+ for(const layer of [0,1,2]){
    await key('Edit '+'ABC'[layer]);
-   const available=page.locator('#readerPages button[data-page]:visible');
-   const pages=await available.evaluateAll(els=>els.map(el=>+el.dataset.page));
-   assert.deepEqual(pages,[0,5,10,9,11,1,2,3,4,...nums]);
-   for(const n of pages){
-     await page.locator('#readerPages [data-page="'+n+'"]').tap();
-     assert.deepEqual(await page.evaluate(()=>[edit,bank,shifted]),[layer,n,false]);
-     const normal=await row();
-     await key('Shift');
-     const alt=await row();
-     assert.equal(new Set([...normal,...alt]).size,8);
-     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('#readerOther span')].map(e=>e.textContent.slice(3).toUpperCase())),normal);
+   const families={
+     Play:[0,9,10],Tune:[[5],[5,7],[5,14]][layer],
+     Voice:layer===2?[1,12]:[1],Shape:layer===2?[2,13]:[2],
+     Scan:[[3],[3,6],[3,8]][layer],Side:[4,11]
+   };
+   for(const [label,pages] of Object.entries(families)){
+     for(const n of pages){
+       await key(label);
+       assert.deepEqual(await page.evaluate(()=>[edit,bank,shifted]),[layer,n,false]);
+       assert.equal(await page.textContent('#readerPages [data-action=page][aria-pressed=true]'),label);
+       const normal=await row();
+       await key('Shift');
+       const alt=await row();
+       assert.equal(new Set([...normal,...alt]).size,8);
+       await key('Shift');
+       assert.deepEqual(await row(),normal);
+     }
+     await key(label);
+     assert.deepEqual(await page.evaluate(()=>[bank,shifted]),[pages[0],false]);
    }
  }
  for(const [width,height] of [[320,568],[375,667],[568,255],[844,390]]){
    await page.setViewportSize({width,height});
    assert(await page.locator('#reader').evaluate(d=>d.scrollWidth===d.clientWidth&&d.scrollHeight===d.clientHeight));
  }
- await key('Material');
+ await key('Voice');await key('Voice');
  assert.equal(await page.evaluate(()=>names[bank]),'Material');
- const on=await page.evaluate(()=>p.on[2]);
- await page.locator('#readerVoices [data-action=route]').nth(4).tap();
- assert.equal(await page.evaluate(()=>p.on[2]),!on);
- await key('Mono');assert(await page.evaluate(()=>mono&&running));
- await page.tap('#nextView');await slide(page.locator('#reader svg'),55,0);
- assert(await page.evaluate(()=>cursor!==null&&running));
+ const viewBefore=await page.evaluate(()=>view);
+ await key('View');await slide(page.locator('#reader svg'),55,0);
+ assert(await page.evaluate(v=>view!==v&&bank===12&&cursor!==null&&running,viewBefore));
  assert.match(await page.textContent('#readerHelp'),/release/);
  await page.locator('#reader .trace').press('Enter');
  assert(await page.evaluate(()=>cursor===null));
- assert.match(await page.textContent('#readerHelp'),/Slide a value/);
- const preset=await page.inputValue('#preset');
- await page.tap('#readerNext');assert.notEqual(await page.inputValue('#preset'),preset);
- await page.tap('#readerPrev');
- const physical=()=>page.evaluate(()=>[...settings.filter(k=>!targets.includes(k)).map(k=>get(k)),...shafts,...slots,preset,mono]);
- const positions=await physical();
- await page.tap('#readerInit');
- assert.deepEqual(await physical(),positions);
- assert(await page.evaluate(()=>running&&targets.every(k=>get(k)===encoderDefaults()[k])));
- await page.tap('#scopeLoop');
+ assert.match(await page.textContent('#readerHelp'),/Material/);
  const final=await state();
  await page.tap('#shut');await page.waitForSelector('#reader',{state:'hidden'});
  assert.equal(await state(),final);await check(page);
+ // Continue a cycle started in the reader on the physical key and back.
+ await page.tap('#device [aria-label="Voice"]');
+ await page.tap('#device .trace');
+ await key('Voice');
+ assert.equal(await page.evaluate(()=>names[bank]),'Material');
+ await page.tap('#shut');
+ await page.tap('#stageMore');
+ const physical=()=>page.evaluate(()=>[...settings.filter(k=>!targets.includes(k)).map(k=>get(k)),...shafts,...slots,preset,mono]);
+ const positions=await physical();
+ await page.tap('#initEncoders');
+ assert.deepEqual(await physical(),positions);
+ assert(await page.evaluate(()=>running&&targets.every(k=>get(k)===encoderDefaults()[k])));
+ await page.tap('#stageMore');await page.tap('#stagePlay');
  if(touch)await touch.detach();
  console.log('Screen tap, trace drag, macros, assignment pages, numeric entry, shifted value and transport passed');
 }
@@ -309,6 +339,9 @@ async function check(page){
     });
     await check(page);
     assert.equal((await face.boundingBox()).width,712);
+    await page.tap('#device .trace');
+    assert(await page.evaluate(()=>$('#readerPages').getBoundingClientRect().bottom<=innerHeight-20));
+    await page.tap('#shut');
     // A cold device may refuse the first start. Exercise recovery and a
     // persistent failure without playing audio through the test machine.
     await page.evaluate(()=>{

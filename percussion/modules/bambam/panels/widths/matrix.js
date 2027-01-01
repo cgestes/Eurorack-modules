@@ -99,6 +99,16 @@ function bindMatrixShift(host=device){
  host.addEventListener('pointerdown',e=>{
    const c=target(e);
    if(shiftPress&&c?.dial==='slot')shiftPress.used=true;
+   // A second finger does not generate a click. Read the key while Shift
+   // is still held, and capture on the host across the panel repaint.
+   if(shiftPress&&e.pointerType==='touch'&&!e.isPrimary&&
+      ['page','edit','view'].includes(c?.action)&&!turningEncoder()){
+     e.preventDefault();
+     host.setPointerCapture(e.pointerId);
+     shiftPress.used=true;
+     activate(c);
+     return;
+   }
    if(c?.action!=='shift'||e.button!==0)return;
    e.preventDefault();
    host.setPointerCapture(e.pointerId);

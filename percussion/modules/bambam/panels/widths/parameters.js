@@ -107,16 +107,17 @@ function syncDestinations(){
  dest.replaceChildren(...ids.map(i=>new Option(destinationName(i),i)));
  if(previous&&ids.includes(+previous))dest.value=previous;
 }
-// The six physical keys cycle through their own family. The touchscreen
-// links to the very same pages directly. Keep saved Play slot IDs intact.
+// The panel and enlarged display use the same six page families.
 const globalPages=[0,5,setupPage,mixPage,stereoPage];
-const voicePages=[1,2,3,4,6,7,12,13,8,14];
 const availablePage=(layer,n)=>n===0||!!pages[layer].rows[n-1];
-function nextEncoderPage(i,repeated){
- if(!repeated)return i;
+function encoderCycle(i){
  // Five-encoder comparison layouts keep Setup on Shape.
  const family=!matrixActive()&&i===2?[2,13,setupPage]:pageFamilies[i];
- const cycle=family.filter(n=>availablePage(edit,n)&&(matrixActive()||n!==setupPage||i===2));
+ return family.filter(n=>availablePage(edit,n)&&(matrixActive()||n!==setupPage||i===2));
+}
+function nextEncoderPage(i,repeated){
+ if(!repeated)return i;
+ const cycle=encoderCycle(i);
  return cycle[(cycle.indexOf(bank)+1)%cycle.length];
 }
 function openEncoderPage(n){
@@ -322,10 +323,8 @@ function initEncoders(){
  travel.reset();
  if(!travel.open)selectBank(bank);
  updateCircuits(false);
- for(const id of ['#readerInit','#initEncoders']){
-   const key=$(id);
-   key.textContent='Init ✓';
-   clearTimeout(key.feedback);
-   key.feedback=setTimeout(()=>key.textContent='Init',1200);
- }
+ const key=$('#initEncoders');
+ key.textContent='Init ✓';
+ clearTimeout(key.feedback);
+ key.feedback=setTimeout(()=>key.textContent='Init',1200);
 }

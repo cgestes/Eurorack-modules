@@ -165,22 +165,22 @@ async function screenTest(page,url){
  if(process.argv.includes('--write')){
   await page.screenshot({path:join(__dirname,'../media/forge-panel-routes.png'),clip:{x:0,y:0,width:1440,height:888}});
  }
- await page.tap('#glass');
- const dialog=page.locator('#scopeDialog');
- assert.equal(await dialog.locator('#routeBar button').count(),18);
- await page.click('#scopePlay');
+ await page.click('#play');
  await page.waitForFunction(()=>running&&workletReady&&info.total>15000&&info.routing.peaks[0]>0);
  await page.evaluate(()=>window.screenPlayer=playing.node);
+ for(const key of Object.keys(defaults))await page.tap('#switch-'+key+' [data-stop="1"]');
+ await page.tap('#glass');
+ const dialog=page.locator('#scopeDialog');
+ assert.equal(await dialog.locator('#routeBar').count(),0);
  for(const [width,height] of [[1280,720],[844,390],[320,844],[375,844]]){
   await page.setViewportSize({width,height});
   assert(await dialog.evaluate(el=>el.scrollWidth===el.clientWidth&&el.scrollHeight===el.clientHeight),width+'px');
  }
- for(const key of Object.keys(defaults))await page.locator('#route-'+key+' button').nth(1).tap();
  await page.waitForFunction(()=>!info.routing.moving&&String(info.routing.sends)==='1,0,1,0,0,1,1,0,1,0,1,0');
  assert.match(await page.getAttribute('#scopeLarge','aria-label'),/ring Series.*drive Before Tone.*noise A phase/);
  const pathKey=dialog.locator('[data-key=pagePATH]'),before=await pathKey.boundingBox();
- await page.tap('#scopeView');
- assert.equal(await dialog.locator('#routeBar button:visible').count(),18);
+ await page.tap('#scopeKeys [data-key=view]');
+ assert.equal(await dialog.locator('#routeBar').count(),0);
  assert.deepEqual(await pathKey.boundingBox(),before,'Keep the page keys fixed when the view changes');
  await page.tap('#scopeClose');
  await dialog.locator('#routeBar').waitFor({state:'detached'});

@@ -61,13 +61,14 @@ async function controls(page){
   await slot(0).press('End');await slot(1).press('Home');await slot(3).press('Home');
   await readerKey('shift');
   assert.equal(await slot(3).getAttribute('aria-valuetext'),'RISE');
-  await page.tap('#readerInit');
+  await page.tap('#shut');await page.tap('#initEncoders');
+  await page.tap('#device .travelTrace');
   assert.deepEqual(await travelSettings(),initial);
   assert.deepEqual(await labels(),['SYNC','LENGTH','DEPTH','FADE']);
   await slot(0).press('Home');
-  await readerKey('monitor');
-  assert(await page.evaluate(()=>mono&&!travel.active()));
   await page.tap('#shut');
+  await key('Mono check');
+  assert(await page.evaluate(()=>mono&&!travel.active()));
   if(safari)return;
   await key('Travel');
   await page.waitForFunction(()=>running&&travel.active());

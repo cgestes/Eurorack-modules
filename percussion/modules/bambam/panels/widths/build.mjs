@@ -79,6 +79,10 @@ replace('function syncTransport(){',`function syncTransport(){
  $('#stagePlay').setAttribute('aria-pressed',String(running));
  $('#stagePlay').setAttribute('aria-label',playLabel);
  $('#stagePlay span').textContent=playLabel;`);
+insert(" for(const button of [$('#repeat'),$('#scopeLoop')]){","\n}\nfunction stop()",` $('#repeat').setAttribute('aria-pressed',String(running));
+ $('#repeat').textContent=running?'■ Stop':'▶ Loop';`);
+replace("$('#scopeHit').onclick=",'');
+replace("$('#scopeLoop').onclick=",'');
 insert('<div class="foot">','<details id="assign">',read('guide.html'));
 insert('<details><summary>Panel hardware and fit','</main>','');
 replace('any of the 66 parameters','any of the available parameters');

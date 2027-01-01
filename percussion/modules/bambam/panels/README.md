@@ -28,7 +28,7 @@ The **nine-send** alternatives keep independent Dry, Fold and Grind gains. The t
 
 The four M pots above the 3.5 inch screen and the four push encoders below it share the same 20.5 mm spacing. The display shows each pot’s assignment, pickup arrow and value at the top, the waveform in the middle and the four encoder values at the bottom.
 
-**Enlarge** opens the touchscreen. The Global row gives direct access to Play, Tune, Setup, Mix, Stereo FX and Moves. Below the voice switches, B adds Vowels and Glide. C replaces Scan with Envelope and adds Material, Filter, Choke and Mod. The strip below the four encoders previews the other row. Tap the strip to switch rows.
+**Tap the display** to enlarge it. Drag a value to turn its encoder or tap it to press. The same Edit A/B/C, View, Shift and six page keys work in both views. Repeated presses follow the same sequence even if you open or close the screen between presses. On B, press Scan twice for Vowels or Tune twice for Glide. On C, press Scan for Envelope and again for Choke. Double presses on Voice, Shape and Tune open Material, Filter and Modulation respectively. Shift + Side opens Travel.
 
 **Shift** sits to the left of the six panel page keys. Tap it to latch or hold it for a temporary change. All four readouts turn amber and show a second row of assignments. M1–M4 stay available. Tap again or change pages to clear Shift. Hold keyboard Shift to select the second row for drags, the wheel and arrow keys. Alt gives fine control during encoder drags. If you release Shift during a turn, the encoder stays on the same parameter until you finish.
 
@@ -81,7 +81,7 @@ A and B gain the same Pre-fold pot as C. Each of these pots owns its setting acr
 
 **78 of the 139 settings can be assigned** on the Strips layout. The remaining 61 belong to dedicated controls, including shared processor pots in both switch positions. Older assignments to these settings fall back to their slot defaults. Valid favourites stay in place, including the former fifth favourite on Shift + 4. On comparison panels with Dry pots or a Sub button, those settings also stay on the panel.
 
-**Init** in the toolbar or touchscreen restores digital defaults, including the internal 200 BPM clock, trims, Clean sub and Travel settings. It cancels any current stereo move and keeps the loop running. It leaves knobs, switches, ON and FX keys, patching, macro shafts, assignments and the selected example in place. **Reload preset** and the full-panel examples belong to the simulation.
+**Init** in the toolbar (More in fullscreen) restores digital defaults, including the internal 200 BPM clock, trims, Clean sub and Travel settings. It cancels any current stereo move and keeps the loop running. It leaves knobs, switches, ON and FX keys, patching, macro shafts, assignments and the selected example in place. **Reload preset** and the full-panel examples belong to the simulation.
 
 **Scan on A and B** uses encoder 2 for the morph target. A wavetable or Brown Noise scans its own frames, so encoder 2 adjusts Spread. Turn the Position pot to set the starting point.
 

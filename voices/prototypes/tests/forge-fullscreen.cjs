@@ -93,12 +93,16 @@ async function screenControls(page){
  const key=name=>page.tap('#scopeKeys [data-key='+name+']');
  const field=i=>page.locator('#scopePane [role=slider]').nth(i);
  const value=i=>page.evaluate(i=>P.knobs[i],i);
- await page.tap('#glass');
- await page.waitForSelector('#scopeDialog[open]');
  if(!safari){
-  await page.tap('#scopePlay');await page.waitForFunction(()=>running&&info.total>15000);
+  await page.tap('#stagePlay');await page.waitForFunction(()=>running&&info.total>15000);
   await page.evaluate(()=>window.screenNode=playing.node);
  }
+ await page.tap('#glass');
+ await page.waitForSelector('#scopeDialog[open]');
+ assert.deepEqual(await page.locator('#scopeDialog button').allTextContents(),
+  ['SHIFT','VIEW','ENV','CV','PLAY','WAVE','BODY','PATH','×']);
+ await page.locator('#scopeKeys [data-key=pagePLAY]').click({delay:620});
+ await page.waitForSelector('#modal[open] .playAssignment');await page.tap('#close');
  await key('pagePATH');await key('pagePATH');
  await field(3).press('Home');await field(3).press('ArrowUp');
  assert.equal(await page.evaluate(()=>P.harmony.chord),1);
@@ -112,6 +116,12 @@ async function screenControls(page){
  const muted=await page.evaluate(()=>P.muted[0]);
  await field(3).tap();assert.equal(await page.evaluate(()=>P.muted[0]),!muted);
  await field(3).tap();await page.tap('#scopeShift');
+ for(const title of ['ENV','E1','E2']){
+  await key('envKey');
+  assert.equal(await page.getAttribute('#scopeKeys [data-key=envKey]','aria-pressed'),'true');
+  assert.equal(await page.getAttribute('#scopeLarge','aria-label'),await page.getAttribute('#lcd','aria-label'));
+  assert((await page.getAttribute('#scopeLarge','aria-label')).includes(title));
+ }
  await key('envKey');
  const a=await value(38);
  await slide(page.locator('#scopePane .touchValue:visible').nth(4),0,a>50?62:-62);
@@ -131,29 +141,28 @@ async function screenControls(page){
  await key('pageWAVE');await field(3).tap();
  assert.equal(await field(3).getAttribute('aria-label'),'PD B');
  await slide(field(3),0,-62);assert(await value(46)>0);
- await page.tap('#scopeView');
- await page.tap('#scopeLarge');assert.equal(await page.textContent('#freeze'),'Release');
- await field(2).press('ArrowUp');assert.equal(await page.textContent('#freeze'),'Release');
- await page.tap('#freeze');await key('pageBODY');
+ await key('view');
+ await page.tap('#scopeLarge');assert.match(await page.textContent('#measure'),/Upper/);
+ await field(2).press('ArrowUp');assert.match(await page.textContent('#measure'),/Upper/);
+ await page.tap('#scopeLarge');assert.match(await page.textContent('#measure'),/Tap to release/);
+ await key('pageBODY');
  await field(0).tap();await page.waitForSelector('#precise');
  await page.tap('#close');
- const preset=await page.inputValue('#recipe');await page.tap('#scopeNext');
- assert.notEqual(await page.inputValue('#recipe'),preset);
- await page.tap('#scopePrev');
  await key('envKey');await page.tap('#scopeShift');
  await field(0).press('End');assert.equal(await page.evaluate(()=>P.motion.lfo[0].shape),5);
  const panel=()=>page.evaluate(()=>[P.wiring,P.scene,P.knobs[38],P.knobs[3],P.knobs[0]]);
  const positions=await panel();
- await page.tap('#scopeInit');
+ await page.tap('#scopeClose');await fit(page);
+ await page.tap('#stageMore');await page.tap('#initEncoders');
  assert.deepEqual(await panel(),positions);
  assert(await page.evaluate(()=>P.motion.lfo[0].shape===patch().motion.lfo[0].shape));
  if(!safari)assert(await page.evaluate(()=>running&&playing.node===window.screenNode));
- await page.tap('#scopeClose');await fit(page);
+ await page.tap('#stageMore');await fit(page);
  if(!safari){
   assert(await page.evaluate(()=>running&&playing.node===window.screenNode));
   await page.tap('#stagePlay');await touch.detach();
  }
- console.log('Touchscreen controls, page changes, nested editors, meter slides, patch stepping and trace freeze passed');
+ console.log('Touchscreen controls, page changes, nested editors, meter slides, Play assignments and trace freeze passed');
 }
 async function rastouille(page){
  await page.setViewportSize({width:844,height:390});
@@ -311,6 +320,9 @@ async function rastouille(page){
    await page.tap('#stageMore span');await fit(page);
    assert(await page.evaluate(()=>$('rackBar').getBoundingClientRect().bottom<=innerHeight-20));
    await page.tap('#stageMore svg');
+   await page.tap('#glass');
+   assert(await page.evaluate(()=>$('scopeDock').getBoundingClientRect().bottom<=innerHeight-20));
+   await page.tap('#scopeClose');
    await page.evaluate(()=>rackUI.select(3));
    assert(await page.isVisible('#playingValue'));
    assert(await page.evaluate(()=>$('playingValue').getBoundingClientRect().bottom<=innerHeight-20));
