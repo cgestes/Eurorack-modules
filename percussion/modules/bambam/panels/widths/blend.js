@@ -106,7 +106,7 @@ function stripGaps(s){
  const across=Math.hypot(s.pitch,s.stagger)-s.cap;
  return 'Voice knob gaps '+vertical.toFixed(1)+' mm vertically and '+across.toFixed(2)+' mm within each pair';
 }
-const outputX=i=>230.65+27.5*i;
+const outputX=i=>230.65+20.8*i;
 const outputY=81.65;
 function mixerControls(s,find,control){
  for(let i=0;i<3;i++){
@@ -114,7 +114,7 @@ function mixerControls(s,find,control){
    Object.assign(control('edit',i),{y:32.1+17.4*i,d:s.keyCap});
  }
  Object.assign(control('view'),{y:84,d:s.keyCap,legendY:7.6});
- for(const [i,c] of [find('1subLevel'),find('s1'),find('s0'),control('monitor')].entries()){
+ for(const [i,c] of [find('1subLevel'),find('s1'),find('s0'),control('monitor'),control('travel')].entries()){
    Object.assign(c,{x:outputX(i),y:outputY,d:s.cap,legendY:8.5});
  }
 }
@@ -151,7 +151,7 @@ function mixerArt(s){
  let out=MA.wave(93,93.15,229,.34,2);
  for(let i=0;i<=3;i++)out+=stripRule(s,i);
  for(let i=0;i<3;i++)out+=voiceLink(i,matrixX(2*i,s)+s.dryLabelX,s.keyY+1.25,0);
- out+=MA.wave(219,70.6,42,.35,2)+MA.type(outputX(1.5),71.55,'OUTPUT',2.8,MA.gold)+MA.wave(280,70.6,43,.35,2);
+ out+=MA.wave(219,70.6,42,.35,2)+MA.type(outputX(2),71.55,'OUTPUT',2.8,MA.gold)+MA.wave(280,70.6,43,.35,2);
  out+='<g class="outputLink">'+MA.node(outputX(1.5),outputY)+'</g>';
  return out;
 }

@@ -281,7 +281,7 @@ function drawEncoders(c){
      if(dial.dial==='macro')el.querySelector('.pointer').setAttribute('transform',potRotation(dial.slot));
      else if(dial.slot!==mapping?.slot){
        const arc=el.querySelector('.amount');
-       arc.setAttribute('stroke-dasharray',position(k)*arc.r.baseVal.value*4.92+' 500');
+       arc.setAttribute('stroke-dasharray',(travel.dial(dial)?travel.position(dial):position(k))*arc.r.baseVal.value*4.92+' 500');
      }
      if(dial.dial==='slot'&&matrixActive()&&bank===3&&
         (changed==='0shape'||changed==='1shape')){

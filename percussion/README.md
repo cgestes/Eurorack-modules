@@ -48,6 +48,8 @@ node percussion/modules/bambam/panels/widths/check-texture.cjs --webkit
 node percussion/modules/bambam/signal-flow/guide.cjs --write
 ```
 
+[Travel on BAMBAM](prototypes/bambam-widths.html?travel=ping-pong#foudre) uses the current patch. The 64 HP player and the listening study share the curves in `modules/bambam/travel/movement.js`. Rebuild both players after changing the curves. Test the dedicated keys and mono reconstruction with `node percussion/modules/bambam/panels/widths/check-travel.cjs` and again with `--webkit`.
+
 [Travel Live](prototypes/bambam-travel-live.html) schedules one-shot effects on the audio clock. The [Listener bank](prototypes/bambam-travel-live.html#listener) renders binaural movements with Web Audio. Edit `live.html`, `phrase.js`, `listener.js` and `controls.js` under `modules/bambam/travel/`. The builder packs the 64 HP kick stems, the second Grit render and the Side filter. Chrome renders the optional stereo WAV with the same audio graph. Omit `--write` to check the saved page. Run the browser test with `--live` after publication.
 
 ```sh

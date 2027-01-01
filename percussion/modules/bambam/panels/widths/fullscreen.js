@@ -13,17 +13,19 @@ function fitStage(){
  if(!box.width||!box.height)return;
  const sx=box.width/panel.width,sy=box.height/panel.height;
  const scale=Math.min(sx*1.08,sy);
- // On the landscape player only, tighten the three output pots from
- // 27.5 to 22 mm pitch, leaving room for two thumb-sized buttons.
- const pitchChange=active&&mixer&&innerWidth>innerHeight?-5.5:0;
+ // Leave room for the transport without moving the physical drawing.
+ const compact=active&&mixer&&innerWidth>innerHeight;
+ const first=outputX(0)-3.1;
+ const end=compact?($('#stagePlay').getBoundingClientRect().left-box.left)/sx:0;
+ const pitchChange=compact?Math.min(17.25,(end-first-9.05)/2)-(outputX(1)-outputX(0)):0;
  const link=face.querySelector('.outputLink');
- if(link)link.setAttribute('transform',translate(1.5*pitchChange,0));
+ if(link)link.setAttribute('transform',translate(compact?1.5*pitchChange-3.1:0,0));
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
      const key=pitchChange&&m.controls[part.dataset.n]?.key;
-     const shift=key==='s0'?2*pitchChange:key==='s1'?pitchChange:0;
+     const shift=key==='s0'?2*pitchChange-3.1:key==='s1'?pitchChange-3.1:key==='1subLevel'?-3.1:0;
      part.setAttribute('transform',base+(shift?' '+translate(shift,0):'')+' scale('+scale/sx+' '+scale/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
@@ -113,6 +115,7 @@ function initFullscreen(){
  expand.onclick=maximize;
  leave.onclick=close;
  $('#stagePlay').onclick=startStageLoop;
+ $('#stageTravel').onclick=travel.trigger;
  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
  document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);

@@ -13,7 +13,7 @@ function geometry(q,ref,extra=[]){
  const matrix=q.config.flow==='matrix';
  if(!matrix)assert.deepEqual(axes(controls),axes(ref.controls),'Check control order on '+hp);
  const strips=q.config.voice==='mixer';
- const counts=matrix?{pot:strips?25:q.config.pattern==='blend'?24:27,encoder:4,key:strips?15:16,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
+ const counts=matrix?{pot:strips?25:q.config.pattern==='blend'?24:27,encoder:4,key:16,jack:17,display:1}:{pot:22,encoder:5,key:15,jack:16,display:1};
  for(const [type,n] of Object.entries(counts)){
   assert.equal(controls.filter(c=>c.type===type).length,n);
  }
@@ -188,10 +188,15 @@ async function matrixGeometry(page,stagger=true){
        assert.equal(caps.length,41+4+4);
        assert(caps.every(d=>d===10));
        assert(minimum([sub],hardware)>10.72);
-       const output=[sub,core.find(c=>c.key==='s1'),core.find(c=>c.key==='s0'),mono];
+       const output=[sub,core.find(c=>c.key==='s1'),core.find(c=>c.key==='s0'),mono,q.controls.find(c=>c.action==='travel')];
        for(const [i,c] of output.entries()){
          near(c.y,sub.y);
-         if(i)near(c.x-output[i-1].x,27.5);
+         assert.equal(c.d,10);
+         if(i)near(c.x-output[i-1].x,20.8);
+       }
+       for(const key of output.slice(-2)){
+         assert(key.x+9.5<q.width);
+         assert(minimum([{...key,d:19}],[...hardware,...output].filter(c=>c!==key))>0);
        }
        assert.equal(across.filter(c=>c.pinsUp).length,3);
        assert(minimum(buttons,allJacks)>=5);
@@ -400,7 +405,7 @@ async function signalPaths(page){
     }finally{p=saved}
   });
   assert.deepEqual(report,{
-    counts:{pot:45,key:18,encoder:4,jack:29,switch:4,display:1},
+    counts:{pot:45,key:19,encoder:4,jack:29,switch:4,display:1},
     needsAssignment:[],parked:[100,0,100],
     silentA:true,silentB:true,silentC:true,expired:true,isolated:true,timing:[[.375,.6],[.375,.6]]
   });
@@ -759,12 +764,14 @@ async function matrixShift(page,board,part){
     const [,i,type,x,y,d,key]=row.split(',');
     return [+i,type,+x,+y,+d,key];
   }).sort((a,b)=>a[0]-b[0]);
-  // P1.2 remains the three-lever mechanical prototype. The player adds one
-  // switch and re-spaces only this row. All other control centres must match.
+  // The P1.2 mechanical reference predates both Stereo FX and Travel.
+  // Only those two rows may differ from the original drawing.
   const leverCenters=[[263.9,15.05],[279.5,15.05],[248.3,14.1],[295.1,15.05]];
-  const planned=drilled.map(([i,type,x,y,d,key])=>[i,type,...(type==='switch'?leverCenters[i-85]:[x,y]),d,key]);
+  const outputCenters={23:251.45,22:272.25,43:293.05};
+  const planned=drilled.map(([i,type,x,y,d,key])=>[i,type,...(type==='switch'?leverCenters[i-85]:[outputCenters[i]??x,y]),d,key]);
   planned.push([100,'switch',...leverCenters[3],8.5,'']);
-  assert.deepEqual(placed,planned,'Check all controls against the P1.2 panel plus the Stereo FX row');
+  planned.push([101,'key',313.85,81.65,10,'']);
+  assert.deepEqual(placed,planned,'Check the two updated rows against the P1.2 reference');
 
   assert.match(await page.textContent('#reachInfo'),/9\.1 mm vertically and 9\.77 mm within each pair/);
   // The letter beside the screen edits a voice. The two switches at the

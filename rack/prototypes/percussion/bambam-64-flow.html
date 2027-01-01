@@ -539,6 +539,9 @@ function outputMap(state){
     '<div class="branchLabel">Decode both branches</div>'+
     parallel([card('m','mid','Mid M','The mono mix.'),card('side','width','Side S','Filtered difference × trim × Width.',state.side)],false,true)+
     card('lr','out','L = M + S     /     R = M − S','Average L and R to recover M. With Width at zero both outputs equal M. Hardware plan for L/M alone is Mid.'))+
+   info('Travel · live 64 HP loop',
+    'Travel reads the current Dry, Fold and Grind signals. Balance moves the dry kick and returns together, delayed or opposed. Scissors crosses the returns separately. The source taps follow knob edits.',
+    'Only the change in Side passes through the phrase fades, Depth, Width and a second copy of the 1,201-tap filter. It adds to L and subtracts from R. Mid, the five mono taps and the stored patch stay unchanged. Mono checks the sum while Travel runs. The static examples below describe the kick with Travel idle.')+
    info('Timing, bass and real-time implementation',
     'The browser builds the whole hit. The symmetric Side filter has 600 samples (12.5 ms) of group delay. Widen and FX follow that delay. Spread reads ahead by 600 samples before filtering. The side sources end 1,201 samples early so the filter response fits inside the hit.',
     'Each Widen circuit high-passes its voice at 150 Hz (Q 0.5412 and 1.3066), then passes it through four all-pass stages. With fractional Side Drive d and Widen w, its output is 0.65w × [(1 − d)x + d × tanh((1 + 9d)x)]. This does not saturate Spread.',

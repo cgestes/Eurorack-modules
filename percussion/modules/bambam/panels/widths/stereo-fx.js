@@ -63,6 +63,7 @@ function stereoReturns(p,levelF,levelG,[xa,xb,xc],[ga,gb,gc]){
       out.l=left.finish(f.l,band.l);
       out.r=right.finish(f.r,band.r);
     }else out.l=out.r=0;
+    out.fold=(out.l+out.r)*.5;
     if(levelG){
       g.l=ga*(A.m+sa)+gb*(B.m+sb)+gc*(C.m+sc);
       g.r=ga*(A.m-sa)+gb*(B.m-sb)+gc*(C.m-sc);

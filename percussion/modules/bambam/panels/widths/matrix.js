@@ -272,7 +272,7 @@ function matrixArt(study,screen){
  return s;
 }
 function matrixLegend(c){
- if(matrixStudy.voice==='mixer'&&c.action==='monitor'){
+ if(matrixStudy.voice==='mixer'&&['monitor','travel'].includes(c.action)){
    return MA.ring(c.d/2+.24,MA.white,.27)+txt(0,c.legendY,c.label.toUpperCase(),2.62,MA.white);
  }
  if(c.action==='route'&&matrixStudy.pattern)return MA.ring(c.d/2+.24,voiceInk(c.i),.23);
@@ -353,6 +353,11 @@ function matrixHelp(c){
      'Shift for four more favourites. Press Play twice for SAG and three times for Setup.'};
  if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
    help:'Mode, Position, End and Time. Shift for Source, '+(p.channels[edit].shape>=brownShape?'Drive':'Target')+', Pre-fold and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
+ if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Shift + Side opens Travel settings.'};
+ if(travel.dial(c)){
+   const d=travel.control(c.slot);
+   return {name:d.title,value:d.text,help:d.help};
+ }
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
  if(c.action==='edit'&&!mapping&&globalPages.includes(bank))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from a global page. On a layer page the same key changes only the layer.'};
  if(matrixKeys.includes(c.key)){

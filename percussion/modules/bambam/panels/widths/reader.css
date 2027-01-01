@@ -1,3 +1,4 @@
+#device .travelTrace text,#reader .travelTrace text{font-family:"Arial Narrow",Arial,sans-serif;font-weight:700}
 #device .trace,#device .compactScreen,.scope .trace{cursor:zoom-in;touch-action:none}
 #reader{--rail:clamp(246px,32vw,350px);--gap:10px;--key:42px;width:min(97vw,1280px,calc(156dvh + var(--rail) - 45px));max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;overflow:auto;padding:14px;background:#111b1d;border:1px solid #485957;border-radius:12px;color:#f5f2e7}
 #reader[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:14px;align-items:center}
@@ -25,12 +26,17 @@
 #readerPages .sectionName:after{content:'';flex:1;height:1px;background:#38514d}
 #readerPages #readerLayerName{color:var(--led)}
 #readerGlobal{grid-template-columns:repeat(5,minmax(0,1fr))}
+#readerGlobal:has(#readerMoves){grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#reader #readerGlobal:has(#readerMoves) button{font-size:clamp(10px,1.25vw,13px)}
 #readerExtra{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #readerExtra:not(:has(button:not([hidden]))){display:none}
 #reader #readerOther:not([hidden]){width:100%;padding:0;min-height:0;border:1px solid #6b5938;touch-action:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:5px;color:#ffca60;background:#28271f;border-radius:5px;font:700 clamp(10px,1.3vw,15px)/1.2 var(--mono)}
 #reader #readerOther.base:not([hidden]){background:#19302f;color:#95d3c7;border-color:#41635c}
 #readerOther span{display:grid;align-content:center;min-height:32px;text-align:center;padding:3px;overflow-wrap:anywhere}
 #readerOther span+span{border-left:1px solid #ffffff1f}
+#readerTransport:has([data-action=travel]){grid-template-columns:repeat(5,minmax(0,1fr))}
+#readerTransport [data-action=travel]{font-size:clamp(10px,1.3vw,12px);color:#8ae0c6;border-color:#528577}
+#reader #readerTransport [data-action=travel][aria-pressed=true]{background:#8ae0c6;color:#122724}
 #readerTransport button{font-size:clamp(11px,1.4vw,12px)}
 #reader button{font:bold 12px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:var(--key);padding:2px 1px;color:#e3eae6;background:#1f3033;border:1px solid #435456;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #reader [data-action=shift]{touch-action:none;color:#ffca60;border-color:#967a4a;background:#302a20;font:700 14px var(--mono);text-transform:uppercase;letter-spacing:.06em}

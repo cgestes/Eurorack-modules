@@ -1,6 +1,7 @@
 // Bundle the actual instrument, including its scope, editor and assignment system.
 // The original two-plate player and BAMBAM+ remain separate experiments.
 import { banks as wavetableSource } from '../../../../../tools/wavetables/banks.mjs';
+import { travelPlayer } from './travel-build.mjs';
 import { texturePlayer } from './texture-build.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 const path=name=>new URL(name,import.meta.url), read=name=>readFileSync(path(name),'utf8');
@@ -64,6 +65,10 @@ insert('<div id="voiceTools"></div>','<aside>',`<div class="studyOptions"><p id=
    <button id="stagePlay" aria-label="Loop" aria-pressed="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
     <span>Loop</span>
+   </button>
+   <button id="stageTravel" aria-label="Travel" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4-4v3h3c6 0 4 10 8 10v-3l4 4-4 4v-3C11 18 14 8 10 8H7v3zM3 16h4c4 0 3-10 11-10V3l4 4-4 4V8c-5 0-5 10-11 10H3z"/></svg>
+    <span>Travel</span>
    </button>
    <button id="stageMore" aria-label="More controls" aria-expanded="false" aria-controls="transportBar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
@@ -263,7 +268,11 @@ replace('function model(big){','function model(big,matrix=false){');
 // integrated instrument one physical face in the interaction model too.
 replace('return {controls,plates,width:wHP(hp+fhp),big};', `if(matrix){
    sockets(8,24,['SAG','TIME']);
-   if(matrixStudy.voice==='mixer')add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
+   if(matrixStudy.voice==='mixer'){
+     add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
+     plate=0;
+     button(0,0,10,'Travel','travel',mint);
+   }
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
  return {controls,plates,width:wHP(hp+fhp),big};`);
@@ -303,8 +312,8 @@ replace("sockets(9.2,plates[0].w-9.2,", "if(matrix)matrixParts(pot,button,socket
 
 replace('p=reference(n);m=model(large);','p=reference(n);m=model(large,matrixActive());if(matrixActive())recallWipers();');
 replace('lastDial=null;m=model(large);','lastDial=null;m=model(large,matrixActive());');
-replace("action==='route'&&!plate?'D':letters[i]", "action==='shift'?'⇧':action==='monitor'?'M':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i]");
-replace('function lit(c){',"function lit(c){\n if(c.action==='monitor')return mono;\n if(c.action==='shift')return shifted;");
+replace("action==='route'&&!plate?'D':letters[i]", "action==='shift'?'⇧':action==='monitor'?'M':action==='travel'?'T':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i]");
+replace('function lit(c){',"function lit(c){\n if(c.action==='travel')return !!travel.active();\n if(c.action==='monitor')return mono;\n if(c.action==='shift')return shifted;");
 replace('function description(c){','function description(c){\n if(matrixActive()){const info=matrixHelp(c);if(info)return info}');
 replace('const t=description(c);read(t.name,t.value,t.help);','const t=description(c);inspectWiper(c,t);read(t.name,t.value,t.help);showPanelValue(t);');
 replace(`'<g transform="'+translate(cx,cy)+'">'+rect(-3.2`,`'<g class="mount" transform="'+translate(cx,cy)+'">'+rect(-3.2`);
@@ -478,19 +487,23 @@ if(!mono.includes('const inputG=ga*'))throw Error('Review original FX path');
 replace(mono,`    if(ramp){
 ${track}      tracking.env=env;tracking.pitch=env?pitch:0;tracking.progress=progress;
     }
-    let input,ramped,returns,pair;
+    let input,ramped,returns,pair,foldMid;
     if(stereoWet){
       pair=stereoWet(a,bass,c,srcB,external&&b>=0,tracking,m);
-      input=pair.input;ramped=pair.ramped;returns=pair.l;
+      input=pair.input;ramped=pair.ramped;returns=pair.l;foldMid=pair.fold;
     }else{
 ${mono.trimEnd().replace(/^/gm,'  ')}
     }
 `);
 replace('const input=sagIn?sagIn(rawF):rawF;', 'input=sagIn?sagIn(rawF):rawF;');
 replace('let hot,ramped;', 'let hot;');
-replace('let returns=returnGain*foldedReturn;', 'returns=returnGain*foldedReturn;');
+replace('let returns=returnGain*foldedReturn;', 'returns=returnGain*foldedReturn;foldMid=returns;');
 replace('const followB=B&&vb>0&&xb>0;', 'const tracking={env:0,pitch:0,progress:0};\n  const followB=B&&vb>0&&xb>0;');
 replace('    const mix=.93*ma*a.m+.84*mb*directB+.52*mc*c.m+returns+.84*subDelta*fundamental;',`    const dry=.93*ma*a.m+.84*mb*directB+.52*mc*c.m;
+    if(travelTaps){
+      isolatedFold=foldLP2(foldLP1(foldMid));
+      isolatedDry=dryLP2(dryLP1(dryDC(dry+.84*subDelta*fundamental)));
+    }
     const mix=dry+returns+.84*subDelta*fundamental;
     const yR=pair?lowR2(lowR1(dcR(dry+pair.r+.84*subDelta*fundamental))):0;
     const tapR=pair?tapR2(tapR1(pair.r)):0;`);
@@ -500,6 +513,11 @@ replace('      motion[j]=m;',`      if(pair){
         audio[j]=.5*(audio[j]+right);
         localSide[j]+=Math.fround(.5*(send[j]-wetR));
         send[j]=.5*(send[j]+wetR);
+      }
+      if(travelTaps){
+        travelTaps.dry[j]=.4*clamp(isolatedDry,-2.36,2.36)*clamp((n-1-j)/(rate*.004));
+        travelTaps.fold[j]=.4*isolatedFold;
+        if(pair)travelTaps.wetSide[j]=.2*(tap-tapR);
       }
       motion[j]=m;`);
 
@@ -580,6 +598,8 @@ replace('Brown Noise scans its own frames.', 'This bank scans its own frames.');
 replace('<button id="oneShot">','<button id="waves" aria-haspopup="dialog">Waves</button><button id="oneShot">');
 replace('<dialog id="number"',read('waves.html')+'<dialog id="number"');
 replace('initParameterMap();','initParameterMap();\n'+read('waves.js'));
+
+travelPlayer({replace,read});
 
 // iOS otherwise substitutes blue emoji tiles for the panel and transport icons.
 html=html.replace(/[▶↗↔](?!\uFE0E)/gu,'$&\uFE0E');

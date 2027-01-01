@@ -115,6 +115,7 @@ async function check(page){
       if(box(knob).right>box($('#stagePlay')).x+.5)errors.push('Loop overlaps Width');
     }
     for(const key of document.querySelectorAll('.stagePair button')){
+      if(!strips&&key.id==='stageTravel'&&!key.getClientRects().length)continue;
       const {x,y,width,height}=box(key);
       if(!key.contains(document.elementFromPoint(x+width/2,y+height/2)))errors.push('covered '+key.id);
       if(strips&&box(panel).width>=710&&innerHeight>=280&&(width<44||height<44))errors.push('small '+key.id);
@@ -122,7 +123,7 @@ async function check(page){
     for(const el of document.querySelectorAll('.toolbar button,#preset,#vol,#device .control,.stagePair button')){
       // Rotated pointers have oversized SVG bounds. Check the actual hit rectangle.
       const {x,y,right,bottom,width,height}=box(el.querySelector(':scope > rect[fill="transparent"]')||el);
-      if(!width&&!height&&el.closest('.toolbar'))continue;
+      if(!width&&!height&&(el.closest('.toolbar')||el.id==='stageTravel'&&$('#stageKeys').classList.contains('alt')))continue;
       if(getComputedStyle(el).visibility==='hidden')continue;
       if(x<-.5||y<-.5||right>innerWidth+.5||bottom>innerHeight+.5||!width||!height)errors.push(el.id||el.getAttribute('aria-label'));
     }
@@ -156,7 +157,8 @@ async function check(page){
     await page.tap('#stageMore');
     assert(await page.isVisible('#vol'));
     assert(await page.isVisible('#exitStage'));
-    assert(await page.isHidden('#mono'));
+    assert(await page.isVisible('#mono'));
+    assert(await page.isVisible('#stageTravel'));
     assert(await page.isHidden('#device [aria-label="Mono check"]'));
     assert.deepEqual(await face.boundingBox(),before);
     await check(page);

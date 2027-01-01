@@ -19,6 +19,7 @@ function bindReader(){
  pages.querySelector('[data-action=shift]')?.remove();
  for(const button of transport.querySelectorAll('.control'))button.remove();
  key(transport,'monitor','Mono');
+ key(transport,'travel','Travel');
  const shift=key(pages,'shift','Shift');
  // The preview strip is another hit area for the same Shift key.
  const other=$('#readerOther');
@@ -42,6 +43,12 @@ function bindReader(){
    $(globalPages.includes(n)?'#readerGlobal':n<=4?'#readerLocal':'#readerExtra').append(el);
  }
 
+ if(travel.available()){
+   const moves=document.createElement('button');
+   moves.id='readerMoves';moves.textContent='Moves';
+   moves.onclick=()=>{if(!drags.size)travel.toggle()};
+   $('#readerGlobal').append(moves);
+ }
  for(let i=0;i<3;i++){
    const col=document.createElement('div'),sends=document.createElement('div');
    col.style.setProperty('--led',tones[i]);
@@ -74,18 +81,20 @@ function showReader(){
  for(const key of $('#readerDock').querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
+   if(c.action==='travel')key.textContent=$('#stageTravel span').textContent;
    if(c.action==='shift'){
      key.textContent=mapping?'Cancel':'Shift';
      key.setAttribute('aria-label',key.textContent);
    }
  }
+ $('#readerMoves')?.setAttribute('aria-pressed',travel.open);
  const layer=letters[edit]+' · '+layers[edit];
  $('#readerLayerName').textContent=layer;
  $('#readerPages').style.setProperty('--led',tones[edit]);
  for(const el of reader.querySelectorAll('[data-page]')){
    const n=+el.dataset.page;
    el.hidden=!availablePage(edit,n);
-   el.setAttribute('aria-pressed',bank===n);
+   el.setAttribute('aria-pressed',!travel.open&&bank===n);
    if(n===3)el.textContent=pageTitle(n,edit);
  }
  const other=$('#readerOther');
@@ -93,7 +102,8 @@ function showReader(){
  if(!other.hidden){
    other.classList.toggle('base',shifted);
    other.setAttribute('aria-pressed',shifted);
-   const labels=encoderRowKeys(edit,bank,!shifted).map(slotName);
+   const labels=travel.open?[0,1,2,3].map(i=>travel.control(i,!shifted).title):
+     encoderRowKeys(edit,bank,!shifted).map(slotName);
    const caption=(shifted?'Main':'Shift')+' · '+labels.join(' · ');
    if(other.getAttribute('aria-label')!==caption){
      other.setAttribute('aria-label',caption);
@@ -116,7 +126,7 @@ function showReader(){
  readerHint();
 }
 function readerHint(){
- $('#readerHelp').textContent=learning()?'Tap M1–M4 on the bottom row to assign':
+ $('#readerHelp').textContent=travel.open?'Shift for fades, FX and sync · Tap Move to flip sides':learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to choose the assignment · Tap again to save':
    cursor!==null?'Drag to measure · Tap cursor to release':
    !matrixActive()?'Slide a value to edit · Hold a bottom value to assign':
@@ -160,6 +170,7 @@ for(const host of [device,$('.scope svg'),$('#reader svg')]){
  host.addEventListener('pointerdown',e=>{
    const trace=e.target.closest('.trace');
    if(!trace||e.button!==0||scrub)return;
+   if(trace.classList.contains('travelTrace')){if(panel)openReader();return}
    host.setPointerCapture(e.pointerId);
    const t=timeAt(e,trace);
    scrub={host,panel:trace.closest('article')||host,id:e.pointerId,x:e.clientX,y:e.clientY,
@@ -189,6 +200,10 @@ for(const host of [device,$('.scope svg'),$('#reader svg')]){
  host.addEventListener('lostpointercapture',e=>{if(scrub?.id===e.pointerId)scrub=null});
  host.addEventListener('keydown',e=>{
    if(!e.target.closest('.trace'))return;
+   if(e.target.closest('.travelTrace')){
+     if(panel&&e.key==='Enter')openReader();
+     return;
+   }
    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[e.key];
    if(panel&&e.key==='Enter'){e.preventDefault();openReader();return}
    if(delta)cursor=clamp((cursorTime()??0)+delta*(e.shiftKey ? .01 : .001),0,duration());

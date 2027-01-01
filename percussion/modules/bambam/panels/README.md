@@ -170,7 +170,7 @@ The first 80 patches start the sine at their original dry gain. Patches 81–128
 
 All 41 fixed pots, four performance pots and four encoders use 10 mm caps. This diameter is an estimate based on [Noise Engineering’s Versio photos](https://noiseengineering.us/products/versio/) and the [AV 34 panel drawing](https://github.com/noiseeng/curiositas/blob/main/panels/versio_AV_34.svg). Check the actual rim and grip height on a sample before ordering.
 
-With 10 mm plugs in the model, the closest plug is 5.06 mm from a voice key. Each 9 mm key has at least 19.1 mm of clear diameter. The output controls are 27.5 mm apart, leaving 10.73 mm between Sub Level and C FX. All 41 fixed pots clear a horizontal grip with two 10 mm contact pads. With 12 mm pads the upper 18 voice knobs clear both 45° diagonals. The lowest pairs have less room. Try a steeper grip on Dry / Dist and a shallower grip on Fold / Grind with real caps and cables on the A3 print.
+With 10 mm plugs in the model, the closest plug is 5.06 mm from a voice key. Each 9 mm key has at least 19.1 mm of clear diameter. The five 10 mm output controls sit on 20.8 mm centres, leaving 10.8 mm between rims and 10.73 mm between Sub Level and C FX. The two illuminated keys are Mono and Travel. Use Shift + Side to edit a move before launching it. All 41 fixed pots clear a horizontal grip with two 10 mm contact pads. With 12 mm pads the upper 18 voice knobs clear both 45° diagonals. The lowest pairs have less room. Try a steeper grip on Dry / Dist and a shallower grip on Fold / Grind with real caps and cables on the A3 print.
 
 Mount the three Dry / Dist pots with pins up. The provisional rear envelopes then leave 1.25 mm to the ON switch below and 1.8 mm to the Drive pot above.
 
@@ -178,7 +178,7 @@ Mount the three Dry / Dist pots with pins up. The provisional rear envelopes the
 
 ### 64 HP hardware review
 
-[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the three-lever Bands layout. The browser prototype now spaces four levers across that row, adding Stereo FX. The fit plate and the control card below still use the original three positions. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
+[BB64-FP P1.2](../hardware/Bambam-Face/README.md) is the fit plate for the three-lever Bands layout. The [current panel drawing](output/pdf/BAMBAM-Matrix.pdf) adds Stereo FX and Travel, bringing the totals to four levers, 19 illuminated keys and 101 controls. Only the lever and output rows change. The fit plate and the control card below still use the original three positions. [The actual-size drawing](../hardware/Bambam-Face/BB64-FP-P1.2-A3.pdf) includes the openings, rear clearances and three enlarged details. It uses the Newhaven NHD-3.5-320240JF-ASXP mechanical envelope and integrated LED buttons. The SPI bench display uses a different interface.
 
 The [A0.1 controls](../../../shared/bambam/A0/Controls.csv) and [controller allocation](../../../shared/bambam/A0/Controller.csv) describe the earlier two boards. The Strips column describes the P1.2 fit study. Counts exclude the display, LEDs and mounting holes. Each push encoder counts as one part.
 

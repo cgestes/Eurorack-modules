@@ -112,6 +112,7 @@ h3{margin:0 0 5px;font-size:16px}
 #scopeGuide{color:#fbf9ed;background:#172d2f}
 #scopeGuide p{color:#d2e0d9;font-size:13px}
 #scopeGuide button{color:#91e4c6;border:none;padding:0;background:transparent;min-height:20px;margin-bottom:6px;font-size:15px}
+#device .travelTrace text,#reader .travelTrace text{font-family:"Arial Narrow",Arial,sans-serif;font-weight:700}
 #device .trace,#device .compactScreen,.scope .trace{cursor:zoom-in;touch-action:none}
 #reader{--rail:clamp(246px,32vw,350px);--gap:10px;--key:42px;width:min(97vw,1280px,calc(156dvh + var(--rail) - 45px));max-width:calc(98vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right)));max-height:98dvh;overflow:auto;padding:14px;background:#111b1d;border:1px solid #485957;border-radius:12px;color:#f5f2e7}
 #reader[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:14px;align-items:center}
@@ -139,12 +140,17 @@ h3{margin:0 0 5px;font-size:16px}
 #readerPages .sectionName:after{content:'';flex:1;height:1px;background:#38514d}
 #readerPages #readerLayerName{color:var(--led)}
 #readerGlobal{grid-template-columns:repeat(5,minmax(0,1fr))}
+#readerGlobal:has(#readerMoves){grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+#reader #readerGlobal:has(#readerMoves) button{font-size:clamp(10px,1.25vw,13px)}
 #readerExtra{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #readerExtra:not(:has(button:not([hidden]))){display:none}
 #reader #readerOther:not([hidden]){width:100%;padding:0;min-height:0;border:1px solid #6b5938;touch-action:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:5px;color:#ffca60;background:#28271f;border-radius:5px;font:700 clamp(10px,1.3vw,15px)/1.2 var(--mono)}
 #reader #readerOther.base:not([hidden]){background:#19302f;color:#95d3c7;border-color:#41635c}
 #readerOther span{display:grid;align-content:center;min-height:32px;text-align:center;padding:3px;overflow-wrap:anywhere}
 #readerOther span+span{border-left:1px solid #ffffff1f}
+#readerTransport:has([data-action=travel]){grid-template-columns:repeat(5,minmax(0,1fr))}
+#readerTransport [data-action=travel]{font-size:clamp(10px,1.3vw,12px);color:#8ae0c6;border-color:#528577}
+#reader #readerTransport [data-action=travel][aria-pressed=true]{background:#8ae0c6;color:#122724}
 #readerTransport button{font-size:clamp(11px,1.4vw,12px)}
 #reader button{font:bold 12px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;min-height:var(--key);padding:2px 1px;color:#e3eae6;background:#1f3033;border:1px solid #435456;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #reader [data-action=shift]{touch-action:none;color:#ffca60;border-color:#967a4a;background:#302a20;font:700 14px var(--mono);text-transform:uppercase;letter-spacing:.06em}
@@ -592,7 +598,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage main>:not(.toolbar,.rack,#turnHint),.stage .toolset>button:not(.stageOnly),.stage #device .total,.stage #repeat{display:none}
  .stage .row.toolbar{
    display:none;grid-area:1/1;place-self:end center;z-index:4;
-   width:min(69%,196dvh,760px);transform:translateX(20%);margin-bottom:3dvh;
+   width:min(79%,222dvh,800px);transform:translateX(12%);margin-bottom:3dvh;
    gap:7px;flex-wrap:nowrap;padding:6px;min-width:0;background:#171b1b;
    border:1px solid #797359;border-radius:10px;box-shadow:0 4px 22px #000b;
  }
@@ -628,9 +634,9 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stage #device,.stage #stageKeys{grid-area:1/1;width:100%;height:100%;width:min(100%,295cqh);height:min(100%,54cqw);display:block}
  .stage #device :is(article.paired,.well,.pair,svg.face){width:100%;height:100%;min-width:0;display:block;padding:0;overflow:hidden;box-shadow:none;background:none;border-radius:0}
  .stage #device .control[role=slider]{touch-action:none}
- .stage #device [aria-label="Mono check"]{visibility:hidden;pointer-events:none}
+ .stage #device :is([aria-label="Mono check"],[aria-label="Travel"]){visibility:hidden;pointer-events:none}
  .stage #stageKeys{position:relative;z-index:2;pointer-events:none;container-type:size}
- .stagePair{display:flex;position:absolute;right:.4%;top:56.2%;width:9.25%;height:15.4%}
+ .stagePair{display:flex;position:absolute;right:.4%;top:56.2%;width:13%;height:15.4%}
  .stagePair button{
    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.65cqh;
    flex:1;padding:0;min-width:0;min-height:0;pointer-events:auto;touch-action:manipulation;
@@ -638,6 +644,14 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
    text-transform:uppercase;letter-spacing:.03em;
  }
  .stagePair svg{display:block;width:min(3.75cqw,9.5cqh);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #0008,inset 0 0 0 1px #fff3;fill:#241d12;background:#f2c168}
+ .stage #stageKeys.alt #stageTravel{display:none}
+ .stage #stageTravel span{color:#92e9ca}
+ .stage #stageTravel[data-state=live] span{color:#ff9a76}
+ #stageTravel svg{padding:.37em;background:#83dfc2;fill:#0c2721}
+ #stageTravel[data-state=live] svg{background:#fa865f;fill:#231612}
+ #stageTravel[data-state=queued] svg{background:#f8cc6f}
+ .stage .toolset>#mono{display:block;padding-inline:6px}
+ .stage .toolset>#mono[aria-pressed=true]{background:#92e9ca;color:#122724}
  #stageMore svg{background:#282828;fill:#f4efe4;border:1px solid #b0aca1}
  #stageMore[aria-expanded=true] svg{background:#94dcc8;fill:#142224;border-color:#94dcc8}
  #stagePlay[aria-pressed=true] svg{background:#ff926e}
@@ -645,11 +659,12 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  .stagePair button:focus-visible{outline-color:#f2c168}
  .stagePair button:active svg{transform:scale(.91)}
  @media(orientation:landscape){
-   .stage #stageKeys:not(.alt) .stagePair{width:12.4%;right:.35%;top:55.8%;height:16.1%}
-   .stage #stageKeys:not(.alt) button{font-size:clamp(8px,1.35cqw,14px)}
+   .stage #stageKeys:not(.alt) .stagePair{width:clamp(16.7%,132px,18.6%);right:0;top:55.8%;height:16.1%}
+   .stage #stageKeys:not(.alt) button{font-size:clamp(8px,1.19cqw,14px)}
    .stage #stageKeys:not(.alt) svg{width:min(4.7cqw,10cqh)}
  }
  /* Earlier 64 HP layouts leave a column between the screen and jacks. */
+ @media(orientation:landscape){.stage:has(#stageKeys.alt) .row.toolbar{width:min(69%,196dvh,760px);transform:translateX(20%)}}
  .stage #stageKeys.alt .stagePair{left:24.7%;right:auto;top:73%;width:4%;height:26%;flex-direction:column}
  .alt .stagePair svg{width:min(3.5cqw,8cqh)}
  /* Landscape phones can draw the lower rail behind the home indicator.
@@ -662,7 +677,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
  }
  @media(max-width:745px){
    .stage #tempo{display:none}
-   .stage .row.toolbar{gap:5px;padding:4px}
+   .stage .row.toolbar{width:96%;transform:none;gap:5px;padding:4px}
    .stage #vol{width:68px}
    .stage #exitStage svg{display:none}
  }
@@ -677,7 +692,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
    .stage #turnHint{display:block;grid-row:1;align-self:end;text-align:center;padding:12px 4px 18px;color:#e3c18a}
    .stage .rack{grid-row:2;width:100%;aspect-ratio:2/1;overflow:visible}
    .stage .row.toolbar{grid-row:3;align-self:start;margin:58px 0 0;transform:none;width:96%;flex-wrap:wrap;justify-content:center}
-   .stage #stageKeys .stagePair,.stage #stageKeys.alt .stagePair{top:100%;left:auto;right:25%;width:50%;height:56px;flex-direction:row}
+   .stage #stageKeys .stagePair,.stage #stageKeys.alt .stagePair{top:100%;left:auto;width:80%;right:10%;height:56px;flex-direction:row}
    .stage #stageKeys .stagePair button{flex-direction:row;gap:6px;font-size:11px}
    .stage #stageKeys .stagePair svg{width:30px}
    .stage .patchBar{order:-2;flex:1 0 100%;max-width:none}
@@ -882,6 +897,10 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 19 12 8 19Z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
     <span>Loop</span>
    </button>
+   <button id="stageTravel" aria-label="Travel" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4-4v3h3c6 0 4 10 8 10v-3l4 4-4 4v-3C11 18 14 8 10 8H7v3zM3 16h4c4 0 3-10 11-10V3l4 4-4 4V8c-5 0-5 10-11 10H3z"/></svg>
+    <span>Travel</span>
+   </button>
    <button id="stageMore" aria-label="More controls" aria-expanded="false" aria-controls="transportBar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
     <span>More</span>
@@ -926,6 +945,7 @@ body.singlePanel header h1 span{font-size:.55em;letter-spacing:0}
 <p><b>Download a one shot.</b> Tap ↓ One shot in the toolbar, or More → ↓ One shot on a phone. Step through the patches or turn any control, tap Hit, then Save WAV. You get the hit you last heard. Full level raises the peak to −1 dB. Use the ON keys to save one voice at a time.</p>
 <p><b>Texture.</b> Use Texture in the toolbar, or More → Texture on a phone. Choose one of <a href="?texture=1#guillotine">32 studies</a>, then tap Loop. A bypasses all five new stages at once. B restores your edits. Each On key toggles a single stage. Panel keeps your edited sound. Recall reloads the factory patch.</p>
 <p>Select C and press <b>Voice twice</b> for Material, Damping, Inharm and Vary. Press <b>Shape twice</b> for the noise filter, and use Shift + 4 for its sweep time. Press <b>Tune twice</b> for cross-modulation. On C’s <b>Side</b> page, Shift + 4 sets Air side. The two sine sources follow pitch. A audio and B audio use the actual voices at their own pitch.</p>
+<p><b>Travel.</b> Tap Travel beside Mono to launch a stereo move on the next bar. Tap again to cancel or release. Choose <b>Moves</b> on the enlarged screen or <b>Shift + Side</b> on the panel to edit before launching. The encoders set Move, Length, Depth and Fade. Shift selects Fade In, Fade Out, FX Pan or Flip, and Sync. Tap Move to mirror a pan. Turn Depth while playing. Use Width to scale the whole stereo image. The low end stays centred. In fullscreen, tap More for Mono or tap the display for both keys.</p>
 <p><b>Stereo FX.</b> Use the fourth lever between SAG and Time, or the button below the panel. Press Side twice to set how much of each voice’s Spread and Widen reaches both distortion buses. SAG Link blends independent left and right gains toward a shared gain driven by the louder input on each bus. Try <a href="?stereo=1#chromium">Chromium</a> and sweep Link from 0 to 100%. Mono monitors the resulting centre. Presets 1–140 recall mono sends. New presets can also recall Stereo FX, FX Side and SAG Link.</p>
 <p><b>Sub Level.</b> Try Frenchcore with B Dry / Dist fully clockwise. The first pot under Output controls the clean mono sine independently of the distortion. It follows B pitch, glide, envelope, Level and ON. Turn it to zero to hear the processing alone. For the uncorrected B signal on Dry, choose B → Shape → Shift + 4 and turn Clean sub off. Raising Sub Level turns it back on. Width affects the stereo image above the bass. Tap Mono to check the sum.</p>
 <p><b>Try the three route layouts.</b> Arches puts the switches above each bank. Weave alternates the height of each key and gain knob. Keypad puts all three B switches side by side, with A above and C below. The nine sends have 8 mm caps. The compact two-row C option also uses smaller voice knobs.</p>
@@ -3552,6 +3572,7 @@ function stereoReturns(p,levelF,levelG,[xa,xb,xc],[ga,gb,gc]){
       out.l=left.finish(f.l,band.l);
       out.r=right.finish(f.r,band.r);
     }else out.l=out.r=0;
+    out.fold=(out.l+out.r)*.5;
     if(levelG){
       g.l=ga*(A.m+sa)+gb*(B.m+sb)+gc*(C.m+sc);
       g.r=ga*(A.m-sa)+gb*(B.m-sb)+gc*(C.m-sc);
@@ -3607,6 +3628,12 @@ function render(p,external=null,captureLayers=false,cycle=false) {
   const hp1=filter('hp',120),hp2=filter('hp',120);
   const bp=filter('bp',hz,2.1), tone=filter('lp',6800);
   const dcBlock=filter('hp',14), low1=filter('lp',15800,.5412),low2=filter('lp',15800,1.3066);
+  const travelTaps=cycle&&captureLayers?{
+    fold:new Float32Array(n),dry:new Float32Array(n),wetSide:new Float32Array(n)
+  }:null;
+  const foldLP1=travelTaps&&filter('lp',15800,.5412),foldLP2=travelTaps&&filter('lp',15800,1.3066);
+  const dryDC=travelTaps&&filter('hp',14),dryLP1=travelTaps&&filter('lp',15800,.5412),dryLP2=travelTaps&&filter('lp',15800,1.3066);
+  let isolatedFold,isolatedDry;
   const tap1=filter('lp',15800,.5412),tap2=filter('lp',15800,1.3066);
   const nextNoise=!frame&&noiseSource(p.channels[2].color,fc);
   const audio=new Float32Array(n), motion=new Float32Array(n), send=new Float32Array(n);
@@ -3690,10 +3717,10 @@ function render(p,external=null,captureLayers=false,cycle=false) {
       const env=Math.max(pa,pb,pc);
       tracking.env=env;tracking.pitch=env?pitch:0;tracking.progress=progress;
     }
-    let input,ramped,returns,pair;
+    let input,ramped,returns,pair,foldMid;
     if(stereoWet){
       pair=stereoWet(a,bass,c,srcB,external&&b>=0,tracking,m);
-      input=pair.input;ramped=pair.ramped;returns=pair.l;
+      input=pair.input;ramped=pair.ramped;returns=pair.l;foldMid=pair.fold;
     }else{
       const rawF=xa*a.m+xb*srcB+xc*c.m;
       input=sagIn?sagIn(rawF):rawF;
@@ -3710,13 +3737,17 @@ function render(p,external=null,captureLayers=false,cycle=false) {
         hot=tone(Math.tanh((.65+.058*drive)*peaked));
       }
       const foldedReturn=hp2(hp1(hot));
-      returns=returnGain*foldedReturn;
+      returns=returnGain*foldedReturn;foldMid=returns;
       if(grind){
         const inputG=ga*a.m+gb*bass.m+gc*c.m;
         returns+=grind(sagG?sagG(inputG):inputG);
       }
     }
     const dry=.93*ma*a.m+.84*mb*directB+.52*mc*c.m;
+    if(travelTaps){
+      isolatedFold=foldLP2(foldLP1(foldMid));
+      isolatedDry=dryLP2(dryLP1(dryDC(dry+.84*subDelta*fundamental)));
+    }
     const mix=dry+returns+.84*subDelta*fundamental;
     const yR=pair?lowR2(lowR1(dcR(dry+pair.r+.84*subDelta*fundamental))):0;
     const tapR=pair?tapR2(tapR1(pair.r)):0;
@@ -3741,12 +3772,17 @@ function render(p,external=null,captureLayers=false,cycle=false) {
         localSide[j]+=Math.fround(.5*(send[j]-wetR));
         send[j]=.5*(send[j]+wetR);
       }
+      if(travelTaps){
+        travelTaps.dry[j]=.4*clamp(isolatedDry,-2.36,2.36)*clamp((n-1-j)/(rate*.004));
+        travelTaps.fold[j]=.4*isolatedFold;
+        if(pair)travelTaps.wetSide[j]=.2*(tap-tapR);
+      }
       motion[j]=m;
       if(scope){scope[0][j]=input;scope[1][j]=ramped}
       if(taps){taps[0][j]=a.m;taps[1][j]=bass.m;taps[2][j]=c.m}
     }
   }
-  return {audio,motion,delay,period,send,unison,localSide,taps,cycle,scope};
+  return {travelTaps,audio,motion,delay,period,send,unison,localSide,taps,cycle,scope};
 }
 // The original kick remains Mid. Returns, unison and layer Side share one final filter.
 // A 1201-tap symmetric Blackman-Harris high-pass at 48 kHz. Stopband ends
@@ -3757,7 +3793,7 @@ const highPass=Float64Array.from({length:half+1},(_,k)=>{
   const win=.35875+.48829*Math.cos(a)+.14128*Math.cos(2*a)+.01168*Math.cos(3*a);
   return k===0?1-800/rate:-win*Math.sin(tau*400*k/rate)/(Math.PI*k);
 });
-function spread(send,cents,unison=null,localSide=null){
+function spread(send,cents,unison=null,localSide=null,raw=false){
   const n=send.length, shifted=new Float32Array(n+2*half), side=new Float32Array(n);
   const ratio=2**(cents/1200);
   function read(j){
@@ -3781,6 +3817,7 @@ function spread(send,cents,unison=null,localSide=null){
       shifted[i+2*half]+=unison[i+half]*attack*attack*(3-2*attack)*fade*fade*(3-2*fade);
     }
   }
+  if(raw)return shifted.slice(half,half+n);
   // Filter AFTER transposition and the tail fade. Keep the entire impulse
   // response inside the beat so a cut at the loop point cannot reintroduce bass.
   for(let i=0;i<n;i++){
@@ -3800,7 +3837,7 @@ function matrix(mid,wide,width){
     side[i]=wide[i]*trim*width*.01;
     left[i]=mid[i]+side[i];right[i]=mid[i]-side[i];
   }
-  return {left,right,side};
+  return {left,right,side,trim};
 }
 // A frame can contain several edits. The highest stage includes all cheaper work.
 const REMIX=1, RETUNE=2, SYNTHESIZE=3;
@@ -3932,6 +3969,531 @@ let preset=12,p,edit=1,linked=true,patched=false;
 const player=createPlayer(.005);
 let sound,audioCtx,master,running=false,mono=false,queued=0;
 const drags=new Map();
+const travel=(()=>{
+// Phrase time advances independently of the kick loop. Pan is negative left,
+// positive right. The Balance moves also steer the dry kick above the crossover.
+const phrases = [
+  ['Kickback',1,'Throw the punch and offbeat in opposite directions, harder with each kick.'],
+  ['Slingshot',2,'Pull the distortion to the left, fling it right, then ease back.'],
+  ['Orbit',4,'Sweep from side to side, opening the image at each crossing.'],
+  ['Expansion',4,'Start narrow, spread the tail wide, then snap back on the downbeat.'],
+  ['Vacuum',2,'Pull the whole stereo image into the centre. Let go on the downbeat.'],
+  ['Scissors',4,'Cross Fold and Grind in opposite directions, doubling the speed twice.'],
+  ['Scissors 3D',4,'Punch and Grind fly past Bass and Fold in tightening circles. Texture doubles their speed.'],
+  ['Tunnel',4,'Rush between eight pairs of sounds and reflections. Each pass gets faster and closer.'],
+  ['Time Freeze',4,'Leave the kick behind and turn through a cloud of flickering, reversed fragments.'],
+  ['Black Hole',4,'Pull every source into a tightening spiral, then leave just the bass before the drop.'],
+  ['Catapult',4,'Draw back, launch through a wall of kicks and leave the echoes behind.'],
+  ['Vertigo',4,'Keep Punch dead ahead while the rest of the room tumbles around two axes.'],
+  ['Scissors X',4,'Each crossing sheds a fragment of Grind or Fold that flies behind you.'],
+  ['Mirror Maze',4,'Each kick throws more reflections across the room until they close in on you.'],
+  ['Time Split',4,'One ear races through slices of the kick. The other slows down and plays backwards.'],
+  ['Possession',4,'Frozen distortion turns with the virtual head as the dry layers escape.'],
+  ['Teleport',4,'Jump between listening positions on the beat, then on faster subdivisions.'],
+  ['Ricochet',4,'A kick rebounds from wall to wall. Its delayed reflections chase you from behind.'],
+  ['Stir',4,'Gather the whole kick on one side, hold it there, then whip it through the centre.'],
+  ['Ping Pong',2,'Throw each kick to the opposite side. The bass stays centred.'],
+  ['Pinball',4,'Bounce between the edges on beats, eighths and sixteenths, then snap back.'],
+  ['Alternate',2,'Keep the punch centred and throw each distorted tail to the opposite side.'],
+  ['Bloom',2,'Open the stereo returns as the bass arrives on each kick.'],
+  ['Pull In',2,'Start every kick wide and narrow the effects as the bass arrives.'],
+  ['Fourth Hit',4,'Hold three kicks close, then sweep across the fourth. A half bar sweeps on hit two.'],
+  ['Crosscut',2,'Cross Fold and Grind at the bass entry of every kick. Swap directions on the next hit.'],
+  ['Rebound',2,'Throw Fold out first. Grind comes back from the other side on the offbeat.'],
+  ['Hold',2,'Hold the kick on the left until release. Flip holds it on the right. The low end stays centred.']
+];
+
+// Stable movement IDs are shared by the controls, the audio clock and the reel.
+const stereoPages=[
+  {name:'Classic',ids:[0,1,2,3,4,5]},
+  {name:'Balance',ids:[27,18,19,20]},
+  {name:'Tails',ids:[21,22,23,24,25,26]}
+];
+const listenerPages=[
+  {name:'Original',ids:[6,7,8]},
+  {name:'Gravity',ids:[9,10,11]},
+  {name:'Shards',ids:[12,13,14]},
+  {name:'Warp',ids:[15,16,17]}
+];
+const isListener=mode=>listenerPages.some(page=>page.ids.includes(mode));
+const isBalance=mode=>stereoPages[1].ids.includes(mode);
+const widthMove=mode=>[3,4,22,23].includes(mode);
+const splitMove=mode=>[5,25,26].includes(mode);
+const lengths = [.5, 1, 2, 4, 8, 16];
+const rates = ['Now','Beat','Bar'];
+const clamp = x => Math.min(1, Math.max(0, x));
+function ease(x,a,b) {
+  const v=clamp((x-a)/(b-a));
+  return v*v*(3-2*v);
+}
+
+// A phrase fade affects only the difference from the running kick. Both
+// ears follow the same curve. The short anti-click ramps remain in place.
+function fadeAt(spec,u) {
+  const up=spec.fadeIn?ease(u,0,spec.fadeIn):1;
+  const down=spec.fadeOut?ease(1-u,0,spec.fadeOut):1;
+  return up*down;
+}
+
+// Short linear segments let an early release interrupt the curve in WebKit
+// without cancelling an entire setValueCurveAtTime event.
+function smoothRamp(param,start,duration,from,to) {
+  param.setValueAtTime(from,start);
+  for(let i=1;i<=64;i++)
+    param.linearRampToValueAtTime(from+(to-from)*ease(i/64,0,1),start+duration*i/64);
+}
+
+// Position jumps happen just before a subdivision, so the transient lands
+// on its new side. Gate the one-shot at both ends, including mid-hit starts.
+function balance(mode,u,beats,phase,kit,route) {
+  const t=u*beats, ramp=.022/(60/kit.bpm), guard=600/kit.n+1/256;
+  function pan(at) {
+    if(mode===27)return -ease(at,0,.125);
+    if(mode===18) {
+      const x=at/beats;
+      return -.99*ease(x,0,.24)+1.98*ease(x,.56,.655)-.99*ease(x,.86,1);
+    }
+    const p=at+phase;
+    // Keep an integer number of bounces in each stage, even at half a bar.
+    const extra=mode===20?Math.max(0,p-beats/2)+2*Math.max(0,p-Math.ceil(.75*beats)):0;
+    const clock=p+extra, i=Math.floor(clock);
+    return (i%2===0?-1:1)*.98*(1-2*ease(clock-i,mode===19?.96:.91,.998));
+  }
+  const dry=pan(t);
+  const lag=mode===18?.13*beats:mode===20?.32:.5;
+  const fx=route===1?pan(t-lag)*ease(t,lag,lag+.04):route===2?-dry:dry;
+  const amount=ease(t,guard,ramp)*ease(beats-t,guard,ramp);
+  return {f:dry,g:fx,width:kit.trim*(1-Math.abs(fx)),amount,collapse:0,colour:Math.sin(Math.PI*u)};
+}
+
+function movement(mode, u, beats, phase, kit, route=0) {
+  if(isBalance(mode))return balance(mode,u,beats,phase,kit,route);
+  const t=u*beats, pos=t+phase, hit=Math.floor(pos), z=pos-hit;
+  const gap=kit.gap || .42;
+  const tail=ease(z,.08,.17)*(1-ease(z,.84,.95)), flip=hit%2?-1:1;
+  let f=0, g=0, width=kit.trim, collapse=0;
+  let amount=1, colour=Math.sin(Math.PI*u);
+  switch (mode) {
+    case 0: {
+      f=g=flip*tail*(-.77+1.73*ease(z,gap-.14,gap+.05));
+      amount=.35+.65*clamp(hit/(beats-1));
+      width=.12+.55*(1-Math.abs(f));
+      colour=amount;
+      break;
+    }
+    case 1:
+      f=g=-.97*ease(u,0,.475)+1.94*ease(u,.475,.569)-.97*ease(u,.85,1);
+      width*=1-.96*Math.abs(f);
+      break;
+    case 2: {
+      const angle=Math.PI*2*u*Math.max(1,Math.sqrt(beats/2));
+      f=g=-.91*Math.sin(angle)*Math.sin(Math.PI*u);
+      width=kit.trim*(1-.94*Math.abs(f))+.23*Math.cos(angle)*colour;
+      break;
+    }
+    case 3:
+      width=.06+1.68*kit.trim*ease(u,.02,.94);
+      colour=ease(u,.1,.84);
+      break;
+    case 4:
+      collapse=ease(u,.02,.82);
+      colour=Math.sin(Math.PI*collapse);
+      break;
+    case 5: {
+      const cycles=Math.max(4,beats)*(Math.min(u,.5)/4+Math.min(Math.max(0,u-.5),.25)/2+Math.max(0,u-.75));
+      const reach=ease(u,0,.375);
+      f=-.94*reach*Math.sin(Math.PI*cycles);
+      g=-f;
+      width*=1-.89*reach;
+      collapse=ease(u,.875,.9375);
+      colour=reach;
+      break;
+    }
+    case 21:
+      f=g=-.94*flip*tail;
+      width=.18;
+      break;
+    case 22:
+      width=1.55*ease(z,Math.max(.12,gap-.13),gap+.21)*(1-ease(z,.80,.96));
+      break;
+    case 23:
+      width=1.5*(1-ease(z,.15,gap+.025));
+      break;
+    case 24:
+      if(hit%4===Math.min(4,beats)-1) {
+        f=g=tail*(-.97+1.94*ease(z,.34,.79));
+        width=.12;
+      } else width=.39;
+      break;
+    case 25:
+      g=flip*tail*(.96-1.92*ease(z,gap-.10,gap+.22));
+      f=-g;
+      width=.12;
+      break;
+    case 26:
+      f=-flip*tail*(1-ease(z,gap,gap+.24));
+      g=flip*tail*ease(z,gap-.12,gap+.06);
+      width=kit.trim*(1-.88*Math.max(Math.abs(f),Math.abs(g)));
+      break;
+  }
+  // Fade the edit into and out of the unchanged loop, including mid-hit launches.
+  const ramp=.022/(60/kit.bpm);
+  amount*=ease(t,0,ramp)*ease(beats-t,0,ramp);
+  return {f,g,width,amount,collapse,colour};
+}
+
+// Add only the change in Side. At zero depth, before launch and after the
+// last frame, the only signals in the decoder are the factory Mid and Side.
+function automation(spec, kit, phase) {
+  const beats=spec.bars*4;
+  const n=beats*256+1;
+  const lines={};
+  const steer=isBalance(spec.mode);
+  const taps=steer?['mid','dryMid']:['f','g'];
+  if(spec.grit)taps.push(...(steer?['grit']:['grit','hotF','hotG']));
+  for(const key of ['base','wet',...taps])
+    lines[key]=new Float32Array(n);
+  for(let i=0;i<n;i++) {
+    const m=movement(spec.mode,i/(n-1),beats,phase,kit,spec.route);
+    const v=m.amount*(1-m.collapse);
+    const hot=spec.grit ? .88*v*m.colour : 0;
+    const sign=spec.reverse ? 1 : -1;
+    if(steer) {
+      // S = -pan*M + (1-|pan|)*S0, separately for dry and wet. This
+      // folds width into the near speaker as each stem reaches the edge.
+      // Below the crossover none of the change reaches the speakers.
+      const dryWidth=1-Math.abs(m.f);
+      lines.mid[i]=sign*v*m.g;
+      lines.dryMid[i]=sign*v*(m.f-m.g);
+      lines.base[i]=v*(dryWidth-1);
+      lines.wet[i]=(v-hot)*m.width-v*kit.trim*dryWidth;
+      if(spec.grit)lines.grit[i]=hot*(.55*m.width+.45*kit.trim);
+      continue;
+    }
+    lines.base[i]=-m.amount*m.collapse;
+    lines.wet[i]=(v-hot)*m.width-v*kit.trim;
+    lines.f[i]=sign*(v-hot)*m.f;
+    lines.g[i]=sign*(v-hot)*m.g;
+    if(spec.grit) {
+      lines.grit[i]=hot*m.width;
+      lines.hotF[i]=sign*hot*m.f;
+      lines.hotG[i]=sign*hot*m.g;
+    }
+  }
+  return lines;
+}
+
+const ids=stereoPages.flatMap(row=>row.ids);
+const fades=[[0,0,'Off'],[8,0,'Rise'],[0,8,'Fall'],[4,4,'Both'],[8,8,'Swell']];
+const routes=['Follow','Trail','Oppose'];
+let mode=19, len=3, amount=90, up=4, down=4, grid=2, route=1, reverse=false;
+let editing=false,run=null,starting=false;
+const available=()=>matrixActive()&&matrixStudy.voice==='mixer';
+const isOpen=()=>editing&&available()&&!mapping;
+let epoch=null;
+function follow(keep){
+  // Editing starts a new sample loop, but it does not restart the 4/4 clock.
+  if(!keep||epoch?.ctx!==audioCtx||epoch?.tempo!==p.bpm)
+    epoch={ctx:audioCtx,tempo:p.bpm,start:player.current.origin};
+  swap(sound,player.current.start);
+}
+const button=$('#stageTravel');
+const name=()=>phrases[mode][0];
+const lead=half/rate;
+const impulse=Float32Array.from([...highPass.slice(1).reverse(),...highPass]);
+const now=()=>audioCtx?.currentTime||0;
+const fadeIndex=()=>fades.findIndex(f=>f[0]===up&&f[1]===down);
+const sync=()=>({mode,bars:lengths[len],fadeIn:up/16,fadeOut:down/16,sync:grid,route,reverse});
+function buffer(x){
+ const buf=audioCtx.createBuffer(1,x.length,rate);
+ buf.copyToChannel(x,0);
+ return buf;
+}
+function gain(v){
+ const node=audioCtx.createGain();node.gain.value=v;return node;
+}
+function clear(){
+ if(!run)return;
+ const r=run;run=null;
+ const t=now();
+ r.volume.gain.cancelScheduledValues(t);
+ r.volume.gain.setTargetAtTime(0,t,.003);
+ for(const set of r.sources)for(const src of set)src.stop(t+.02);
+ setTimeout(()=>r.out.disconnect(),80);
+}
+function active(){return run&&now()<run.end+.002?run:null}
+function setLevel(){
+ if(run)run.volume.gain.setTargetAtTime(mono?0:amount*.01*p.stereo[0]*.01,now(),.006);
+}
+function swap(mix,at){
+ const r=active();
+ if(!r)return;
+ if(!running||p.bpm!==r.bpm||!player.current||!mix.travelTaps){clear();return}
+ const first=at===undefined;
+ setLevel();
+ const n=mix.audio.length;
+ const kit={bpm:p.bpm,n:r.beat,gap:p.b[1]/100,trim:mix.trim};
+ const curves=automation(r.spec,kit,r.phase);
+ const smooth=(x,i)=>x*ease(i,half,half+240)*ease(n-1-i,half,half+240);
+ // Pre-filter Side is linear. Subtracting the scaled original means the
+ // unmodified player, including the Mid channel, runs on untouched.
+ const {fold,dry,wetSide}=mix.travelTaps;
+ const raw=spread(mix.send,p.stereo[1],mix.unison,mix.localSide,true);
+ const lanes={base:raw.map(x=>x*mix.trim),wet:spread(mix.send,p.stereo[1],null,wetSide,true)};
+ if(isBalance(r.spec.mode)){lanes.mid=mix.audio;lanes.dryMid=dry}
+ else{lanes.f=fold.map(smooth); lanes.g=mix.send.map((v,i)=>smooth(v-fold[i],i))}
+ const from=Math.max(r.start-lead,first?0:at-lead,now()+.003);
+ const u=clamp((from+lead-r.start)/r.duration);
+ if(from+lead+.006>=r.end)return;
+ // If an edit arrives before a queued variation, retire both old sets.
+ for(const set of r.sources){
+   const cutoff=Math.min(r.end,from+.006);
+   if(set.until<=from)continue;
+   set.until=cutoff;
+   set.bus.gain.cancelScheduledValues(from);
+   set.bus.gain.setValueAtTime(set.from>from?0:clamp((from-set.from)/.005),from);
+   set.bus.gain.linearRampToValueAtTime(0,cutoff);
+   for(const src of set)src.stop(cutoff+.004);
+ }
+ const set=[];
+ set.until=r.end;
+ set.from=from;
+ r.sources.add(set);
+ const bus=set.bus=gain(first?1:0);
+ if(!first){bus.gain.setValueAtTime(0,from);bus.gain.linearRampToValueAtTime(1,from+.005)}
+ bus.connect(r.env);
+ const offset=(Math.round((from+lead-player.current.origin)*rate)%n+n)%n;
+ for(const [key,line] of Object.entries(curves)){
+   const src=audioCtx.createBufferSource(), level=gain(0);
+   src.loop=true;src.buffer=buffer(lanes[key]);
+   src.connect(level).connect(bus);
+   const count=line.length-1, elapsed=Math.max(0,u*count),i=Math.floor(elapsed);
+   level.gain.setValueAtTime(line[i]+(line[i+1]-line[i])*(elapsed-i),from);
+   if(i+1<count)level.gain.setValueCurveAtTime(line.subarray(i+1),r.start-lead+r.duration*(i+1)/count,r.duration*(count-i-1)/count);
+   else level.gain.linearRampToValueAtTime(0,r.start-lead+r.duration);
+   src.start(from,offset/rate);src.stop(r.end+.01);set.push(src);
+   src.onended=()=>{src.disconnect();level.disconnect();if(src===set[0]){bus.disconnect();r.sources.delete(set)}}
+ }
+}
+// A manual C close replaces the playing hit until the next boundary.
+// Silence the additive image for that interval so it cannot leak a closed hat.
+function choke(seconds){
+ const r=active();
+ if(!r||!player.current||player.current.closed)return;
+ const t=now()+.004;
+ const until=t+(1-player.phaseAt(t))*player.current.period;
+ const level=r.gate.gain;
+ level.cancelScheduledValues(t);
+ level.setValueAtTime(1,t);
+ level.linearRampToValueAtTime(0,Math.min(t+seconds,until));
+ if(until>t+seconds)level.setValueAtTime(0,until);
+ level.linearRampToValueAtTime(1,until+.002);
+}
+function launch(){
+ clear();
+ const spec=sync(), beat=Math.round(rate*60/p.bpm);
+ const t=now()+.045, origin=epoch?.ctx===audioCtx?epoch.start:player.current.origin;
+ const gridFrames=beat*(grid===2?4:grid);
+ let offset=Math.ceil((t-origin)*rate);
+ if(grid)offset=Math.ceil(offset/gridFrames)*gridFrames;
+ const start=origin+offset/rate,duration=spec.bars*4*beat/rate;
+ const env=gain(1),gate=gain(1),volume=gain(mono?0:amount*p.stereo[0]*.0001);
+ const out=audioCtx.createChannelMerger(2),hp=audioCtx.createConvolver();
+ hp.normalize=false;hp.buffer=buffer(impulse);
+ env.connect(volume).connect(gate).connect(hp);hp.connect(out,0,0);
+ hp.connect(gain(-1)).connect(out,0,1);out.connect(master);
+ if(spec.fadeIn)smoothRamp(env.gain,start-lead,duration*spec.fadeIn,0,1);
+ if(spec.fadeOut)smoothRamp(env.gain,start-lead+duration*(1-spec.fadeOut),duration*spec.fadeOut,1,0);
+ run={spec,bpm:p.bpm,beat,start,duration,end:start+duration,env,volume,gate,out,
+   phase:(offset%beat)/beat,sources:new Set()};
+ swap(sound);
+ tick();
+}
+function release(){
+ if(!run||run.release||run.natural)return;
+ const t=now();
+ if(t<run.start){clear();return}
+ const seconds=run.duration*run.spec.fadeOut||.025;
+ if(t+lead+seconds>=run.end){run.natural=true;return}
+ const pos=(t+lead-run.start)/run.duration;
+ const current=fadeAt(run.spec,pos);
+ run.release={time:t+lead,current,seconds};
+ run.env.gain.cancelScheduledValues(t);
+ smoothRamp(run.env.gain,t,seconds,current,0);
+ run.end=t+lead+seconds;
+}
+
+async function trigger(){
+ if(starting||!available())return;
+ if(active()){release();tick();return}
+ starting=true;
+ try{
+   if(!running){
+     if(document.documentElement.classList.contains('stage'))await startStageLoop();
+     else await hit(true);
+   }
+   if(!running||!player.current||!available())return;
+   if(!isOpen()&&!mapping&&!drags.size)toggle();
+   launch();
+ }finally{starting=false}
+}
+
+// Travel is a performance layer. Selecting a patch cancels the gesture
+// without writing the movement or the fades into that patch.
+const moves=ids.map(id=>phrases[id][0]);
+const bars=lengths.map(x=>x===.5?'½ bar':x===1?'1 bar':x+' bars');
+const depths=Array.from({length:101},(_,i)=>i+'%');
+const steps=Array.from({length:9},(_,i)=>i?i+'/16':'Off');
+const shapes=fades.map(f=>f[2]);
+const pans=[...routes,...routes.map(x=>x+' ↔︎')];
+function control(slot,alternate=shifted){
+ function field(title,choices,v,change,help){
+   return {title,choices,min:0,max:choices.length-1,unit:1,v,text:choices[v],change,help};
+ }
+ if(alternate)switch(slot){
+   case 0:return field('FADE IN',steps,up,v=>up=v,'Rise time in sixteenths of the phrase.');
+   case 1:return field('FADE OUT',steps,down,v=>down=v,'Return time, also used for early release.');
+   case 2:return isBalance(mode)?
+     field('FX PAN',pans,route+3*reverse,v=>{route=v%3;reverse=v>=3},'Follow the kick, trail it or go the other way. ↔︎ flips both paths.'):
+     field('FLIP',['Normal','Reverse'],+reverse,v=>reverse=!!v,'Swap the direction of movement.');
+   case 3:return field('SYNC',rates,grid,v=>grid=v,'Launch now, on the next beat or on the next bar.');
+ }
+ switch(slot){
+   case 0:return field('MOVE',moves,ids.indexOf(mode),v=>mode=ids[v],phrases[mode][2]);
+   case 1:return field('LENGTH',bars,len,v=>len=v,'Duration in bars of 4/4.');
+   case 2:return field('DEPTH',depths,amount,v=>{amount=v;setLevel()},'Ride the movement while the original kick keeps playing.');
+   case 3:{
+     const i=fadeIndex();
+     return field('FADE',i<0?[...shapes,'Custom']:shapes,i<0?5:i,
+       v=>{if(fades[v])[up,down]=fades[v]},'Choose a fade shape. Shift adjusts each time separately.');
+   }
+ }
+}
+function slot(i){
+ const d=control(i);
+ return [d.title,d.text.toUpperCase(),active()&&d.title!=='DEPTH'?soft:mint];
+}
+function change(c,value){
+ const d=control(c.slot);
+ if(active()&&d.title!=='DEPTH'){
+   showPanelValue({name:'Travel',value:'Only Depth is live'});
+   return;
+ }
+ d.change(Math.max(d.min,Math.min(d.max,Math.round(value))));
+ drawEncoders(c);paintScreen();inspect(c);
+}
+function press(c){
+ const d=control(c.slot);
+ if(d.title==='MOVE'){
+   if(!active()&&!widthMove(mode)){reverse=!reverse;paintScreen()}
+ }else if(d.title==='DEPTH')change(c,d.v===100?0:Math.min(100,d.v+10));
+ else change(c,(d.v+1)%(d.max+1));
+}
+function state(){
+ const a=active(),t=now();
+ if(!a)return [mono?'MONO':running?'READY':'READY',-1];
+ const u=clamp((t-a.start)/a.duration);
+ if(t<a.start)return ['IN '+Math.ceil((a.start-t)*rate/a.beat)+' BEAT'+((a.start-t)*rate>a.beat?'S':''),-1];
+ return [a.release||a.natural||u>1-a.spec.fadeOut?'FADE OUT':u<a.spec.fadeIn?'FADE IN':'LIVE',u];
+}
+function graph(){
+ const [label,u]=state();
+ const spec=run?.spec||sync();
+ const beats=spec.bars*4;
+ const kit={n:Math.round(rate*60/p.bpm),bpm:p.bpm,gap:p.b[1]/100,trim:sound?.trim??1};
+ const X=x=>50+x*682,Y=y=>218+y*54;
+ const isPan=isBalance(mode);
+ const beat=Math.min(beats-1,Math.floor(Math.max(u,0)*beats));
+ const status=mono?'MONO':!p.stereo[0]?'WIDTH 0':label;
+ let s=labelAt(18,119,'TRAVEL',mint,35)+labelAt(184,119,name().toUpperCase(),cream,35);
+ s+=labelAt(735,119,status,run?'#ff9873':amber,32,'end');
+ s+=line(14,132,746,132,'#36534e',2);
+ for(let i=0;i<=beats;i++){
+   const x=X(i/beats);
+   if(beats>20&&i%4)continue;
+   s+=line(x,148,x,283,i%4?'#163131':'#335453',i%4?1.5:2);
+ }
+ s+=line(50,Y(0),732,Y(0),'#426462',1.8);
+ s+=labelAt(13,174,'L',soft,26)+labelAt(13,282,'R',soft,26);
+ let a=[],b=[],e=[];
+ const max=Math.max(300,beats*10);
+ for(let i=0;i<=max;i++){
+   const v=i/max,m=movement(spec.mode,v,beats,run?.phase||0,kit,spec.route);
+   const rel=run?.release;
+   const at=run&&run.start+v*run.duration;
+   const env=(rel&&at>rel.time?rel.current*(1-ease(at,rel.time,rel.time+rel.seconds)):fadeAt(spec,v))*amount*.01;
+   const mix=env*m.amount*(1-m.collapse)*(reverse?-1:1);
+   const pos=X(v).toFixed(1)+',';
+   const wide=widthMove(mode);
+   a.push(pos+Y(wide?-(mode===4?kit.trim:m.width)*.5*mix:m.f*mix).toFixed(1));
+   b.push(pos+Y(wide?(mode===4?kit.trim:m.width)*.5*mix:m.g*mix).toFixed(1));
+   e.push(pos+(284-138*env).toFixed(1));
+ }
+ s+='<polygon points="50,284 '+e.join(' ')+' 732,284" fill="#204540" opacity=".54"/>';
+ const path=(arr,col,w)=>'<polyline points="'+arr.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ s+=path(e,'#547974',2.8)+path(a,amber,5.6);
+ if(a.join(' ')!==b.join(' '))s+=path(b,mint,4);
+ if(u>=0)s+=line(X(u),143,X(u),286,cream,3.8)+circ(X(u),146,6,cream);
+ const info=isPan?['DRY', 'FX '+routes[route].toUpperCase()]:widthMove(mode)?['WIDTH','']:splitMove(mode)?['FOLD','GRIND']:['FX',''];
+ s+=labelAt(16,325,info[0],amber,28)+labelAt(126,325,info[1],mint,28);
+ s+=labelAt(461,325,(reverse&&!widthMove(mode)?'↔︎  ':'')+rates[grid].toUpperCase()+' SYNC',soft,26,'middle');
+ s+=labelAt(739,325,u<0?p.bpm+' BPM':'BAR '+(1+Math.floor(beat/4))+' • '+(beat%4+1),cream,28,'end');
+ return s;
+}
+
+function display(){
+ return '<g class="trace travelTrace" tabindex="0" role="button" aria-label="Travel. Tap to enlarge.">'+
+  rect(0,0,760,432,glass,8)+macroRail()+'<g class="travelGraph">'+graph()+'</g>'+
+  matrixEncoderRow()+rect(0,0,760,432,'transparent')+'</g>';
+}
+function exit(){editing=false}
+function toggle(){
+ const next=!isOpen();
+ selectBank(bank);
+ editing=next;previousPage=-1;cursor=hoverTime=null;
+ drawFace();
+}
+let timer;
+function tick(){
+ clearTimeout(timer);
+ if(!active())clear();
+ const state=!run?'idle':now()<run.start?'queued':'live';
+ const label=!run?'Travel':state==='queued'?'Cancel':run.release||run.natural?'Fading':'Release';
+ if(button.dataset.state!==state){
+   button.dataset.state=state;
+   button.setAttribute('aria-pressed',!!run);
+   if(available())drawFace();
+ }
+ button.lastElementChild.textContent=label;
+ button.setAttribute('aria-label',label);
+ const key=$('#reader [data-action=travel]');
+ if(key)key.textContent=label;
+ if(!run)return;
+ if(isOpen()){
+   const plot=graph();
+   for(const g of document.querySelectorAll('#device .travelGraph,#reader[open] .travelGraph'))g.innerHTML=plot;
+ }
+ timer=setTimeout(tick,40);
+}
+function init(){
+ const params=new URLSearchParams(location.search);
+ const requested=params.get('travel');
+ if(requested&&available()){
+   const i=moves.findIndex(s=>s.toLowerCase().replaceAll(' ','-')===requested);
+   if(i>=0)mode=ids[i];
+   const shape=fades.find(f=>f[2].toLowerCase()===params.get('fade'));
+   if(shape)[up,down]=shape;
+   toggle();
+ }
+ button.dataset.state='idle';
+}
+return {active,available,change,choke,clear,control,display,exit,follow,init,name,press,slot,swap,toggle,trigger,
+ get open(){return isOpen()},
+ dial:c=>c?.dial==='slot'&&isOpen(),
+ position:c=>{const d=control(c.slot);return d.v/d.max}
+};
+
+})();
 const defs={};
 function define(id,label,min,max,unit,tip,log=false,options=null){defs[id]={label,min,max,unit,tip,log,options}}
 function group(id,items){items.forEach((v,k)=>define(id+k,...v))}
@@ -4571,6 +5133,7 @@ function pickupHelp(slot){
 const potRotation=slot=>'rotate('+(shafts[slot-pageSize]*282-141)+')';
 const learning=()=>mapping?.source!==undefined;
 function selectBank(n){
+ travel.exit();
  resetMatrixShift();
  clearTimeout(returnTimer);
  for(const [id,d] of drags)if(d.c.dial==='slot')drags.delete(id);
@@ -4578,6 +5141,7 @@ function selectBank(n){
  bank=n&&!pages[edit].rows[n-1]?physicalPage(n):n;
 }
 function finishTurn(index){
+ if(travel.open)return;
  if(mode!=='once'||!bank||learning()||[...drags.values()].some(d=>d.c.dial==='slot'))return;
  // A hand on a fixed pot can keep playing as the encoder row returns.
  selectBank(0);drawFace(index);
@@ -4765,7 +5329,11 @@ function model(big,matrix=false){
  sockets(6.81,114.81+extra,['A IN','B IN','C IN','FOLD','MOTION',p?.fonderie?'BITE':'FOCUS','PUSH',p?.splitGrind?'SPLIT':'PEAK','F OUT','G OUT']);
  if(matrix){
    sockets(8,24,['SAG','TIME']);
-   if(matrixStudy.voice==='mixer')add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
+   if(matrixStudy.voice==='mixer'){
+     add('switch',295.1-fxOrigin,15.05,8.5,selectors[3].label,{action:'selectFX',tone:selectors[3].tone,i:3});
+     plate=0;
+     button(0,0,10,'Travel','travel',mint);
+   }
    return {controls,plates:[{...plates[0],hp:64,w:wHP(64)}],width:wHP(64),big};
  }
  return {controls,plates,width:wHP(hp+fhp),big};
@@ -4781,6 +5349,7 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const spin=(deg,inner)=>'<g transform="rotate('+deg+')">'+inner+'</g>';
 const rotation=key=>'rotate('+(physicalPosition(key)*282-141)+')';
 function dialState(c){
+ if(travel.dial(c))return travel.control(c.slot);
  if(wiper(c))return {...defs[c.key],v:wiperValue(c.key),unit:resolution(c.key),text:wiperText(c.key)};
  const k=assigned(c);
  if(c.dial==='macro'&&!c.screen){
@@ -4791,17 +5360,19 @@ function dialState(c){
  return {min:defs[k].min,max:defs[k].max,v:get(k),text:format(k),unit:resolution(k)};
 }
 function lit(c){
+ if(c.action==='travel')return !!travel.active();
  if(c.action==='monitor')return mono;
  if(c.action==='shift')return shifted;
  if(c.type==='switch')return p[selectors[c.i].field];
  if(c.action==='route')return blendActive()?(c.j?blendState(p,c.i).fx:p.on[c.i]):routes(c.i)[c.j];
  if(c.action==='edit')return (mapping&&!learning()?owner(mapping.key):edit)===c.i;
  if(c.action==='view')return true;
- if(c.action==='page')return physicalPage(bank)===c.i;
+ if(c.action==='page')return travel.open?c.i===4:physicalPage(bank)===c.i;
  if(c.action==='sub')return p.channels[1].anchor;
  return true;
 }
 function displaySlot(slot){
+ if(travel.open)return travel.slot(slot);
  if(learning()){
    if(slot===4)return ['EXIT','CANCEL',cream];
    const k=slots[slot+pageSize];
@@ -4894,7 +5465,8 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
    }
    svg+='</g>';
  });
- m.controls.forEach((c,n)=>{
+ m.controls.forEach((c,index)=>{
+   const n=m.liveControls?m.liveControls.indexOf(c):index;
    const {type,x,y,d,label,action,i,j,tone,plate}=c;
 
    if(face&&plate!==single)return;
@@ -4952,14 +5524,14 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
      }
      svg+=rect(-4.06,three?-7.75:-6.7,18.75,13.4,'none',1,'class="halo" stroke="'+tone+'" stroke-width=".45"');
    }else if(type==='encoder'){
-     const k=assigned(c),color=slotColor(k),R=5.68;
+     const k=assigned(c),color=travel.dial(c)?mint:slotColor(k),R=5.68;
      const assigning=mapping?.slot===c.slot;
      svg+='<g transform="scale('+(d/10)+')">'+circ(.3,.6,5.3,'#0006')+circ(0,0,5.15,'#0d1414')+circ(0,0,5,url('metal'));
      svg+=repeat(30,k=>spin(k*12,line(0,4.4,0,4.99,'#343b3c',.22)));
      svg+=circ(0,0,4.4,'#67716c')+circ(0,0,4.13,url('metal'))+circ(0,0,3.62,'#1b2a2a');
      svg+='</g>'+txt(0,1.06,c.slot+1,3.15,color);
      const arc=(v,t,cls)=>circ(0,0,R,'none','class="'+cls+'" stroke="'+t+'" stroke-width=".61" transform="rotate(129)" stroke-dasharray="'+v*R*4.92+' 500"');
-     svg+=arc(1,'#476064','track')+arc(assigning?1:position(k),assigning?cream:color,'amount');
+     svg+=arc(1,'#476064','track')+arc(assigning?1:travel.dial(c)?travel.position(c):position(k),assigning?cream:color,'amount');
      svg+=circ(0,0,R+.88,'none','class="halo" stroke="#fefee0" stroke-width=".42"');
    }else if(type==='jack'){
      svg+=use('socket')+(m.config?.flow==='matrix'?jackMark(label):'')+MA.socket(label,c.output,m.hp===36||c.sideways||m.config?.pattern)+circ(0,0,5.22,'none','class="halo" stroke="#fe602e" stroke-width=".5"');
@@ -4976,7 +5548,7 @@ function vector(prefix,interactive=false,withPlugs=false,single=-1,layout=m){
      const active=lit(c),r=d/2;
      svg+=circ(.12,.32,r+.56,'#08080666')+circ(0,0,r+.18,'#11120f')+circ(0,0,r-.58,active?(action==='hit'?'#f05429':action==='edit'?tone:action==='route'&&m.config?.flow==='matrix'?voiceInk(i):MA.gold):url('cap'),'class="keycap"');
      svg+=circ(0,0,r-.98,'none','stroke="#ffffff3d" stroke-width=".27"');
-     const symbol=action==='view'?'↻':action==='page'?['▶︎','V','S','↗︎','↔︎','T'][i]:action==='hit'?'HIT':action==='sub'?'S':action==='shift'?'⇧':action==='monitor'?'M':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i];
+     const symbol=action==='view'?'↻':action==='page'?['▶︎','V','S','↗︎','↔︎','T'][i]:action==='hit'?'HIT':action==='sub'?'S':action==='shift'?'⇧':action==='monitor'?'M':action==='travel'?'T':action==='route'&&!plate&&m.config?.flow!=='matrix'?'D':c.symbol||letters[i];
      svg+=txt(0,.94,symbol,action==='hit'?2.63:(!m.big&&action==='page')?2.36:3.04,active&&action!=='hit'?'#19201d':'#fff9ee');
      if(m.study)svg+=keyLegend(m,c);
      else if(action==='page'){
@@ -5630,7 +6202,7 @@ function drawEncoders(c){
      if(dial.dial==='macro')el.querySelector('.pointer').setAttribute('transform',potRotation(dial.slot));
      else if(dial.slot!==mapping?.slot){
        const arc=el.querySelector('.amount');
-       arc.setAttribute('stroke-dasharray',position(k)*arc.r.baseVal.value*4.92+' 500');
+       arc.setAttribute('stroke-dasharray',(travel.dial(dial)?travel.position(dial):position(k))*arc.r.baseVal.value*4.92+' 500');
      }
      if(dial.dial==='slot'&&matrixActive()&&bank===3&&
         (changed==='0shape'||changed==='1shape')){
@@ -5989,7 +6561,7 @@ function matrixArt(study,screen){
  return s;
 }
 function matrixLegend(c){
- if(matrixStudy.voice==='mixer'&&c.action==='monitor'){
+ if(matrixStudy.voice==='mixer'&&['monitor','travel'].includes(c.action)){
    return MA.ring(c.d/2+.24,MA.white,.27)+txt(0,c.legendY,c.label.toUpperCase(),2.62,MA.white);
  }
  if(c.action==='route'&&matrixStudy.pattern)return MA.ring(c.d/2+.24,voiceInk(c.i),.23);
@@ -6070,6 +6642,11 @@ function matrixHelp(c){
      'Shift for four more favourites. Press Play twice for SAG and three times for Setup.'};
  if(c.action==='page'&&c.i===3&&edit<2)return {name:'Scan',value:bank===6?'Vowels':layers[edit],
    help:'Mode, Position, End and Time. Shift for Source, '+(p.channels[edit].shape>=brownShape?'Drive':'Target')+', Pre-fold and Clip.'+(edit===1?' Press Scan twice for Vowels.':'')};
+ if(c.action==='travel')return {name:'Travel',value:travel.name(),help:'Tap to launch, cancel or release. Shift + Side opens Travel settings.'};
+ if(travel.dial(c)){
+   const d=travel.control(c.slot);
+   return {name:d.title,value:d.text,help:d.help};
+ }
  if(c.action==='monitor')return {name:'Mono check',value:mono?'Mono':'Stereo',help:'Listen to the center sum. The stereo settings stay in place.'};
  if(c.action==='edit'&&!mapping&&globalPages.includes(bank))return {name:'Edit '+letters[c.i],value:layers[c.i],help:'Jump straight to Voice from a global page. On a layer page the same key changes only the layer.'};
  if(matrixKeys.includes(c.key)){
@@ -6546,7 +7123,7 @@ function stripGaps(s){
  const across=Math.hypot(s.pitch,s.stagger)-s.cap;
  return 'Voice knob gaps '+vertical.toFixed(1)+' mm vertically and '+across.toFixed(2)+' mm within each pair';
 }
-const outputX=i=>230.65+27.5*i;
+const outputX=i=>230.65+20.8*i;
 const outputY=81.65;
 function mixerControls(s,find,control){
  for(let i=0;i<3;i++){
@@ -6554,7 +7131,7 @@ function mixerControls(s,find,control){
    Object.assign(control('edit',i),{y:32.1+17.4*i,d:s.keyCap});
  }
  Object.assign(control('view'),{y:84,d:s.keyCap,legendY:7.6});
- for(const [i,c] of [find('1subLevel'),find('s1'),find('s0'),control('monitor')].entries()){
+ for(const [i,c] of [find('1subLevel'),find('s1'),find('s0'),control('monitor'),control('travel')].entries()){
    Object.assign(c,{x:outputX(i),y:outputY,d:s.cap,legendY:8.5});
  }
 }
@@ -6591,7 +7168,7 @@ function mixerArt(s){
  let out=MA.wave(93,93.15,229,.34,2);
  for(let i=0;i<=3;i++)out+=stripRule(s,i);
  for(let i=0;i<3;i++)out+=voiceLink(i,matrixX(2*i,s)+s.dryLabelX,s.keyY+1.25,0);
- out+=MA.wave(219,70.6,42,.35,2)+MA.type(outputX(1.5),71.55,'OUTPUT',2.8,MA.gold)+MA.wave(280,70.6,43,.35,2);
+ out+=MA.wave(219,70.6,42,.35,2)+MA.type(outputX(2),71.55,'OUTPUT',2.8,MA.gold)+MA.wave(280,70.6,43,.35,2);
  out+='<g class="outputLink">'+MA.node(outputX(1.5),outputY)+'</g>';
  return out;
 }
@@ -6742,6 +7319,7 @@ function processorArt(geom){
  return s;
 }
 function choose(n){
+ travel.clear();
  textureUI?.reset(n);
  previousPage=-1;drags.clear();cursor=hoverTime=null;preset=n;p=reference(n);m=model(large,matrixActive());if(matrixActive())recallWipers();tools.reset(p.mods);edit=n<20||p.b[4]?1:p.a[4]?0:2;
  // Land on the active sound source instead of a silent voice.
@@ -6761,6 +7339,8 @@ let previousPage=-1;
 function activate(c,index,position){
  if(c.action==='shift'){toggleMatrixShift(index);return}
  const {action,i,j}=c;
+ if(action==='travel'){travel.trigger();return}
+ if(action==='page'&&i===4&&shifted&&!mapping&&travel.available()){travel.toggle();return}
  const repeated=previousPage===i;
  previousPage=action==='page'?i:-1;
  if(action==='selectFX'){
@@ -6786,6 +7366,7 @@ function activate(c,index,position){
  inspect(c);
 }
 function modify(c,v,index){
+ if(travel.dial(c)){travel.change(c,v);return}
  if(c.dial==='slot'&&learning())return;
  if(c.dial==='slot'&&c.slot===mapping?.slot){
    mapping.key=targets[clamp(Math.round(v),0,targets.length-1)];
@@ -6832,7 +7413,7 @@ device.onpointerdown=e=>{
  const pos=c.dial==='macro'?(c.screen?position(assigned(c)):shafts[c.slot-pageSize]):c.dial?d.v:physicalPosition(c.key);
  const drag={c,key:assigned(c),pos,x:e.clientX,y:e.clientY,moved:false,sideways:false};
  drags.set(e.pointerId,drag);
- if(c.dial==='slot'&&!mapping&&drags.size===1){
+ if(c.dial==='slot'&&!mapping&&!travel.open&&drags.size===1){
    clearTimeout(returnTimer);
    drag.timer=setTimeout(()=>{
      if(drags.get(e.pointerId)!==drag||drag.moved||drags.size!==1||mapping)return;
@@ -6872,7 +7453,8 @@ device.onpointermove=e=>{
 };
 function pressDial(c,index=m.controls.indexOf(c)){
  if(c.dial!=='slot')return;
- if(learning()||!bank)editSlot(c,index);
+ if(travel.dial(c))travel.press(c);
+ else if(learning()||!bank)editSlot(c,index);
  else if(numeric.includes(assigned(c))||bank===5&&shifted)numberEntry(assigned(c),index);
 }
 device.onpointerup=device.onlostpointercapture=device.onpointercancel=e=>{
@@ -6911,7 +7493,7 @@ device.onkeydown=e=>{
  if(['Enter',' '].includes(e.key)){
    e.preventDefault();
    if(!e.repeat){
-     if(c.dial==='slot'&&e.shiftKey&&!mapping)startAssignment(c,index);
+     if(c.dial==='slot'&&e.shiftKey&&!mapping&&!travel.open)startAssignment(c,index);
      else if(c.dial)pressDial(c,index);
      else if(!c.key)activate(c,index);
    }
@@ -7018,6 +7600,7 @@ function transfer(m,now){
    (now?knots.map(x=>circ(...xy(x),5.4,mint)).join(''):'');
 }
 function scopeMarkup(interactive){
+ if(travel.open&&interactive&&sound)return travel.display();
  if(!sound)return '';
  const name=viewNames[view].toUpperCase(),page=bank===3&&edit===2?'ENVELOPE':names[bank].toUpperCase();
  const dial=learning()?null:mapping||(interactive&&lastDial);
@@ -7062,6 +7645,7 @@ function cursorTime(){
  return null;
 }
 function refreshCursor(root,t){
+ if(root.classList.contains('travelTrace'))return;
  const elapsed=t??Math.min(sound.period,sound.delay+.12*sound.period);
  const visible=t!==null&&t<=duration();
  const needle=root.querySelector('.needle');
@@ -7097,6 +7681,7 @@ function paintScreen(){
  updateCursor();
 }
 function nextView(index){
+ travel.exit();
  lastDial=hoverTime=null;view=(view+1)%viewNames.length;
  if(view===1&&cursor>.05)cursor=null;
  drawFace(index);
@@ -7123,6 +7708,7 @@ function bindReader(){
  pages.querySelector('[data-action=shift]')?.remove();
  for(const button of transport.querySelectorAll('.control'))button.remove();
  key(transport,'monitor','Mono');
+ key(transport,'travel','Travel');
  const shift=key(pages,'shift','Shift');
  // The preview strip is another hit area for the same Shift key.
  const other=$('#readerOther');
@@ -7146,6 +7732,12 @@ function bindReader(){
    $(globalPages.includes(n)?'#readerGlobal':n<=4?'#readerLocal':'#readerExtra').append(el);
  }
 
+ if(travel.available()){
+   const moves=document.createElement('button');
+   moves.id='readerMoves';moves.textContent='Moves';
+   moves.onclick=()=>{if(!drags.size)travel.toggle()};
+   $('#readerGlobal').append(moves);
+ }
  for(let i=0;i<3;i++){
    const col=document.createElement('div'),sends=document.createElement('div');
    col.style.setProperty('--led',tones[i]);
@@ -7178,18 +7770,20 @@ function showReader(){
  for(const key of $('#readerDock').querySelectorAll('button.control')){
    const c=m.controls[key.dataset.n];
    key.setAttribute('aria-pressed',!!lit(c));
+   if(c.action==='travel')key.textContent=$('#stageTravel span').textContent;
    if(c.action==='shift'){
      key.textContent=mapping?'Cancel':'Shift';
      key.setAttribute('aria-label',key.textContent);
    }
  }
+ $('#readerMoves')?.setAttribute('aria-pressed',travel.open);
  const layer=letters[edit]+' · '+layers[edit];
  $('#readerLayerName').textContent=layer;
  $('#readerPages').style.setProperty('--led',tones[edit]);
  for(const el of reader.querySelectorAll('[data-page]')){
    const n=+el.dataset.page;
    el.hidden=!availablePage(edit,n);
-   el.setAttribute('aria-pressed',bank===n);
+   el.setAttribute('aria-pressed',!travel.open&&bank===n);
    if(n===3)el.textContent=pageTitle(n,edit);
  }
  const other=$('#readerOther');
@@ -7197,7 +7791,8 @@ function showReader(){
  if(!other.hidden){
    other.classList.toggle('base',shifted);
    other.setAttribute('aria-pressed',shifted);
-   const labels=encoderRowKeys(edit,bank,!shifted).map(slotName);
+   const labels=travel.open?[0,1,2,3].map(i=>travel.control(i,!shifted).title):
+     encoderRowKeys(edit,bank,!shifted).map(slotName);
    const caption=(shifted?'Main':'Shift')+' · '+labels.join(' · ');
    if(other.getAttribute('aria-label')!==caption){
      other.setAttribute('aria-label',caption);
@@ -7220,7 +7815,7 @@ function showReader(){
  readerHint();
 }
 function readerHint(){
- $('#readerHelp').textContent=learning()?'Tap M1–M4 on the bottom row to assign':
+ $('#readerHelp').textContent=travel.open?'Shift for fades, FX and sync · Tap Move to flip sides':learning()?'Tap M1–M4 on the bottom row to assign':
    mapping?'Slide to choose the assignment · Tap again to save':
    cursor!==null?'Drag to measure · Tap cursor to release':
    !matrixActive()?'Slide a value to edit · Hold a bottom value to assign':
@@ -7264,6 +7859,7 @@ for(const host of [device,$('.scope svg'),$('#reader svg')]){
  host.addEventListener('pointerdown',e=>{
    const trace=e.target.closest('.trace');
    if(!trace||e.button!==0||scrub)return;
+   if(trace.classList.contains('travelTrace')){if(panel)openReader();return}
    host.setPointerCapture(e.pointerId);
    const t=timeAt(e,trace);
    scrub={host,panel:trace.closest('article')||host,id:e.pointerId,x:e.clientX,y:e.clientY,
@@ -7293,6 +7889,10 @@ for(const host of [device,$('.scope svg'),$('#reader svg')]){
  host.addEventListener('lostpointercapture',e=>{if(scrub?.id===e.pointerId)scrub=null});
  host.addEventListener('keydown',e=>{
    if(!e.target.closest('.trace'))return;
+   if(e.target.closest('.travelTrace')){
+     if(panel&&e.key==='Enter')openReader();
+     return;
+   }
    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[e.key];
    if(panel&&e.key==='Enter'){e.preventDefault();openReader();return}
    if(delta)cursor=clamp((cursorTime()??0)+delta*(e.shiftKey ? .01 : .001),0,duration());
@@ -7346,6 +7946,7 @@ function variableLoop(player,master,patch,mono,show){
   function receive(next){
     if(!valid())return;
     const time=player.queue(master,mono?next.audio:next.left,mono?next.audio:next.right);
+    travel.swap(next,time);
     const ready=()=>{
       if(!valid())return;
       const wait=time-master.context.currentTime;
@@ -7390,6 +7991,7 @@ function begin(keep){
  const {audio,left,right}=sound;
  player.play(master,mono?audio:left,mono?audio:right,running,keep);
  if(running&&player.current){
+   travel.follow(keep);
    const active=p;
    variableLoop(player,master,linked?p:{...p,bypass:true,muteGrind:true},mono,next=>{
      if(p!==active||queued)return;
@@ -7409,7 +8011,7 @@ function syncTransport(){
    button.textContent=running?'■ Stop':'▶︎ Loop';
  }
 }
-function stop(){running=false;if(audioCtx)player.stop(audioCtx.currentTime);syncTransport();refresh()}
+function stop(){travel.clear();running=false;if(audioCtx)player.stop(audioCtx.currentTime);syncTransport();refresh()}
 // Request media playback on a user gesture, before play(), AudioContext or resume().
 // A restored WebKit tab can still report "playback" after losing its audio
 // category. Send a new transition on first use and after leaving the page.
@@ -7436,6 +8038,7 @@ function connectAudio(){
  return master;
 }
 async function hit(loop=false){
+ if(!loop)travel.clear();
  if(loop&&running){stop();return}
  try{
    connectAudio();
@@ -7484,7 +8087,7 @@ $('#print').onclick=()=>{printSheets();window.print()};
 window.onbeforeprint=printSheets;
 const showSound=soundBrowser({
  current:()=>preset,connect:connectAudio,
- pause:()=>player.stop(audioCtx.currentTime),
+ pause:()=>{travel.clear();player.stop(audioCtx.currentTime)},
  resume:()=>{if(running){rebuild(false);begin(false);updateCursor()}},
  load:i=>{
    if(!linked)$('#link').click();
@@ -7500,6 +8103,7 @@ const tools=motionUI({
  choke:()=>{
    if(!player.current||!p.on[2]||!p.c[4])return;
    const mix=withoutTexture(linked?p:{...p,bypass:true,muteGrind:true},sound);
+   travel.choke(p.mods.choke*.001);
    player.choke(master,mono?mix.audio:mix.left,mono?mix.audio:mix.right,p.mods.choke*.001);
  }
 });
@@ -7591,17 +8195,19 @@ function fitStage(){
  if(!box.width||!box.height)return;
  const sx=box.width/panel.width,sy=box.height/panel.height;
  const scale=Math.min(sx*1.08,sy);
- // On the landscape player only, tighten the three output pots from
- // 27.5 to 22 mm pitch, leaving room for two thumb-sized buttons.
- const pitchChange=active&&mixer&&innerWidth>innerHeight?-5.5:0;
+ // Leave room for the transport without moving the physical drawing.
+ const compact=active&&mixer&&innerWidth>innerHeight;
+ const first=outputX(0)-3.1;
+ const end=compact?($('#stagePlay').getBoundingClientRect().left-box.left)/sx:0;
+ const pitchChange=compact?Math.min(17.25,(end-first-9.05)/2)-(outputX(1)-outputX(0)):0;
  const link=face.querySelector('.outputLink');
- if(link)link.setAttribute('transform',translate(1.5*pitchChange,0));
+ if(link)link.setAttribute('transform',translate(compact?1.5*pitchChange-3.1:0,0));
  for(const part of face.querySelectorAll('.control, .mount')){
    const base=part.dataset.mountAt??part.getAttribute('transform');
    if(active){
      part.dataset.mountAt=base;
      const key=pitchChange&&m.controls[part.dataset.n]?.key;
-     const shift=key==='s0'?2*pitchChange:key==='s1'?pitchChange:0;
+     const shift=key==='s0'?2*pitchChange-3.1:key==='s1'?pitchChange-3.1:key==='1subLevel'?-3.1:0;
      part.setAttribute('transform',base+(shift?' '+translate(shift,0):'')+' scale('+scale/sx+' '+scale/sy+')');
    }else if(part.dataset.mountAt){
      part.setAttribute('transform',base);
@@ -7691,6 +8297,7 @@ function initFullscreen(){
  expand.onclick=maximize;
  leave.onclick=close;
  $('#stagePlay').onclick=startStageLoop;
+ $('#stageTravel').onclick=travel.trigger;
  more.onclick=()=>menu(!root.classList.contains('stageMenu'));
  document.addEventListener('pointerdown',e=>{
    if(root.classList.contains('stageMenu')&&!bar.contains(e.target)&&!more.contains(e.target))menu(false);
@@ -7889,6 +8496,7 @@ function initTextureLab(){
 }
 
 initFullscreen();
+travel.init();
 textureUI=initTextureLab();
 // Download mode, shared by BAMBAM and Forge. The page renders the sound.
 // This strip trims it, draws it, plays it and saves it as a WAV.

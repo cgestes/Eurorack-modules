@@ -4,11 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const player = path.resolve(__dirname, '../../../prototypes/bambam-widths.html');
 const src = fs.readFileSync(player, 'utf8').split('<script id="synth">')[1].split('</script>')[0];
-const hook = 'let s=highPass[0]*shifted[j];';
-assert.equal(src.split(hook).length, 2, 'Review the Side filter tap in spread()');
-const tapped = src.replace(hook, 'if(arguments[4]) return shifted.slice(half,half+n);' + hook);
 const {render, renderMix, patchAt, spread, highPass, rate} =
-  Function(tapped + ';return {render, renderMix, patchAt, spread, highPass, rate}')();
+  Function(src + ';return {render, renderMix, patchAt, spread, highPass, rate}')();
 assert.equal(rate, 48000);
 const kernel = Float64Array.from([...highPass.slice(1).reverse(), ...highPass]);
 

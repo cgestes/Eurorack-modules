@@ -88,7 +88,7 @@ let html = read(path.join(__dirname,'live.html'));
 for (const [hook, value] of Object.entries({
   '/* PLAYBACK */': read(path.resolve(pages,'../shared/bambam/playback.js')),
   '/* CONTROLS */': read(path.join(__dirname,'controls.js')),
-  '/* ENGINE */': read(path.join(__dirname,'phrase.js')),
+  '/* ENGINE */': read(path.join(__dirname,'movement.js'))+'\n'+read(path.join(__dirname,'phrase.js')),
   '/* LISTENER */': read(path.join(__dirname,'listener.js')),
   '/* STEMS */': JSON.stringify(data)
 })) {

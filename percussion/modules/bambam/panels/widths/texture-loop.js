@@ -14,6 +14,7 @@ function variableLoop(player,master,patch,mono,show){
   function receive(next){
     if(!valid())return;
     const time=player.queue(master,mono?next.audio:next.left,mono?next.audio:next.right);
+    travel.swap(next,time);
     const ready=()=>{
       if(!valid())return;
       const wait=time-master.context.currentTime;
