@@ -6,7 +6,7 @@ Upload the two ZIPs separately.
 
 [Play fullscreen](../../prototypes/Tapage.html?fullscreen=1) · [Play the offline prototype](../../prototypes/Tapage.html) · [Fitted 10 HP panel](Tapage-10HP.png) · [Rack view](Rack.png) · [Prototype controls](Preview.png) · [Compare widths](Comparison.png) · [Print the 10 HP fit study](output/pdf/Tapage-1-to-1.pdf)
 
-**M2.0** fits six independent clocks, four transport outputs, eight keys and a push encoder into 10 HP. The three largest numbers always show the current pattern, bar and beat. When the bottom strip is free it shows the six clock settings. A dash means muted.
+**M2.0** fits six independent clocks, four transport outputs, eight keys and a push encoder into 10 HP. The home screen shows the current pattern, bar and beat in large digits. When the bottom strip is free it shows the six clock settings. A dash means muted.
 
 [Assembly and routed layers](output/pdf/Tapage-M2-Boards.pdf) · [Six schematic sheets](output/pdf/Tapage-M2.pdf) · [Pico 2 screen test](firmware/README.md) · [KiCad panel render](Panel-M2.png) · [Engineering notes](hardware/README.md) · [Selected parts](hardware/BOM.csv) · [Panel and board positions](hardware/Fit.svg) · [Nocturne bus](hardware/EXP-26.csv)
 
@@ -30,21 +30,22 @@ On the 10 HP panel, three lines weave down each side of the centred display. The
 
 Tap **Fullscreen** or turn a phone sideways. The mint corners ask the browser to hide its toolbars. Tap **More → Exit fullscreen** to return to the panel. The running clock, monitor and pending edits stay together. Use `?fullscreen=1` to keep the player in both orientations or `?fullscreen=0` to disable automatic entry.
 
-The eight keys and the push encoder operate the clock. The jacks and screen are passive. The lamps follow the signals and the LCD identifies the selected clock.
+The eight keys and the push encoder operate the clock. The jacks and screen are passive. The lamps follow the signals. The strip below the controls shows what turning, pushing, holding and OUT will do next.
 
 - Pick **Beat**, **Bar** or **PTN** before a change. Tap **Ramp** to cycle the transition time. Drag or scroll the encoder to preview the tempo and press to arm it. Hold **PTN** and turn the encoder with a second finger to change pattern length.
-- Press **OUT** and use **− / +** to select A–F. [Nocturne](../../prototypes/Nocturne.html?fullscreen=1) adds G–L. Turn and press the encoder or use the four gold ratios on the top row. Press **OUT** again for tempo.
-- On a keyboard use **Q** for OUT, **1 / 2 / 3 / R** for the top row, **− / +** for the nudge keys and **Space** for play/stop. The up and down arrows turn the encoder and **Enter** presses it. Hold **3** and use the arrows to change pattern length.
+- Press **OUT** or push the idle encoder. Turn to browse A–F. [Nocturne](../../prototypes/Nocturne.html?fullscreen=1) adds G–L. Push to edit the ratio, turn and push to confirm. **OUT** returns to tempo.
+- Hold the encoder for **Config**. Turn for beats per bar, push for bars per pattern, then push for patterns per loop. One more push saves.
+- On a keyboard use **Q** for OUT, **1 / 2 / 3 / R** for the top row, **− / +** for the nudge keys and **Space** for play/stop. The up and down arrows turn the encoder and **Enter** presses it. Hold **Enter** for Config. Hold **3** and use the arrows to change pattern length.
 - **Listen** and **Mute** change browser audio only. Choose **Groove** under **More** to hear the selected output and C together.
 
 ## Set a clock
 
-1. Choose **Beat**, **Bar** or **PTN** for the next change. Press **OUT**. Use **− / +** to select a jack from **A** to **F**. Selection wraps in either direction.
-2. Tap **÷4, ÷2, ×2 or ×4** on the top row. For other settings, turn the dial and press to confirm. Press without turning for **×1**.
-3. Choose another jack to prepare more changes. Each keeps its own deadline. Tap a waiting choice again to cancel that edit. Choosing the current ratio clears any pending change on that jack and preserves its phase.
+1. Choose **Beat**, **Bar** or **PTN** for the next change. Press **OUT**. Turn the encoder to select a channel. **− / +** also move through the channels. Selection wraps in either direction.
+2. The solid mint tile shows the channel under the encoder. Push to move to its ratio. The channel stays outlined as you turn. Push again to arm the preview and return to browsing. A push without a turn leaves that channel unchanged. The four gold keys still select **÷4, ÷2, ×2 or ×4** directly.
+3. A gold line under a channel marks a queued change. Each channel keeps its own deadline. Tap a waiting shortcut again or set the current live ratio to cancel that edit. This preserves the channel’s phase.
 4. Press **OUT** again to return to tempo. Changing a clock never sends reset. Only the edited output starts a new pulse train when its change lands.
 
-In the editor outside fullscreen, click a jack or its letter to select it in either mode. The buttons show the live setting and an arrow to any queued setting. Solid gold in the ratio grid is live. A dashed outline is pending. **A S D F G** play ÷4 through ×4, **Z X C V B** choose the five alternate rhythms and **Q** toggles OUT. The browser remembers applied settings when local storage is available. Reloading discards pending edits.
+In the editor outside fullscreen, click a jack or its letter to select it in either mode. The buttons show the live setting and an arrow to any queued setting. Solid gold in the ratio grid is live. A dashed outline is pending. **A S D F G** play ÷4 through ×4, **Z X C V B** choose the five alternate rhythms and **Q** toggles OUT. The browser remembers applied settings when local storage is available. Reloading discards pending tempo and ratio edits.
 
 | Setting | Clock pulses in 4/4 |
 | --- | --- |
@@ -65,19 +66,30 @@ All ratios are relative to one master quarter note. Each new setting starts on i
 Open the HTML file. The clock starts silently at 128 BPM. Stop, choose four bars per pattern and start again. The browser's **Click** monitor plays the master beat and a brighter tick from the selected output. In **Groove**, the kick follows the master, the hat follows the selected jack and the bass sequencer follows C. The proposed hardware has no audio path.
 
 1. Select **PTN**. Tap **Ramp** three times for four bars. Drag the dial upward to 136 BPM and press it. Live tempo stays at 128.
-2. Before the pattern ends, press **OUT**. Choose B with **+** and tap **×4**. Step to C and tap **÷2**. The gold strip confirms the selected change. In the editor, two rows of dots compare its live pulses with the beat.
-3. Watch the current block turn gold and count the last four beats. On the first beat of the next pattern, B and C both switch and tempo starts climbing. The ramp reaches 136 on the following pattern's first beat.
+2. Before the pattern ends, press **OUT**. Choose B with **+** and tap **×4**. Step to C and tap **÷2**. Look for a gold mark under both B and C. In the editor, two rows of dots compare its live pulses with the beat.
+3. Watch the beat strip and count down the last four beats. On the first beat of the next pattern, B and C both switch and tempo starts climbing. The ramp reaches 136 on the following pattern's first beat.
 4. Exit OUT and cycle **Ramp** back to **Step**. Choose **Bar** and tap **−** twice. The next downbeat lands at 134 BPM. Hold **+** briefly to bring the beat forward without changing that setting.
 
 The editor’s graph shortcuts queue a four-bar ramp from the current nominal tempo at the selected boundary. They also leave Ramp set to four bars.
 
+## Config
+
+Hold the encoder still for **550 ms**. Config opens on the first row. Turn to change the highlighted value. Push to move down, then push on the last row to save. The menu stays open until you save or cancel.
+
+| Field | Range | Default | Jump key |
+| --- | --- | --- | --- |
+| Beats per bar | 1–16 quarter notes | 4 | BEAT |
+| Bars per pattern | 1–32 | 8 | BAR |
+| Patterns per loop | 1–99 | 99 | PTN |
+
+**− / +** move between rows. Hold the encoder again or press **RAMP** to save from any row. **OUT** cancels the draft. All three values take effect together at the next pattern, or immediately when stopped. Stop also accepts a saved change. The standalone player remembers saved Config values when storage is available. The rack saves them with each module.
+
 ## Reading the clock
 
-A beat is a quarter note. Four beats make a bar. A pattern is a local group of **1, 2, 4, 8, 16 or 32 bars**, initially eight. It can represent a sequencer loop or a longer mix phrase. Set its length to the interval at which you want to make changes. For example, two repeats of a four-bar loop can form one eight-bar mix pattern.
+A beat is a quarter note. For example, 7 beats × 3 bars × 2 patterns gives a 42-beat loop. The pattern counter goes from 01 to 02 and back to 01. The clock keeps running without a RESET pulse. An output that spans a bar or loop keeps its phase.
 
-- Pattern counts consecutive groups from Start, 01 through 99, then 01. Bar counts from 01 inside each pattern. Beat counts 1 to 4. The strip marks groups of four bars with a larger gap.
-- The countdown includes the current partial bar. In the last bar it counts beats including the one sounding. At beat 4, one beat remains until the change.
-- Hold **PTN** and turn to change length, or use the length buttons in the editor. The current pattern finishes at its original length. Stop accepts the selected length immediately.
+- The strip on the home screen marks groups of four bars with a larger gap. In other meters the length field shows beats × bars. The countdown includes the current partial bar and switches to beats during the last bar.
+- Hold **PTN** and turn to step through the 1, 2, 4, 8, 16 and 32 bar presets, also available in the editor. Config allows every value in between.
 - The clock cannot infer another device's pattern ID from pulses. The patch can keep instruments aligned from a common reset if their lengths and advance rules agree. A device that loops A01 twice may still show A01 when Tapage reads 02. Displaying actual external slots would require explicit pattern data and a defined source of truth.
 
 ## Performance controls
@@ -90,8 +102,9 @@ A beat is a quarter note. Four beats make a bar. A pattern is a local group of *
 | Tap − / + in tempo mode | Queue a 1 BPM change on release. Repeated taps add to the target. During a ramp they adjust its destination via a new command. |
 | Hold − / + in tempo mode for 220 ms | Bend by −3% or +3% immediately after the hold threshold. Release restores the underlying tempo and keeps the phase correction. |
 | Ramp | Cycle Step, 1, 2, 4, 8 and 16 bars. The selection persists. |
-| Turn encoder | Preview a target, 40 to 240 BPM, or a ratio in OUT mode. Drag vertically or horizontally in the browser, or use the wheel. In the editor, Shift gives 0.1 BPM steps. |
-| Press encoder | Commit a preview. With no preview, OUT mode selects ×1. In tempo mode it cancels the pending tempo command or holds the current point of a running ramp. |
+| Turn encoder | Preview a target, 40 to 240 BPM. In OUT, browse channels or adjust the selected ratio. Drag vertically or horizontally in the browser, or use the wheel. In the editor, Shift gives 0.1 BPM steps. |
+| Press encoder | Confirm a preview. In tempo mode with no preview, cancel the pending tempo change, freeze a running ramp or open the channel picker if idle. In OUT, switch between channel and ratio. |
+| Hold encoder | Open Config. Inside Config, hold again to save. |
 | Start / stop | Start at 01 / 01 / 1 with reset. Stop clears pending changes and rewinds while retaining the current nominal tempo and all six live settings. Stopped edits set the starting values directly. |
 
 The clock holds one pending tempo command and one per jack. A new choice replaces only the command for its destination. A running ramp continues until a new tempo command starts, then the replacement begins at the instantaneous nominal BPM. Clock changes are discrete even during a ramp.
@@ -113,7 +126,7 @@ A–F show their defaults above. RUN stays high during playback. RESET fires at 
 
 The embedded transport represents one quarter note as 1,680 integer units. Its internal 24 PPQN grid uses 70 units per interval, even if all six clocks are off. A clock at n:d uses 1,680 × d / n units. A 7:4 interval is exactly 960 units. The engine advances to the earliest grid or output event, applies every due edit and emits coincident edges once. Each changed clock starts a new phase on that event. Other clocks keep their original phase. Muting suppresses the pulse on the chosen boundary.
 
-A tempo step changes the intervals after the chosen edge. For a ramp over N bars, nominal BPM at beat offset b is the starting BPM plus the difference to target multiplied by b / (4N). Integrating the reciprocal tempo gives elapsed time. The ramp from 128 to 136 over four bars lasts 16 beats, about 7.275 seconds. A temporary bend changes elapsed seconds while preserving the number of beats.
+A tempo step changes the intervals after the chosen edge. A ramp uses the number of beats per bar at its start, including a meter change on that downbeat. A later meter change preserves its duration in beats. For a ramp over N bars of M beats, nominal BPM at beat offset b is the starting BPM plus the difference to target multiplied by b / (MN). Integrating the reciprocal tempo gives elapsed time. In 4/4 the ramp from 128 to 136 over four bars lasts 16 beats, about 7.275 seconds. A temporary bend changes elapsed seconds while preserving the number of beats.
 
 The browser predicts 90 ms ahead for Web Audio and draws the position separately. Indicators stretch short pulses for visibility. Monitor audio is synthesized locally. A backgrounded tab, audio buffering or a stalled browser can affect playback. This simulation sends no MIDI or jack voltages.
 

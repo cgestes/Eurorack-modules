@@ -70,10 +70,16 @@ void present(bool first) {
 // Repeatable bench scenes. The second matches the browser's exported LCD.
 const View scenes[]={
     {1,1,1,8,0,0,"8 BARS","PTN 02 IN 8 BARS","@ INT ~ BPM","128.0","NEXT BAR","STEP","A*1 B*2 C*4 D*24 E*3 F/2"},
-    {3,7,2,8,96,1,"8 BARS","PTN 04 IN 2 BARS","@ INT ~ BPM","128.0","PTN ~ 4B RAMP","> 136.0","OUT B 5:4 > *2 ~ PTN IN 2 BARS"},
+    {3,7,2,8,96,1,"","","","128.0","CH B","5:4 > *2","ARMED *2 ~ PTN IN 2 BARS",
+     Channels,1,4,{},0,6,{"*1","5:4","*4","*24","*3","/2"}},
     {3,8,4,8,240,1,"8 BARS","PTN 04 IN 1 BEAT","@ INT ~ BPM","128.0","PTN ~ 4B RAMP","> 136.0","OUT B 5:4 > *2 ~ PTN IN 1 BEAT"},
     {4,2,1,8,0,0,"8 BARS","PTN 05 IN 7 BARS","@ INT ~ BPM","130.0","RAMP ~ 3 BARS","> 136.0","PUSH TO HOLD"},
-    {99,32,4,32,238,1,"32 BARS > 16","PTN 01 IN 1 BEAT","@ INT ~ BPM","240.0","BEAT ~ 16B RAMP","> 140.0","OUT A /16 > *24 ~ PTN IN 1 BEAT +5"}
+    {99,32,4,32,238,1,"32 BARS > 16","PTN 01 IN 1 BEAT","@ INT ~ BPM","240.0","BEAT ~ 16B RAMP","> 140.0","OUT A /16 > *24 ~ PTN IN 1 BEAT +5"},
+    {2,3,7,9,175,0,"","","","128.0","CH H","/8 > *2","ARMED *2 ~ PTN IN 7 BARS",
+     Channels,1,7,{},6,2,{"/4","/8","/16","3:2","5:4","7:4"}},
+    {2,3,7,9,175,0,"","","","128.0","CH A","5:4","LIVE *1 ~ NEXT BAR",
+     Ratio,0,7,{},0,0,{"*1","*2","*4","*24","*3","/2"}},
+    {4,9,16,9,255,0,"","","","128.0","NEXT PTN","","",Config,0,16,{16,32,99}}
 };
 }
 int main(){

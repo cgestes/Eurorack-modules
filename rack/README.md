@@ -188,7 +188,7 @@ The front is the paired clock player, in a frame. Its screen and keys work as th
 
 Nocturne has no page of its own. Directly right of a Tapage, the frame of that Tapage covers both, clocks G to L come out, and the nine inputs take cables.
 
-- Tempo, pattern length, WHEN, ramp and the twelve ratios are saved with the rack, each time a hand changes one of them on the panel. A tempo that only a jack commands is not saved.
+- Tempo, beats per bar, bars per pattern, patterns per loop, WHEN, ramp and the twelve ratios are saved with the rack, each time a hand changes one of them on the panel. A tempo that only a jack commands is not saved.
 - The jacks run about 30 ms behind the screen, so RESET and RUN act that much late.
 - CLK follows the tempo of the pulses it gets, not their phase.
 
@@ -243,7 +243,7 @@ After rebuilding the catalogue, run `node rack/tools/render_bambam.cjs` to refre
 
 **Fullscreen simulates the physical module.** Keep the same controls, modes and gestures. Allow the layout to adapt to the screen. A jack carries a signal, a lamp indicates it and a non-touch display is read-only. Clicking or tapping any of them must leave the module alone. Keyboard equivalents should operate the corresponding physical control in its current mode.
 
-Keep monitoring, browser fullscreen and simulated external sources separate from the panel. Reserve editing shortcuts for the editor and cable patching for the rack. Test both touch and mouse input on the passive parts as well as the controls. For example, on Tapage press **OUT**, then **− / +** to select a clock and turn and press the encoder to set its ratio.
+Keep monitoring, browser fullscreen and simulated external sources separate from the panel. Reserve editing shortcuts for the editor and cable patching for the rack. Test both touch and mouse input on the passive parts as well as the controls. For example, on Tapage press **OUT**, turn the encoder to select a clock, then push, turn and push again to set its ratio. Hold the encoder for Config.
 
 From the repository root, use Python 3.11 or newer. The first two commands use only the standard library.
 

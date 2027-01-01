@@ -286,7 +286,7 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 #deck{display:grid;grid-template-columns:100%;padding:1cqh 1.65% 0}
 .paired #deck{grid-template-columns:minmax(0,1fr) min(30%,26cqh);gap:1%}
 #front{container:front / size}
-#strips{width:100%;height:100%;display:grid;grid-template:72% 28% / 1fr 1fr}
+#strips{width:100%;height:100%;display:grid;grid-template:72% 8% 20% / 1fr 1fr}
 #strips>div,#expander{display:grid;place-items:center;container-type:size}
 #screenSlice,#keySlice{position:relative;width:50.5em;overflow:clip;pointer-events:none}
 #screenSlice{height:36.2em;font-size:min(calc(100cqw / 50.5),calc(100cqh / 36.2))}
@@ -303,14 +303,30 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 #keySlot .pad span.pm{top:-.44em;font:500 4.55em/.75 Arial,sans-serif}
 #keySlot #minus .pm{top:1.62em}
 #stage .port{pointer-events:none}
-#strips #stagePorts{grid-column:1/-1;grid-template-columns:repeat(10,1fr);margin:0 1.5%;border-top:1px solid var(--rail)}
+#strips #gestures{grid-column:1/-1;display:flex;justify-content:center;gap:4%;margin:0 1.5%;border-block:1px solid var(--rail);pointer-events:none}
+#gestures>span{font:600 clamp(10px,min(2.15cqw,57cqh),22px)/1 Arial;white-space:nowrap}
+#gestures b{font:600 .85em var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mint);margin-right:.45em}
+#strips #stagePorts{grid-column:1/-1;grid-template-columns:repeat(10,1fr);margin:0 1.5%}
 #stagePorts .port{position:relative;left:auto;top:auto;transform:none;font-size:min(.84cqw,5.75cqh);margin-top:4.15em;outline:.24em solid var(--hot);outline-offset:.25em}
 #stagePorts .port:nth-child(4),#stagePorts .port:nth-child(5){order:1}
 #stagePorts .port:nth-child(n+9){order:2}
 #expander{border-left:1px solid var(--rail)}
 #expander #night{font-size:min(calc(98cqw / 40.3),calc(100cqh / 128.5));box-shadow:none}
+/* Give the LCD the full strip height on wide phones and use the panel
+   width for pixels when the expander leaves a narrow portrait column. */
+@container front (aspect-ratio > 2/1){
+  #screenSlice{height:31.6em;font-size:min(calc(100cqw / 50.5),calc(100cqh / 31.6))}
+  #screenSlot{top:-10.85em}
+}
+@container front (aspect-ratio < 9/20){
+  #screenSlice{width:39em;height:31.6em;font-size:min(calc(100cqw / 39),calc(100cqh / 31.6))}
+  #screenSlot{top:-10.85em;left:-5.75em}
+}
 @container front (aspect-ratio < 1/1){
-  #strips{grid-template:34% 38% 28% / 100%}
+  #strips{grid-template:33% 37% 7% 23% / 100%}
+  #gestures>span{display:grid;justify-items:center;gap:.22em;font-size:clamp(10px,min(4cqw,33cqh),20px)}
+  #gestures b{margin:0}
+  #strips #gestures{justify-content:space-evenly;gap:0}
   #strips #stagePorts{grid-template-columns:repeat(5,1fr)}
   #strips #stagePorts .port{order:0;font-size:min(1.67cqw,2.9cqh)}
 }
@@ -788,7 +804,7 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   <button class="pad row2" style="--x:8.5em" id="run" title="Start or stop and rewind · Space" aria-label="Start or stop">
     <svg viewBox="0 0 30 20"><path d="M0 0L15 10 0 20zM18 4h12v12H18z"/></svg>
   </button>
-  <button class="pad row2" style="--x:20em" id="out" title="Select a clock with − / +, then choose its ratio · Q"><svg class="keycap" role="img" aria-label="OUT" viewBox="0 0 6.4 2.4"><use href="#key-OUT"/></svg></button>
+  <button class="pad row2" style="--x:20em" id="out" title="Turn the encoder to choose a clock, then push for ratio · Q"><svg class="keycap" role="img" aria-label="OUT" viewBox="0 0 6.4 2.4"><use href="#key-OUT"/></svg></button>
   <button class="pad row2" style="--x:31.5em" id="minus" aria-label="Decrease tempo" title="Tap for −1 BPM, hold to slow down"><span class="pm">−</span></button>
   <button class="pad row2" style="--x:43em" id="plus" aria-label="Increase tempo" title="Tap for +1 BPM, hold to speed up"><span class="pm">+</span></button>
   <button id="encoder" title="Drag to set the target. Press to arm or cancel." aria-label="Tempo encoder, press to arm or cancel"><span id="dial"></span></button>
@@ -804,7 +820,7 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   <p class="compact">Place a 12 mm knob over the dial and 5.5 mm caps over the keys. Pinch and push it without touching the keys. Fill both jack rows with your usual cables. Can you pull a middle plug without disturbing its neighbours?</p>
   <p class="wide">Place a 12 mm knob over the dial and patch dummy cables along both rows. Grip the dial from each side. Check clearance against Ramp, + and the module on the right.</p>
   <h3>04 &nbsp; Rehearse a change</h3>
-  <p>Select Bar, then tap OUT. Use − / + to choose B and tap ×4. Select C and turn the dial to 5:4. Push to arm. Can you confirm both changes without losing the bar count?</p>
+  <p>Select Bar, then tap OUT. Turn to B and tap ×4. Turn to C, push, then turn to 5:4 and push to arm. Can you confirm both changes without losing the bar count?</p>
 </div>
 <aside aria-label="Prototype controls">
   <header>
@@ -862,7 +878,7 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   </section>
   <section>
     <dl class="hints">
-      <dt>Outputs</dt><dd>OUT, then − / + to select. Tap a ratio or dial it in.</dd>
+      <dt>Outputs</dt><dd>OUT, turn to select, push for ratio. Hold for Config.</dd>
       <dt>Tempo</dt><dd>Exit OUT. Tap − / + to step, hold to bend.</dd>
     </dl>
     <footer>
@@ -882,12 +898,13 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
 <h2>Playing Tapage</h2>
 <p>The demo starts silently. <b>Click</b> monitors the beat and the selected output. In <b>Groove</b>, the kick follows the beat, the hat follows your selection and the bass sequencer follows C.</p>
 <h3>Set an output</h3>
-<p>Choose <b>Beat</b>, <b>Bar</b> or <b>PTN</b>. Tap <b>OUT</b> and use <b>− / +</b> to select A–F. Tap a gold ratio on the top row or turn the encoder and press it. Press without turning for ×1. Tap <b>OUT</b> again to return to tempo.</p>
+<p>Choose <b>Beat</b>, <b>Bar</b> or <b>PTN</b>. Tap <b>OUT</b> and turn the dial to browse A–F. Push to edit the ratio, turn to preview it and push to confirm. The four gold keys set common ratios directly. Tap <b>OUT</b> again for tempo.</p>
 <p>Each clock has its own pending change. Tap a waiting choice again to cancel it. A new setting starts on the chosen boundary. While stopped, edits apply immediately. This browser remembers applied ratios when local storage is available.</p>
 <p>In the editor, click any clock jack or its letter above the ratios. Arrows show pending changes next to each live setting. Solid gold is live and a dashed outline means queued. The pulse display follows the selected jack.</p>
 <p>Try <b>5:4</b> or <b>7:4</b> for five or seven pulses over four beats. <b>2:3</b> runs across the bar line. <b>×24</b> gives 24 pulses per quarter note. <b>OFF</b> mutes one jack.</p>
 <h3>Count the mix</h3>
-<p>Four beats to a bar. Pattern counts groups of bars from Start, wrapping from 99 to 01. It cannot read a sequencer’s pattern slot. The white block marks this bar. The countdown includes the current bar and switches to beats on the final bar.</p>
+<p>Hold the encoder or Enter for <b>Config</b>. Turn to set beats per bar (1–16), push for bars per pattern (1–32), then push for patterns per loop (1–99). The last push saves. Hold to save at any row or press OUT to cancel. New settings start on the next pattern, or immediately while stopped.</p>
+<p>The pattern counter returns to 01 at the end of each loop without sending reset. The white block marks this bar. The countdown switches to beats on the final bar.</p>
 <p>Hold <b>PTN</b> and turn the dial to change the pattern length, or use the buttons beside the panel. The current pattern finishes first. Stop rewinds and clears pending events. Start sends reset.</p>
 <h3>Make a transition</h3>
 <p>Exit OUT to set the timing of the next change. You can queue several outputs and a tempo move for the same boundary.</p>
@@ -902,7 +919,7 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
   <dt>Z X C V B</dt><dd>2:3 · 5:4 · 3:2 · 7:4 · ×3</dd>
   <dt>1 · 2 · 3 · R</dt><dd>Beat · Bar · Pattern · Cycle ramp</dd>
   <dt>− / +</dt><dd>Nudge or bend tempo · Select a jack in OUT</dd>
-  <dt>↑ / ↓ · Enter</dt><dd>Turn the dial · Press it</dd>
+  <dt>↑ / ↓ · Enter</dt><dd>Turn the dial · Press it or hold for Config</dd>
   <dt>Shift + turn</dt><dd>Adjust by 0.1 BPM</dd>
   <dt>Esc</dt><dd>Cancel the edit or pending change in this mode</dd>
 </dl>
@@ -937,6 +954,12 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
         <div id="strips">
           <div><div id="screenSlice"><div id="screenSlot"></div></div></div>
           <div><div id="keySlice"><div id="keySlot"></div></div></div>
+          <div id="gestures">
+            <span><b>Turn</b><span id="turnHint"></span></span>
+            <span><b>Push</b><span id="pushHint"></span></span>
+            <span><b>Hold</b><span id="holdHint"></span></span>
+            <span><b>Out</b><span id="outHint"></span></span>
+          </div>
           <div id="stagePorts"></div>
         </div>
       </div>
@@ -954,8 +977,9 @@ dialog .hints{font-size:13px;row-gap:6px;grid-template-columns:125px auto}
     <div id="player">
       <p>Play Tapage with its eight keys and push encoder. Watch the LCD and the lamps above the jacks. Only the keys and encoder respond to touch.</p>
       <p><b>Tempo</b> · Choose BEAT, BAR or PTN. Cycle RAMP to set the transition time. Drag or scroll the encoder, then press it to confirm. Tap − / + for one BPM or hold to bend.</p>
-      <p><b>Pattern length</b> · Hold PTN and turn the encoder with a second finger, or hold 3 and use the arrow keys.</p>
-      <p><b>Clocks A–F</b> · Press OUT, then − / + to choose an output on the screen. Turn and press the encoder for a ratio, or use the four gold shortcuts. Press OUT again for tempo.</p>
+      <p><b>Clocks A–F</b> · Press OUT or push the idle encoder. Turn to a channel, push to edit its ratio, turn and push to set. Gold marks a queued change. OUT returns to tempo.</p>
+      <p><b>Config</b> · Hold the encoder or Enter for half a second. Turn for beats per bar, push for bars per pattern, then push for patterns per loop. Push once more to save. The counter wraps to 01 and keeps playing.</p>
+      <p>BEAT, BAR and PTN jump to a row. Hold the encoder or tap RAMP to save early. OUT cancels. Changes land at the next pattern, or immediately when stopped.</p>
       <div class="legend" id="monitorLabel">Monitor</div>
       <div id="soundSlot"></div>
       <p>Listen and Mute control browser audio. Use the play/stop key on the panel to start or stop the clock.</p>
@@ -988,7 +1012,9 @@ const JACKS = ['A','B','C','RUN','RESET','D','E','F','BAR','PTN'];
 const CLOCK_NAMES = JACKS.filter(j=>j.length===1);
 class Transport {
   constructor(bpm=128, length=8) {
+    this.beats = 4;
     this.length = length;
+    this.loops = 99;
     this.base = clampBpm(bpm);
     this.clocks = DEFAULTS.map(label=>({ratio:ratioFor(label)}));
     this.rewind();
@@ -999,8 +1025,14 @@ class Transport {
     copy.clocks=this.clocks.map(c=>({...c}));
     return copy;
   }
-  rewind() {
+  applyMeter() {
+    this.beats = this.nextBeats ?? this.beats;
     this.length = this.nextLength ?? this.length;
+    this.loops = this.nextLoops ?? this.loops;
+    this.nextBeats = this.nextLength = this.nextLoops = null;
+  }
+  rewind() {
+    this.applyMeter();
     this.base = this.nominal();
     this.running = false;
     this.phase = this.tick = this.origin = 0;
@@ -1008,20 +1040,23 @@ class Transport {
     this.bassStep=0;
     this.pattern = 1;
     this.bend = 0;
-    this.nextLength = this.queued = this.glide = null;
+    this.queued = this.glide = null;
   }
   start(emit) {
     if (this.running) return;
     this.running = true;
     emit?.(this,0,true);
   }
-  get bar() { return 1 + Math.floor((this.tick / GRID - this.origin) / 4) }
-  get beat() { return 1 + Math.floor(this.tick / GRID) % 4 }
+  get bar() { return 1 + Math.floor((this.tick / GRID - this.origin) / this.beats) }
+  get barStart() { return this.origin + (this.bar-1)*this.beats }
+  get beat() { return 1 + Math.floor(this.tick / GRID) - this.barStart }
+  get followingPattern() { return this.pattern >= (this.nextLoops ?? this.loops) ? 1 : this.pattern+1 }
+  get meter() { return [this.nextBeats??this.beats,this.nextLength??this.length,this.nextLoops??this.loops] }
   pulse(index) {
     const {ratio,origin}=this.clocks[index];
     return this.running && ratio.period>0 && (this.tick-origin)%ratio.period===0;
   }
-  get nextPattern() { return this.origin + 4 * this.length }
+  get nextPattern() { return this.origin + this.beats * this.length }
   get speed() { return 1 + this.bend * .03 }
   get bpm() { return this.nominal() * this.speed }
   get goal() { return this.queued?.target ?? this.glide?.target ?? this.base }
@@ -1033,13 +1068,18 @@ class Transport {
   }
   edge(when) {
     if (when === 'ptn') return this.nextPattern;
-    const size = when === 'bar' ? 4 : 1;
-    return (1 + Math.floor(this.tick / (GRID*size))) * size;
+    return when==='bar' ? this.barStart+this.beats : 1+Math.floor(this.tick/GRID);
+  }
+  setMeter(beats,length,loops) {
+    if (![beats,length,loops].every(Number.isInteger) || beats<1 || beats>16 ||
+        length<1 || length>32 || loops<1 || loops>99) throw new RangeError('clock structure');
+    this.nextBeats = beats===this.beats ? null : beats;
+    this.nextLength = length===this.length ? null : length;
+    this.nextLoops = loops===this.loops ? null : loops;
+    if (!this.running) this.applyMeter();
   }
   setLength(bars) {
-    if (!LENGTHS.includes(bars)) throw new RangeError('pattern length');
-    if (!this.running) this.length = bars;
-    this.nextLength = bars === this.length ? null : bars;
+    this.setMeter(this.nextBeats??this.beats,bars,this.nextLoops??this.loops);
   }
   setOutput(index,label,when) {
     const c=this.clocks[index], ratio=ratioFor(label);
@@ -1093,20 +1133,20 @@ class Transport {
         this.base = this.glide.target;
         this.glide = null;
       }
+      // A ramp starting on the downbeat uses the incoming bar size.
+      if (this.nextPattern === next) {
+        this.origin = next;
+        this.pattern = this.followingPattern;
+        this.applyMeter();
+      }
       if (this.queued?.at === next) {
         const {target,bars} = this.queued;
         this.queued = null;
         this.base = this.nominal();
         this.glide = null;
         if (bars && this.base !== target)
-          this.glide = {start:next,end:next+4*bars,slope:(target-this.base)/(4*bars),target};
+          this.glide = {start:next,end:next+this.beats*bars,slope:(target-this.base)/(this.beats*bars),target};
         else this.base = target;
-      }
-      if (this.nextPattern === next) {
-        this.origin = next;
-        this.pattern = this.pattern%99+1;
-        this.length = this.nextLength ?? this.length;
-        this.nextLength = null;
       }
       emit?.(this,elapsed,false);
     }
@@ -1115,7 +1155,7 @@ class Transport {
 function outputs(t,reset) {
   // Same order as the two physical rows in JACKS.
   return [t.pulse(0),t.pulse(1),t.pulse(2),t.running,reset,
-          t.pulse(3),t.pulse(4),t.pulse(5),t.tick%(4*GRID)===0,t.phase===t.origin];
+          t.pulse(3),t.pulse(4),t.pulse(5),t.tick===t.barStart*GRID,t.phase===t.origin];
 }
 </script>
 <script>
@@ -1127,7 +1167,7 @@ const put = (id,str)=>{ if ($(id).textContent !== str) $(id).textContent = str }
 const pad = n=>String(n).padStart(2,'0');
 const bpmText = n=>Number(n.toFixed(1)).toString();
 const duration = n=>n ? n+' BAR'+(n>1?'S':'') : 'STEP';
-const count = n=>n>4 ? duration(Math.ceil(n/4)) : Math.ceil(n)+' BEAT'+(Math.ceil(n)>1?'S':'');
+const count = n=>n>t.beats ? duration(Math.ceil(n/t.beats)) : Math.ceil(n)+' BEAT'+(Math.ceil(n)>1?'S':'');
 const move = n=>n ? n+' BAR RAMP' : 'STEP';
 const t = new Transport();
 let stage,monitorOutput;
@@ -1142,8 +1182,18 @@ sizes.forEach(button=>button.onclick=()=>{
 let when = 'bar', bars = 0, draft = null, angle = 20;
 let outMode = false, selected = 0, ratioDraft = null;
 const current = ()=>t.clocks[selected];
+const wrap=(n,size)=>(n%size+size)%size;
+const configLabels=['Beats per bar','Bars per pattern','Patterns per loop'];
+let config=null, editingRatio=false;
 // Retain the output settings of the original Mesure prototype.
 const storageKey='mesure.outputs.v1';
+const meterKey=storageKey+'.meter';
+if (window===window.top) {
+  try {
+    const saved=JSON.parse(localStorage.getItem(meterKey));
+    if (Array.isArray(saved) && saved.length===3) t.setMeter(...saved);
+  } catch {} // Old or unavailable storage leaves the clock at its defaults.
+}
 const liveSettings = ()=>JSON.stringify(t.clocks.map(c=>c.ratio.label));
 try {
   const saved=JSON.parse(localStorage.getItem(storageKey));
@@ -1189,47 +1239,54 @@ const ratioKeys = {a:'÷4',s:'÷2',d:'×1',f:'×2',g:'×4',z:'2:3',x:'5:4',c:'3:
 function hits(r) {
   if (!r.n) return 'Muted';
   if (r.n===24) return '24 PPQN';
-  const total=4*r.n/r.d;
-  if (total<1) return '1 pulse every '+(1/total)+' bars';
-  return Number.isInteger(total)?total+(total===1?' pulse':' pulses')+' per bar':'8 pulses over 3 bars';
+  const total=t.beats*r.n;
+  let a=total,b=r.d;
+  while (b) [a,b]=[b,a%b];
+  const pulses=total/a, span=r.d/a;
+  return pulses+(pulses===1?' pulse':' pulses')+(span===1?' per bar':' over '+span+' bars');
 }
 const gridLabels=['÷4','÷2','×1','×2','×4','OFF','2:3','5:4','3:2','7:4','×3','×6','÷16','÷8','×8','×12','×16','×24'];
-$('ratios').innerHTML=gridLabels.map(label=>{
-  const key=Object.keys(ratioKeys).find(k=>ratioKeys[k]===label);
-  return '<button data-ratio="'+label+'" title="'+hits(ratioFor(label))+(key?' · '+key.toUpperCase():'')+'">'+label+'</button>';
-}).join('');
+$('ratios').innerHTML=gridLabels.map(label=>'<button data-ratio="'+label+'">'+label+'</button>').join('');
 const ratios=all('[data-ratio]');
 const legends=['Next beat · 1','Next bar · 2','Next pattern · 3. Hold and turn for length.','Cycle ramp duration · R'];
 const rect = (x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx=".3" fill="'+fill+'"/>';
 // Offset of the first pulse in this bar, preserving phase across bar lines.
 function firstPulse({ratio:r,origin}) {
-  const barStart=Math.floor(t.phase/4)*4*GRID;
+  const barStart=t.barStart*GRID;
   return origin>barStart ? origin-barStart : r.period ? (r.period-(barStart-origin)%r.period)%r.period : 0;
 }
 function showOutputs() {
   rememberOutputs();
   const {ratio:r,pending}=current(), name=CLOCK_NAMES[selected], first=firstPulse(current());
-  const id=[r.label,first].join('/');
+  const id=[r.label,first,t.beats].join('/');
+  const spacing=360/t.beats;
+  if ($('pulses').dataset.beats!==String(t.beats)) {
+    $('pulses').dataset.beats=t.beats;
+    ratios.forEach(b=>{
+      const key=Object.keys(ratioKeys).find(k=>ratioKeys[k]===b.dataset.ratio);
+      b.title=hits(ratioFor(b.dataset.ratio))+(key?' · '+key.toUpperCase():'');
+    });
+  }
   if ($('pulses').dataset.map!==id) {
     let rows='';
-    for (let i=0;i<4;i++) {
-      rows+=rect(49+90*i,2,1,39,'#434b4c')+rect(49+90*i,6,9,10,'#f7f5eb');
+    for (let i=0;i<t.beats;i++) {
+      rows+=rect(49+spacing*i,2,1,39,'#434b4c')+rect(49+spacing*i,6,9,10,'#f7f5eb');
     }
-    const width=Math.min(9,54*r.period/GRID);
+    const width=Math.min(9,.6*spacing*r.period/GRID);
     rows+='<g id="selectedPulses">';
-    for (let offset=first;r.period && offset<4*GRID;offset+=r.period)
-      rows+=rect(49+90*offset/GRID,27,width,10,'#f2c168');
+    for (let offset=first;r.period && offset<t.beats*GRID;offset+=r.period)
+      rows+=rect(49+spacing*offset/GRID,27,width,10,'#f2c168');
     $('pulses').innerHTML=rows+'</g>';
     $('pulses').dataset.map=id;
   }
-  $('cursor').setAttribute('transform','translate('+(49+(t.phase%4)*90)+' 0)');
+  $('cursor').setAttribute('transform','translate('+(49+(t.phase-t.barStart)*spacing)+' 0)');
   put('pulseName','CLK '+name);
   put('clockName','Clock '+name);
   put('clockRead',r.label+(pending?' → '+pending.ratio.label+' · '+pending.when.toUpperCase()+' IN '+count(pending.at-t.phase):' · '+hits(r)));
   const boundary=when==='ptn'?'pattern':when;
   put('clockInfo',pending?'Next on '+name+' · '+hits(pending.ratio)+' · Tap again to cancel':
     'Select A–F, then tap a ratio'+(t.running?' for the next '+boundary: ' to set it immediately')+'.');
-  pressed($('out'),outMode);
+  pressed($('out'),!config && outMode);
   $('face').classList.toggle('editing-output',outMode);
   t.clocks.forEach((c,i)=>{
     const label=CLOCK_NAMES[i], btn=channels[i], jack=jacks[i];
@@ -1246,6 +1303,13 @@ function showOutputs() {
     b.classList.toggle('waiting',b.dataset.ratio===pending?.ratio.label);
   });
   fast.forEach((b,i)=>{
+    if (config) {
+      pressed(b,i===config.row);
+      b.classList.remove('waiting');
+      const title=configLabels[i]??'Save configuration';
+      if (b.title!==title) b.title=title;
+      return;
+    }
     const label=b.dataset.fast;
     pressed(b,outMode?label===r.label:i===3?!!bars:b.dataset.when===when);
     b.classList.toggle('waiting',outMode&&label===pending?.ratio.label);
@@ -1262,7 +1326,7 @@ function edge(t,elapsed,reset) {
   } });
   if (t.tick%(GRID/8)===0) {
     history.push([t.phase,t.bpm]);
-    if (history.length>66) history.shift();
+    if (history.length>2*16*8+2) history.shift();
   }
 }
 function sync() {
@@ -1272,10 +1336,10 @@ function sync() {
   now = stamp;
 }
 // Single display implementation. The Pico and WebAssembly both build display.cpp.
-const binary=/* LCD WASM */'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'/* END LCD WASM */;
+const binary=/* LCD WASM */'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'/* END LCD WASM */;
 const screenDriver=new WebAssembly.Instance(new WebAssembly.Module(
   Uint8Array.from(atob(binary),c=>c.charCodeAt(0)))).exports;
-const panelState=new Uint8Array(screenDriver.memory.buffer,screenDriver.view(),454);
+const panelState=new Uint8Array(screenDriver.memory.buffer,screenDriver.view(),486);
 const rgb565=new Uint16Array(screenDriver.memory.buffer,screenDriver.pixels(),160*128);
 const surface=$('lcd').getContext('2d',{alpha:false});
 const detail=$('pixelCanvas').getContext('2d',{alpha:false});
@@ -1287,11 +1351,21 @@ function paintScreen(highlight) {
   const values=textIds.map(id=>$(id).textContent);
   // Keep the 16-bar ramp and boundary visible together at seven pixels high.
   values[4]=values[4].replace(' BAR RAMP','B RAMP');
-  const fields=[t.pattern,t.bar,t.beat,t.length,Math.floor(t.phase%4*64),Number(!!highlight)];
-  const key=fields.join()+values.join('|');
+  const fields=[t.pattern,t.bar,t.beat,t.length,Math.floor((t.phase-t.barStart)*256/t.beats),Number(!!highlight)];
+  // Tail of the firmware View: page, cursor, meter, draft, bank and pending LEDs.
+  const first=selected-selected%6, bank=outMode?t.clocks.slice(first,first+6):[];
+  const page=config?3:outMode?(editingRatio?2:1):0;
+  const meta=[page,config?.row??selected%6,t.beats,...(config?.values??[0,0,0]),first,
+    bank.reduce((bits,c,i)=>bits|(c.pending?1<<i:0),0)];
+  const labels=bank.map(c=>c.ratio.label);
+  const key=fields.join()+'|'+meta.join()+'|'+labels.join()+'|'+values.join('|');
   if(key===lastScreen)return;
   lastScreen=key;
   panelState.fill(0);panelState.set(fields);
+  panelState.set(meta,454);
+  labels.forEach((s,i)=>{
+    for(let j=0;j<s.length;j++)panelState[462+4*i+j]=(aliases[s[j]]??s[j]).charCodeAt(0);
+  });
   values.forEach((s,i)=>{
     const str=s.replace(/\s+/gu,' ').replace(/[^ -~]/gu,c=>aliases[c]??'?');
     if(str.length>63)throw Error('LCD field '+textIds[i]+' exceeds 63 bytes');
@@ -1328,8 +1402,8 @@ for(const key of all('[data-zoom]'))key.onclick=()=>magnify(+key.dataset.zoom);
 addEventListener('resize',()=>{if($('pixelView').open)magnify(zoom)});
 function display() {
   put('pattern',pad(t.pattern)); put('bar',pad(t.bar)); put('beat',String(t.beat));
-  const next = t.pattern%99+1;
-  put('length',t.nextLength ? duration(t.length)+' → '+t.nextLength : duration(t.length));
+  const next = t.followingPattern;
+  put('length',t.beats!==4 ? t.beats+'×'+t.length : t.nextLength ? duration(t.length)+' → '+t.nextLength : duration(t.length));
   put('next',t.running ? 'PTN '+pad(next)+' IN '+count(t.nextPattern-t.phase) : 'READY');
   put('source',!t.running?'■ STOP · BPM':t.bend?(t.bend>0?'BEND +3%':'BEND −3%'):'▶ INT · BPM');
   put('bpm',t.bpm.toFixed(1));
@@ -1360,23 +1434,29 @@ function display() {
   }
   if (now<showRampUntil) banner='NEXT · '+move(bars);
   const waiting=t.clocks.filter(c=>c.pending);
-  if (outMode) {
-    if (!q && !g) {
-      dest='OUT '+name+(t.running?' · NEXT '+when.toUpperCase():' · SET');
-      goal=ratio.label+(ratioDraft||pending?' → '+(ratioDraft??pending.ratio).label:'');
-    }
-    const action=ratioDraft?'PUSH FOR '+ratioDraft.label:
-      pending?'→ '+pending.ratio.label+' · '+pending.when.toUpperCase()+' IN '+count(pending.at-t.phase):
-      '·  ± JACK  ·  '+(t.running?'NEXT '+when.toUpperCase():'SET NOW');
-    banner=(!q && !g && !pending && !ratioDraft)?'± SELECT JACK    ·    PRESS FOR ×1':
-      'OUT '+name+' '+ratio.label+' '+action;
+  if (config) {
+    dest=t.running?'NEXT PTN':'SET NOW';
+    goal=config.values.join(' / ');
+    banner='CONFIG '+configLabels[config.row].toUpperCase()+' '+config.values[config.row];
+    status=configLabels[config.row]+' · '+config.values[config.row]+' · Turn to edit, push '+(config.row===2?'to save':'for next');
+  } else if (outMode) {
+    dest='CH '+name;
+    goal=editingRatio?(ratioDraft??pending?.ratio??ratio).label:ratio.label+(pending?' → '+pending.ratio.label:'');
+    const due=t.running?'NEXT '+when.toUpperCase():'SET NOW';
+    banner=editingRatio?'LIVE '+ratio.label+' · '+due:
+      pending?'ARMED '+pending.ratio.label+' · '+pending.when.toUpperCase()+' IN '+count(pending.at-t.phase):
+      'CLOCK '+name+' · '+due;
+    status='Clock '+name+' · '+(editingRatio?'Turn for ratio, push to set':'Turn for channel, push for ratio');
   } else if (waiting.length && draft===null) {
     const next=waiting.reduce((a,b)=>a.pending.at<=b.pending.at?a:b);
     const i=t.clocks.indexOf(next), p=next.pending;
     banner='OUT '+CLOCK_NAMES[i]+' '+next.ratio.label+' → '+p.ratio.label+' · '+p.when.toUpperCase()+' IN '+count(p.at-t.phase);
     if (waiting.length>1) banner+='  +'+(waiting.length-1);
   }
-  if (t.nextLength && !q && !g && draft===null) status='Next pattern · '+duration(t.nextLength).toLowerCase();
+  if (!config && !outMode && !q && !g && draft===null && (t.nextBeats || t.nextLength || t.nextLoops)) {
+    status='Next pattern · '+t.meter.join(' / ');
+    if (!waiting.length && now>=showRampUntil) banner='NEXT PTN  '+t.meter.join(' · ');
+  }
   if (t.bend) status = 'Bending '+(t.bend>0?'+3%':'−3%')+' · Release to return';
   put('destination',dest); put('target',goal); put('message',banner); put('status',status);
   const highlight = outMode||waiting.length;
@@ -1384,7 +1464,10 @@ function display() {
   showOutputs();
   lengths.forEach(b=>pressed(b,Number(b.dataset.bars)===(t.nextLength??t.length)));
   pressed($('run'),t.running);
-  $('encoder').style.setProperty('--angle',angle+'deg');
+  const action=config||outMode?status:'Turn for tempo, push to '+(draft!==null?'confirm':t.queued?'cancel':t.glide?'freeze':'select channels');
+  const tip=action+(config?' · Hold to save · OUT cancels':' · Hold for Config');
+  if (knob.title!==tip) {knob.title=tip;knob.setAttribute('aria-label',tip)}
+  knob.style.setProperty('--angle',angle+'deg');
   sockets.forEach((s,i)=>s.classList.toggle('on',t.running && (JACKS[i]==='RUN'||lit[i]>now)));
   stage?.refresh();
   if (now-graphAt>45) { plot(); graphAt=now }
@@ -1392,20 +1475,21 @@ function display() {
 function plot() {
   const q = draft===null ? t.queued : {at:t.running?t.edge(when):t.phase,target:draft,bars:t.running?bars:0};
   const from = q ? t.nominal(q.at) : 0;
-  const end = q ? q.at+q.bars*4 : t.glide?.end??t.phase;
-  const span = Math.max(8,Math.ceil((end-t.phase)/16)*4);
-  const x = b=>83+(b-t.phase)*(b<t.phase?83/8:329/(4*span));
+  const beats=t.beats, pastBeats=2*beats;
+  const end = q ? q.at+q.bars*(q.at===t.nextPattern?t.nextBeats??beats:beats) : t.glide?.end??t.phase;
+  const span = Math.max(8,Math.ceil((end-t.phase)/(4*beats))*4);
+  const x = b=>83+(b-t.phase)*(b<t.phase?83/pastBeats:329/(beats*span));
   const start = t.bpm;
   const before = history.filter(p=>x(p[0])>=0);
   const after = [[t.phase,start]];
   if (t.glide && (!q || t.glide.end<q.at)) after.push([t.glide.end,t.glide.target*t.speed]);
   if (q) after.push([q.at,from*t.speed],[end,q.target*t.speed]);
-  after.push([t.phase+span*4,after.at(-1)[1]]);
+  after.push([t.phase+span*beats,after.at(-1)[1]]);
   const values = [...before,...after].map(p=>p[1]);
   const low = Math.min(...values), high = Math.max(...values);
   const y = n=>47-70*(n-(low+high)*.5)/Math.max(12,high-low);
   const points = a=>a.map(([b,n])=>x(b).toFixed(2)+' '+y(n).toFixed(2)).join('L');
-  const past = [[t.phase-8,before[0]?.[1]??start],...before,after[0]];
+  const past = [[t.phase-pastBeats,before[0]?.[1]??start],...before,after[0]];
   $('past').setAttribute('d','M'+points(past));
   $('future').setAttribute('d','M'+points(after));
   $('future').setAttribute('stroke',draft!==null||q||t.glide?'#f2c168':'#b0a585');
@@ -1413,7 +1497,7 @@ function plot() {
   $('head').setAttribute('cy',y(start));
   $('changeLine').setAttribute('d',q?'M'+x(q.at)+' 3V91':'');
   let grid='M0 13H412M0 47H412M0 81H412';
-  for(let b=Math.ceil((t.phase-8)/4)*4;b<t.phase+4*span;b+=4) grid+='M'+x(b)+' 4V90';
+  for(let b=t.barStart-pastBeats;b<t.phase+beats*span;b+=b>=t.nextPattern?t.nextBeats??beats:beats) grid+='M'+x(b)+' 4V90';
   $('grid').innerHTML='<path fill="none" d="'+grid+'"/>';
   put('horizon','+'+span+' bars');
   put('readout',start.toFixed(1)+(q||t.glide?' → '+bpmText(q?.target??t.goal):'')+' BPM');
@@ -1455,23 +1539,61 @@ function example(n) {
 function cancel() {
   act(()=>{ if (draft!==null) draft=null; else t.cancelTempo() },true);
 }
+function finishConfig(save) {
+  act(()=>{
+    if (save) {
+      t.setMeter(...config.values);
+      if (window===window.top) {
+        try { localStorage.setItem(meterKey,JSON.stringify(config.values)) } catch {}
+      }
+    }
+    config=null;
+  },save);
+}
+function openConfig() {
+  if (config) { finishConfig(true);return }
+  if (held) release(held.source,true);
+  act(()=>{config={row:0,values:t.meter}});
+}
 function push() {
-  if (outMode) { chooseRatio(ratioDraft?.label??'×1',false); return }
-  if (draft===null) {cancel();return}
+  if (config) {
+    if (config.row===2) finishConfig(true);
+    else act(()=>config.row++);
+    return;
+  }
+  if (outMode) {
+    if (!editingRatio) act(()=>{editingRatio=true});
+    else if (ratioDraft) chooseRatio(ratioDraft.label,false);
+    else act(()=>{editingRatio=false});
+    return;
+  }
+  if (draft===null) {
+    if (t.queued || t.glide) cancel();
+    else $('out').click();
+    return;
+  }
   act(()=>{ t.arm(draft,when,bars); draft=null },true);
 }
 let lengthHeld=false, changedLength=false;
 function turn(steps,fine=false) {
   if (!steps) return;
-  if (lengthHeld) {
+  if (config) {
+    act(()=>{
+      const {values,row}=config;
+      values[row]=1+wrap(values[row]-1+steps,[16,32,99][row]);
+      angle+=steps*10;
+    });
+  } else if (lengthHeld) {
     changedLength=true;
-    const i=LENGTHS.indexOf(t.nextLength??t.length);
+    const length=t.nextLength??t.length;
+    const i=steps>0?LENGTHS.findLastIndex(n=>n<=length):LENGTHS.findIndex(n=>n>=length);
     chooseLength(LENGTHS[Math.max(0,Math.min(LENGTHS.length-1,i+steps))]);
   } else if (outMode) {
+    angle+=steps*10;
+    if (!editingRatio) {pickOutput(selected+steps);return}
     act(()=>{
       const i=RATIOS.indexOf(ratioDraft??current().pending?.ratio??current().ratio);
       ratioDraft=RATIOS[Math.max(0,Math.min(RATIOS.length-1,i+steps))];
-      angle+=steps*10;
     });
   } else act(()=>{
     const increment=fine && !stage?.active() ? .1 : 1;
@@ -1482,28 +1604,29 @@ function turn(steps,fine=false) {
 $('run').onclick=run;
 function chooseRatio(label,toggle=true) {
   act(()=>{
-    ratioDraft=null;
+    editingRatio=false;ratioDraft=null;
     if (toggle && current().pending?.ratio.label===label) current().pending=null;
     else t.setOutput(selected,label,when);
   },true);
 }
 function pickOutput(index) {
   act(()=>{
-    selected=(index+t.clocks.length)%t.clocks.length;
+    selected=wrap(index,t.clocks.length);
+    editingRatio=false;
     ratioDraft=null;
   },true);
 }
 channels.forEach((b,i)=>b.onclick=jacks[i].onclick=()=>pickOutput(i));
 ratios.forEach(b=>b.onclick=()=>chooseRatio(b.dataset.ratio));
-$('out').onclick=()=>act(()=>{
+$('out').onclick=()=>config?finishConfig(false):act(()=>{
   if (held) release(held.source,true);
   outMode=!outMode;
+  editingRatio=false;
   ratioDraft=draft=null;
   lengthHeld=changedLength=false;
   for (const [id,label,tip] of [
     ['plus','Next clock output','Tap for +1 BPM, hold to speed up'],
-    ['minus','Previous clock output','Tap for −1 BPM, hold to slow down'],
-    ['encoder','Turn to select a ratio, press to set or return to ×1','Turn to set the tempo, press to arm or cancel']
+    ['minus','Previous clock output','Tap for −1 BPM, hold to slow down']
   ]) {
     $(id).title=outMode?label:tip;
     $(id).setAttribute('aria-label',$(id).title);
@@ -1517,44 +1640,73 @@ $('cancel').onclick=cancel;
 $('rise').onclick=()=>example(8);
 $('fall').onclick=()=>example(-8);
 function chooseWhen(boundary) { act(()=>{when=boundary}) }
-fast.forEach(b=>b.onclick=()=>{
+fast.forEach((b,i)=>b.onclick=()=>{
+  if (config) {
+    if (i===3) finishConfig(true);
+    else act(()=>config.row=i);
+    return;
+  }
   if (outMode) {chooseRatio(b.dataset.fast);return}
   if (b.dataset.when==='ptn' && changedLength) {changedLength=false;return}
   if (b.id==='ramp') cycleRamp();
   else chooseWhen(b.dataset.when);
 });
 const ptn=choices[2];
-ptn.onpointerdown=e=>{if(!outMode) {ptn.setPointerCapture(e.pointerId);lengthHeld=true;changedLength=false}};
+ptn.onpointerdown=e=>{if(!outMode && !config) {ptn.setPointerCapture(e.pointerId);lengthHeld=true;changedLength=false}};
 ptn.onlostpointercapture=()=>{lengthHeld=false};
 lengths.forEach(b=>b.onclick=()=>chooseLength(+b.dataset.bars));
 const knob=$('encoder');
+// A stationary hold is a single gesture. A drag, interruption or release
+// after the hold cannot accidentally arm a tempo or click through the menu.
 let drag=null;
+function pressEncoder(id,x=0,y=0) {
+  if (drag) return;
+  drag={id,x,y,done:0,moved:false,long:false,timer:setTimeout(()=>{
+    drag.long=true;
+    openConfig();
+  },550)};
+}
+function releaseEncoder(id,abort=false) {
+  if (!drag || drag.id!==id) return;
+  const gesture=drag;
+  clearTimeout(gesture.timer);
+  drag=null;
+  if (!abort && !gesture.moved && !gesture.long) push();
+}
 knob.onpointerdown=e=>{
-  if (e.button!==0) return;
+  if (e.button!==0 || drag) return;
   knob.setPointerCapture(e.pointerId);
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,done:0,moved:false};
+  pressEncoder(e.pointerId,e.clientX,e.clientY);
 };
 knob.onpointermove=e=>{
-  if (drag?.id!==e.pointerId) return;
-  const distance=(drag.y-e.clientY)+(e.clientX-drag.x);
-  const steps=Math.trunc(distance/(lengthHeld||outMode?23:6));
+  if (drag?.id!==e.pointerId || drag.long) return;
+  const dx=e.clientX-drag.x,dy=drag.y-e.clientY;
+  if (Math.max(Math.abs(dx),Math.abs(dy))>=6) {
+    clearTimeout(drag.timer);
+    drag.moved=true;
+  }
+  const pitch=config?12:lengthHeld?23:outMode?16:6;
+  const steps=Math.trunc((dx+dy)/pitch);
   if (steps!==drag.done) {
+    clearTimeout(drag.timer);
     drag.moved=true;
     turn(steps-drag.done,e.shiftKey);
     drag.done=steps;
   }
 };
-knob.onpointerup=e=>{
-  if (drag?.id!==e.pointerId) return;
-  const moved=drag.moved; drag=null;
-  if (!moved) push();
-};
-knob.onpointercancel=()=>{drag=null};
+knob.onpointerup=e=>releaseEncoder(e.pointerId);
+knob.onpointercancel=knob.onlostpointercapture=e=>releaseEncoder(e.pointerId,true);
+knob.oncontextmenu=e=>e.preventDefault();
 knob.onclick=e=>{if(e.detail===0) push()};
-knob.onwheel=e=>{e.preventDefault();turn(-Math.sign(e.deltaY),e.shiftKey)};
+knob.onwheel=e=>{
+  e.preventDefault();
+  if (drag) {clearTimeout(drag.timer);drag.moved=true}
+  turn(-Math.sign(e.deltaY),e.shiftKey);
+};
 let held=null;
 function hold(sign,source) {
   if (held) return;
+  if (config) {act(()=>{config.row=wrap(config.row+sign,3)});return}
   if (outMode) {pickOutput(selected+sign);return}
   const key=$(sign<0?'minus':'plus');
   key.classList.add('held');
@@ -1580,7 +1732,7 @@ for (const sign of [-1,1]) {
   };
   key.onpointerup=e=>release(e.pointerId);
   key.onlostpointercapture=e=>release(e.pointerId,true);
-  key.onclick=e=>{if(e.detail===0) outMode?pickOutput(selected+sign):armDelta(sign)};
+  key.onclick=e=>{if(e.detail===0) {hold(sign,key);release(key)}};
 }
 function focusPanel() { document.body.classList.toggle('focus') }
 $('focus').onclick=$('exit').onclick=focusPanel;
@@ -1588,19 +1740,26 @@ $('guide').onclick=()=>$('help').showModal();
 document.addEventListener('keydown',e=>{
   if (e.metaKey||e.ctrlKey||e.altKey||document.querySelector('dialog[open]')) return;
   const key=e.key.toLowerCase();
+  if (key==='enter' && (e.target===knob || e.target.tagName!=='BUTTON' || (!stage?.active() && (config || draft!==null || outMode)))) {
+    e.preventDefault();
+    if (!e.repeat) pressEncoder(e.code);
+    return;
+  }
+  if (config && key==='escape') {e.preventDefault();finishConfig(false);return}
   if (stage?.active()) return stage.keydown(e,key);
-  if (key==='enter' && e.target.tagName==='BUTTON' && draft===null && !ratioDraft && !outMode) return;
+  if (config && Object.hasOwn(ratioKeys,key)) return;
+  if (key==='enter') return;
   if (Object.hasOwn(ratioKeys,key)) {
     e.preventDefault();
     if (!e.repeat) chooseRatio(ratioKeys[key]);
     return;
   }
   const keys={
-    ' ':run,q:()=>$('out').click(),r:cycleRamp,
-    '1':()=>chooseWhen('beat'),'2':()=>chooseWhen('bar'),'3':()=>chooseWhen('ptn'),
+    ' ':run,q:()=>$('out').click(),r:()=>fast[3].click(),
+    '1':()=>fast[0].click(),'2':()=>fast[1].click(),'3':()=>fast[2].click(),
     arrowup:()=>turn(1,e.shiftKey),arrowdown:()=>turn(-1,e.shiftKey),
-    enter:push,escape:()=>outMode?act(()=>{
-      if (ratioDraft) ratioDraft=null;
+    escape:()=>outMode?act(()=>{
+      if (editingRatio) {editingRatio=false;ratioDraft=null}
       else current().pending=null;
     },true):cancel(),
     '-':()=>hold(-1,e.code),'+':()=>hold(1,e.code),'=':()=>hold(1,e.code)
@@ -1609,8 +1768,8 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();
   if (!e.repeat || key.startsWith('arrow')) keys[key]();
 });
-document.addEventListener('keyup',e=>release(e.code));
-window.addEventListener('blur',()=>{ if (held) release(held.source,true);lengthHeld=false;drag=null });
+document.addEventListener('keyup',e=>{release(e.code);releaseEncoder(e.code)});
+window.addEventListener('blur',()=>{ if (held) release(held.source,true);lengthHeld=false;releaseEncoder(drag?.id,true) });
 function frame() {
   sync(); display(); requestAnimationFrame(frame);
 }
@@ -1653,7 +1812,7 @@ function voice(at,hz,end,seconds,volume,type='sine') {
   osc.onended=()=>voices.delete(osc);
 }
 function playStep(s,at) {
-  const step = (s.tick/(GRID/4))%16;
+  const step = (s.tick-s.barStart*GRID)/(GRID/4);
   if (monitor==='click') {
     if (step%4===0) {
       const f=step?560:s.phase===s.origin?1040:780;
@@ -1663,7 +1822,7 @@ function playStep(s,at) {
   }
   if (monitor==='groove') {
     if (step%4===0) voice(at,160,48,.29,.94);
-    if (step===4||step===12) {
+    if (step%8===4) {
       voice(at,1100,0,.138,.37,'noise'); voice(at,215,164,.105,.26);
     }
     if (s.pulse(selected)) {
@@ -1816,7 +1975,7 @@ function fullscreenPlayer() {
     ptnCode=null;
     ptn.classList.remove('held');
     if (held) release(held.source,true);
-    drag=null;
+    releaseEncoder(drag?.id,true);
     lengthHeld=changedLength=false;
   }
   function show(auto) {
@@ -1848,7 +2007,12 @@ function fullscreenPlayer() {
   function refresh() {
     if (!active() || !restore.length) return;
     lamps.forEach((lamp,i)=>lamp.classList.toggle('on',sockets[i].classList.contains('on')));
-    $('keySlot').classList.toggle('editing-output',outMode);
+    $('keySlot').classList.toggle('editing-output',outMode&&!config);
+    put('turnHint',config?['Beats','Bars','Patterns'][config.row]:lengthHeld?'Length':outMode?editingRatio?'Ratio':'Channel':'Tempo');
+    put('pushHint',config?config.row===2?'Save':'Next':outMode?editingRatio?ratioDraft?t.running?'Arm':'Set':'Back':'Edit ratio':
+        draft!==null?t.running?'Arm':'Set':t.queued?'Cancel':t.glide?'Freeze':'Channels');
+    put('holdHint',config?'Save':'Config');
+    put('outHint',config?'Cancel':outMode?'Tempo':'Channels');
     if (monitor!=='off') lastSound=monitor;
     pressed(listen,monitor!=='off');
     const action=monitor==='off'?'Listen':'Mute';
@@ -1918,19 +2082,19 @@ function fullscreenPlayer() {
   // Only Tab focus should redirect Space or Enter to a specific button.
   $('instrument').addEventListener('mousedown',e=>e.preventDefault());
   function keydown(e,key) {
-    if ((key==='enter'||key===' ') && e.target.matches('button:focus-visible')) return;
+    if (key==='enter' || (key===' ' && e.target.matches('button:focus-visible'))) return;
     const keys={
       ' ':()=>$('run').click(), q:()=>$('out').click(),
       '1':()=>fast[0].click(), '2':()=>fast[1].click(), r:()=>fast[3].click(),
       '3':()=>{
-        if (outMode) return ptn.click();
+        if (outMode || config) return ptn.click();
         ptnCode=e.code;
         lengthHeld=true;
         changedLength=false;
         ptn.classList.add('held');
       },
       arrowup:()=>turn(1),arrowdown:()=>turn(-1),
-      enter:push,escape:close,
+      escape:close,
       '-':()=>hold(-1,e.code),'+':()=>hold(1,e.code),'=':()=>hold(1,e.code)
     };
     if (!Object.hasOwn(keys,key)) return;

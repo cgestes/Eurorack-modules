@@ -14,7 +14,7 @@ Upload the two ZIPs separately.
 
 ## Fullscreen with Tapage
 
-Tap **Fullscreen** or turn a phone sideways. All jacks and the LCD are passive. Press **OUT** on Tapage, then **− / +** to select A–L. Read the selected clock on the LCD. Turn and press the encoder or use the four gold shortcuts to set its ratio. The six Nocturne lamps follow G–L.
+Tap **Fullscreen** or turn a phone sideways. All jacks and the LCD are passive. Press **OUT** on Tapage or push its idle encoder. Turn to select A–L. Push to edit the ratio, turn and push to confirm. The four gold shortcuts also set ratios. Hold the encoder for [Config](../tapage/README.md#config) to set beats, bars and patterns per loop for both banks. The six Nocturne lamps follow G–L.
 
 Use **More → External signals** to simulate triggers, CV and a 24 PPQN source patched into Nocturne. **Listen** monitors the beat and the selected output. Choose **Groove** or exit fullscreen under **More**. [Tapage player controls](../tapage/README.md#fullscreen-player)
 
@@ -34,9 +34,9 @@ Use **More → External signals** to simulate triggers, CV and a 24 PPQN source 
 | G · ÷4 | H · ÷8 | I · ÷16 | One pulse per bar, two bars or four bars in 4/4 by default. |
 | J · 3:2 | K · 5:4 | L · 7:4 | Six, five or seven pulses per bar by default. |
 
-On Tapage, press OUT and use minus or plus to select A through L. The editor also lets you click a jack directly. The gold shortcuts give ÷4, ÷2, ×2 and ×4. Turn and push to use another ratio. The LCD shows the selected bank of six. Beat, bar and pattern boundaries follow the [Tapage timing rules](../tapage/README.md#timing-contract). The pattern number counts elapsed groups of bars from reset. A pulse train cannot identify a remote sequencer's pattern slot.
+On Tapage, press OUT and turn to select A through L. The editor also lets you click a jack directly. The gold shortcuts give ÷4, ÷2, ×2 and ×4. Push, turn and push again to use another ratio. The LCD shows the selected bank of six. Beat, bar and pattern boundaries follow the [Tapage timing rules](../tapage/README.md#timing-contract). The pattern number counts elapsed groups of bars from reset. A pulse train cannot identify a remote sequencer's pattern slot.
 
-The browser sends CV changes as events. It remembers applied output ratios locally where storage is available. Internal TEMPO runs from 40 to 240 BPM at 20 BPM per volt. BARS selects 1, 2, 4, 8, 16 or 32 bars. RAMP selects an immediate step or 1, 2, 4, 8 or 16 bars. Both selectors divide 0–10 V into six equal ranges. CLK overrides tap, tempo CV, manual tempo edits and ramps. Stopping rewinds the counters. RESET cancels queued tempo and ratio edits and uses the selected pattern length.
+The browser sends CV changes as events. It remembers applied output ratios locally where storage is available. Internal TEMPO runs from 40 to 240 BPM at 20 BPM per volt. BARS CV selects 1, 2, 4, 8, 16 or 32 bars. For a custom count, Config covers every length from 1 to 32. The CV slider shows the closest preset until you move it. RAMP selects an immediate step or 1, 2, 4, 8 or 16 bars. Both selectors divide 0–10 V into six equal ranges. CLK overrides tap, tempo CV, manual tempo edits and ramps. Stopping rewinds the counters. RESET cancels queued tempo and ratio edits and uses the selected pattern length.
 
 ## What has been tested
 

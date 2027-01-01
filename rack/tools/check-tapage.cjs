@@ -244,10 +244,13 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack, selected
   ok('the ratios are saved with the rack, not in the storage of the browser', r.ctl.m1.ratios[0] === '×4' && r.ctl.m1.ratios[11] === '×2' && r.ctl.m1.ratios.length === 12
     && await page.evaluate(() => Object.keys(localStorage).every(key => !/tapage|mesure/.test(key))), r.ctl.m1.ratios.join(' '));
   await press('m1', '#ports .port[data-jack="0"] .pinlabel');
-  await press('m1', '#encoder');                                    // a push without a turn is ×1
+  await press('m1', '#encoder');                                    // enter ratio editing
+  await page.mouse.move(...await spot('m1', '#encoder'));
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 100);        // ×4 down to ×1
+  await press('m1', '#encoder');
   await press('m1', '#out');
   await sleep(2000);
-  ok('a push of the encoder in OUT mode gives ×1 back', (await clock('m1')).ratios[0] === '×1');
+  ok('the ratio picker sets A back to ×1', (await clock('m1')).ratios[0] === '×1');
 
   // The rack rebuilds every audio object when a cable changes. The clock must stay on its grid.
   await patch(['m1', 'a'], ['m12', 't0']);
@@ -337,9 +340,23 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack, selected
   await sleep(700);
   k = await clock('m1');
   r = await rack();
-  const set = { bpm: k.goal, length: 2, ramp: 2, when: 'beat' };
+  const set = { bpm: k.goal, length: 2, ramp: 2, when: 'beat', beats: 4, loops: 99 };
   ok('the tempo, the pattern length, WHEN and the ramp are saved with the rack', JSON.stringify(r.ctl.m1.clock) === JSON.stringify(set)
     && JSON.stringify(k.panel) === JSON.stringify(set), JSON.stringify(r.ctl.m1.clock));
+
+  // Configure a non-preset three-beat, three-bar pattern and a one-pattern loop.
+  await press('m1', '#run');
+  await key('m1', '#encoder').click({ delay: 650 });
+  await page.mouse.wheel(0, 100);
+  await press('m1', '#encoder');
+  await page.mouse.wheel(0, -100);
+  await press('m1', '#encoder');
+  await page.mouse.wheel(0, -100);
+  await press('m1', '#encoder');
+  Object.assign(set, { bpm: (await clock('m1')).goal, beats: 3, length: 3, loops: 1 });
+  await sleep(350);
+  r = await rack();
+  ok('the encoder saves a custom meter and loop with the rack', JSON.stringify(r.ctl.m1.clock) === JSON.stringify(set), r.ctl.m1.clock);
 
   // All of it comes back after a reload.
   await page.click('#views [data-v=build]');
@@ -348,7 +365,7 @@ run(async ({ context, page, shot, sleep, rack, box, centre, drag, jack, selected
   await ready('m1');
   k = await clock('m1');
   ok('a reload brings the saved ratios back', k.ratios[11] === '×2' && k.ratios[0] === '×1' && k.ratios[6] === '÷4', k.ratios.join(' '));
-  ok('and the tempo, the pattern length, WHEN and the ramp', JSON.stringify(k.panel) === JSON.stringify(set) && k.base === set.bpm && k.length === 2 && k.next == null,
+  ok('and the tempo, meter, loop, WHEN and ramp', JSON.stringify(k.panel) === JSON.stringify(set) && k.base === set.bpm && k.length === 3 && k.next == null,
     `${JSON.stringify(k.panel)}, ${k.base} BPM, ${k.length} bars`);
 
   // ------------------------------------------------------------ two pairs, a Tapage alone and a Nocturne alone

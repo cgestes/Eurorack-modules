@@ -31,21 +31,21 @@ def call(name):
 view,fb=call('view'),call('pixels')
 sc=next(s for k,s in symbols.items() if '6scenesE' in k)
 data=machine.mem_read(sc['st_value'],sc['st_size'])
-cases=[bytes(data[i:i+454]) for i in range(0,len(data),454)]
+cases=[bytes(data[i:i+486]) for i in range(0,len(data),486)]
 for p in range(1,100):
     n=[1,2,4,8,16,32][p%6]
     bar=p%n+1
     fields=[f'{n} BARS > 32','PTN 99 IN 32 BARS','# STOP ~ BPM',f'{40+p*2}.2','BEAT ~ 16B RAMP',
             ['OFF > /16','7:4 > *24','> 178.0','16 BARS'][p%4],['OUT A /16 > *24 ~ BEAT IN 32 BARS +5','A/16 B/16 C/16 D/16 E/16 F/16','= SELECT JACK ~ PRESS FOR *1'][p%3]]
-    cases.append(bytes([p,bar,1+p%4,n,(p*29)%256,p%2])+b''.join(s.encode().ljust(64,b'\0') for s in fields))
+    cases.append(bytes([p,bar,1+p%16,n,(p*29)%256,p%2])+b''.join(s.encode().ljust(64,b'\0') for s in fields)+bytes([0,0,16])+bytes(29))
 js="""
 const fs=require('fs');
 const b=fs.readFileSync('Tapage.html','utf8').split('/* LCD WASM */')[1].split("'")[1];
 const d=new WebAssembly.Instance(new WebAssembly.Module(Buffer.from(b,'base64'))).exports;
 const frames=fs.readFileSync(0);
-for(let i=0;i<frames.length;i+=454){
-  new Uint8Array(d.memory.buffer,d.view(),454).set(frames.subarray(i,i+454));
-  if(d.render())throw Error('LCD overflow on frame '+(i/454));
+for(let i=0;i<frames.length;i+=486){
+  new Uint8Array(d.memory.buffer,d.view(),486).set(frames.subarray(i,i+486));
+  if(d.render())throw Error('LCD overflow on frame '+(i/486));
   process.stdout.write(Buffer.from(new Uint8Array(d.memory.buffer,d.pixels(),40960)));
 }
 """

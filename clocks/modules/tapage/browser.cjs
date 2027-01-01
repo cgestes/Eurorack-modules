@@ -233,8 +233,10 @@ async function check(browser) {
   assert.equal(await page.locator('#channels .waiting').count(),2);
   assert.deepEqual(await Promise.all(['toB','toC'].map(read)),['→×2','→÷2']);
   assert.deepEqual(await live(),['×1','5:4','×4','×24','×3','÷2']);
-  assert.match(await read('message'),/OUT B +5:4 → ×2 · PTN IN 2 BARS/);
-  assert.match(await read('target'),/136.0/);
+  assert.equal(await read('destination'),'CH B');
+  assert.equal(await read('target'),'5:4 → ×2');
+  assert.equal(await read('message'),'ARMED ×2 · PTN IN 2 BARS');
+  assert.equal(await page.evaluate(()=>t.queued.target),136);
   const snapshot = ()=>Promise.all(['pattern','bar','beat','target','message'].map(read));
   const before=await snapshot();
   await click('[data-size="16"]');
@@ -268,11 +270,12 @@ async function check(browser) {
   await advance(1700);
   assert.equal(await read('pattern'),'04');
   assert.equal(await active('[data-ratio="×2"]'),'true');
-  assert.match(await read('message'),/OUT B +×2/);
-  assert.match(await read('destination'),/RAMP/);
+  assert.equal(await read('destination'),'CH B');
+  assert.equal(await read('target'),'×2');
   assert.deepEqual(await live(),['×1','×2','÷2','×24','×3','÷2']);
   assert.equal(await page.locator('#channels .waiting').count(),0);
   await click('#out');
+  assert.match(await read('destination'),/RAMP/);
   await advance(7400);
   assert.equal(await read('bpm'),'136.0');
   await click('#ramp'); await click('#ramp'); await click('#ramp');
@@ -299,17 +302,20 @@ async function check(browser) {
   await click('#out');
   for (const label of ['÷2','÷4','×4','×2']) {
     await click('[data-fast="'+label+'"]');
-    assert.ok((await read('message')).includes('→ '+label+' · BEAT'));
+    assert.ok((await read('message')).includes('ARMED '+label+' · BEAT'));
     await advance(500);
     assert.equal(await active('[data-ratio="'+label+'"]'),'true');
     assert.equal(await read('bpm'),'134.0');
   }
+  await click('#encoder');
+  for(let i=0;i<4;i++) await page.keyboard.press('ArrowDown');
   await click('#encoder'); await advance(500);
   assert.equal(await active('[data-ratio="×1"]'),'true');
   await click('[data-fast="÷4"]'); await click('[data-fast="÷4"]');
-  assert.doesNotMatch(await read('message'),/→/);
+  assert.doesNotMatch(await read('message'),/ARMED/);
+  await click('#encoder');
   await page.keyboard.press('ArrowUp');
-  assert.match(await read('message'),/PUSH FOR 5:4/);
+  assert.equal(await read('target'),'5:4');
   await click('#encoder'); await advance(500);
   assert.equal(await active('[data-ratio="5:4"]'),'true');
   await page.keyboard.press('q');

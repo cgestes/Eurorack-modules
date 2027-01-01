@@ -90,11 +90,14 @@ const BRIDGE = `({
   t, DEFAULTS, RATIOS, sync, act, trigger, outputs, lockTempo,
   get now() { return now }, get ext() { return ext }, get selected() { return selected },
   /** What the panel is set to. A tempo on its way counts as reached. */
-  state: () => ({ bpm: t.goal, length: t.nextLength ?? t.length, ramp: bars, when }),
+  state: () => ({ bpm: t.goal, length: t.nextLength ?? t.length, ramp: bars, when, beats: t.nextBeats ?? t.beats, loops: t.nextLoops ?? t.loops }),
   restore(s) {
     act(() => {
       if (Number.isFinite(s.bpm)) { t.base = clampBpm(s.bpm); t.glide = t.queued = null; }
-      if (LENGTHS.includes(s.length)) { t.length = s.length; t.nextLength = null; }
+      // A freshly mounted frame starts at the saved meter, including pre-Config racks.
+      const valid = (n, max, fallback) => Number.isInteger(n) && n > 0 && n <= max ? n : fallback;
+      t.setMeter(valid(s.beats, 16, 4), valid(s.length, 32, 8), valid(s.loops, 99, 99));
+      t.applyMeter();
       if (DURATIONS.includes(s.ramp)) bars = s.ramp;
       if (['beat', 'bar', 'ptn'].includes(s.when)) when = s.when;
     });

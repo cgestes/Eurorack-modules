@@ -20,7 +20,10 @@ function showFollower(){
   put('value1',(t.nextLength?'→ ':'')+duration(t.nextLength??t.length).toLowerCase());
   put('value2',duration(bars).toLowerCase());
   // Display the applied state, unless a voltage is currently being adjusted.
-  const refs=[(t.goal-40)/20,(LENGTHS.indexOf(t.nextLength??t.length)+.5)*10/6,(DURATIONS.indexOf(bars)+.5)*10/6];
+  // A custom bar count can lie between two of the six hardware CV presets.
+  const length=t.nextLength??t.length;
+  const slot=LENGTHS.reduce((a,n,i)=>Math.abs(n-length)<Math.abs(LENGTHS[a]-length)?i:a,0);
+  const refs=[(t.goal-40)/20,(slot+.5)*10/6,(DURATIONS.indexOf(bars)+.5)*10/6];
   volts.forEach((v,i)=>{if(document.activeElement!==v)v.value=refs[i]});
 }
 function notice(s){put('event',s)}

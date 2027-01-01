@@ -31,7 +31,7 @@ async function fit(p,width,height) {
           errors.push(id+' clips '+(child.id||child.outerHTML.slice(0,40)));
       }
     }
-    for (const e of [document.documentElement,$('instrument'),$('deck'),$('strips'),$('stagePorts')]) {
+    for (const e of [document.documentElement,$('instrument'),$('deck'),$('strips'),$('stagePorts'),$('gestures')]) {
       if (e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)
         errors.push((e.id||e.title)+' overflow '+[e.scrollWidth-e.clientWidth,e.scrollHeight-e.clientHeight]);
     }
@@ -118,6 +118,11 @@ async function check(browser,paired) {
   assert.equal(await page.locator('#lcd').getAttribute('role'),'img');
   await tap('#run');
   await passive(page,paired);
+  await tap('#encoder');
+  assert.deepEqual(await read(()=>[outMode,editingRatio]),[true,false]);
+  await fit(page,320,568);
+  await fit(page,844,390);
+  await tap('#out');
   await tap('#stageListen');
   assert.deepEqual(await read(()=>[t.running,monitor]),[false,'click']);
   await tap('#stageListen');
@@ -132,13 +137,16 @@ async function check(browser,paired) {
   await tap('#plus');
   assert.deepEqual(await read(()=>[t.running,t.bpm,t.length,bars,when]),[false,129,32,4,'ptn']);
 
-  // Switching from mouse to keyboard must not re-press the last clicked key.
+  // The first turn selects a channel. Neither pressing into the ratio row nor
+  // leaving it untouched changes a clock.
   await page.click('#out');
   await page.keyboard.press('ArrowUp');
+  assert.deepEqual(await read(()=>[selected,editingRatio,ratioDraft]),[paired?7:1,false,null]);
   await page.keyboard.press('Enter');
-  assert.deepEqual(await read(()=>[outMode,current().ratio.label,ratioDraft]),[true,paired?'÷2':'5:4',null]);
+  assert.deepEqual(await read(()=>[outMode,editingRatio,ratioDraft]),[true,true,null]);
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await read(()=>[editingRatio,current().ratio.label]),[false,paired?'÷8':'×2']);
   await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
   for (let i=0;i<(paired?6:0);i++) await tap('#minus');
   assert.equal(await read(()=>selected),0);
   await tap('#minus');
@@ -152,11 +160,18 @@ async function check(browser,paired) {
     await page.mouse.move(x,y);
     await page.mouse.down();await page.mouse.move(x,y-dy);await page.mouse.up();
   }
-  await drag(70);
+  await drag(17);
+  assert.equal(await read(()=>selected),1);
+  await drag(-17);
+  await tap('#encoder');
+  await drag(49);
   assert.deepEqual(await read(()=>[current().ratio.label,ratioDraft.label]),['×1','7:4']);
   await passive(page,paired);
   await tap('#encoder');
   assert.deepEqual(await read(()=>[current().ratio.label,ratioDraft]),['7:4',null]);
+  assert.equal(await read(()=>editingRatio),false);
+  await tap('#encoder');
+  await drag(-49);
   await tap('#encoder');
   assert.equal(await read(()=>current().ratio.label),'×1');
   await page.click('#minus');
@@ -260,6 +275,59 @@ async function check(browser,paired) {
     assert.deepEqual(await read(()=>[monitor,voices.size]),['off',0]);
     assert(await peak()<.0001);
   }
+  // Test physical and keyboard holds. Opening Config must never issue a short
+  // push, even with a tempo preview armed or after an interrupted drag.
+  await tap('#out');
+  await page.keyboard.press('ArrowUp');
+  const preview=await read(()=>draft);
+  const holdKnob=async()=>{
+    const {x,y}=await center(page,'#encoder');
+    await page.mouse.move(x,y);await page.mouse.down();
+    await page.waitForFunction(()=>config!==null);
+    await page.mouse.up();
+    assert.equal(await read(()=>config.row),0);
+  };
+  await holdKnob();
+  await page.keyboard.press('ArrowDown');
+  await tap('#out');
+  assert.deepEqual(await read(()=>[draft,config,t.beats]),[preview,null,4]);
+  if (!safari) {
+    const session=await page.context().newCDPSession(page);
+    const point=await center(page,'#encoder');
+    const touch=(type,...touchPoints)=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
+    await touch('touchStart',point);
+    await page.waitForFunction(()=>config!==null);
+    await touch('touchEnd');
+    assert.equal(await read(()=>config.row),0);
+    await tap('#out');
+    await touch('touchStart',point);
+    await touch('touchCancel');
+    await page.waitForTimeout(600);
+    assert.deepEqual(await read(()=>[drag,config,draft]),[null,null,preview]);
+    await session.detach();
+  }
+  await tap('#run');
+  await page.keyboard.down('Enter');
+  await page.waitForFunction(()=>config!==null);
+  await page.keyboard.up('Enter');
+  assert.equal(await read(()=>config.row),0);
+  await fit(page,390,844);
+  await fit(page,844,390);
+  await page.keyboard.press('ArrowDown');
+  await tap('#encoder');
+  await page.keyboard.press('ArrowUp');
+  await tap('#encoder');
+  await page.keyboard.press('ArrowUp');
+  assert.deepEqual(await read(()=>[config.values,t.meter]),[[3,9,1],[4,8,99]]);
+  await tap('#encoder');
+  assert.deepEqual(await read(()=>[config,t.meter,t.nextPattern]),[null,[3,9,1],27]);
+  await tap('#run');
+  await holdKnob();
+  await page.keyboard.press('ArrowUp');
+  await tap('#ramp');
+  assert.deepEqual(await read(()=>[config,t.beats,t.nextBeats,t.nextPattern]),[null,3,4,27]);
+  await open('?fullscreen=1');
+  assert.deepEqual(await read(()=>[t.meter,t.nextPattern]),[[4,9,1],36]);
   assert.deepEqual(errors,[]);
   await page.close();
   console.log(name+' passed rotation, '+sizes.length+' viewports, controls, print, exit and fallback'+(safari?'':', native fullscreen and audio'));
