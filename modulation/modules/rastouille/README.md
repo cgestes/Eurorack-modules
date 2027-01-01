@@ -8,7 +8,15 @@
 
 [Module and hardware index](../../README.md) · [Engineering studies and earlier prototypes](studies/README.md)
 
-[Try the 12 shapes](../../prototypes/Rastouille-shapes.html) · [Play the four-channel patch](../../prototypes/Rastouille.html) · [Compare the five modes](../../prototypes/Rastouille-modes.html) · [Shape image](images/Rastouille-shapes.png) · [Panel image](images/Rastouille.png)
+[Play fullscreen](../../prototypes/Rastouille.html?fullscreen=1) · [Four-channel player](../../prototypes/Rastouille.html) · [Try the 12 shapes](../../prototypes/Rastouille-shapes.html) · [Compare the five modes](../../prototypes/Rastouille-modes.html) · [Shape image](images/Rastouille-shapes.png) · [Panel image](images/Rastouille.png)
+
+## Fullscreen
+
+Tap **Fullscreen** or turn a phone sideways. The knobs and jacks move beside the display in landscape. The patch keeps running. The mint corners ask the browser to hide its toolbars. Tap **More → Exit fullscreen** to return to the full editor. A link ending in `?fullscreen=1` starts in the panel view and `?fullscreen=0` keeps the editor on rotation.
+
+- Use the arrows beside the patch name to change patches. **Listen** plays the quantized channels at 1 V/oct. When no channel is quantized, the fullscreen player previews all four outputs at 5 V/oct to keep modulation audible. This changes only the preview oscillators. **Hold** freezes the engine and silences them.
+- Tap the LCD to enlarge it. The four channel keys and EDIT still work. Drag up or right to increase a value. The mode selector below the display changes the selected channel.
+- Tap **TR** to send a pulse or **CV** to reach that input. **Inputs** also sets clock divisions and routing. **Pitch** opens the scale editor. **More** gives access to tempo, patch reset, shape variations and the X expander.
 
 ## [Play Rastouille X · 16 + 4 HP](../../prototypes/Rastouille-X.html)
 
@@ -202,10 +210,14 @@ The player places jack legends under the nuts to clear the LEVEL legends on the 
 
 The browser uses the [shapes](src/shapes.h), [modulation](src/voice.h), [ping timing](src/ping.h), [encoder](src/encoder.h), [button](src/monitor.h) and [display](src/screen.h) code in `src/`. Run from `modulation/modules/rastouille` with a WebAssembly-capable clang++, wasm-ld, Node, Playwright and Chrome.
 
+For browser-only edits, use `python3 build_preview.py --ui-only` from `src/` to retain the embedded WebAssembly. Both standalone players include the fullscreen HTML, CSS and JavaScript from that folder. Rebuild the [Rackapp copies](../../../rack/README.md#player-pages) after changing a player.
+
 ```sh
 cd src
 python3 check_panel.py
 python3 build_preview.py
 node check_player.cjs
 node check_expander.cjs
+node check_fullscreen.cjs
+node check_fullscreen.cjs --webkit
 ```

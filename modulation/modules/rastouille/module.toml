@@ -8,7 +8,7 @@ rack = "The panel of its player page runs the firmware engine, and what is set o
 next = "Export reset, the clock input, the end-of-rise gates and a mode selector from the engine, then run it in the audio thread to remove the delay."
 hardware = "S7.8 Core and Controls with J1.2. First article pending."
 goesWith = "J1.2 on the right for S7.8. X and earlier J use the S7.5 host."
-links = [["Try the joystick", "./#rastouille-j"]]
+links = [["Play fullscreen", "prototypes/modulation/Rastouille.html?fullscreen=1"], ["Try the joystick", "./#rastouille-j"]]
 family = "rastouille"
 rack_engine = "rastouille"
 

@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101112">
 <title>Rastouille · Four-channel Pico 2 modulator</title>
 <style>
 *{box-sizing:border-box}
@@ -178,9 +181,10 @@ html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hi
 .forgePanel .grid>section:first-child>:not(.rack){display:none!important}
 .forgePanel #panel{width:100%!important;height:100%;margin:0;box-shadow:none;touch-action:none}
 .forgePanel #panelLCD{cursor:zoom-in}
+@fullscreen.css@
 </style></head>
 <body><main>
-<header><div class="group"><div class="brand">Rastouille</div><span>Four-channel modulator</span></div><div class="kicker">MODUL.ARCORE &nbsp; / &nbsp; PICO 2 &nbsp; · &nbsp; PITCH STUDY</div><div class="group"><a href="Rastouille-shapes.html">Shapes ↗</a> <a href="Rastouille-modes.html">Mode guide ↗</a></div></header>
+<header><div class="group"><div class="brand">Rastouille</div><span>Four-channel modulator</span></div><div class="kicker">MODUL.ARCORE &nbsp; / &nbsp; PICO 2 &nbsp; · &nbsp; PITCH STUDY</div><div class="group"><button id="showStage"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Fullscreen</button><a href="Rastouille-shapes.html">Shapes ↗</a> <a href="Rastouille-modes.html">Mode guide ↗</a></div></header>
 <div class="grid">
 <section>
 <div class="rackhead"><span class="kicker">PANEL</span><div class="group selector" id="widths"><button data-hp="16" data-s7="0">16 HP</button><button data-hp="18" data-s7="0">18 HP</button><button data-hp="16" data-s7="1">S7.3</button><button data-hp="16" data-s7="1" data-x="1">16 + 4 HP</button></div><button onclick="print()">Print 1:1</button></div>
@@ -247,6 +251,7 @@ html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hi
 </section></div>
 <footer><span>8 kHz digital model &nbsp; / &nbsp; ideal CV before output stage</span><span id="inventory">12 pots · 1 push encoder · 4 CV in · 4 triggers · 4 CV out</span></footer>
 </main>
+@fullscreen.html@
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const wasm=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob('@WASM@'),c=>c.charCodeAt(0))),{env:{exp2f:x=>2**x}}).exports;
@@ -299,7 +304,7 @@ const clamp=x=>Math.min(1,Math.max(0,x));
 const options=list=>list.map(x=>'<option>'+x+'</option>').join('');
 const txt=(x,y,t,size,fill=WHITE,spacing=.1,more='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" letter-spacing="'+spacing+'" '+more+'>'+t+'</text>';
 const circle=(x,y,r,fill,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+attr+'/>';
-const at=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>';
+const at=(x,y,s,part='')=>'<g '+(part?'data-part="'+part+'" ':'')+'transform="translate('+x+' '+y+')">'+s+'</g>';
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const dial=(i,j)=>{
  // Ten gold ticks, one every 30 degrees, around a black 10 mm knob.
@@ -363,11 +368,11 @@ function xPanel(left){
    circle(15.57,111.25,.43,'none','stroke="'+GOLD+'" stroke-width=".26"')+'<path d="M16 111.25H16.9L18.1 110.05V58.45L16.9 57.25M18.1 76.25H16.9'+line);
  for(const i of ids) {
    const y=19.25+i*19;
-   s+=at(x,y,dial(i,3)+polarity+txt(0,7.9,'MOD '+(i+1),2.1));
+   s+=at(x,y,dial(i,3)+polarity+txt(0,7.9,'MOD '+(i+1),2.1),'mod'+i);
  }
  for(const i of [0,1]){
     s+=at(x,94.25+17*i,'<g class="xjack" id="xjack'+i+'" data-jack="'+i+'" role="button" aria-label="Toggle CV '+(5+i)+' cable" tabindex="0">'+circle(0,0,6,'transparent')+
-      circle(0,0,4.8,'none','class="rim" stroke="transparent" stroke-width=".32"')+jack+circle(0,0,2.1,'#c9c7bd','class="xplug"')+legend('CV '+(5+i))+'</g>');
+      circle(0,0,4.8,'none','class="rim" stroke="transparent" stroke-width=".32"')+jack+circle(0,0,2.1,'#c9c7bd','class="xplug"')+legend('CV '+(5+i))+'</g>','xjack'+i);
  }
  return s+signature(left+9.21,121.9,true);
 }
@@ -424,9 +429,9 @@ function drawPanel(){
  '<rect x=".1" y=".1" width="'+(w-.2)+'" height="128.3" fill="'+INK+'" stroke="#3b3d3c" stroke-width=".2"/><g text-anchor="middle" font-family="'+DIN+'" font-weight="bold">'+
  txt(w/2,6.6,'RASTOUILLE',4.8,WHITE,.12)+txt(w/2,9.6,'FOUR CHANNELS, FIVE MODES',2.3,GOLD,.12,'font-family="'+ALT+'"')+signature(w/2,s7Panel?122.3:122.9);
  for(let x of [7.5,7.5+(hp-3)*5.08]) for(let yy of [3,125.5]) s+=at(x,yy,screw);
- if(s7Panel)s+=ribbons(w,p);
+ if(s7Panel)s+=at(0,0,ribbons(w,p),'waves');
  s+=at(w/2,y[3],'<rect x="-17.5" y="-10" width="35" height="20" rx="3.3" stroke="#525452" stroke-width=".34" fill="#030609"/>'+
-    '<foreignObject x="-16.175" y="-8.695" width="32.35" height="17.39"><canvas xmlns="http://www.w3.org/1999/xhtml" width="320" height="172" id="panelLCD" style="border-radius:7% / 13%"></canvas></foreignObject>');
+    '<foreignObject x="-16.175" y="-8.695" width="32.35" height="17.39"><canvas xmlns="http://www.w3.org/1999/xhtml" width="320" height="172" id="panelLCD" style="border-radius:7% / 13%"></canvas></foreignObject>','screen');
  let sideSpace=(w-38.5)/2;
  s+=at(w-sideSpace/2,y[3],
     '<g id="encoder" role="button" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Escape" tabindex="0"><title>Turn or scroll to adjust · Push for next · Hold for home</title>'+
@@ -436,29 +441,29 @@ function drawPanel(){
     '<g class="face"><g id="ribs">'+repeat(48,k=>'<path transform="rotate('+(7.5*k)+')" d="M0 -5.75V-4.9" stroke="#96958e" stroke-width=".28"/>')+'</g>'+
     circle(0,0,5,'url(#chrome)','stroke="#222" stroke-width=".18"')+
     circle(0,0,4.52,'url(#steel)','stroke="#fff9" stroke-width=".12"')+
-    '<g id="dimple">'+circle(0,-2.8,.89,'url(#inside)')+'</g></g>'+txt(0,9.3,'EDIT',2.1)+'</g>');
+    '<g id="dimple">'+circle(0,-2.8,.89,'url(#inside)')+'</g></g>'+txt(0,9.3,'EDIT',2.1)+'</g>','edit');
  for(let i of ids){
     let x=w/2+(i-1.5)*p;
     if(i&&!s7Panel) s+='<path d="M'+(x-p/2)+' 33V116" stroke="'+GOLD+'" stroke-width=".2" opacity=".5"/>';
-    for(let j=0;j<3;j++)s+=at(x,y[j],dial(i,j)+(j==2?polarity:'')+txt(0,7.9,names[j].toUpperCase(),2.1));
+    for(let j=0;j<3;j++)s+=at(x,y[j],dial(i,j)+(j==2?polarity:'')+txt(0,7.9,names[j].toUpperCase(),2.1),'pot'+i+j);
     const keyX=sideSpace*(i%2+.5)/2;
     if(s7Panel){
       s+=at(keyX,y[3]+(i<2?-5.4:5.4),'<g data-mode="'+i+'" role="button" aria-keyshortcuts="'+(i+1)+'" tabindex="0">'+circle(0,0,5.17,'transparent')+
       '<rect x="-4.1" y="-4.1" width="8.2" height="8.2" rx="1.9" fill="none" class="sel" stroke="'+amber+'" stroke-width=".4"/>'+
       '<rect x="-3.45" y="-3.45" width="6.9" height="6.9" rx="1.5" fill="#090b0b" class="rim" stroke="#6a6d6a" stroke-width=".22"/>'+
       '<rect x="-2.8" y="-2.8" width="5.6" height="5.6" rx="1.15" fill="#ffb945" id="led'+i+'" opacity=".45" class="button-cap"/>'+
-      txt(0,.92,i+1,2.87,'#111')+'</g>');
+      txt(0,.92,i+1,2.87,'#111')+'</g>','key'+i);
     } else {
       s+=at(keyX,y[3]+(i<2?-5.4:5.4),'<g data-mode="'+i+'" role="button" aria-keyshortcuts="'+(i+1)+'" tabindex="0">'+circle(0,0,5.17,'transparent')+
       circle(0,0,4.31,'none','class="sel" stroke="'+amber+'" stroke-width=".38"')+
       circle(0,0,3.54,'url(#chrome)','class="rim" stroke="#070909" stroke-width=".22"')+
-      circle(0,0,2.95,'#070909')+circle(0,-.15,2.53,'#373934','class="button-cap"')+txt(0,.82,i+1,2.87)+'</g>');
+      circle(0,0,2.95,'#070909')+circle(0,-.15,2.53,'#373934','class="button-cap"')+txt(0,.82,i+1,2.87)+'</g>','key'+i);
       s+=at(x+7.6,y[0]+3.6,circle(0,0,1.4,'#060907','stroke="#777" stroke-width=".12"')+circle(0,0,1.06,'#ffb945','id="led'+i+'"')+circle(-.31,-.34,.3,'#fff8'));
       for(let k=0;k<3;k++){
         let row=at(0,0,jack),last=k===2;
         if(last)row+=plug(i+1);
         if(!k&&i<3)row+='<path d="M5 0h'+(p-10)+'m-1.2 -1.02L'+(p-5)+' 0l-1.2 1.02" fill="none" stroke="'+GOLD+'" stroke-width=".24"/>';
-        s+=at(x,y[4+k],row+legend(['TRIG','CV','OUT '+(i+1)][k],last));
+        s+=at(x,y[4+k],row+legend(['TRIG','CV','OUT '+(i+1)][k],last),'jack'+i+k);
       }
     }
  }
@@ -472,7 +477,7 @@ function drawPanel(){
     // The eight outputs carry gold plates: four CV outputs and four EOR gates. The player flashes an EOR plate through note-pulse.
     for(const [gx,gy,lbl,kind] of grid){
       const n=Number(lbl.slice(-1));
-      s+=at(gx,gy,jack+(kind==='out'?plug(n):'')+legend(lbl,kind,kind==='eor'&&'eor'+(n-1)));
+      s+=at(gx,gy,jack+(kind==='out'?plug(n):'')+legend(lbl,kind,kind==='eor'&&'eor'+(n-1)),'jack'+jx.indexOf(gx)+jy.indexOf(gy));
     }
  }
  if(xShown)s+=xPanel(w+.3);
@@ -501,6 +506,7 @@ function drawPanel(){
     el.oncontextmenu=e=>e.preventDefault();
  }
  attachEncoder();
+ stage?.mount();
  refresh();plot();
 }
 // A physical key, an accessible SVG button and a pointer can overlap.
@@ -524,6 +530,7 @@ function cancelKeys(){
 window.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
  if(e.target.isContentEditable||e.target.matches?.('textarea,input:not([type=range])'))return;
+ if($('#fullscreenHelp').open)return;
  if(e.key.toLowerCase()==='q'){e.preventDefault();if(!e.repeat)pitchEdit();return}
  // Also accept the physical number row on layouts such as French AZERTY.
  const digit=/^[1-4]$/.test(e.key)?e.key:!e.shiftKey&&/^(Digit|Numpad)[1-4]$/.test(e.code)?e.code.slice(-1):null;
@@ -538,13 +545,14 @@ window.addEventListener('keyup',e=>channelKey(e.code||e.key));
 window.addEventListener('blur',cancelKeys);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelKeys()});
 function edit(steps=0,action=0){
+ stage?.clearFeedback();
  angle=(angle+12*steps)%360;
  wasm.encode(steps,action);
  refresh();plot();
 }
 function attachEncoder(){
  const el=$('#encoder');
- let y0=0, pos=0, moved=false, long=false, timer=null, pointer=null;
+ let x0=0,y0=0, pos=0, moved=false, long=false, timer=null, pointer=null;
  const cancel=()=>{
    clearTimeout(timer);el.classList.remove('pressed');pointer=null;
  };
@@ -552,12 +560,12 @@ function attachEncoder(){
     if(pointer!==null||e.button!==0)return;
     pointer=e.pointerId;el.setPointerCapture(pointer);
     e.preventDefault();el.focus({preventScroll:true});
-    el.classList.add('pressed');y0=e.clientY;pos=0;moved=long=false;
+    el.classList.add('pressed');x0=e.clientX;y0=e.clientY;pos=0;moved=long=false;
     timer=setTimeout(()=>{long=true;edit(0,2);el.classList.remove('pressed')},550);
  };
  el.onpointermove=e=>{
     if(pointer!==e.pointerId||long)return;
-    const steps=Math.round((y0-e.clientY)/7);
+    const steps=Math.round(travel(e.clientX-x0,y0-e.clientY)/7);
     if(steps!==pos){
        moved=true;clearTimeout(timer);el.classList.remove('pressed');
        edit(steps-pos);pos=steps;
@@ -577,11 +585,15 @@ function attachEncoder(){
  el.onkeydown=e=>{
     if(['ArrowRight','ArrowUp','ArrowLeft','ArrowDown'].includes(e.key)){
        e.preventDefault();edit(['ArrowRight','ArrowUp'].includes(e.key)?1:-1);
-    }else if(['Enter',' ','Escape'].includes(e.key)){
+   }else if(e.key==='Escape'&&stage?.active()&&field()<0){
+       return; // Let the fullscreen player close the enlarged screen or return to the editor.
+   }else if(['Enter',' ','Escape'].includes(e.key)){
        e.preventDefault();if(!e.repeat)edit(0,e.key=='Escape'?2:1);
     }
  };
 }
+// Use the dominant axis, so an incidental diagonal movement does not double the turn.
+const travel=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx:dy;
 function attachKnob(el){
  const i=+el.dataset.i,j=+el.dataset.j;
  function change(f){
@@ -590,11 +602,14 @@ function attachKnob(el){
    if(j===3)sendX();else wasm.pot(i,j,c.p[j]);
    wasm.elapsed(1,keys);
    refresh();plot();
+   stage?.feedback(i,names[j],el.getAttribute('aria-valuetext'));
  }
  el.onpointerdown=e=>{
     e.preventDefault();el.setPointerCapture(e.pointerId);
-    let y=e.clientY, v=channels[i].p[j];
-    el.onpointermove=e=>change(v+(y-e.clientY)/(e.shiftKey?760:165));
+    const {clientX:x,clientY:y,pointerId}=e,v=channels[i].p[j];
+    el.onpointermove=e=>{
+      if(e.pointerId===pointerId)change(v+travel(e.clientX-x,y-e.clientY)/(e.shiftKey?760:165));
+    };
  };
  el.onlostpointercapture=()=>el.onpointermove=null;
  el.ondblclick=()=>change(.5);
@@ -622,6 +637,7 @@ function command(k,v=0,i=selected()){
  refresh();plot();
 }
 function pitchEdit(){
+ $('#stageMenu').close();
  command(7);
  $('#encoder').focus({preventScroll:true});
 }
@@ -684,21 +700,30 @@ function livePitches(){
 }
 // Preview oscillators are local to the browser. Output voltages set their pitch.
 let audio=null, listening=false, oscillators=[],master,voiceGain=[],audioTime=0;
+// Reduce the audition range for raw modulation. Leave actual CV and
+// quantized notes untouched, including when a patch changes during play.
+let previewCV=false;
 function gainUpdate(){
- $('#listen').disabled=!listening&&!ids.some(i=>read(i,15));
+ const pitched=ids.some(i=>read(i,15));
+ previewCV=!pitched&&!$('#stage').hidden;
+ $('#listen').disabled=!listening&&!pitched&&!previewCV;
  if(!audio)return;
  const t=audio.currentTime;
  master.gain.setTargetAtTime(listening&&!paused&&!document.hidden ? .06 : 0,t,.012);
- ids.forEach(i=>voiceGain[i].gain.setTargetAtTime(read(i,15)?1:0,t,.006));
+ ids.forEach(i=>voiceGain[i].gain.setTargetAtTime(previewCV||read(i,15)?1:0,t,.006));
 }
-$('#listen').onclick=async()=>{
- if(!window.AudioContext){$('#listen').textContent='No audio';return}
+async function listen(){
+ if(!window.AudioContext){
+   $('#listen').textContent='No audio';
+   stage?.feedback(selected(),'Audio','Unavailable');
+   return;
+ }
  if(!audio){
    audio=new AudioContext();master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
    for(const i of ids){
       const o=audio.createOscillator(),g=audio.createGain();
       o.type='triangle';o.frequency.value=130.81278265;
-      o.detune.value=1200*value[i];g.gain.value=0;
+      o.detune.value=(previewCV?240:1200)*value[i];g.gain.value=0;
       o.connect(g).connect(master);o.start();oscillators.push(o);voiceGain.push(g);
    }
  }
@@ -706,7 +731,9 @@ $('#listen').onclick=async()=>{
  $('#listen').textContent=listening?'■ Mute':'▶ Listen';
  $('#listen').classList.toggle('active',listening);
  $('#listen').setAttribute('aria-pressed',listening);
-};
+ stage?.sync();
+}
+$('#listen').onclick=listen;
 document.addEventListener('visibilitychange',gainUpdate);
 function playBlock(buffers,ticks){
  // Bound lead time if the audio device stalls or a frame was delayed.
@@ -771,6 +798,7 @@ function refresh(){
  read(selected(),3)===3?'<b>PING</b> &nbsp; Choose 0 V for the clock and tap twice in that row. RATE divides or multiplies the tempo. SHAPE moves the peak. With a link, the clock sets length and the neighbour starts the envelope.':
  '<b>Cascade</b> &nbsp; An arrow marks a trigger from the previous envelope’s peak ↑ or end ↓. Use the mode selector beside Quantize to choose LFO, AD, RND, PING or CV.';
  $('#tempo').textContent=$('#bpm').value+' BPM';
+ stage?.sync();
 }
 for(const i of ids){
  let n=i+1;
@@ -794,13 +822,14 @@ function advance(ticks,preload=false){
       if(c.tr!==0)edge=c.tr==1?clock:c.tr==2?beat===0:c.tr==3?(clock||beat===Math.round(period/2)||beat===Math.round(period*1.5)):false;
       if(pulse[i]){edge=true;pulse[i]=false}
       value[i]=wasm.sample(i,+edge);
-      if(buffers) buffers[i][q]=1200*value[i];
+      if(buffers) buffers[i][q]=(previewCV?240:1200)*value[i];
    }
    if(++beat>=period*2)beat=0;
  }
  if(buffers)playBlock(buffers,ticks);
 }
 function preset(k){
+ stage?.clearFeedback();
  current=k;
  const redraw=k===10&&!xShown;
  if(k===10){xShown=true;hp=16;s7Panel=true}
@@ -869,6 +898,7 @@ function pairView(){
 const image=new ImageData(320,172);
 function plot(){
  pairView();livePitches();
+ stage?.meters();
  const focus=read(0,2);
  const pixels=new Uint16Array(wasm.memory.buffer,wasm.render(),320*172);
  const raw=image.data;
@@ -885,14 +915,18 @@ function plot(){
     canvas.dataset.field=field();canvas.dataset.channel=selected()+1;
  }
  showSetting();
- for(const i of ids)$('#led'+i).setAttribute('opacity',.15+Math.abs(value[i])*.17);
+ for(const i of ids){
+   const brightness=Math.abs(value[i])*.17;
+   $('#led'+i).setAttribute('opacity',(stage?.active() && s7Panel ? .57 : .15)+brightness);
+ }
 }
-function hold(){paused=!paused;gainUpdate();$('#pause').textContent=paused?'▶ Run':'Ⅱ Hold'}
+function hold(){paused=!paused;gainUpdate();$('#pause').textContent=paused?'▶ Run':'Ⅱ Hold';stage?.sync()}
 $('#pause').onclick=hold;$('#bpm').oninput=refresh;
 $('#unplug').onclick=()=>{xMask=0;sendX();channels.forEach((c,i)=>{c.tr=0;c.cv=0;wasm.patch(i,0,env(i)?read(i,4):read(i,9))});refresh();plot()};
 $('#restart').onclick=()=>{$('#bpm').value=120;preset(current)};
 $('#presets').onchange=e=>preset(+e.target.value);
 $$('#widths button').forEach(b=>b.onclick=()=>{hp=Number(b.dataset.hp);s7Panel=b.dataset.s7==='1';cancelKeys();xShown=b.dataset.x==='1';sendX();drawPanel()});
+let stage;
 preset(7);
 let last=performance.now(),fraction=0;
 function frame(t){
@@ -941,4 +975,5 @@ if(window.parent!==window&&new URLSearchParams(location.search).has('forge')){
     parent.postMessage({rastouille:value},target);
  },16);
 }else requestAnimationFrame(function draw(t){frame(t);requestAnimationFrame(draw)});
+@fullscreen.js@
 </script></body></html>

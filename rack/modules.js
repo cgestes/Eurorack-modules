@@ -577,6 +577,10 @@ window.RACK_CATALOGUE = {
       "goesWith": "J1.2 on the right for S7.8. X and earlier J use the S7.5 host.",
       "links": [
         [
+          "Play fullscreen",
+          "prototypes/modulation/Rastouille.html?fullscreen=1"
+        ],
+        [
           "Try the joystick",
           "./#rastouille-j"
         ],
@@ -624,16 +628,20 @@ window.RACK_CATALOGUE = {
       "next": "Make the +1 V source of the MOD knobs reachable from the panel.",
       "hardware": "S7.5 hardware design",
       "goesWith": "Sits right of Rastouille",
-      "family": "rastouille",
-      "engine": "rastouille",
-      "source": "modulation/modules/rastouille-x",
-      "subject": "modulation",
       "links": [
+        [
+          "Play fullscreen with X",
+          "prototypes/modulation/Rastouille-X.html?fullscreen=1"
+        ],
         [
           "Folder",
           "https://github.com/cgestes/Eurorack-modules/tree/main/modulation/modules/rastouille-x"
         ]
       ],
+      "family": "rastouille",
+      "engine": "rastouille",
+      "source": "modulation/modules/rastouille-x",
+      "subject": "modulation",
       "prototypes": [
         "rastouille-x"
       ]

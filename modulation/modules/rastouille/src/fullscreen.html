@@ -1,0 +1,56 @@
+<section id="stage" hidden aria-label="Rastouille fullscreen player">
+ <div id="surface">
+  <div id="topRail">
+   <div id="soundBank">
+    <button id="prevPatch" aria-label="Previous patch">‹</button>
+    <button id="nextPatch" aria-label="Next patch">›</button>
+   </div>
+   <div id="wordmark"><svg viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true"><g id="traces"></g></svg>
+    <strong>RASTOUILLE</strong>
+    <svg viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true"><use href="#traces"/></svg>
+   </div>
+   <div id="stageKeys">
+    <button id="stagePlay" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span>Listen</span></button>
+    <button id="expandStage" aria-label="Browser fullscreen" title="Browser fullscreen"><svg viewBox="-4 -4 32 32" aria-hidden="true"><use href="#corners"/></svg></button>
+    <button id="stageMore" aria-label="More" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg><span>More</span></button>
+   </div>
+  </div>
+  <div id="deck">
+   <button id="screenKey" aria-label="Enlarge LCD" aria-expanded="false"></button>
+   <div id="quick">
+    <div id="readout"><output id="playingValue" hidden></output></div>
+    <div id="shortcuts">
+     <label id="modeKey"></label>
+     <button id="pitchKey">Pitch</button>
+     <button id="inputsKey">Inputs</button>
+    </div>
+   </div>
+  </div>
+  <div id="bottomRail"><span>MODUL.ARCORE</span></div>
+ </div>
+ <dialog id="stageMenu" aria-label="Player settings">
+  <nav>
+   <button data-page="patchPage">Patch</button>
+   <button data-page="pitchTab">Pitch</button>
+   <button data-page="inputTab">Inputs</button>
+   <button id="closeMenu" aria-label="Close settings">×</button>
+  </nav>
+  <div class="page" id="patchPage">
+   <div id="clock"><b>Clock</b></div>
+   <div id="stageModel"></div>
+   <div id="extras">
+    <button id="toggleX">X expander</button>
+    <button id="exitStage">Exit fullscreen</button>
+   </div>
+   <p id="listenHint"></p>
+   <p>Drag up or right to turn a knob. Tap the LCD to enlarge it. Tap a number to select a channel. Hold it and turn EDIT to change shape. Press EDIT to step through settings, or hold to return home.</p>
+  </div>
+  <div class="page" id="pitchTab" hidden></div>
+  <div class="page" id="inputTab" hidden></div>
+ </dialog>
+ <dialog id="fullscreenHelp" aria-label="Fullscreen help">
+  <strong>Hide browser controls</strong>
+  <p>This browser couldn’t switch to fullscreen. The panel still fits the window. In Safari on iPhone, use Hide Toolbar or open the player from the Home Screen.</p>
+  <form method="dialog"><button>OK</button></form>
+ </dialog>
+</section>
