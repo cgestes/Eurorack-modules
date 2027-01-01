@@ -76,7 +76,7 @@ function checkMap(rows){
    if(o.type==='encoder')action='push';
    if(o.type==='key')action=({SHIFT:'hold or tap to lock',VOICE:'unison and pitch / Shift chords / Shift + Voice recall',CHOKE:'clear both tails',
     ENV:'VCA then ENV 1 and 2',CV:'depth / Shift destination / push restore',VIEW:'cycle displays',WAVE:'banks A B C / again for XMOD',
-    BODY:'resonators / Shift EQ and drive',PATH:'paths / Shift noise and levels'})[o.title];
+    BODY:'resonators / Shift EQ and drive',PATH:'noise and levels / Shift mutes'})[o.title];
    if(el&&el.dataset.part){
     const t=el.transform.baseVal.getItem(0).matrix;
     if(Math.hypot(o.x-t.e,o.y-t.f)>.001)throw Error('Control centre '+o.id);

@@ -4935,7 +4935,7 @@ $('guide').onclick=()=>{
 <p><b>Modulation.</b> Press CV twice for eight shared slots. Turn 1–4 for slot, source, destination and signed depth (±100%). Press 1 to see all slots. SHIFT + press 4 clears the selected slot. Each LFO sends one waveform everywhere. Multiple slots can move the same control and their amounts add. CV 1–4 remain patched through recall. A–D save the module and modulation together.</p>
 <p><b>Rack.</b> Pitch, gate, Hold, EXT IN, Choke, notes, tempo, kick pattern, backing mix and monitoring stay independent of the stored sound.</p>
 <p><b>Graph.</b> Choose a block for its function, settings and a listening tap. Focus follows its inputs and sends. Modulation traces the note, gate and patched CV. Dotted routes are off. Values show base settings when stopped and include modulation during playback. A white dot marks a solo tap. Monitor changes also affect WAV export.</p>
-<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH to see the six connections. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
+<p><b>Routing.</b> Drag a metal toggle up or down or tap its printed position. MOD 1 sets B → A. MOD 2 follows MOD. Press PATH for noise colour, noise length, Osc Bus and trim. Hold SHIFT on PATH to mute B, Strike, the resonator return or Sub. The meters show the second modulation send, wet return, change from saturation, noise level, AB and tone change. Try Industrial · Arc weld for crossed feedback or Neuro · Cascade for two delays in series. Wiring follows the module and is stored in slots A–D. You can compare and copy each switch separately.</p>
 <p><b>Pickup.</b> Knobs, sliders and switches follow each preset. Enable Pickup to simulate passive hardware. Move a pot or fader to the displayed target to take over. An asterisk marks a recalled route that differs from its lever. Moving the lever selects its new position. Align simulates matching every control by hand.</p>
 <p><b>Mod.</b> B → A always uses MOD 1. The second depth knob and its CV move between C → B, C → A and A → B. The last position uses A one sample late and parks oscillator C.</p>
 <p><b>AB.</b> Ring multiplies A and B. Diff rectifies their difference. Fold reflects their sum at the limits. Raise AB and turn XMOD 4 for Fold depth. Use the Monitor menu for AB solo.</p>
@@ -4951,7 +4951,7 @@ $('guide').onclick=()=>{
 <p><b>Wave banks.</b> Pair is the original sine to saw range. Classic sweeps from sine through triangle, saw and square to a 12.5% pulse. Vowel, Hollow and Teeth each have 33 frames. With Follow on, try DnB · Vowel, Brostep · Hollow and Industrial · Teeth with their matching patterns. Tap Upper to hear them alone.</p>
 <p><b>Phase distortion.</b> On WAVE, hold SHIFT and turn encoder 1 for PD A or 2 for PD B. Try Phase bite with Follow on. The faint cycle shows the original shape and the bright trace follows CV. Tap Shape for a slider, or use the editor for exact amounts.</p>
 <p><b>Mod Wave.</b> XMOD encoder 3 blends B’s sine into its shaped waveform before the B fader. MOD 1 sets how strongly B modulates A. With Follow on, try Ghost B. B’s fader and the product are down, so changes to Shape B reach the output only through phase modulation. The Waves display shows the three curves over one cycle before phase changes. Press View for the actual outputs.</p>
-<p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH, hold SHIFT and turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
+<p><b>Dim fader?</b> Move it to see what blocks its signal. If the screen says <b>Osc Bus 0%</b>, press PATH and turn encoder 3. On Keyhole, try raising A straight away. Its shared bus now starts at 35%. A temporary wait for a gate or kick leaves the lights steady.</p>
 <p><b>Forge.</b> Nine faders set the source and return levels. Osc Bus scales A, B and AB together. In Add, these three levels are independent. Fade reduces A and B as the product rises. C can modulate B or A. It has no direct fader. The B fader leaves B → A modulation intact. Tap a value for precise input. Enable Follow for the full patch demonstrations. Try Split pulse for the shape controls, Sidebands for the mixer, Fracture for noise and detuned delay, Throat for C → B, Rivet for ringing steel, and Shear for short repeatable attacks.</p>
 <p><b>Excitation.</b> Noise has its own level, colour and decay. Length at Gate sustains. AB in Ring multiplies the oscillators. Self PM feeds the previous filtered upper sample into A. Turn it up gradually. Phase Reset restarts the upper oscillators on each gate.</p>
 <p><b>Resonators.</b> Wet blends in the sum of the independent R1 and R2 returns. R1 Sign reverses Regen. R2 Tune is relative to Ring Tune. R2 Regen is signed. Both share Damp. Choke clears both tails, leaving the dry sound. Steps opens a rhythm lane. Split EQ makes Bands the low gain and High Gain the second gain.</p>
@@ -6109,7 +6109,7 @@ const rackUI=(()=>{
   WAVE:{main:[BANK_A,BANK_B,OP+2,OP+3, PD_A,PD_B,OP+4,29],view:WAVES},
   XMOD:{main:[OP,OP+1,PM_WAVE,FOLD, 9,30,5,39],view:WAVES,key:'WAVE'},
   BODY:{main:[31,32,33,14, 19,35,36,MUTE+4],view:views.indexOf('EQ')},
-  PATH:{main:[MUTE,MUTE+1,MUTE+2,MUTE+5, 23,24,10,TRIM],view:ROUTES}
+  PATH:{main:[23,24,10,TRIM, MUTE,MUTE+1,MUTE+2,MUTE+5],view:ROUTES}
  };
  const pageKeys=Object.keys(pages).filter(name=>!pages[name].key);
  const slotLabel=j=>j<4?String(j+1):'SHIFT + '+(j-3);
@@ -6928,6 +6928,7 @@ const rackUI=(()=>{
   const tip=page==='MOD'?'Press 1 for all slots · SHIFT + press 4 to clear · CV for jacks':page==='XMOD'?modSummary()+' · WAVE for banks':
    page==='VOICE'?(shifted?'Press Chord for Harmony':'SHIFT for chord settings · SHIFT + VOICE for Recall'):
    page==='WAVE'?(shifted?'PD A and B · C range · phase reset':'Press a bank to preview · WAVE again for XMOD'):
+   page==='PATH'?(shifted?'Press to mute or restore · Res bypass keeps Res Out live':'SHIFT for B, Strike, Res and Sub mutes'):
    page==='ENV'?(shifted?'Press for LFO settings':'Press ENV for the first contour'):
    page==='CV'?'Turn for depth · SHIFT to assign · Press to restore · CV again for mod slots':'SHIFT for the second row';
   setHint(library.open?'Recall · Turn 1 for scope · Hold 2 to audition · Press VOICE to exit':rowTitle()+'   /   '+encRow().map(fullName).join('  ·  ')+'   /   '+tip);
@@ -7035,7 +7036,7 @@ const rackUI=(()=>{
     VOICE:'VOICE · Unison and tuning · SHIFT row for chords · SHIFT + VOICE for Recall',
     WAVE:'WAVE · Banks A, B and C · Press again for XMOD',
     BODY:'BODY · Resonators · SHIFT for EQ and drive',
-    PATH:'PATH · Signal paths · SHIFT for noise and levels'
+    PATH:'PATH · Noise and levels · SHIFT for mutes'
    })[name];
   }
   jackOrder.forEach(id=>{
@@ -7135,7 +7136,7 @@ const rackUI=(()=>{
   if($('scopeDialog').open&&encId(2)===10)return 'Slide Osc Bus up';
   if(encId(2)===10)return 'Osc Bus 0% · Turn enc 3';
   const target=$('scopeDialog').open?'Osc Bus':'Enc 3';
-  return 'Bus 0% · '+(page==='PATH'&&!library.open?'':'PATH → ')+'Shift + '+target;
+  return 'Bus 0% · '+(page==='PATH'&&!library.open?'Release Shift → ':'PATH → ')+target;
  }
  function muteTip(index){
   if(index===3)return 'Editor · Restore tone';
@@ -7144,7 +7145,7 @@ const rackUI=(()=>{
   const [key,p]=Object.entries(pages).find(([,p])=>p.main.includes(id));
   const slot=p.main.indexOf(id),here=page===key&&!library.open;
   const target=$('scopeDialog').open?'Tap '+name:'Enc '+(slot%4+1);
-  const action=slot>=4?(here&&shifted?target:'Shift '+(slot-3)):here&&shifted?'Release Shift → '+target:target;
+  const action=slot>=4&&!(here&&shifted)?'Shift + '+target:target;
   return name+' muted · '+(here?'':key+' → ')+action;
  }
  function levelsLCD(m){

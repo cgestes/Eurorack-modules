@@ -51,11 +51,11 @@ Programs 001–180 keep their numbers. Programs 029–128 use the original 47 co
 
 | What you see | What to try |
 |---|---|
-| A, B and AB dim together, **Osc Bus 0%** on Levels | Press **PATH**, hold **SHIFT** and turn **encoder 3** up. |
-| B and AB dim | Press **PATH** and tap **encoder 1** to restore B. B’s own fader only changes its direct level. |
+| A, B and AB dim together, **Osc Bus 0%** on Levels | Press **PATH** and turn **encoder 3** up. |
+| B and AB dim | Press **PATH**, hold **SHIFT** and tap **encoder 1** to restore B. B’s own fader only changes its direct level. |
 | A and B dim, AB lit | In **Fade**, AB at 100% replaces both direct signals. Lower AB or choose **Add** on XMOD with SHIFT + 4. |
 | **Raw A**, **Raw B** or **AB** solo | Select **Voice** to hear the final mix. These solos tap the sound before the faders. **Osc** lets you hear the fader mix before Osc Bus. |
-| R1 and R2 dim | Raise **Wet**, restore **Res** on PATH, or monitor **Res Out** to hear the return directly. A patched **RES IN** replaces the internal send. |
+| R1 and R2 dim | Raise **Wet**, restore **Res** with **PATH** then **SHIFT + 3**, or monitor **Res Out** to hear the return directly. A patched **RES IN** replaces the internal send. |
 | **EXT IN** dim or **Tone off** | Connect an input or load a file for EXT IN. Select EQ or VCF on the Tone lever to use the three shared pots. |
 | **Waiting for gate** or **Waiting for kick** | Check the selected VCA and envelope trigger on **ENV**. A rest leaves the fader lights steady. A control with nonzero CV depth can move away from its stop, so the panel keeps that path lit. |
 
@@ -351,7 +351,7 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
 | BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
-| PATH | B, Strike, Resonators, Sub on/off | Noise colour, Noise length, Osc bus, Upper trim |
+| PATH | Noise colour, Noise length, Osc bus, Upper trim | B, Strike, Res, Sub mutes |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
@@ -362,6 +362,8 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 **WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
+
+**PATH** puts noise and levels on the main row. Hold **SHIFT** and press 1–4 to mute or restore B, Strike, the resonator return or Sub without changing levels or modulation. Muting B also stops B → A and AB. Bypassing the resonators leaves Res Out and the delay tails running.
 
 **Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 

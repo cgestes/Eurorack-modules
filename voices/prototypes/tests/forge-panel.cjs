@@ -124,10 +124,9 @@ async function signalFeedback(page){
  assert.doesNotMatch(results.open+results.after,/Waiting/);
  await page.evaluate(()=>{P.muted[0]=true;rackUI.refresh()});
  const tip=()=>page.getAttribute('#level4','aria-description');
- assert.match(await tip(),/PATH → Enc 1/);
- await page.click('#pagePATH');assert.equal(await tip(),'B muted · Enc 1');
- await page.click('#shiftKey');assert.equal(await tip(),'B muted · Release Shift → Enc 1');
- await page.click('#pagePATH');assert.equal(await tip(),'B muted · Enc 1');
+ assert.match(await tip(),/PATH → Shift \+ Enc 1/);
+ await page.click('#pagePATH');assert.equal(await tip(),'B muted · Shift + Enc 1');
+ await page.click('#shiftKey');assert.equal(await tip(),'B muted · Enc 1');
  await page.click('#enc0');assert.doesNotMatch(await tip(),/muted/);
  console.log('Fader lamps and recovery hints for CV, monitor taps, mutes, Fade, wet, EXT, tone and envelopes passed');
 }
@@ -177,7 +176,7 @@ async function layers(page){
  assert.equal(await page.locator('[data-setting]').count(),69);
  await page.fill('#findSetting','upper trim');
  assert.equal(await page.locator('[data-setting]:visible').count(),1);
- assert.match(await page.textContent('[data-setting="48"]'),/PATH SHIFT \+ 4/);
+ assert.match(await page.textContent('[data-setting="48"]'),/PATH 4/);
  await page.fill('#findSetting','phase distortion');
  assert.equal(await page.locator('[data-setting]:visible').count(),2);
  await page.fill('#findSetting','MOD 1');
@@ -376,8 +375,8 @@ async function pickup(page){
   }
   await click('pageWAVE');await click('shiftKey');
   await page.locator('#enc3').press('Home');assert.equal((await state()).knobs[29],0);
-  await click('pagePATH');await click('shiftKey');await click('enc3');await page.fill('#rackTrim','4.5');await click('close');
-  assert.equal((await state()).trim,4.5);await click('shiftKey');
+  await click('pagePATH');await click('enc3');await page.fill('#rackTrim','4.5');await click('close');
+  assert.equal((await state()).trim,4.5);
   await click('toEditor');
   assert.equal(await page.getAttribute('#knob25','aria-valuenow'),'175');
   assert.equal(await page.inputValue('#trim'),'4.5');
@@ -404,7 +403,7 @@ async function pickup(page){
     ['WAVE',[43,44,162,163,45,46,164,29]],
     ['WAVE',[160,161,42,47,9,30,5,39]],
     ['BODY',[31,32,33,14,19,35,36,53]],
-    ['PATH',[49,50,51,54,23,24,10,48]]]){
+    ['PATH',[23,24,10,48,49,50,51,54]]]){
     press('page'+name);
     row.slice(0,4).forEach((id,n)=>endpoints($('enc'+n),id));
     press('shiftKey');row.slice(4).forEach((id,n)=>endpoints($('enc'+n),id));press('shiftKey');

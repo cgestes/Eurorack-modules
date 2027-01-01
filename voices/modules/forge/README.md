@@ -10,7 +10,7 @@ Forge is a 54 HP, 3U complex oscillator at the mechanical study stage. The stand
 
 Nine faders, fourteen pots and six maintained levers put 29 settings under your fingers. Four push encoders reach the digital settings. The two rows of pots group Shape A/B, B Ratio and MOD 1, C Ratio and MOD 2, the resonators, tone and drive. The screen explains inactive controls on touch. For example, turning C Ratio while EXT MOD is patched explains why C is idle.
 
-In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH**, hold **SHIFT** and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
+In the simulator, a dim fader strip means the current routing or monitor blocks that level. Move the fader to see why. **Osc Bus 0%** groups A, B and AB on Levels. Press **PATH** and turn **encoder 3** up. A closed gate leaves the lights steady. See [the sound guide](../../FORGE.md#sound-bank) for the other cases.
 
 The five sound pages give each of the 40 digital settings one position. Hold **SHIFT** for the gold row or tap to latch. Changing pages releases SHIFT. The nine faders, fourteen pots and six levers stay on the panel.
 
@@ -20,7 +20,7 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
 | BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
-| PATH | B, Strike, Resonators, Sub on/off | Noise colour, Noise length, Osc bus, Upper trim |
+| PATH | Noise colour, Noise length, Osc bus, Upper trim | B, Strike, Res, Sub mutes |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
@@ -31,6 +31,8 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 **WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
+
+**PATH** puts noise and levels on the main row. Hold **SHIFT** and press 1–4 to mute or restore B, Strike, the resonator return or Sub without changing levels or modulation. Muting B also stops B → A and AB. Bypassing the resonators leaves Res Out and the delay tails running.
 
 **Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 

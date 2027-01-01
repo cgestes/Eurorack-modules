@@ -14,7 +14,7 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 | WAVE | Bank A, Bank B, Bank C, Shape C | PD A, PD B, C range, Phase reset |
 | WAVE ×2 · XMOD | MOD 1 type, MOD 2 type, Mod Wave, AB Fold | Bend, Bend time, Sync, AB mix |
 | BODY | R1 sign, R2 tune, R2 regen, Damp | EQ Q, EQ link, High gain, Drive bypass |
-| PATH | B, Strike, Resonators, Sub on/off | Noise colour, Noise length, Osc bus, Upper trim |
+| PATH | Noise colour, Noise length, Osc bus, Upper trim | B, Strike, Res, Sub mutes |
 | ENV | A, B, AB, Sub VCA sources | LFO 1 wave and rate, LFO 2 wave and rate |
 | ENV ×2 or ×3 | Attack, Decay, Sustain, Release | Trigger, Contour, Amp source, Curve |
 | CV | CV 1–4 signed depths | CV 1–4 destinations |
@@ -25,6 +25,8 @@ The five sound pages give each of the 40 digital settings one position. Hold **S
 **WAVE** puts A, B and C in order. Press any bank encoder for the waveform picker. Use the Shape A and B pots and turn encoder 4 for Shape C. Press 4 to switch C between pitch tracking and LFO. The C Ratio pot sets the speed in both ranges.
 
 Press **WAVE** again for **XMOD**. Choose PM, Scan, PD, TZFM, AM or Fold independently on encoders 1 and 2. Encoder 3 blends the sine and shaped B sources. Encoder 4 sets the separate AB folder. On the enlarged screen, tap the gold XMOD or BANKS shortcut to switch between pages.
+
+**PATH** puts noise and levels on the main row. Hold **SHIFT** and press 1–4 to mute or restore B, Strike, the resonator return or Sub without changing levels or modulation. Muting B also stops B → A and AB. Bypassing the resonators leaves Res Out and the delay tails running.
 
 **Init** in the toolbar (More in fullscreen) resets digital sound values, bypass states, harmony, envelopes, LFOs, modulation slots and VCA assignments. It preserves the four CV destinations and depths, panel positions, input connections, source voltages, the sequence and the editor’s separate tone audition bypass. Full-panel presets and **Reset simulation** are audition tools in the browser.
 
@@ -223,11 +225,11 @@ Positions count from the left of each physical row. Encoder numbers run from 1 t
 
 | Position | Setting | Range or choices | CV | Function |
 |---|---|---|---|---|
-| PATH 1 | B path | On / Off | — | Mute B audio, B → A modulation and AB together |
-| PATH 2 | Strike path | On / Off | — | Mute the strike input independently of the backing |
-| PATH 3 | Res path | On / Bypass | — | Bypass the return while the delay memories keep running |
-| PATH 4 | Sub path | On / Off | — | Mute the clean sine output |
-| PATH SHIFT + 1 | COLOUR | 140 Hz to 9603 Hz | Virtual | Centre frequency of the noise band |
-| PATH SHIFT + 2 | LENGTH | 5 to 986 ms, then Gate | Virtual | Noise decay after each note. Turn fully up to sustain for the whole gate |
-| PATH SHIFT + 3 | OSC BUS | 0% to 100% | Virtual | Overall level of A, B and their product before the resonators |
-| PATH SHIFT + 4 | Upper trim | −16 to +16 dB in 0.5 dB steps | — | Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged |
+| PATH 1 | COLOUR | 140 Hz to 9603 Hz | Virtual | Centre frequency of the noise band |
+| PATH 2 | LENGTH | 5 to 986 ms, then Gate | Virtual | Noise decay after each note. Turn fully up to sustain for the whole gate |
+| PATH 3 | OSC BUS | 0% to 100% | Virtual | Overall level of A, B and their product before the resonators |
+| PATH 4 | Upper trim | −16 to +16 dB in 0.5 dB steps | — | Upper output gain after the filters. Leaves Sub and the self-PM tap unchanged |
+| PATH SHIFT + 1 | B path | On / Off | — | Mute B audio, B → A modulation and AB together |
+| PATH SHIFT + 2 | Strike path | On / Off | — | Mute the strike input independently of the backing |
+| PATH SHIFT + 3 | Res path | On / Bypass | — | Bypass the return while the delay memories keep running |
+| PATH SHIFT + 4 | Sub path | On / Off | — | Mute the clean sine output |

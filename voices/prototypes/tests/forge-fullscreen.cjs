@@ -107,7 +107,7 @@ async function screenControls(page){
  await field(0).press('Home');await field(0).press('ArrowUp');
  assert.equal(await page.evaluate(()=>P.harmony.chord),1);
  await field(0).tap();await page.waitForSelector('#chord');await page.tap('#close');
- await key('pagePATH');await page.tap('#scopeShift');
+ await key('pagePATH');
  await field(2).press('Home');assert.equal(await value(10),0);
  await slide(field(2),65,0);assert(await value(10)>0);
  assert.equal(await field(2).getAttribute('aria-valuenow'),await page.getAttribute('#enc2','aria-valuenow'));
@@ -461,17 +461,18 @@ async function rastouille(page){
    await page.waitForFunction(()=>info.meters[0]>.01);
    await detach();
   }
-  await page.tap('#pagePATH');await page.tap('#shiftKey');
+  await page.tap('#pagePATH');
   await page.press('#enc2','Home');await page.tap('#envKey');
   await page.press('#level38','ArrowUp');
   assert.equal(await page.locator(oscCaps).count(),3);
   assert.equal(await page.locator('#metal.busGuide').count(),1);
-  assert.match(await lcd(),/^Levels .*Bus 0% · PATH → Shift \+ Enc 3/);
-  assert.match(await page.textContent('#playingValue'),/Bus 0% · PATH → Shift/);
+  assert.match(await lcd(),/^Levels .*Bus 0% · PATH → Enc 3/);
+  assert.match(await page.textContent('#playingValue'),/Bus 0% · PATH → Enc 3/);
   await page.tap('#pagePATH');
-  assert.match(await lcd(),/Bus 0% · Shift \+ Enc 3/);
-  await page.tap('#shiftKey');
   assert.match(await lcd(),/Osc Bus 0% · Turn enc 3/);
+  await page.tap('#shiftKey');
+  assert.match(await lcd(),/Bus 0% · Release Shift → Enc 3/);
+  await page.tap('#shiftKey');
   assert.equal(await page.locator('#metal.busGuide').count(),0);
   if(safari)await page.press('#enc2','ArrowUp');
   else{
