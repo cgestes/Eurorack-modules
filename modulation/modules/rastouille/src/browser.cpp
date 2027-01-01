@@ -103,11 +103,16 @@ void pitchControl(int i,int command,int value) {
         case 6: q.toggle(value); break;
         case 7: monitor.pitch(i); return;
         case 8: monitor.home(); monitor.editor.select(i); return;
-        case 9:
+        case 9: // External Rackapp mode change. The next key still selects.
+        case 12: // Direct choice in the player's mode selector.
             c.mode=Mode(wrap(value,ModeCount));
             for(int j=0;j<4;++j) if(!canLink(control,j))control[j].link=Jack;
             routeAll();
-            break;
+            monitor.home();
+            if (command==12) monitor.focus(i);
+            else monitor.edit(i,-1);
+            return;
+        case 13: q.setScale(q.scale ? Bypass : q.savedScale); break;
         case 10:
             if(value>=0 && value<8 && value!=i+4)c.input=value;
             routeAll();
@@ -136,6 +141,13 @@ void encode(int steps, int action) {
         mute=-1;
     }
     else if (action==2) monitor.home();
+    else if (action==8) monitor.openMenu();
+    else if (action==9) monitor.chooseItem(control,steps);
+    else if (action==10) {
+        auto &e=monitor.editor;
+        if (e.menu==QuantizerMenu) e.open(ChannelMenu,1);
+        else monitor.home();
+    }
     else if (action==3) monitor.browse(monitor.editor.selected,control[monitor.editor.selected]);
     else if (action==4 || action==5) {
         // A tap on an enlarged LCD picks an absolute position in the same draft.
@@ -156,7 +168,7 @@ int state(int i, int key) {
     switch (key) {
         case 0: return monitor.editor.selected;
         case 1: return fieldRow(control[monitor.editor.selected],monitor.editor.field);
-        case 2: return monitor.channel;
+        case 2: return monitor.displayed();
         case 3: return c.mode;
         case 4: return c.link;
         case 5: return sourceFor(i,c);
@@ -190,7 +202,19 @@ int state(int i, int key) {
         case 33: return c.muted;
         case 34: return monitor.editor.tapping;
         case 35: return monitor.editor.field==QEnable;
-        default: return -1;
+        case 36: return monitor.pinned;
+        case 37: return monitor.editor.menu;
+        case 38: return monitor.editor.browsing() ? monitor.editor.cursor : -1;
+        case 39: return MenuItems(monitor.editor.menu,control,monitor.editor.selected).count;
+        case 49: return c.pitch.savedScale;
+        default:
+            if (key>=40 && key<48) {
+                const auto &e=monitor.editor;
+                MenuItems list(e.menu,control,e.selected);
+                if (key-40>=list.count) return 0;
+                return int(uintptr_t(Screen::fieldName(control[e.selected],list.item[key-40])));
+            }
+            return -1;
     }
 }
 // Render the projected shape from the current controls without touching

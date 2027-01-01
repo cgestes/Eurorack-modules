@@ -1,11 +1,63 @@
 #include <cassert>
 #include <cstdio>
+#include <initializer_list>
 #include "monitor.h"
 using namespace rastouille;
 
 static Screen panel;
 
+// Compare the graph alone, excluding titles, tab highlights and descriptions.
+static void checkCurves() {
+    Snapshot s;
+    for (auto &c:s.controls) c={{.5f,.33f,.5f},0,Wave,Rate};
+    auto &c=s.controls[0];
+    auto &p=s.editor.picker;
+    static uint16_t before[46][296];
+    for (int m=0;m<ModeCount;m++) {
+        p.chooseMode(Mode(m),c);
+        p.row=Picker::Shapes;
+        for (int option=0;option<p.options();option++) {
+            p.shape=option;
+            panel.draw(s);
+            int change=0,columnsDrawn=0;
+            for (int x=0;x<296;x++) {
+                bool found=false;
+                for (int y=0;y<46;y++) {
+                    auto pixel=panel.pixels[(62+y)*width+12+x];
+                    found|=pixel==colors[m];
+                    change+=pixel!=before[y][x];
+                    before[y][x]=pixel;
+                }
+                columnsDrawn+=found;
+            }
+            assert(columnsDrawn==296 && change>50);
+            assert(c.mode==Wave && c.model()==Basic && !c.loop && !c.hold);
+        }
+    }
+    // A silent, untriggered AD still has a visible attack and decay. The
+    // projected peak follows SHAPE, independent of the history buffer.
+    s.editor.home();
+    s.focus=0;
+    c.mode=Envelope;
+    for (float skew : {0.f,.5f,1.f}) {
+        c.pot[Shape]=skew;
+        panel.draw(s);
+        int x=12+int(295*(.05f+.9f*skew)+.5f);
+        assert(panel.pixels[46*width+x]==colors[Envelope]);
+        assert(panel.pixels[93*width+12]==colors[Envelope]);
+    }
+    Voice v(123);
+    c.mode=Wave;
+    for (int i=0;i<500;i++) v.tick(c,false);
+    s.meta(0,c,v);
+    panel.draw(s);
+    int whitePixels=0;
+    for (int k=40*width;k<98*width;k++) whitePixels+=panel.pixels[k]==white;
+    assert(whitePixels==25);
+}
+
 int main() {
+    checkCurves();
     // At rate .5 the period is 2000 samples, with the peak at sample 1000.
     // Trigger ch2 from ch1's peak, ch3 from ch2's end, ch4 from ch3's peak.
     Voice v[] = {Voice(1),Voice(2),Voice(3),Voice(4)};

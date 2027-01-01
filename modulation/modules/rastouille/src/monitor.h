@@ -7,13 +7,43 @@ struct Monitor {
     float anchor[4][3] = {};
     int channel = -1, knob = -1;
     unsigned remaining = 0;
-    int lastTap = -1;
+    bool pinned = false;
     Editor editor;
     void home() {
         editor.home();
-        lastTap=-1;
+        pinned=false;
         channel = knob = -1;
         remaining = 0;
+    }
+    // Explicit selection stays on screen. Incidental pot motion still
+    // returns to the four traces, and never opens a menu by itself.
+    void focus(int i) {
+        edit(i,-1);
+        pinned=true;
+    }
+    void openMenu() {
+        home();
+        editor.open(ChannelMenu);
+    }
+    void chooseItem(Controls *channels,int index) {
+        auto &e=editor;
+        if (!e.browsing()) return;
+        int i=e.selected;
+        MenuItems list(e.menu,channels,i);
+        if (index<0 || index>=list.count) return;
+        e.cursor=index;
+        auto &q=channels[i].pitch;
+        switch (list.item[index]) {
+        case PickMode: browse(i,channels[i]); break;
+        case PickQuantizer: e.open(QuantizerMenu); break;
+        case QEnable: q.setScale(q.scale ? Bypass : q.savedScale); break;
+        case TapTempo: e.tapping=true; break;
+        case Back:
+            if (e.menu==QuantizerMenu) e.open(ChannelMenu,1);
+            else home();
+            break;
+        default: e.field=list.item[index]; break;
+        }
     }
     void browse(int i, const Controls &c) {
         home();
@@ -28,9 +58,13 @@ struct Monitor {
     }
     void rotate(Controls *channels, int detents) {
         if (detents) {
-            lastTap=-1;
             auto &c=channels[editor.selected];
-            if (editor.tapping) { home(); return; }
+            if (editor.tapping) { editor.tapping=false; return; }
+            if (editor.browsing()) {
+                MenuItems list(editor.menu,channels,editor.selected);
+                editor.cursor=wrap(editor.cursor+detents,list.count);
+                return;
+            }
             if (editor.picker.row) {
                 editor.picker.turn(detents,c);
                 editor.quickMs=6000;
@@ -55,22 +89,23 @@ struct Monitor {
         }
     }
     void click(Controls *channels) {
-        lastTap=-1;
         if (editor.picker.row) {
             editor.picker.apply(channels,editor.selected);
-            home();
+            focus(editor.selected);
             return;
         }
         channel = knob = -1;
         editor.click(channels);
     }
+    int displayed() const { return channel<0 && pinned ? editor.selected : channel; }
     void report(Snapshot &s) const {
-        s.focus=channel;
-        s.knob=knob;
+        s.pinned=pinned;
+        s.focus=displayed();
+        s.knob=channel<0 ? -1 : knob;
         s.editor=editor;
     }
     void edit(int i, int j) {
-        lastTap=-1;
+        if (editor.selected!=i) pinned=false;
         editor.select(i);
         channel = i;
         knob = j;
@@ -82,7 +117,7 @@ struct Monitor {
             if (__builtin_fabsf(anchor[i][j]-c.pot[j]) > .012f) {
                 anchor[i][j] = c.pot[j];
                 // Keep explicit menu edits on the chosen channel while playing.
-                if (!editor.picker.row && !editor.tapping && (editor.field < 0 || editor.quickMs)) edit(i,j);
+                if (!editor.inMenu() || (editor.quickMs && !editor.picker.row)) edit(i,j);
             }
         }
     }
@@ -94,7 +129,7 @@ struct Monitor {
 };
 struct Press {
     unsigned stable = 0, held = 0;
-    bool choosing=false;
+    bool choosing=false, switchedMenu=false;
     bool down = false, routed = false, chord = false, repeat = false, consumed = false;
     float start[3] = {};
     int moved = 0;
@@ -105,10 +140,17 @@ struct Press {
             down = active;
             if (down) {
                 for (int j=0; j<3; ++j) start[j] = c.pot[j];
-                repeat = m.lastTap==i;
+                repeat = m.pinned && m.editor.selected==i && m.editor.field<0;
                 choosing = routed = chord = consumed = false;
                 held = 0;
-                if (m.editor.selected!=i || !m.editor.picker.row) m.edit(i,-1);
+                // Compare channels on the same page. Keep only positions
+                // common to every mode (delay is specific to CV Hold).
+                auto &e=m.editor;
+                switchedMenu=e.browsing() && e.selected!=i;
+                if (switchedMenu) {
+                    e.selected=i;
+                    if (e.cursor>=(e.menu==ChannelMenu ? 2 : QDelay-QEnable)) e.cursor=0;
+                } else if (!e.browsing() && (e.selected!=i || !e.picker.row)) m.edit(i,-1);
             } else if (choosing && m.editor.selected==i) {
                 m.edit(i,c.hasShapes() ? -2 : -1);
             } else if (!routed && !chord && !consumed && m.editor.selected==i) {
@@ -118,7 +160,7 @@ struct Press {
                     p.row=p.row==Picker::Modes ? Picker::Shapes : Picker::Modes;
                     m.editor.quickMs=6000;
                 } else if (repeat) m.browse(i,c);
-                else m.lastTap=i;
+                else if (!switchedMenu) m.focus(i);
             }
         }
         if (down && !chord && !consumed) {
@@ -126,7 +168,7 @@ struct Press {
             if (m.editor.picker.row) return;
             if (choosing) { m.edit(i,Snapshot::LiveShape); return; }
             if (!routed) {
-                m.edit(i,-1);
+                if (!m.editor.browsing()) m.edit(i,-1);
                 for (int j=0; j<3; ++j) {
                     if (__builtin_fabsf(start[j]-c.pot[j]) > .05f) {
                         if (c.mode==Processor) c.input=i;
@@ -142,8 +184,7 @@ struct Press {
     }
 };
 
-// Hold a channel and turn EDIT to choose the contour. A plain click still
-// opens the parameter page (phase or curve, shape, CV routing and links).
+// Hold a channel and turn EDIT to change its variation live.
 inline void turnEncoder(Press *keys, Controls *c, Monitor &m, int steps) {
     if (!steps) return;
     int i=m.editor.selected;
@@ -181,9 +222,11 @@ inline void pushEncoder(int mute, Controls *c, Monitor &m, unsigned &taps) {
         e.select(mute);
     } else if (e.tapping) {
         taps|=1u<<i;
-    } else if (c[i].mode==Ping && e.field==lastField(c,i)) {
-        m.home();
-        e.tapping=true;
+    } else if (e.menu!=NoMenu) {
+        if (e.browsing()) m.chooseItem(c,e.cursor);
+        else e.field=-1;  // Return to the same tile, not the next parameter.
+    } else if (!e.picker.row && (e.field<0 || e.quickMs)) {
+        m.openMenu();
     } else m.click(c);
 }
 

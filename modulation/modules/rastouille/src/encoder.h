@@ -70,18 +70,42 @@ struct Picker {
         if (row==Shapes) shape=wrap(shape+steps,options());
         else chooseMode(Mode(wrap(mode+steps,ModeCount)),c);
     }
-    void apply(Controls *channels, int i) const {
-        auto &c=channels[i];
+    void setVariation(Controls &c) const {
         if (mode!=c.mode) {
             c.mode=mode;
 #ifdef RASTOUILLE_ENV10
             c.wide=false;
 #endif
-            for (int j=0;j<4;j++) if (!canLink(channels,j)) channels[j].link=Jack;
         }
         if (mode==Random) c.loop=shape;
         else if (mode==Processor) c.hold=shape;
         else c.bank().index=shape;
+    }
+    void apply(Controls *channels, int i) const {
+        bool changed=mode!=channels[i].mode;
+        setVariation(channels[i]);
+        if (changed) for (int j=0;j<4;j++) if (!canLink(channels,j)) channels[j].link=Jack;
+    }
+};
+
+// A single list drives the physical cursor, the LCD and the touch targets.
+// The first two positions are identical across modes and voltage profiles.
+enum Menu { NoMenu, ChannelMenu, QuantizerMenu };
+enum Command { PickMode=-2, PickQuantizer=-3, TapTempo=-4, Back=-5 };
+struct MenuItems {
+    int item[8]{}, count=0;
+    MenuItems(Menu menu,const Controls *c,int i) {
+        if (menu==QuantizerMenu) {
+            const int last=c[i].mode==Processor && c[i].hold ? QDelay : QHysteresis;
+            for (int f=QEnable;f<=last;f++) item[count++]=f;
+        } else if (menu==ChannelMenu) {
+            item[count++]=PickMode;
+            item[count++]=PickQuantizer;
+            for (int f=Performance;f<=lastField(c,i);f++)
+                if (f!=Variation) item[count++]=f; // Already on the mode picker.
+            if (c[i].mode==Ping) item[count++]=TapTempo;
+        }
+        if (menu!=NoMenu && count<8) item[count++]=Back;
     }
 };
 
@@ -91,8 +115,17 @@ struct Editor {
     unsigned quickMs = 0;
 
     Picker picker{};
+    Menu menu=NoMenu;
+    int cursor=0;
+    bool browsing() const { return menu!=NoMenu && field<0 && !tapping; }
+    bool inMenu() const { return menu!=NoMenu || field>=0 || picker.row || tapping; }
+    void open(Menu page,int index=0) {
+        home();
+        menu=page;
+        cursor=index;
+    }
     bool tapping = false;
-    void home() { field = -1; quickMs = 0; picker.row=Picker::Closed; tapping=false; }
+    void home() { field=-1; quickMs=0; picker.row=Picker::Closed; tapping=false; menu=NoMenu; cursor=0; }
     void tick(unsigned ms=1) {
         if (quickMs && ms >= quickMs) home();
         else if (quickMs) quickMs -= ms;
@@ -125,7 +158,14 @@ struct Editor {
                 if (steps<0) q.setScale(Bypass);
                 else if (!q.scale) q.setScale(q.savedScale);
                 break;
-            case QScale: q.setScale(wrap(q.scale+steps,ScaleCount)); break;
+            case QScale:
+                // The menu has an explicit bypass. Prepare a scale while off
+                // without retuning the patch or accidentally enabling it.
+                if (menu==QuantizerMenu) {
+                    int &scale=q.scale ? q.scale : q.savedScale;
+                    scale=1+wrap(scale-1+steps,ScaleCount-1);
+                } else q.setScale(wrap(q.scale+steps,ScaleCount));
+                break;
             case QRoot: q.root=wrap(q.root+steps,12); break;
             case QOctave: q.octave=bound(q.octave+steps,-4,4); break;
             case QDegree: q.degree=bound(q.degree+steps,-12,12); break;

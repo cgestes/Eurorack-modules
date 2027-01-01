@@ -120,12 +120,11 @@ int main() {
             m.click(c); m.report(s); screen.draw(s);
             assert(e.field==f);
             int row=fieldRow(a,f);
-            int y=a.hasShapes() ? 35+22*row : 39+25*row;
-            assert(screen.pixels[y*width+14]==colors[a.mode]);
-            // The hint below unlinked AD and PING must stay clear of DEPTH.
-            if (isEnvelope(a.mode) && f==Depth && !canLink(c,i))
-                for (int x=14; x<306; ++x)
-                    assert(screen.pixels[146*width+x]==ink);
+            int total=fieldRow(a,lastField(c,i))+1;
+            assert(screen.pixels[127*width+14]==colors[a.mode]);
+            // Only the active parameter lights its segment below the value.
+            for (int j=0;j<total;j++)
+                assert((screen.pixels[164*width+14+j*300/total]==colors[a.mode])==(j==row));
             ++renders;
         }
     }

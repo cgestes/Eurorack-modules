@@ -18,11 +18,14 @@ The shared [driver](../../hardware/bench/protocol.h) identifies the converter be
 
 ## Playing either performance image
 
-- Hold EDIT alone from the overview for 0.8 s to arm or mute all outputs. In a menu the same hold goes home. Release EDIT before arming.
-- Tap a number to select a lane, then again to open the [visual picker](../../README.md#choosing-a-mode-and-shape). Turn EDIT to browse. Tap the same number to alternate rows. Press EDIT to apply. Hold EDIT to cancel, or wait six seconds. The live shortcut is to hold the number and turn EDIT.
+- Hold EDIT alone from the overview for 0.8 s to arm or mute all outputs. On a selected channel or in a menu the same hold goes home. Release EDIT before arming.
+- Tap a number for the [waveform view](../../README.md#reading-the-waveform). It stays open while you adjust the pots and EDIT settings. The graph shows the shape at full level. Random and CV show examples. Read the actual output command in the corner or on the four overview traces.
+- Press EDIT for the [channel menu](../../README.md#channel-menu). Turn to highlight a tile. Press to edit, turn to adjust and press to return. Tap another channel to compare settings on the same page.
+- Quantizer is one detent clockwise from Mode + Shape. Press to open it, then press to toggle ON or OFF. Set the scale and root even while bypassed.
+- Tap the selected number again to open the [visual picker](../../README.md#choosing-a-mode-and-shape). Turn EDIT to browse. Tap the same number to alternate rows. Press EDIT to apply. Hold EDIT to cancel, or wait six seconds. The live shortcut is to hold the number and turn EDIT.
 - **Hold a number and click EDIT** to mute or restore just that lane. This requests 0 V at OUT and on its internal CV feed and silences EOR. Timing and links keep running.
 - Hold a number alone for half a second and release for the quantizer. Turn left to bypass or right to restore the scale. Push while enabled to edit the scale and root.
-- In PING press EDIT through the settings to TAP EDIT. Tap EDIT twice and turn to leave. Hold a number and move a pot for CV routing. Press adjacent envelope keys together to change the link.
+- In PING select TAP TEMPO in the channel menu. Tap EDIT twice and turn to return to the menu. Hold a number and move a pot for CV routing. Press adjacent envelope keys together to change the link.
 
 Presets belong to the browser. The module starts globally muted with no individual mutes or saved edits.
 
@@ -32,7 +35,7 @@ Each lane selects its own range. OUT1 through OUT4 can all be envelopes at the s
 
 - AD and PING have a unipolar LEVEL control. With pitch processing and LEVEL modulation off, the left stop gives zero, centre gives a +5 V peak and full clockwise gives +10 V. The display shows the requested peak when the control moves. A PING needs two clock edges to learn its period. Inactive envelopes stay at zero even with pitch transpose.
 - LFO, Random and CV keep the signed LEVEL control, with centre off. The separate joystick looper stays bipolar. EOR pulses keep their original 0–5 V range.
-- **Optional ±10 V modulation** is available per lane on unquantized LFO and Random. Select a lane, click EDIT through the menu to RANGE after TRIG, then turn clockwise for ±10 V or anticlockwise for ±5 V. Click to exit. Changing mode or rebooting resets that lane to ±5 V. CV processing, quantized pitches and the J1 looper stay at ±5 V. No doubling of pitch or change in DAC step size occurs.
+- **Optional ±10 V modulation** is available per lane on unquantized LFO and Random. Select a lane, press EDIT and choose RANGE. Turn clockwise for ±10 V or anticlockwise for ±5 V. Press to return to the menu. Changing mode or rebooting resets that lane to ±5 V. CV processing, quantized pitches and the J1 looper stay at ±5 V. No doubling of pitch or change in DAC step size occurs.
 - For ±10 V, use a combined input impedance of at least 50 kΩ and check the destination accepts that range. Two 100 kΩ inputs in parallel present 50 kΩ. The [simulation](../../hardware/review/eco/output.txt) showed clipping near −9.74 V with 10 kΩ on the low negative supply. Verify both extremes with a scope before patching.
 - **Changing mode or range can change the output immediately.** At centre, switching from a muted LFO to AD sets a +5 V peak. Mute before changing modes if that would affect a patch. The scope spans 0 to +10 V for envelopes and the selected bipolar range for modulation. Values are software commands.
 

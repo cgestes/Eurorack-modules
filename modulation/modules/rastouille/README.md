@@ -16,22 +16,48 @@ Tap **Fullscreen** or turn a phone sideways. The knobs and jacks move beside the
 
 - Use the arrows beside the patch name to change patches. **Listen** plays the quantized channels at 1 V/oct. When no channel is quantized, the fullscreen player previews all four outputs at 5 V/oct to keep modulation audible. This changes only the preview oscillators. **Hold** freezes the engine and silences them.
 - Tap the LCD to enlarge it. The four channel keys and EDIT still work. Drag up or right to increase a value. **Mode / Shape** opens the same picker as the channel keys. Tap the drawings, then **Apply** or **Cancel**.
-- Tap **TR** to send a pulse or **CV** to reach that input. **Inputs** also sets clock divisions and routing. **Pitch** opens the scale editor. **More** gives access to tempo, patch reset, shape variations and the X expander.
+- Tap **TR** to send a pulse or **CV** to reach that input. **Inputs** also sets clock divisions and routing. **Quantizer** opens the browser scale editor. **More** gives access to tempo, patch reset, shape variations and the X expander.
+
+## Channel menu
+
+**Select a channel and press EDIT.** Turn to highlight a setting, press to open it, turn to adjust it and press to return to the same tile. Browsing leaves the sound alone. Hold EDIT for the overview. In the browser you can also tap the tiles.
+
+- **[Mode + Shape](../../prototypes/Rastouille.html?fullscreen=1&patch=0&channel=1&menu=channel)** opens the waveform picker. Preview your changes before applying them.
+- **[Quantizer](../../prototypes/Rastouille.html?fullscreen=1&patch=7&channel=1&menu=quantizer)** is one click clockwise from Mode + Shape in all five modes. Its tile shows OFF or the root and scale. Press to open it, then press again to toggle it. Turn to Scale or Root to edit either while bypassed. Switching on recalls those settings.
+- **Compare channels** by tapping another number in either menu. Tap the current number to see its waveform. Back in the quantizer returns to the channel menu. Hold EDIT from either page to see all four outputs.
+
+![Channel menu on an LFO with quantization off, and the quantizer on a random loop in C minor](images/Rastouille-menu.png)
 
 ## Choosing a mode and shape
 
-Tap a channel once to select it. Tap it again to see all five modes. Turn EDIT to move across the top row. Tap the same channel to switch rows and turn EDIT to choose the variation. **Click EDIT once to apply both choices.** For example, choose AD, tap the channel again, turn to Bounce and click. The output keeps playing the old setting while you browse.
+**Tap a channel once to see its waveform.** The curve stays on screen as you work. Turn a pot to highlight its value or press EDIT for the channel menu. Hold EDIT to return to the four output traces. In the browser, Escape does the same.
+
+Tap the selected channel again to see all five modes. Turn EDIT to move across the top row. Tap the same channel to switch rows and turn EDIT to choose the variation. **Click EDIT once to apply both choices.** For example, choose AD, tap the channel again, turn to Bounce and click. The output keeps playing the old setting while you browse.
 
 ![Channel 1 with AD and Bounce selected before applying](images/Rastouille-picker.png)
 
 The solid tile shows what the encoder changes. The outline shows the choice in the other row. LFO, AD and PING each offer six shapes. RND offers Free or a loop of 1–16 steps. CV offers Live or Hold. To cancel, hold EDIT, select another channel or leave the picker alone for six seconds.
+
+### Reading the waveform
+
+The large graph shows the shape at full level, even when the channel is silent. The voltage in the corner and the four overview traces show the actual digital output commands, including level, pitch processing and mute. These are the views to use when checking a patch.
+
+| Open a channel in the player | What to look for |
+|---|---|
+| [LFO](../../prototypes/Rastouille.html?fullscreen=1&patch=0&channel=1) | The white dot follows the repeating cycle. Turn SHAPE to move from a ramp through triangle to square. |
+| [AD](../../prototypes/Rastouille.html?fullscreen=1&patch=0&channel=2) | A trigger starts one envelope. Turn SHAPE to move the peak and watch the attack and decay times change, even between triggers. |
+| [PING](../../prototypes/Rastouille.html?fullscreen=1&patch=4&channel=1) | White ticks mark clock beats. Compare two beats per envelope at ÷2 with two envelopes per beat at ×2. |
+| [Random](../../prototypes/Rastouille.html?fullscreen=1&patch=7&channel=1) | An example pattern repeats twice. The white mark shows where the loop restarts. Turn SHAPE to glide between values. |
+| [CV Hold](../../prototypes/Rastouille.html?fullscreen=1&patch=5&channel=4) | Grey dots sketch an example input. The purple line shows the response at unit gain. Hold samples at each white tick. Try Live to follow the input continuously. |
+
+![The mode picker and all five channel displays](images/Rastouille-waveforms.png)
 
 | On the module | Result |
 |---|---|
 | Hold a number and turn EDIT from the overview | Switch the variation live. Release the number and turn EDIT to adjust the amount on a non-Classic shape. |
 | Hold a number and click EDIT | Mute or unmute that channel. OUT and its internal CV feed go to zero, EOR stops and the LCD shows MUTE. The voice keeps running and envelope links keep their timing. |
 | Hold a number alone for half a second and release | Open the quantizer for that channel. Turn left for OFF and right for ON. ON restores the previous scale or starts chromatic. Push while on to edit the scale, then the root. |
-| Hold EDIT in a menu | Return to the overview. Release before a separate global arm or mute. |
+| Hold EDIT on a selected channel or in a menu | Return to the overview. Release before a separate global arm or mute. |
 | Hold EDIT alone from the overview for 0.8 seconds | Arm or mute all hardware outputs. Individual channel mutes survive this toggle. |
 
 Presets are browser-only. Power cycling clears performance edits and channel mutes. The Pico starts with all outputs globally muted.
@@ -59,9 +85,9 @@ J replaces X on Core J6. The 12 HP prototype has X, Y, twist, an isolated cap sw
 Open the HTML directly. The larger screen mirrors the one in the panel. Every row shows a channel number, mode or shape abbreviation, 2.4 seconds of output history and a time, clock ratio or quantized target note. A white triangle marks the selection. The browser also outlines the selected key in gold. The channel number flashes on a trigger, or on target changes when quantized. The amber lights beside RATE track output magnitude. Voltages show the digital commands sent toward the DAC. The screen cannot measure the voltage actually arriving at a patched destination.
 
 - **Keyboard 1–4** presses the four channel buttons, including holds and adjacent envelope links. Selecting a channel with the keyboard puts focus on EDIT. Use arrows to turn, Enter to push and Escape to return home. The top number row and the numeric keypad both work.
-- **Tap a number once** to select a channel, then again to browse. On a keyboard, hold the number and press Enter to mute or unmute. The editor also has a direct mode selector beside Quantize.
+- **Tap a number once** to select a channel, then again to browse. On a keyboard, hold the number and press Enter to mute or unmute. The editor also has a direct mode selector beside the quantizer switch.
 - **Turn EDIT** to adjust the selected channel immediately. In the browser drag the silver knob vertically, scroll over it, or focus it and use the arrow keys. The highlighted setting stays visible for 1.6 seconds after a turn from the overview. The setting and channel selection survive the timeout.
-- **Press EDIT** from the overview to keep the first field open. Each subsequent press advances one row. If a quick turn already opened the first row, the next press advances directly to the second row. Turn the encoder to change the highlighted value. Press after the last row to exit or reach tap tempo in PING. **Hold for 0.55 seconds** in a menu to return to the overview. In the browser Enter advances and Escape returns.
+- **Press EDIT** to open the [channel menu](#channel-menu). Turn to a setting and press to edit it. Press again to go back to that tile. Hold for 0.55 seconds to return to the overview. In the browser use Enter to press and Escape to go home.
 - **Turn a channel pot** to see a larger trace, output voltage, parameter value, CV target and incoming voltage. Classic AD shows separate attack and decay times. Other AD shapes show total length or time to the first peak. This also selects that channel for EDIT unless a press has pinned the editor. External CV alone leaves the overview in place. In the browser drag vertically, use arrow keys or double-click for centre.
 - **Hold a number and turn one of its pots** by more than 5% of travel to assign the local CV input to that parameter. The pot value changes too. This shortcut keeps the current depth. In CV mode it chooses the local jack and leaves the generator routing intact.
 
@@ -80,9 +106,9 @@ Open the HTML directly. The larger screen mirrors the one in the panel. Every ro
 ## Clocking and tap tempo
 
 - **PING** waits for two pings between 20 ms and 60 s apart. Its display reads WAIT until the second edge. The rate ratio latches on an input beat. If the external clock stops, PING keeps predicting beats from the last measured interval. Change modes to clear that tempo.
-- **Tap tempo** by pressing EDIT through the PING settings until the screen reads TAP EDIT. Click twice to set the tempo. Each click release supplies one local ping to the selected channel. Turn to exit. Disconnect the incoming clock before tapping, since both sources enter the measurement. In the browser you can also choose 0 V and click Tap twice in the input row. This simulates pulses at the jack, including later normalled inputs.
+- **Tap tempo** by opening the PING channel menu and choosing TAP TEMPO. Click twice to set the tempo. Each click release supplies one local ping to the selected channel. Turn to exit. Disconnect the incoming clock before tapping, since both sources enter the measurement. In the browser you can also choose 0 V and click Tap twice in the input row. This simulates pulses at the jack, including later normalled inputs.
 - **Cycle** repeats at the chosen ratio. A linked PING fires only on its neighbour’s selected event after the clock is established. It takes its duration at that moment. Changes to clock or ratio affect subsequent shots. A second event restarts the shot.
-- **LFO and RND** offer TRIG on the last row of EDIT. Sync uses the incoming interval to select a clock ratio. Reset keeps the free speed set by RATE and restarts the cycle on each edge. Random draws a new value on reset. An R marks Reset on the overview.
+- **LFO and RND** offer TRIG in the channel menu. Sync uses the incoming interval to select a clock ratio. Reset keeps the free speed set by RATE and restarts the cycle on each edge. Random draws a new value on reset. An R marks Reset on the overview.
 
 ## Routing
 
@@ -97,6 +123,8 @@ For example, leave channel 1 at CV 1 → Rate +100%. Give channel 2 CV 1 → Sha
 LFO and random target ±5 V at full level. AD and PING give 0 to +5 V at full clockwise and 0 to −5 V at full anticlockwise. LEVEL at centre is zero. In LFO and RND Sync, clock intervals of 20 ms to 4 s give ratios ÷8, ÷4, ÷2, ×1, ×2, ×3 and ×4. Division changes latch on an edge. A late beat holds the end value until the next edge or timeout at 2½ periods. The first interval uses free speed. Modes and routing are volatile. Random starts from repeatable seeds.
 
 ## [Play the four-channel quantizer](../../prototypes/Rastouille.html)
+
+Each channel can quantize its output in any mode. From the channel menu choose **Quantizer**. The first tile toggles pitch processing. The other tiles set the scale, root, octave, scale degree and hysteresis. CV Hold also offers a sampling delay. When the strip of twelve notes is visible, the underline marks the root and white follows the target. OFF remembers your scale, including custom notes.
 
 Open the offline player and click **Listen**. It starts with **Harmony**, an eight-step random pattern in C minor. Channel 1 plays the melody. The other channels read OUT 1 internally and generate a third, fifth and octave. Try Dorian, then **Scale to all**. Tap any of the twelve notes to build your own scale. Amber follows the target. Each output tile shows the target note and actual digital voltage, including any glide.
 
@@ -127,11 +155,11 @@ AD and PING each offer six envelope shapes. LFO has six waveforms with their own
 
 Open [Rastouille.html](../../prototypes/Rastouille.html) offline. The **Contours** preset starts with a 120 BPM clock. Channel 1 bounces once every two beats. Its first peak triggers a double attack on 2. Try outputs 1 and 2 on a filter and VCA. Move SHAPE 1 to shift the double attack, then turn EDIT to change how long the ball keeps bouncing. Channel 3 runs FM once per beat. Channel 4 runs twice per beat and sweeps through its waveforms every four cycles.
 
-**Press EDIT twice from the overview** to open SHAPE in LFO, AD or PING. Turn EDIT to choose the waveform. The first menu row still controls phase or curve. The third row takes you to CV IN. The SHAPE pot continues to adjust the waveform or envelope skew. Random and CV have their own menus.
+**Choose Mode + Shape in the channel menu.** Tap the selected number to move to the lower row. Turn EDIT to preview a variation and press to apply it. The SHAPE pot continues to adjust the waveform or envelope skew. Random offers loop lengths and CV offers Live or Hold.
 
 **For a shortcut, hold a channel number and turn EDIT.** Release the number and turn EDIT to adjust the selected shape’s main parameter. Each detent changes Ratchet by one hit or Steps by one level. Other amounts move in 5% increments. Classic gives immediate access to curve or phase on a turn. In the browser, the selector below the panel follows the same setting. Each channel remembers the shape and amounts separately for AD, PING and LFO until a preset change or restart.
 
-**Try it with the keyboard.** On Contours, press **2**, then **Enter** twice. A right arrow changes Double to Ratchet. Press **Esc**, then use the arrows to change the hit count. Hold **2** and press the left arrow to go back to Double.
+**Try it with the keyboard.** On Contours, press **2** to select channel 2, **Enter** to open its menu and **Enter** again for Mode + Shape. Press **2** to switch rows. The right arrow previews Ratchet in place of Double. Press **Enter** to apply, then use the arrows to change the hit count. Hold **2** and press the left arrow to go back to Double.
 
 ![The SHAPE menu on channel 2 with Ratchet selected](images/Rastouille-shape-menu.png)
 
@@ -161,7 +189,7 @@ Open [Rastouille.html](../../prototypes/Rastouille.html) in a browser. Select **
 - Channel 1 generates random steps. Channel 2 takes OUT 1 internally and slews up faster than it slews down. Turn SHAPE 2 fully left for instant drops with gradual rises.
 - Channel 3 generates a triangle. Channel 4 samples OUT 3 twice per beat. Switch 4 from Hold to Live in the Start column to compare the staircase with the continuous wave. Turn LEVEL 4 left of centre to invert it. Turn EDIT after tapping 4 to add offset.
 
-To build a similar patch on hardware, put the receiving channel in CV mode, press EDIT twice from the overview to reach INPUT and turn to the source you want. The next press reaches CAPTURE. A final press or a hold returns to the overview. Tapping the route in the browser jumps to INPUT. A normalled clock can be present at TRIG in either setting.
+To build a similar patch on hardware, put the receiving channel in CV mode, press EDIT and choose INPUT. Turn to select the source, then press to return and choose CAPTURE for Live or Hold. Hold EDIT for the overview. Tapping the route in the browser jumps to INPUT. A normalled clock can be present at TRIG in either setting.
 
 | Control in CV mode | What it does |
 |---|---|

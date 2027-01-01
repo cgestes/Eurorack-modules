@@ -246,9 +246,13 @@ run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk, selected }) =
   await page.mouse.wheel(0, 100);
   ok('the wheel turns EDIT back one click', await inside('m5', 'read(1, 8)') === 5);
   await panel('m5').locator('#encoder').click();
-  const row = await inside('m5', 'field()');
+  const channelMenu = await inside('m5', 'read(1,37) === 1 && read(1,38) === 0 && menuLabel(1) === "QUANTIZER"');
+  await panel('m5').locator('#encoder').hover();
+  await page.mouse.wheel(0, -100);
+  await panel('m5').locator('#encoder').click();
+  ok('Quantizer opens one detent from Mode + Shape without changing phase', channelMenu && await inside('m5', 'read(1,37) === 2 && read(1,38) === 0 && read(1,8) === 5'));
   await panel('m5').locator('#encoder').click({ delay: 700 });
-  ok('a push on EDIT opens the menu and a long push goes home', row >= 0 && await inside('m5', 'field()') === -1, `row ${row}`);
+  ok('a long push returns from Quantizer to the overview', await inside('m5', 'read(1,37) === 0 && field() === -1 && read(1,2) === -1'));
   ok('a press on the panel selects the module in the rack', await selected() === 'm5' && (await page.textContent('#insp h3')) === 'Rastouille');
   await page.keyboard.press('m');
   const stepped = await inside('m5', 'read(1, 3)');
@@ -525,11 +529,12 @@ run(async ({ page, shot, sleep, rack, box, centre, drag, jack: jk, selected }) =
   await panel('m5').locator('[data-mode="1"]').click();             // channel 2 ...
   await keys('m');                                                  // ... from LFO to AD
   const edit = panel('m5').locator('#encoder');
-  for (let i = 0; i < 3; i++) await edit.click();                   // EDIT pushed on to the CV source
+  await edit.click();
+  await keys('ArrowUp', 'ArrowUp', 'ArrowUp', 'Enter');            // Channel menu → CV IN
   await keys('ArrowUp');                                            // CV 3
-  await edit.click();
+  await keys('Enter', 'ArrowUp', 'Enter');                          // return, then open TARGET
   await keys('ArrowUp');                                            // onto SHAPE
-  await edit.click();
+  await keys('Enter', 'ArrowUp', 'Enter');                          // return, then open DEPTH
   await keys('ArrowDown', 'ArrowDown', 'ArrowDown', 'Escape');      // at 85%
   await keys('q', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'Enter', 'ArrowUp', 'ArrowUp', 'Escape');   // the pitch page: Minor, in D
   await sleep(500);

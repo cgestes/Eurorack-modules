@@ -104,7 +104,7 @@ struct Instrument {
             const auto &e=monitor.editor;
             // Remember where the press began. Going home after 550 ms must
             // never turn the same press into a global toggle at 800 ms.
-            blockArm=e.field>=0 || e.picker.row || e.tapping;
+            blockArm=monitor.pinned || e.inMenu();
             mute=-1;
         }
         if (edit.down) {

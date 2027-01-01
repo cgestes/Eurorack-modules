@@ -17,6 +17,12 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await wait(230);
  assert.equal(await val('#presets'),'7');
  const a=await sample(); assert.equal(a[3][0]-a[0][0],12);
+ await click('#mirrorPush');
+ await click('#menuTiles [aria-label="QUANTIZER"]');
+ await click('#menuTiles [aria-label="QUANTIZER"]');
+ assert.equal(await val('#qscale'),'Off');
+ await click('#mirrorPush');await click('#mirrorHome');
+ assert.equal(await val('#qscale'),'Minor');
  await p.screenshot({path:out+'/harmony.png',fullPage:true});
  await click('#listen');await wait(250);
  const level=async()=>p.evaluate(async()=>{
@@ -45,13 +51,19 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await select('#qinput','Out 1');assert.equal(await p.evaluate(()=>read(1,5)),4);
  await key('3');await key('4');assert.equal(await p.evaluate(()=>selected()),3);
  for(let m of ['LFO','AD','RND','PING','CV']){await select('#mode',m);await wait(65);assert.ok((await sample())[3][0]!==-128)}
+ assert.deepEqual(await p.evaluate(()=>[read(0,36),read(0,2)]),[1,3]);
+ // An external Rackapp assignment must leave the next key free to focus
+ // the channel, so a turn adjusts the CV offset instead of browsing modes.
+ await p.evaluate(()=>command(9,4,0));
+ await key('1');await key('ArrowRight');
+ assert.deepEqual(await p.evaluate(()=>[read(0,30),read(0,8)]),[0,1]);
  await select('#presets','Canon');await wait(800);
  assert.ok((await sample()).every(r=>r[1]>1));
  for(let k=0;k<7;k++){
    await p.locator('#presets').selectOption(String(k));await wait(65);
    assert.ok((await sample()).every(r=>r[0]===-128));
  }
- await key('2');await key('Enter');await key('Enter');await key('ArrowRight');
+ await key('2');await key('Enter');await key('Enter');await key('2');await key('ArrowRight');await key('Enter');
  assert.equal(await p.evaluate(()=>read(1,13)),3);
  await select('#presets','Harmony');await key('2');await key('q');await wait(60);
  await p.screenshot({path:out+'/pitch.png',fullPage:true});

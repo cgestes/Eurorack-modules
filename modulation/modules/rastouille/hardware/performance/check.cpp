@@ -43,6 +43,14 @@ int main() {
     assert(s.output(2) == 58982);
 #endif
     scan(60);
+#ifndef METER
+    // Releasing key four has selected its waveform. First hold returns
+    // to the scopes without changing arm state. Meter has no such menu.
+    assert(s.monitor.pinned);
+    scan(850, true);
+    assert(s.arm.armed && !s.monitor.pinned);
+    scan(50);
+#endif
     scan(850, true);
     assert(!s.arm.armed && s.output(0) == 32768);
     scan(50);

@@ -115,11 +115,16 @@ static void display() {
 #endif
         if (!(flags & 2) || flags & 4) {
             lcd::screen.rect(0, 0, 320, 13, ink);
+            const char *muted="MUTED   HOLD EDIT TO ARM";
+#ifndef METER
+            if (s.pinned || s.editor.inMenu())
+                muted="MUTED   HOLD EDIT FOR HOME";
+#endif
             lcd::screen.text(4, 3,
                              !(flags & 1) ? "WAIT SPI"
                              : flags & 4  ? (flags & 2 ? "LIVE   LATE   CHECK TIMING"
                                                        : "MUTED   LATE   CHECK TIMING")
-                                          : "MUTED   HOLD EDIT TO ARM",
+                                          : muted,
                              1, white);
         }
         lcd::send();

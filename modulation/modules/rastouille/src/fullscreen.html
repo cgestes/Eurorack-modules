@@ -18,15 +18,18 @@
   <div id="deck">
    <button id="screenKey" aria-label="Enlarge LCD" aria-expanded="false"></button>
    <div id="tiles" hidden aria-label="Choose a mode and variation">
-    <div id="modeTiles"></div><div id="shapeTiles"></div>
+    <div id="modeTiles"></div><div id="shapeTiles"></div><div id="menuTiles" hidden></div>
    </div>
    <div id="quick">
     <div id="readout"><output id="playingValue" hidden></output></div>
     <div id="shortcuts">
-     <button id="modeKey">Mode / Shape</button>
+     <button id="menuKey">Menu</button>
+     <button id="modeKey">Mode<span> / Shape</span></button>
      <button id="cancelPick" hidden>Cancel</button>
+     <button id="minusKey" aria-label="Decrease setting" hidden>−</button>
+     <button id="plusKey" aria-label="Increase setting" hidden>+</button>
      <button id="applyPick" hidden>Apply</button>
-     <button id="pitchKey">Pitch</button>
+     <button id="pitchKey">Quantizer</button>
      <button id="inputsKey">Inputs</button>
     </div>
    </div>
@@ -36,7 +39,7 @@
  <dialog id="stageMenu" aria-label="Player settings">
   <nav>
    <button data-page="patchPage">Patch</button>
-   <button data-page="pitchTab">Pitch</button>
+   <button data-page="pitchTab">Quantizer</button>
    <button data-page="inputTab">Inputs</button>
    <button id="closeMenu" aria-label="Close settings">×</button>
   </nav>
@@ -48,8 +51,10 @@
     <button id="exitStage">Exit fullscreen</button>
    </div>
    <p id="listenHint"></p>
-   <p>Tap a number to select a channel. Tap again to browse modes, then again for shapes. Turn EDIT to choose and press it to apply. You can also tap the drawings. Hold a number and turn EDIT for live shape changes.</p>
-   <p>Hold a number and click EDIT to mute or unmute it. Hold the number alone for half a second and release for the quantizer. Turn left for OFF or right for ON, then push for scale. In PING, press EDIT through the settings to reach tap tempo.</p>
+   <p>Tap a channel and press EDIT to open its menu. Turn to select, press to edit and press again to return. You can also tap the settings. Quantizer shows the current scale or OFF. Its first tile switches it on and off.</p>
+   <p>Tap a channel again for modes, then again for shapes. Turn EDIT or tap the drawings, then press EDIT to apply. Hold EDIT to return to all four outputs.</p>
+   <p>The large curve shows the shape at full level. The white dot follows the cycle or envelope. Random and CV show examples. Grey dots trace the example input. The voltage and the four overview traces follow the real patch.</p>
+   <p>In either menu, tap another channel to see its settings. Tap the current channel for its waveform. Hold a number and click EDIT to mute or unmute it. Hold the number alone for half a second and release for the quantizer. Turn left for OFF or right for ON, then push for scale. For PING, choose Tap Tempo in the channel menu.</p>
   </div>
   <div class="page" id="pitchTab" hidden></div>
   <div class="page" id="inputTab" hidden></div>

@@ -48,9 +48,13 @@ button,select,input{accent-color:#363d37}
 #bpm{width:93px;accent-color:#ffc364}
 #tempo{width:59px;font:12px var(--mono);margin-left:6px}
 #lcd{width:100%;height:auto;display:block;border-radius:6% / 10%}
-.glass{background:#050a10;border-radius:9px;padding:3px;margin:10px 0}
+.glass{position:relative;background:#050a10;border-radius:9px;padding:3px;margin:10px 0}
 #panelLCD{display:block;width:100%;height:100%}
 .scale{display:flex;justify-content:space-between;padding:8px 0 4px;color:#aab8b2;font:11px var(--mono)}
+#mirrorKeys:not([hidden]){display:flex;gap:6px;max-width:438px;margin:6px auto 0}
+#mirrorKeys button{flex:1;min-width:0;background:#24302e;color:#e3eae4;border-color:#485552;font-size:16px;padding:5px 0}
+#mirrorKeys .action{flex:2;font:600 12px var(--mono)}
+#mirrorKeys #mirrorPush{color:#152022;background:#8fe6c5}
 .patch-head{margin:15px 0 6px;justify-content:space-between}
 .patch-head button{font-size:12px}
 .patch{display:grid;grid-template-columns:18px 1fr 32px 1fr 1.28fr 1.34fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -114,6 +118,7 @@ header .group{gap:6px}
 #listen:disabled{background:#e2e4dd;color:#747872;border-color:#cdd0ca;cursor:default}
 #listen.active{background:#ffcb6e;color:#292518;border-color:#d29c41}
 .pitch{margin-top:13px;border:1px solid #bec5b9;background:#fafaf5;border-radius:9px;padding:13px 15px}
+#qtitle[aria-pressed=true]{background:#145a50;color:white}
 .notes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
 .notes button{padding:7px 9px;border-radius:6px;text-align:left;background:#e9ece4;border:1px solid transparent;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px;min-width:0}
 .notes button[aria-pressed=true]{color:white;background:#1f3633}
@@ -219,11 +224,17 @@ html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hi
 <div class="scope">
 <div class="transport"><span class="kicker">LCD · 1.47″</span><div class="group"><input id="bpm" aria-label="External clock BPM" type="range" min="50" max="200" value="120"><span id="tempo">120 BPM</span></div><button id="pause">Ⅱ Hold</button></div>
 <div class="glass"><canvas id="lcd" width="320" height="172" aria-label="Enlarged live view of the panel LCD"></canvas></div>
+<div id="mirrorKeys" hidden>
+  <button class="action" id="mirrorHome">Overview</button>
+  <button id="mirrorLeft" aria-label="Turn EDIT left">−</button>
+  <button id="mirrorRight" aria-label="Turn EDIT right">+</button>
+  <button class="action" id="mirrorPush">Menu</button>
+</div>
 <div class="scale"><span>320 × 172 &nbsp;·&nbsp; LCD mirror</span><span>2.4 s history &nbsp; / &nbsp; ±5 V</span></div>
 </div>
 <div class="pitch">
   <div class="notes" id="notes" aria-label="Select output"></div>
-  <div class="qrow"><span class="kicker" id="qtitle">QUANTIZE</span>
+  <div class="qrow"><button id="qtitle" aria-pressed="false" title="Toggle quantizer and remember this scale">Quantizer</button>
     <select id="mode" aria-label="Channel mode"></select>
     <select id="qroot" aria-label="Root note"></select>
     <select id="qscale" aria-label="Pitch scale"></select>
@@ -246,9 +257,9 @@ html.forgePanel,html.forgePanel body{margin:0;width:100%;height:100%;overflow:hi
 <div class="patch keys"><span></span><span>Trigger</span><span>Hit</span><span>Start</span><span>CV in</span><span style="text-align:right">CV route</span></div>
 <div id="matrix"></div>
 <div class="help" id="tip"></div>
-<div class="help"><b>EDIT</b> &nbsp; Tap a channel twice to browse modes. Tap again to browse shapes. Turn EDIT to choose and press to apply. Hold a number and click EDIT to mute or unmute.</div>
+<div class="help"><b>EDIT</b> &nbsp; Press for the channel menu. Turn to highlight Mode + Shape, Quantizer or another setting. Press to open it. Hold EDIT to exit. Hold a number and click EDIT to mute or unmute.</div>
 <div class="help"><b>Listen</b> &nbsp; Preview oscillators follow quantized outputs. 0 V is C3. Hold pauses playback and mutes the preview.</div>
-<div class="help"><b>Keys</b> &nbsp; Press 1–4 to select. Enter advances EDIT, arrows turn it and Esc goes home. Hold 1–4 and use arrows to change shape directly.</div>
+<div class="help"><b>Keys</b> &nbsp; Select with 1–4. Press Enter for the channel menu. Use arrows to choose, Enter to edit or return and Esc for the overview. Hold 1–4 and use arrows to change shape directly.</div>
 
 </section></div>
 <footer><span>8 kHz digital model &nbsp; / &nbsp; ideal CV before output stage</span><span id="inventory">12 pots · 1 push encoder · 4 CV in · 4 triggers · 4 CV out</span></footer>
@@ -270,6 +281,13 @@ const heldKeys=new Map();
 let keys=0, lastDraw=-Infinity, angle=0;
 const read=(i,k)=>wasm.state(i,k);
 const selected=()=>read(0,0), field=()=>read(0,1);
+// The LCD and touch targets share the firmware's mode-dependent item order.
+function menuLabel(index){
+ const address=read(0,40+index);
+ if(!address)return '';
+ const label=new Uint8Array(wasm.memory.buffer,address,16);
+ return String.fromCharCode(...label.subarray(0,label.indexOf(0)));
+}
 const soundName=['Phase','Curve','Loop','Curve','Offset','Curve'];
 function setting(i) {
  const m=read(i,3),v=read(i,8);
@@ -298,14 +316,24 @@ function showSetting(){
  const [title,value]=read(0,35)?['Quantizer',read(i,15)?'ON · '+scales[read(i,15)]:'OFF']:
    pf>=0?[pitchFields[pf],[scales[read(i,15)],notes[read(i,16)],signed(read(i,17)),signed(read(i,18)),read(i,19)+'¢',read(i,20)+' ms'][pf]]:f<0&&model ? [shapesFor(mode)[model],valueFor(mode,model,read(i,14))] : fields[Math.max(0,f)];
  const picking=read(0,30),draft=read(0,31),tapping=read(0,34);
- const info=picking?modes[draft]+' / '+pickName(draft,read(0,32)):
-   tapping?'PING · Tap EDIT':modes[mode]+' · '+title+' '+value;
+ const menu=read(0,37),cursor=read(0,38);
+ const info=cursor>=0?menuLabel(cursor)+(menu===2&&!cursor?(read(i,15)?' ON':' OFF'):''):
+   picking?modes[draft]+' / '+pickName(draft,read(0,32)):
+   tapping?'PING · Tap EDIT':modes[mode]+' · '+title+' '+(menu===2&&pf===0&&!read(i,15)?scales[read(i,49)]:value);
  const label='CH '+(i+1)+(read(i,33)?' MUTE':'')+' · '+info;
- if($('#reading').textContent!==label)$('#reading').textContent=label;
+ const display=picking&&stage?.active()?[
+   'Rate · Speed    Shape · Waveform','Rate · Length    Shape · Peak',
+   'Rate · Speed    Shape · Glide','Rate · Ratio    Shape · Peak',
+   read(i,15)?'Rate · Glide    Shape · Shift':'Rate · Rise    Shape · Fall'
+ ][draft]:label;
+ if($('#reading').textContent!==display)$('#reading').textContent=display;
  $('#encoder').setAttribute('aria-label',label+'. Arrow keys to turn, Enter to push, Escape to return.');
- const hint=read(0,35)?'Turn left for OFF or right for ON · Push for scale':
+ const hint=menu===2&&cursor===0?'Press to switch '+(read(i,15)?'off':'on')+' · Turn to choose a setting':
+   cursor>=0?'Turn to select · Push to open · Hold EDIT to exit':
+   read(0,35)?'Turn left for OFF or right for ON · Push for scale':
    picking?'Turn to choose · Tap '+(i+1)+' to switch rows · Push to apply':
-   tapping?'Tap EDIT for tempo · Turn to exit':f>=0?'Turn to adjust · Push for next · Hold for home':'Tap a channel twice for mode and shape · Hold + click EDIT to mute';
+   tapping?'Tap EDIT for tempo · Turn to exit':menu?'Turn to adjust · Press to return to menu':f>=0?'Turn to adjust · Push for next · Hold for home':
+   read(0,36)?'Tap '+(i+1)+' for modes · Press EDIT for menu':'Press EDIT for the menu · Hold a channel and click EDIT to mute';
  if($('#status').textContent!==hint)$('#status').textContent=hint;
 }
 const format=(v,n=1)=>(v<-.5*10**-n?'−':v>.5*10**-n?'+':'')+Math.abs(v).toFixed(n)+' V';
@@ -443,7 +471,7 @@ function drawPanel(){
     '<foreignObject x="-16.175" y="-8.695" width="32.35" height="17.39"><canvas xmlns="http://www.w3.org/1999/xhtml" width="320" height="172" id="panelLCD" style="border-radius:7% / 13%"></canvas></foreignObject>','screen');
  let sideSpace=(w-38.5)/2;
  s+=at(w-sideSpace/2,y[3],
-    '<g id="encoder" role="button" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Escape" tabindex="0"><title>Turn or scroll to adjust · Push for next · Hold for home</title>'+
+    '<g id="encoder" role="button" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Enter Escape" tabindex="0"><title>Turn or scroll to adjust · Push for menu · Hold for home</title>'+
     circle(0,0,8.35,'transparent')+
     '<path d="M-6.8 -3A7.4 7.4 0 0 1 6.8 -3M-6.85 -4.5L-6.9 -2.95L-5.45 -3.2M6.85 -4.5L6.9 -2.95L5.45 -3.2" fill="none" stroke="'+GOLD+'" stroke-width=".26"/>'+
     circle(.2,.72,6.17,'#0009')+circle(0,0,6,'#131413','class="rim" stroke="#828079" stroke-width=".25"')+
@@ -555,7 +583,7 @@ window.addEventListener('blur',cancelKeys);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelKeys()});
 function edit(steps=0,action=0){
  stage?.clearFeedback();
- angle=(angle+12*steps)%360;
+ if(!action)angle=(angle+12*steps)%360;
  wasm.encode(steps,action);
  refresh();plot();
 }
@@ -597,7 +625,7 @@ function attachEncoder(){
  el.onkeydown=e=>{
     if(['ArrowRight','ArrowUp','ArrowLeft','ArrowDown'].includes(e.key)){
        e.preventDefault();edit(['ArrowRight','ArrowUp'].includes(e.key)?1:-1);
-   }else if(e.key==='Escape'&&stage?.active()&&field()<0){
+   }else if(e.key==='Escape'&&stage?.active()&&field()<0&&!read(0,36)){
        return; // Let the fullscreen player close the enlarged screen or return to the editor.
    }else if(['Enter',' ','Escape'].includes(e.key)){
        e.preventDefault();if(!e.repeat)edit(0,e.key=='Escape'?2:1);
@@ -654,9 +682,10 @@ function pitchEdit(){
  $('#encoder').focus({preventScroll:true});
 }
 $('#pitchPage').onclick=pitchEdit;
+$('#qtitle').onclick=()=>command(13);
 $('#qall').onclick=()=>command(11);
 $('#mode').innerHTML=options(modes);
-$('#mode').onchange=e=>command(9,e.target.selectedIndex);
+$('#mode').onchange=e=>command(12,e.target.selectedIndex);
 $('#qinput').innerHTML=options([...ids.map(i=>'CV '+(i+1)),...ids.map(i=>'Out '+(i+1))]);
 $('#qinput').onchange=e=>command(10,e.target.selectedIndex);
 [options(scales),options(notes),numbers(-4,4),numbers(-12,12),numbers(0,25,'¢'),numbers(0,5,' ms')].forEach((list,k)=>{
@@ -679,7 +708,9 @@ notes.forEach((name,k)=>{
 function pitchUI(){
  const i=selected(),mode=read(i,3),active=!!read(i,15);
  $('#mode').selectedIndex=mode;
- $('#qtitle').textContent='QUANTIZE '+(i+1);
+ $('#qtitle').textContent='Q '+(i+1)+' · '+(active?'ON':'OFF');
+ $('#qtitle').setAttribute('aria-label','Channel '+(i+1)+' quantizer');
+ $('#qtitle').setAttribute('aria-pressed',active);
  $('#qroot').disabled=!active;
  $('#qdetail').hidden=!active;
  $('#qsrc').hidden=mode!==4;

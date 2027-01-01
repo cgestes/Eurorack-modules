@@ -28,6 +28,10 @@ inline float clip(float x, float lo = 0, float hi = 1) {
     return x < lo ? lo : (x > hi ? hi : x);
 }
 inline float mix(float a, float b, float t) { return a + (b-a)*t; }
+inline float randomStep(float from,float to,float phase,float glide) {
+    float t=glide>0 ? clip(phase/glide) : 1;
+    return mix(from,to,t*t*(3-2*t));
+}
 
 // The firmware can feed this from the committed CV5/6 bits and calibrated
 // channel voltages. The browser simulates those contacts independently.
@@ -321,8 +325,7 @@ struct Voice {
             if (c.mode == Wave) {
                 value = motion.tick(p,shape,c.phaseDegrees,c.osc,reset && c.resetOnly);
             } else {
-                float t = shape > 0 ? clip(p/shape) : 1;
-                value = mix(previous,next,t*t*(3-2*t));
+                value = randomStep(previous,next,p,shape);
             }
         }
         uint32_t before = phase;

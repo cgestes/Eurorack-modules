@@ -24,6 +24,11 @@ struct Snapshot {
     float firstPeak[4] = {};
     int notes[4] = {-128,-128,-128,-128};
     float pitchIn[4] = {};
+    // Phase is only a cursor. The display core computes the whole contour,
+    // including the part of an envelope that has not played yet.
+    float position[4] = {-1,-1,-1,-1};
+    float motionA[4] = {}, motionB[4] = {};
+    unsigned cycle[4] = {};
     void timing(int i, const Voice &v) {
         const auto &c=controls[i];
         notes[i]=v.quant.note;
@@ -32,8 +37,25 @@ struct Snapshot {
         bool active=c.mode==v.last && c.resetOnly==v.resetting;
         division[i] = !active ? -1 : c.mode==Ping ? v.ping.slot : v.period ? v.division : -1;
         duration[i] = active && c.mode==Ping ? v.ping.duration() : 0;
+        position[i]=-1;
+        if (active && c.mode==Wave) {
+            position[i]=v.phase/full;
+            motionA[i]=v.motion.from;
+            motionB[i]=v.motion.to;
+            cycle[i]=v.motion.cycle;
+        } else if (active && isEnvelope(c.mode) && v.running) {
+            motionA[i]=v.contour.weight;
+            motionB[i]=v.contour.skew;
+            if (c.mode==Envelope) position[i]=v.phase/full;
+            else if (c.link==Jack && v.ping.span) {
+                position[i]=v.ping.stride>1 ? float(v.ping.within)/v.ping.interval :
+                                               float(v.ping.position)/v.ping.span;
+            }
+            else if (c.link!=Jack && v.shotLength) position[i]=float(v.shotAge)/v.shotLength;
+        }
     }
     int focus = -1, knob = -1;
+    bool pinned = false;
     Editor editor;
     void meta(int i, const Controls &c, const Voice &v) {
         controls[i] = c;
@@ -198,6 +220,136 @@ struct Screen {
         }
     }
     static constexpr const char *modes[] = {"LFO","AD","RND","PING","CV"};
+    static Label variation(const Controls &c) {
+        Label l;
+        if (c.mode==Processor) l.add(c.hold?"HOLD":"LIVE");
+        else if (c.mode==Random) {
+            if (c.loop) l.number(c.loop).add(c.loop==1?" STEP":" STEPS");
+            else l.add("FREE");
+        } else l.add(c.modelName());
+        return l;
+    }
+    static const char *action(const Controls &c) {
+        static constexpr const char *lfo[]={
+            "REPEATS CONTINUOUSLY","FOLDS PEAKS BACK IN","STEPS BETWEEN LEVELS",
+            "BENDS THE CYCLE SPEED","MORPHS OVER FOUR CYCLES","DRIFTS BETWEEN SHAPES"};
+        static constexpr const char *ad[]={
+            "ONE SHOT PER TRIGGER","BENDS ATTACK AND DECAY","TWO HITS PER TRIGGER",
+            "REPEATS WITHIN ONE HIT","SIX DECAYING BOUNCES","EACH HIT VARIES"};
+        if (c.mode==Wave) return lfo[c.model()];
+        if (c.mode==Envelope) return ad[c.model()];
+        if (c.mode==Ping) return c.link==Jack ? "CYCLES WITH THE CLOCK" : "CLOCK SETS SHOT LENGTH";
+        if (c.mode==Random) return c.loop ? "REPEATS RANDOM VALUES" : "PICKS NEW RANDOM VALUES";
+        return c.hold ? "SAMPLES CV ON TRIGGER" : c.pitch.scale ? "SNAPS CV TO SCALE" : "FOLLOWS INCOMING CV";
+    }
+    void center(int x,int y,const char *label,int size,uint16_t color) {
+        int n=0;
+        while (label[n]) ++n;
+        text(x-3*size*n+size/2,y,label,size,color);
+    }
+    // A full cycle remains visible even at zero level, while muted or waiting
+    // for a trigger. The overview scopes and OUT readout carry the live volts.
+    // Random and CV use repeatable examples, never guesses at future inputs.
+    void curve(const Snapshot &s,int i,const Controls &c,int y,int h,bool draft) {
+        const auto color=colors[c.mode];
+        const auto a=effective(c);
+        const bool env=isEnvelope(c.mode), cv=c.mode==Processor;
+        constexpr int left=12,w=296;
+        const int half=(h-10)/2,axis=y+5+half;
+        const int zero=env ? axis+(a.level<0 ? -half : half) : axis;
+        const uint16_t fills[]={rgb(0x10392f),rgb(0x41232a),rgb(0x3d301b),rgb(0x132f47),rgb(0x302447)};
+        rect(left,y,w,h,rgb(0x0b161f));
+        for (int j=1;j<8;j++)
+            for (int k=3;k<h;k+=5) rect(left+j*w/8,y+k,1,1,rgb(0x34434c));
+        rect(left,zero,w,1,rgb(0x46525b));
+
+        Motion osc{0x75ed123u};
+        EnvelopeShape contour{0x8521a7u};
+        osc.from=-.8f; osc.to=.9f;
+        contour.skew=.88f; contour.weight=.55f;
+        const bool playing=!draft && s.position[i]>=0;
+        if (playing && c.mode==Wave) {
+            osc.cycle=s.cycle[i];
+            osc.from=s.motionA[i]; osc.to=s.motionB[i];
+        } else if (playing && env) {
+            contour.weight=s.motionA[i]; contour.skew=s.motionB[i];
+        }
+        // Display a clock interval for multiplied PINGs and one whole
+        // envelope for divided ones. Ticks at the upper edge mark beats.
+        int cycles=c.mode==Wave ? 2 : 1, beats=1;
+        if (c.mode==Ping && c.link==Jack) {
+            int slot=!draft && s.division[i]>=0 ? s.division[i] : int(a.rate*pingSlots);
+            int r=pingRates[bound(slot,0,pingSlots-1)];
+            if (r<0) beats=-r;
+            else { cycles=r; if (r==1) cycles=beats=2; }
+        }
+        if (c.mode==Wave && (c.model()==Morph || c.model()==Drift)) cycles=draft?4:1;
+        if (env || (cv && c.hold)) {
+            int n=cv ? 6 : beats;
+            for (int j=0;j<n;j++) rect(left+w*j/n,y,5,4,white);
+        }
+        if (c.mode==Random && c.loop) rect(left+w/2-2,y,5,4,white);
+        int cursor=-1,dot=0;
+        if (playing && (env || c.mode==Wave)) {
+            float t=clip(s.position[i]);
+            if (c.mode==Wave && cycles==2) t=(t+(s.cycle[i]&1))*.5f;
+            if (c.mode==Ping && beats==2 && cycles==2) t*=.5f;
+            cursor=int(t*(w-1)+.5f);
+        }
+        constexpr float random[]={-.68f,.6f,.22f,-.89f,.88f,-.25f,.37f,.09f,-.56f,.71f,-.27f,.87f,.11f,-.33f,.57f,-.82f};
+        int steps=c.loop ? 2*c.loop : 10;
+        int previous=zero;
+        float held=0, response=0;
+        Quantizer example;
+        for (int k=0;k<w;k++) {
+            float t=float(k)/w, p=wrapUnit(t*cycles);
+            float out=0, input=0;
+            if (c.mode==Wave) out=osc.tick(p,a.shape,c.phaseDegrees,c.osc,false);
+            else if (env) {
+                if (c.mode==Envelope || c.link!=Jack) p=float(k)/(w-1);
+                out=contour.render(p,a.shape,c.curve,c.bank());
+            } else if (c.mode==Random) {
+                float phase=t*steps;
+                int j=int(phase), n=c.loop ? c.loop : 16;
+                out=randomStep(random[(j+n-1)%n],random[j%n],phase-j,a.shape);
+            } else {
+                // Eight-second test input with six sample gates, at unit gain
+                // so the response is legible even when LEVEL is near zero.
+                // Integrate the same V/ms slew limit over each display column.
+                input=.84f*wave(wrapUnit(.06f+1.6f*t),1.f/3);
+                if (!c.hold || !k || k*6/w!=(k-1)*6/w) held=input;
+                float gain=a.level<0 ? -1.f : 1.f;
+                if (c.pitch.scale) {
+                    float dest=clip(5*held*gain+.1f*c.offset+transposeSteps(a.shape)/12.f,-5,5);
+                    float target=example.run(dest,c.pitch)/5;
+                    int glide=glideTime(a.rate);
+                    float step=glide ? 1600.f/(w*glide) : 2;
+                    response=k ? response+clip(target-response,-step,step) : target;
+                    out=response;
+                } else {
+                    unsigned ms=slewMs(held>response ? a.rate : a.shape);
+                    float step=ms ? 8000.f/(w*ms) : 2;
+                    response=k ? response+clip(held-response,-step,step) : held;
+                    out=clip(response*gain+.02f*c.offset,-1,1);
+                }
+            }
+            if (!cv && a.level<0) out=-out;
+            int pos=zero-int(out*(env ? 2*half : half));
+            if (pos!=zero) rect(left+k,pos<zero?pos:zero+1,1,pos<zero?zero-pos:pos-zero,fills[c.mode]);
+            if (cv && k%5<3) rect(left+k,axis-int(input*half)-1,1,2,gray);
+            if (!k) previous=pos;
+            int top=pos<previous ? pos : previous, bottom=pos>previous ? pos : previous;
+            rect(left+k,top-1,1,bottom-top+3,color);
+            previous=pos;
+            if (k==cursor) dot=pos;
+        }
+        if (cursor>=0 && !c.muted) {
+            int x=left+cursor;
+            for (int k=1;k<h;k+=3) rect(x,y+k,1,1,gray);
+            rect(x-3,dot-3,7,7,ink);
+            rect(x-2,dot-2,5,5,white);
+        }
+    }
     // Draw recognisable examples with local oscillators. Neither browsing nor
     // LCD refresh may advance a playing voice or its random sequence.
     void icon(int x,int y,int w,Mode mode,int index,uint16_t color) {
@@ -210,7 +362,7 @@ struct Screen {
         const int steps[]={4,14,7,18,11,3,13};
         int previous=0;
         for (int k=0;k<w;k++) {
-            float t=float(k)/(w-1);
+            float t=float(k)/w;
             int h;
             if (mode==Random) {
                 const int count=index ? index : 7;
@@ -220,78 +372,90 @@ struct Screen {
             else if (mode==Wave) {
                 float val=osc.tick(t,.33333f,0,bank,false);
                 h=int(10+9*val);
-            } else if (mode==Ping && index<0) h=int(18*env.render(wrapUnit(t*2),.23f,0,ShapeSet{}));
+            }
             else h=int(18*env.render(t,.31f,50,bank));
+            h=h*11/19;
             if (!k) previous=h;
             int a=h>previous?h:previous, b=h<previous?h:previous;
-            rect(x+k,y+19-a,1,a-b+2,color);
+            rect(x+k,y+11-a,1,a-b+2,color);
             previous=h;
         }
     }
-    void tile(int x,int y,int w,const char *name,Mode mode,int shape,bool chosen,bool focus) {
-        const auto color=colors[mode],bg=rgb(0x132229);
-        const uint16_t pen=chosen&&focus ? ink : color;
-        rect(x,y,w,48,chosen ? color : bg);
-        if (chosen && !focus) rect(x+2,y+2,w-4,44,ink);
-        icon(x+6,y+4,w-12,mode,shape,pen);
-        int n=0;
-        while (name[n]) ++n;
-        text(x+(w-12*n+2)/2,y+29,name,2,chosen ? pen : white);
+    // Each row has one selection. The filled tab is the encoder's row,
+    // the outline is the choice that will stay when turning the encoder.
+    void tab(int x,int y,int w,const char *label,Mode mode,int index,bool chosen,bool focus) {
+        const auto color=colors[mode];
+        const bool solid=chosen && focus, thumb=index>=0;
+        int h=thumb ? 36 : 26;
+        rect(x,y,w,h,chosen ? color : rgb(0x132229));
+        if (chosen && !focus) rect(x+2,y+2,w-4,h-4,ink);
+        if (thumb) icon(x+6,y+3,w-12,mode,index,solid ? ink : color);
+        center(x+w/2,y+(thumb?19:6),label,2,solid ? ink : !thumb || chosen ? color : white);
     }
     void drawPicker(const Snapshot &s, bool live=false) {
         auto p=s.editor.picker;
-        const int i=s.editor.selected;
+        int i=s.editor.selected;
+        Controls c=s.controls[i];
         if (live) {
-            p.chooseMode(s.controls[i].mode,s.controls[i]);
+            p.chooseMode(c.mode,c);
             p.row=Picker::Shapes;
+        } else {
+            // Use each mode's own settings. Nothing is written to the voices.
+            p.setVariation(c);
+            if (p.mode!=s.controls[i].mode && !(i && isEnvelope(p.mode) && isEnvelope(s.controls[i-1].mode)))
+                c.link=Jack;
         }
-        const uint16_t color=colors[p.mode];
+        auto color=colors[c.mode];
         const bool top=p.row==Picker::Modes;
-        Label title,option,hint;
-        title.number(i+1).put(' ').add(top ? "MODE" : p.rowName());
-        text(14,15,title.text,2,color);
-        option.add(modes[p.mode]).add(" - ");
-        if (p.mode==Processor) option.add(p.shape ? "HOLD" : "LIVE");
-        else if (p.mode==Random) {
-            if (p.shape) option.number(p.shape).add(p.shape==1 ? " STEP" : " STEPS"); else option.add("FREE");
-        } else option.add((p.mode==Wave ? oscNames : envNames)[p.shape]);
-        right(305,15,option,2,white);
         for (int k=0;k<ModeCount;k++)
-            tile(11+k*60,35,58,modes[k],Mode(k),k==Ping ? -1 : 0,k==p.mode,top);
-        // The random loop row is a five-position window around the draft.
-        const int count=p.mode==Random ? 5 : p.options(), step=300/count;
+            tab(11+k*60,13,58,modes[k],Mode(k),-1,k==p.mode,top);
+        Label key;
+        if (live) key.add("RELEASE TO EXIT");
+        else key.add("TAP ").number(i+1).add(" FOR ").add(top ? p.rowName() : "MODE");
+        text(12,3,key.text,1,gray);
+        Label purpose;
+        right(308,3,purpose.add(c.mode==Processor ? "EXAMPLE   GREY INPUT" :
+             c.mode==Random ? "EXAMPLE" : live ? "SHAPE" : "PREVIEW"),1,gray);
+        Label choice;
+        choice.number(i+1).put(' ').add(variation(c).text);
+        text(12,44,choice.text,2,color);
+        Label apply;
+        right(308,44,apply.add(live?"LIVE":"PUSH APPLY"),2,white);
+        curve(s,i,c,62,46,!live);
+        center(160,113,action(c),2,white);
+        int count=c.mode==Random ? 5 : p.options(), step=300/count;
         for (int k=0;k<count;k++) {
-            const int pos=p.mode==Random ? wrap(p.shape+k-2,p.options()) : k;
+            int pos=c.mode==Random ? wrap(p.shape+k-2,p.options()) : k;
             Label label;
-            if (p.mode==Random) {
+            if (c.mode==Random) {
                 if (pos) label.number(pos); else label.add("FREE");
-            } else if (p.mode==Processor) label.add(pos ? "HOLD" : "LIVE");
-            else label.add(pos ? (p.mode==Wave ? oscShort : envShort)[pos] : "STD");
-            tile(11+k*step,89,step-2,label.text,p.mode,pos,pos==p.shape,!top);
+            } else if (c.mode==Processor) label.add(pos ? "HOLD" : "LIVE");
+            else label.add(pos ? (c.mode==Wave ? oscShort : envShort)[pos] : "STD");
+            tab(11+k*step,132,step-2,label.text,c.mode,pos,pos==p.shape,!top);
         }
-        if (live) {
-            text(15,145,"LIVE",2,color);
-            text(127,145,"RELEASE TO EXIT",2,white);
-            return;
-        }
-        hint.add("TAP ").number(i+1).put(' ').add(top ? p.rowName() : "MODE");
-        text(15,145,hint.text,2,color);
-        text(187,145,"PUSH APPLY",2,white);
     }
     static constexpr const char *target[] = {"RATE","SHAPE","LEVEL"};
 
     void drawPitch(const Snapshot &s,int i,int field) {
         auto &c=s.controls[i];
-        auto &q=c.pitch;
+        auto q=c.pitch;
+        bool setup=s.editor.menu==QuantizerMenu;
+        bool bypass=setup && !q.scale;
+        if (bypass) q.scale=q.savedScale;
         auto color=colors[c.mode];
         Label tag,key,detail,voltage;
+        if (setup) {
+            text(14,3,bypass?"OFF   EDIT SAVED SCALE":"QUANTIZER ON",1,color);
+            text(208,3,"PUSH FOR MENU",1,gray);
+        }
         tag.number(i+1).put(' ').add(modes[c.mode]);
-        text(17,10,tag.text,3,color);
+        text(17,15,tag.text,3,color);
         key.add(noteNames[q.root]).put(' ').add(scaleNames[q.scale]);
-        right(302,13,key,2,white);
+        right(302,18,key,2,white);
         int note=s.notes[i];
         Label name;
-        name.pitch(q.scale?note:Quantizer::none);
+        if (bypass) name.add("OFF");
+        else name.pitch(q.scale?note:Quantizer::none);
         text(18,44,name.text,5,white);
         voltage.volts(s.pitchIn[i]).add(" > ");
         int mv=int(__builtin_fabsf(s.traces[i].last)*1000+.5f);
@@ -300,7 +464,7 @@ struct Screen {
         right(302,57,voltage,2,gray);
         for(int k=0;k<12;++k) {
             int x=17+k*24;
-            bool hit=q.scale && note!=Quantizer::none && chroma(note)==k;
+            bool hit=!bypass && q.scale && note!=Quantizer::none && chroma(note)==k;
             bool on=q.allows(k);
             rect(x,91,21,30,hit?white:on?color:rgb(0x27363c));
             char letter[]={noteNames[k][0],0};
@@ -325,101 +489,263 @@ struct Screen {
         text(17,140,detail.text,detail.n>16?2:3,color);
     }
 
-    void drawEditor(const Snapshot &s) {
-        const auto &e = s.editor;
-        int i = e.selected;
-        const Controls &c = s.controls[i];
-        if(e.field>=QEnable) {drawPitch(s,i,e.field);return;}
-        uint16_t color = colors[c.mode];
-        Label title;
-        title.number(i+1).put(' ').add(modes[c.mode]);
-        text(21,10,title.text,title.n>5?2:3,color,21);
-        graph(i,117,20,1,13,color);
-        auto time = pace(c,s.division[i]);
-        int size = time.n>3 ? 2 : 3;
-        text(301-(time.n*6-1)*size,10,time.text,size,white,21);
-        // Keep the trace visible and leave room around the highlighted row.
-        bool sixRows = c.hasShapes();  // Last row is either a control or a hint.
-        bool sevenRows = c.canWiden() && sixRows;
-        int pitch = sevenRows ? 19 : (sixRows || c.canWiden()) ? 22 : 25;
-        auto row = [&](int field, const char *name, const Label &value) {
-            int top = (sixRows ? 35 : 39) + fieldRow(c,field)*pitch;
-            int h = sevenRows ? 15 : pitch==22 ? 17 : 21;
-            bool active = e.field == field;
-            if (active) rect(14,top,292,pitch,color);
-            text(21,top+2,name,3,active?ink:gray,h);
-            right(299,top+2,value,3,active?ink:white,h);
-        };
-        Label sound,source,route,depth,link;
+    // Three cells mirror the actual pots. Show what SHAPE means here
+    // (attack vs decay, glide or slew) and retain the other two readings.
+    void parameters(const Snapshot &s,int i) {
+        const auto &c=s.controls[i];
+        const auto a=effective(c);
+        auto color=colors[c.mode];
+        Label data[3];
+        const char *names[]={"RATE","SHAPE","LEVEL"};
         if (c.mode==Processor) {
-            int k=sourceFor(i,c);
-            row(Performance,"OFFSET",sound.volts(.1f*c.offset));
-            row(Source,"INPUT",source.add(k<4?"CV ":"OUT ").number(k%4+1));
-            row(Destination,"CAPTURE",route.add(c.hold?"HOLD":"LIVE"));
-            if(c.pitch.scale) {
-                Label info;
-                info.add("GLIDE ").number(glideTime(c.pot[Rate])).add("ms/V  SHIFT ").signedNumber(transposeSteps(c.pot[Shape]));
-                text(21,124,info.text,2,gray);
-                text(21,146,scaleNames[c.pitch.scale],2,color);
-                return;
+            if (c.pitch.scale) {
+                names[0]="GLIDE"; names[1]="SHIFT";
+                data[0].number(glideTime(a.rate)).add("ms/V");
+                data[1].signedNumber(transposeSteps(a.shape)).add(" ST");
+            } else {
+                names[0]="RISE"; names[1]="FALL";
+                data[0].number(slewMs(a.rate)).add("ms");
+                data[1].number(slewMs(a.shape)).add("ms");
             }
-            Label timing;
-            timing.add("RISE ").number(slewMs(c.pot[Rate])).add("  FALL ").number(slewMs(c.pot[Shape])).add("ms");
-            text(21,124,timing.text,2,gray);
-            text(21,146,c.hold?"TRIG SAMPLES INPUT":"LIVE INPUT",2,gray);
-            return;
-        }
-        if (c.mode==Wave) row(Performance,"PHASE",sound.number(c.phaseDegrees).add(" DEG"));
-        if (isEnvelope(c.mode)) {
-            if (!c.curve) sound.add("LINEAR");
-            else sound.put(c.curve>0?'+':'-').number(c.curve>0?c.curve:-c.curve).put('%');
-            row(Performance,"CURVE",sound);
-        }
-        if (c.mode==Random) {
-            if (!c.loop) sound.add("FREE");
-            else sound.number(c.loop).add(c.loop==1?" STEP":" STEPS");
-            row(Performance,"LOOP",sound);
-        }
-        if (c.hasShapes()) {
-            Label shape;
-            row(Variation,"SHAPE",shape.add(c.modelName()));
-        }
-        row(Source,"CV IN",source.number(sourceFor(i,c)+1).put(' ').volts(c.cv));
-        row(Destination,"TARGET",route.add(target[c.target]));
-        row(Depth,"DEPTH",depth.put(c.amount<0?'-':'+').number(c.amount<0?-c.amount:c.amount).put('%'));
-        if (canLink(s.controls,i)) {
-            if (c.link == Jack) link.add(c.mode==Ping ? "CYCLE" : "JACK");
-            else link.number(i).add(c.link==EndRise?" EOR":" EOF");
-            row(Chain,c.mode==Ping ? "START" : "LINK",link);
-        } else if (!isEnvelope(c.mode)) {
-            row(Chain,"TRIG",link.add(c.resetOnly ? "RESET" : "SYNC"));
-#ifdef RASTOUILLE_ENV10
-            if (c.canWiden()) {
-                Label range;
-                row(OutputRange,"RANGE",range.add(c.wide ? "+/-10V" : "+/-5V"));
-            }
-#endif
-        } else if (c.mode==Ping) {
-            text(21,149,"NEXT AFTER DEPTH  TAP",2,gray);
+            names[2]="GAIN";
+            data[2].signedNumber(int(100*a.level+(a.level<0?-.5f:.5f))).put('%');
         } else {
-            text(21,149,"PUSH NEXT   HOLD HOME",2,gray);
+            if (c.mode==Envelope) {
+                unsigned length=unsigned(8000*exp2f(-10*a.rate)+.5f);
+                unsigned attack=unsigned(length*s.firstPeak[i]+.5f);
+                names[0]=c.model()?"LENGTH":"ATTACK";
+                names[1]=c.model()?"PEAK":"DECAY";
+                data[0].number(c.model()?length:attack).add("ms");
+                data[1].number(c.model()?attack:length-attack).add("ms");
+            } else if (c.mode==Ping) {
+                names[0]="CLOCK"; names[1]="PEAK";
+                int slot=s.division[i]>=0 ? s.division[i] : bound(int(a.rate*pingSlots),0,pingSlots-1);
+                data[0]=pace(c,slot);
+                data[1].number(int(100*s.firstPeak[i]+.5f)).put('%');
+            } else {
+                data[0]=pace(c,s.division[i]);
+                if (c.mode==Random) names[1]="GLIDE";
+                data[1].number(int(100*a.shape+.5f)).put('%');
+            }
+            data[2].volts(a.level*(tenVolt(c.mode) || c.wideModulation()?10:5));
+        }
+        for (int j=0;j<3;j++) {
+            int x=60+100*j;
+            bool active=s.knob==j;
+            rect(x-49,127,98,40,active?color:rgb(0x132229));
+            center(x,131,names[j],2,active?ink:color);
+            center(x,150,data[j].text,2,active?ink:white);
         }
     }
 
+    static const char *fieldName(const Controls &c,int field) {
+        switch (field) {
+        case PickMode: return "MODE + SHAPE";
+        case PickQuantizer: return "QUANTIZER";
+        case TapTempo: return "TAP TEMPO";
+        case Back: return "BACK";
+        case QEnable: return "QUANTIZER";
+        case QScale: return "SCALE";
+        case QRoot: return "ROOT";
+        case QOctave: return "OCTAVE";
+        case QDegree: return "DEGREE";
+        case QHysteresis: return "HYSTERESIS";
+        case QDelay: return "DELAY";
+        case Performance: return c.mode==Wave ? "PHASE" : c.mode==Random ? "LOOP" :
+                                 c.mode==Processor ? "OFFSET" : "CURVE";
+        case Variation: return "SHAPE";
+        case Source: return c.mode==Processor ? "INPUT" : "CV IN";
+        case Destination: return c.mode==Processor ? "CAPTURE" : "TARGET";
+        case Depth: return "DEPTH";
+        case Chain: return c.mode==Ping ? "START" : c.mode==Envelope ? "LINK" : "TRIG";
+#ifdef RASTOUILLE_ENV10
+        case OutputRange: return "RANGE";
+#endif
+        default: return c.mode==Ping ? "TAP TEMPO" : "HOME";
+        }
+    }
+    static Label fieldValue(const Snapshot &s,int i,int field) {
+        const auto &c=s.controls[i];
+        const auto &q=c.pitch;
+        Label value;
+        int source=sourceFor(i,c);
+        if (field==-1) {
+            int amount=c.bank().value();
+            if (!c.model()) value.add("STANDARD");
+            else if (isEnvelope(c.mode) && c.model()==Ratchet) value.number(repeats(amount)).add(" HITS");
+            else if (c.mode==Wave && c.model()==Steps) {
+                if (amount) value.number(levels(amount)).add(" LEVELS");
+                else value.add("OFF");
+            } else value.number(amount).put('%');
+        } else switch (field) {
+        case PickMode: return variation(c);
+        case PickQuantizer:
+            if (q.scale) value.add(noteNames[q.root]).put(' ');
+            value.add(scaleNames[q.scale]);
+            break;
+        case TapTempo: return pace(c,s.division[i]);
+        case Back: value.add(s.editor.menu==QuantizerMenu?"CHANNEL":"OVERVIEW");break;
+        case QEnable: value.add(q.scale?"ON":"OFF");break;
+        case QScale: value.add(scaleNames[q.scale?q.scale:q.savedScale]);break;
+        case QRoot: value.add(noteNames[q.root]);break;
+        case QOctave: value.signedNumber(q.octave);break;
+        case QDegree: value.signedNumber(q.degree);break;
+        case QHysteresis: value.number(q.hysteresis).add(" CENTS");break;
+        case QDelay: value.number(q.delayMs).add("ms");break;
+        case Performance:
+            if (c.mode==Wave) value.number(c.phaseDegrees).add(" DEG");
+            else if (c.mode==Random) value=variation(c);
+            else if (c.mode==Processor) value.volts(.1f*c.offset);
+            else if (!c.curve) value.add("LINEAR");
+            else value.signedNumber(c.curve).put('%');
+            break;
+        case Variation: value.add(c.modelName());break;
+        case Source: value.add(source<4?"CV ":"OUT ").number(source%4+1);break;
+        case Destination: value.add(c.mode==Processor?(c.hold?"HOLD":"LIVE"):target[c.target]);break;
+        case Depth: value.signedNumber(c.amount).put('%');break;
+        case Chain:
+            if (!isEnvelope(c.mode)) value.add(c.resetOnly?"RESET":"SYNC");
+            else if (c.link==Jack) value.add(c.mode==Ping?"CYCLE":"JACK");
+            else value.number(i).add(c.link==EndRise?" EOR":" EOF");
+            break;
+#ifdef RASTOUILLE_ENV10
+        case OutputRange: value.add(c.wide?"+/-10V":"+/-5V");break;
+#endif
+        }
+        return value;
+    }
+
+    void drawMenu(const Snapshot &s) {
+        const auto &e=s.editor;
+        int i=e.selected;
+        const auto &c=s.controls[i];
+        auto color=colors[c.mode];
+        MenuItems list(e.menu,s.controls,i);
+        Label title,section;
+        bool toggle=list.item[e.cursor]==QEnable;
+        text(10,3,toggle ? (c.pitch.scale ? "PUSH TO TURN OFF" : "PUSH TO TURN ON") :
+                              "TURN TO SELECT   PUSH TO OPEN",1,gray);
+        text(224,3,"HOLD EDIT HOME",1,gray);
+        title.number(i+1).put(' ').add(modes[c.mode]);
+        if (c.muted) title.add(" MUTE");
+        text(10,15,title.text,2,color);
+        right(310,15,section.add(e.menu==QuantizerMenu?"QUANTIZER":"CHANNEL MENU"),2,white);
+        // The player maps its touch targets to these cells.
+        for (int k=0;k<list.count;k++) {
+            int f=list.item[k], x=9+152*(k%2), y=34+34*(k/2);
+            bool focus=k==e.cursor;
+            bool quant=f==PickQuantizer || f==QEnable;
+            auto value=fieldValue(s,i,f);
+            rect(x,y,149,31,focus?color:rgb(0x142229));
+            const char *name=fieldName(c,f);
+            int n=0;
+            while (name[n]) ++n;
+            if (n>11) text(x+3,y+3,name,2,focus?ink:gray,10);
+            else text(x+7,y+3,name,2,focus?ink:gray,10);
+            if (quant) {
+                rect(x+131,y+4,10,9,focus?ink:color);
+                if (!c.pitch.scale) rect(x+133,y+6,6,5,focus?color:rgb(0x142229));
+            }
+            auto pen=focus?ink:quant&&c.pitch.scale?color:white;
+            if (value.n>12) text(x+7,y+17,value.text,1,pen,11);
+            else if (value.n==12) text(x+3,y+16,value.text,2,pen,12);
+            else text(x+7,y+16,value.text,2,pen,12);
+        }
+        // The delay tile only exists on a sampled CV input. Otherwise
+        // use the spare space to show the current or saved scale.
+        if (e.menu==QuantizerMenu && list.count==7) {
+            auto q=c.pitch;
+            if (!q.scale) q.scale=q.savedScale;
+            for (int k=0;k<12;k++) {
+                int x=165+12*k;
+                bool hit=c.pitch.scale && s.notes[i]!=Quantizer::none && chroma(s.notes[i])==k;
+                rect(x,140,9,18,hit?white:q.allows(k)?color:rgb(0x27363c));
+                if (q.root==k) rect(x,161,9,3,color);
+            }
+        }
+    }
+    void setting(const Snapshot &s,int i,int field) {
+        const auto &c=s.controls[i];
+        auto color=colors[c.mode];
+        const char *title=field<0?c.modelName():fieldName(c,field);
+        Label value=fieldValue(s,i,field);
+        rect(11,127,298,32,color);
+        text(17,132,title,3,ink);
+        right(302,132,value,3,ink);
+        if (s.editor.menu!=NoMenu) {
+            center(160,162,"PUSH TO RETURN",1,gray);
+        } else if (field>=0) {
+            int count=fieldRow(c,lastField(s.controls,i))+1;
+            for (int k=0;k<count;k++)
+                rect(11+300*k/count,163,300/count-2,4,fieldRow(c,field)==k ? color : rgb(0x334049));
+        }
+    }
+
+    void drawChannel(const Snapshot &s,int i) {
+        const auto &c=s.controls[i];
+        const auto &e=s.editor;
+        if (e.field>=QEnable) { drawPitch(s,i,e.field); return; }
+        auto color=colors[c.mode];
+        Label key,hint,voltage;
+        if (e.tapping) key.add("TURN TO EXIT");
+        else if (e.menu!=NoMenu) key.add("PUSH FOR MENU");
+        else if (e.field>=0) {
+            int next=e.field+1;
+            if (next==Variation && !c.hasShapes()) ++next;
+            key.add("PUSH  ").add(fieldName(c,next<=lastField(s.controls,i)?next:-1));
+        } else if (s.pinned) key.add("PUSH EDIT FOR MENU");
+        else key.add("TAP ").number(i+1).add(" TO FOCUS");
+        text(12,3,key.text,1,gray);
+        if (c.mode==Processor) hint.add("EXAMPLE   GREY INPUT");
+        else if (c.mode==Random) hint.add("EXAMPLE");
+        else if (c.pitch.scale) hint.add("Q  ").add(noteNames[c.pitch.root]).put(' ').add(scaleNames[c.pitch.scale]);
+        else if (e.field>=0 || s.pinned) hint.add("HOLD EDIT FOR HOME");
+        right(308,3,hint,1,gray);
+
+        rect(11,14,22,21,color);
+        char id[]={char('1'+i),0};
+        text(17,18,id,2,ink);
+        text(41,17,modes[c.mode],2,color);
+        Label shape=variation(c);
+        text(41+12*(c.mode==Ping?5:c.mode==Envelope || c.mode==Processor?3:4),17,shape.text,2,white);
+        if (c.muted) voltage.add("MUTE");
+        else voltage.volts(s.traces[i].last);
+        right(308,17,voltage,2,c.muted ? colors[Envelope] : white);
+        bool pair=c.mode==Ping && i<3 && s.controls[i+1].link!=Jack &&
+                  (s.knob==Rate || s.knob==Shape) && e.field<0;
+        if (pair) {
+            for (int j=0;j<2;j++) {
+                int y=53+31*j;
+                uint16_t tint=colors[s.controls[i+j].mode];
+                char n[]={char('1'+i+j),0};
+                text(20,y-7,n,2,tint);
+                graph(i+j,40,y,2,12,tint);
+            }
+        } else curve(s,i,c,40,58,false);
+
+        Label detail;
+        if (e.tapping) detail.add("TAP EDIT   TURN TO EXIT");
+        else if (pair) detail.add("PEAK ").number(int(s.firstPeak[i]*100+.5f)).add("%   ")
+                             .number(int(s.firstPeak[i]*s.duration[i]/8+.5f)).add("ms");
+        else if ((e.field>=Source && e.field<=Depth) || (s.knob>=0 && s.knob<=2)) {
+            int source=sourceFor(i,c);
+            detail.add(source<4?"CV":"OUT").number(source%4+1).put(' ').volts(c.cv).add(" > ");
+            if (c.mode==Processor) detail.add(c.hold?"HOLD":"LIVE");
+            else detail.add(target[c.target]).put(' ').signedNumber(c.amount).put('%');
+        } else if (c.mode==Ping) {
+            if (!s.duration[i]) detail.add("WAITING FOR TWO CLOCKS");
+            else detail.add(c.link==Jack?"CYCLE ":"SHOT ").number((s.duration[i]+4)/8).add("ms");
+        } else detail.add(action(c));
+        center(160,105,detail.text,2,white);
+        if (e.field>=0 || s.knob==-2) setting(s,i,e.field);
+        else parameters(s,i);
+    }
     void draw(const Snapshot &s) {
         rect(0,0,width,height,ink);
+        if (s.editor.browsing()) { drawMenu(s); return; }
         if (s.editor.picker.row) { drawPicker(s); return; }
         if (s.focus>=0 && s.knob==Snapshot::LiveShape) { drawPicker(s,true); return; }
-        if (s.editor.tapping) {
-            int i=s.editor.selected;
-            Label title;
-            text(22,20,title.number(i+1).add(" PING").text,3,colors[Ping]);
-            right(298,20,pace(s.controls[i],s.division[i]),3,white);
-            graph(i,40,78,2,25,colors[Ping]);
-            text(22,128,"TAP EDIT   TURN TO EXIT",2,white);
-            return;
-        }
-        if (s.editor.field>=0) { drawEditor(s); return; }
+        if (s.editor.tapping || s.editor.field>=0) { drawChannel(s,s.editor.selected); return; }
         if (s.focus < 0) {
             for (int i=0; i<4; ++i) {
                 int y = 43*i;
@@ -461,97 +787,7 @@ struct Screen {
             }
             return;
         }
-        int i = s.focus;
-        auto &c = s.controls[i];
-        if (s.knob==-1) {
-            Label hint;
-            text(22,18,hint.number(i+1).put(' ').add(modes[c.mode]).text,3,colors[c.mode]);
-            Label shape;
-            if (c.muted) shape.add("MUTE");
-            else if (c.hasShapes()) shape.add(c.modelName());
-            else if (c.mode==Processor) shape.add(c.hold?"HOLD":"LIVE");
-            else if (c.loop) shape.number(c.loop).add(c.loop==1 ? " STEP" : " STEPS"); else shape.add("FREE");
-            right(298,18,shape,2,white);
-            graph(i,40,74,2,24,colors[c.mode]);
-            text(22,114,"TAP AGAIN  MODE + SHAPE",2,white);
-            Label hold;
-            text(22,140,hold.add("HOLD ").number(i+1).add("  Q   +EDIT MUTE").text,2,gray);
-            return;
-        }
-        if(c.pitch.scale && s.knob!=-2) {drawPitch(s,i,-1);return;}
-        auto p = effective(c);
-        auto color = colors[c.mode];
-        Label title, voltage, detail, route, cv;
-        title.number(i+1).put(' ').add(modes[c.mode]);
-        if (c.model()) title.put(' ').add(c.shortName());
-        else if (c.link != Jack) title.put(' ').number(i).add(c.link==EndRise?"EOR":"EOF");
-        if (c.mode==Ping && c.link==Jack && !c.model()) title.put(' ').add(pace(c,s.division[i]).text);
-        if ((c.mode==Wave || c.mode==Random) && c.resetOnly) title.add(" R");
-        text(21,11,title.text,title.n>10 ? 2 : 3,color,21);
-        right(299,11,voltage.volts(s.traces[i].last),3,white);
-        // Keep the follower's timing visible while playing the first channel.
-        if (c.mode==Ping && i<3 && s.controls[i+1].link!=Jack && s.knob!=Level) {
-            for (int j=0; j<2; ++j) {
-                int row=52+31*j;
-                auto tint=colors[s.controls[i+j].mode];
-                char number[] = {char('1'+i+j),0};
-                text(20,row-7,number,2,tint);
-                graph(i+j,40,row,2,12,tint);
-            }
-        } else graph(i,40,67,2,24,color);
-        if (s.knob==-2) {
-            int amount=c.bank().value();
-            detail.add(c.modelName());
-            if (c.model()) {
-                detail.put(' ');
-                if (isEnvelope(c.mode) && c.model()==Ratchet) detail.number(repeats(amount)).add(" HITS");
-                else if (c.mode==Wave && c.model()==Steps) {
-                    if (amount) detail.number(levels(amount)).add(" LVL");
-                    else detail.add("OFF");
-                } else detail.number(amount).put('%');
-            }
-            text(21,104,detail.text,3,white);
-            text(21,143,"HOLD KEY + TURN EDIT",2,gray);
-            return;
-        }
-        if (c.mode==Processor && s.knob!=Level) {
-            if (s.knob==Rate || s.knob==Shape)
-                detail.add(s.knob==Rate ? "RISE " : "FALL ").number(slewMs(c.pot[s.knob])).add("ms");
-            else detail.add("OFFSET ").volts(.1f*c.offset);
-        } else if (c.mode == Ping && s.knob != Level) {
-            unsigned ms=(s.duration[i]+4)/8;
-            if (!ms) detail.add("NEED TWO PINGS");
-            else if (s.knob==Shape) {
-                int pct=int(100*s.firstPeak[i]+.5f);
-                detail.add("PEAK ").number(pct).put('%');
-                if (ms<10000) detail.put(' ').number(int(ms*s.firstPeak[i]+.5f)).add("ms");
-            } else {
-                detail.add(pace(c,s.division[i]).text).add("  ").number(ms).add("ms");
-            }
-        } else if (c.mode == Envelope && s.knob != Level) {
-            float ms = 8000*exp2f(-10*p.rate);
-            int attack = int(ms*s.firstPeak[i]+.5f);
-            if (c.model() && s.knob==Rate) detail.add("TOTAL ").number(int(ms+.5f)).add("ms");
-            else if (c.model()) detail.add("PEAK ").number(attack).add("ms");
-            else detail.put('A').number(attack).add(" D").number(int(ms+.5f)-attack).add("ms");
-        } else if (s.knob == Level) {
-            if (tenVolt(c.mode)) detail.add("PEAK ").volts(10*p.level);
-            else if (c.wideModulation()) detail.add("LEVEL ").volts(10*p.level);
-            else detail.add("LEVEL ").put(p.level < 0 ? '-' : '+')
-                .number(int(__builtin_fabsf(p.level)*100+.5f)).put('%');
-        } else if (s.knob == Shape) {
-            detail.add(c.mode==Random ? "GLIDE " : "SHAPE ").number(int(p.shape*100+.5f)).put('%');
-        } else {
-            detail.add("RATE ").add(pace(c,s.division[i]).text);
-        }
-        text(21,104,detail.text,3,white);
-        rect(20,134,280,1,rgb(0x314047));
-        if (c.mode==Processor) {
-            int k=sourceFor(i,c);
-            route.add(k<4?"CV":"OUT").number(k%4+1).add(c.hold?" HOLD":" LIVE");
-        } else route.add("CV").number(sourceFor(i,c)+1).put('>').add(target[c.target]);
-        text(21,142,route.text,3,color);
-        right(299,142,cv.volts(c.cv),3,gray);
+        drawChannel(s,s.focus);
     }
 };
 }

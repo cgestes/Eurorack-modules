@@ -88,12 +88,19 @@ int main() {
     m.edit(0,-1);
     c[0].mode=Ping;
     unsigned taps=0;
-    for (int f=0;f<=lastField(c,0)+1;f++) pushEncoder(-1,c,m,taps);
+    pushEncoder(-1,c,m,taps);
+    assert(m.editor.menu==ChannelMenu);
+    MenuItems items(ChannelMenu,c,0);
+    int tap=0;
+    while (tap<items.count && items.item[tap]!=TapTempo) ++tap;
+    assert(tap<items.count);
+    m.rotate(c,tap);
+    pushEncoder(-1,c,m,taps);
     assert(m.editor.tapping && !taps);
     pushEncoder(-1,c,m,taps);
     assert(taps==1 && !c[0].muted);
     m.rotate(c,1);
-    assert(!m.editor.tapping && m.editor.field<0);
+    assert(m.editor.browsing() && m.editor.cursor==tap);
     Snapshot s;
     for (int i=0; i<4; ++i) {
         s.controls[i]={{.5f,.5f,.5f},0,Ping,Shape,i?EndRise:Jack};

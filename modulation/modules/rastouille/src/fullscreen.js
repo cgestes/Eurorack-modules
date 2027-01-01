@@ -13,6 +13,13 @@ function fullscreenPlayer(){
  const active=()=>!app.hidden;
  const parts=new Map(),placed=[],rack=panel.closest('.rack');
  const observer=new ResizeObserver(fit);
+ // Both sizes share one set of LCD targets and the same encoder gestures.
+ $('.glass').append($('#tiles'));
+ $('#mirrorKeys').hidden=false;
+ $('#mirrorHome').onclick=()=>edit(0,2);
+ $('#mirrorLeft').onclick=()=>edit(-1);
+ $('#mirrorRight').onclick=()=>edit(1);
+ $('#mirrorPush').onclick=()=>edit(0,1);
  $('#traces').innerHTML=repeat(5,i=>'<path d="M0 '+(8+2*i)+' C54 '+(8+2*i)+' 58 '+(24-2*i)+' 80 12 S103 '+(2+i*2)+' 160 '+(8+i*2)+'"/>');
 
  // Move the real editor, leaving its listeners, selections and model intact.
@@ -41,6 +48,7 @@ function fullscreenPlayer(){
    priorY=scrollY;automatic=auto;
    cancelKeys();
    rackSlot=place('.rack','#deck');
+   place('#tiles','#deck');
    place('#presets','#soundBank');
    place('#pause','#shortcuts');
    place('#reading','#readout');
@@ -68,6 +76,7 @@ function fullscreenPlayer(){
    }
    parts.clear();
    for(const undo of placed.splice(0))undo();
+   $('#tiles').removeAttribute('style');
    app.hidden=true;root.classList.remove('stage');gainUpdate();
    if(owned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
    entry.focus({preventScroll:true});window.scrollTo(0,priorY);
@@ -199,8 +208,8 @@ function fullscreenPlayer(){
    updateMeters();
  }
  function updateMeters(){
-   if(!active())return;
    showTiles();
+   if(!active())return;
    for(const e of panel.querySelectorAll('[data-meter]')){
      const i=+e.dataset.meter;
      e.textContent=read(i,33)?'MUTE':format(value[i],2);
@@ -211,18 +220,29 @@ function fullscreenPlayer(){
  // variation are both provisional until the encoder (or Apply) is pressed.
  function showTiles(){
    const row=read(0,30),mode=read(0,31),shape=read(0,32);
-   const key=[row,mode,shape].join();
+   const page=read(0,37),cursor=read(0,38),count=read(0,39);
+   const editing=page&&cursor<0,tapping=read(0,34);
+   const key=[row,mode,shape,page,cursor,count,tapping,selected(),read(selected(),15),field(),active()].join();
    if(tilesKey===key)return;
    tilesKey=key;
-   if(picking!==!!row){
-     picking=!!row;
+   $('#pause').hidden=active()&&!!(row||page);
+   if(picking!==!!(row||page)){
+     picking=!!(row||page);
      deck.classList.toggle('picking',picking);
-     for(const id of ['modeKey','pitchKey','inputsKey','pause'])$('#'+id).hidden=picking;
+     for(const id of ['menuKey','modeKey','pitchKey','inputsKey'])$('#'+id).hidden=picking;
      for(const id of ['applyPick','cancelPick','tiles'])$('#'+id).hidden=!picking;
      message.hidden=true;
      fit();
    }
+   $('#minusKey').hidden=$('#plusKey').hidden=!editing||!!tapping;
+   $('#mirrorPush').textContent=field()<0?'Menu':'Push EDIT';
    if(!picking)return;
+   $('#cancelPick').textContent=row?'Cancel':tapping||page===2&&!editing?'Back':'Overview';
+   $('#mirrorPush').textContent=$('#applyPick').textContent=row?'Apply':tapping?'Tap':editing?'Done':
+     page===2&&!cursor?(read(selected(),15)?'Switch off':'Switch on'):menuLabel(cursor)==='BACK'?'Back':'Open';
+   $('#modeTiles').hidden=$('#shapeTiles').hidden=!row;
+   $('#menuTiles').hidden=cursor<0;
+   $('#tiles').setAttribute('aria-label',row?'Choose a mode and variation':page===2?'Quantizer settings':'Channel menu');
    function targets(id,items,chosen,action){
      const holder=$(id);
      holder.replaceChildren(...items.map(([i,label])=>{
@@ -230,9 +250,24 @@ function fullscreenPlayer(){
        b.setAttribute('aria-label',label);
        b.setAttribute('aria-pressed',chosen===i);
        b.title=label;
-       b.onclick=()=>{wasm.encode(i,action);refresh();plot()};
+       // A touch release on a channel can enlarge the LCD under that
+       // finger before Chrome sends its click. Only accept taps begun
+       // on this tile, plus keyboard and assistive activation.
+       let pressed=false;
+       b.onpointerdown=()=>{pressed=true};
+       b.onpointercancel=()=>{pressed=false};
+       b.onclick=e=>{
+         if(e.detail && !pressed)return;
+         pressed=false;
+         wasm.encode(i,action);refresh();plot();
+         $('#encoder').focus({preventScroll:true});
+       };
        return b;
      }));
+   }
+   if(page){
+     if(!editing)targets('#menuTiles',Array.from({length:count},(_,i)=>[i,menuLabel(i)]),cursor,9);
+     return;
    }
    targets('#modeTiles',modes.map((name,i)=>[i,name]),mode,4);
    const indices=mode===2?[-2,-1,0,1,2].map(n=>(shape+n+17)%17):mode===4?[0,1]:[0,1,2,3,4,5];
@@ -277,8 +312,14 @@ function fullscreenPlayer(){
    }
  });
  $('#toggleX').onclick=()=>$('#widths [data-s7="1"]'+(xShown?':not([data-x])':'[data-x]')).click();
- $('#modeKey').onclick=()=>edit(0,3);
- $('#cancelPick').onclick=()=>edit(0,2);
+ $('#menuKey').onclick=()=>{edit(0,8);$('#encoder').focus({preventScroll:true})};
+ $('#modeKey').onclick=()=>{edit(0,3);$('#encoder').focus({preventScroll:true})};
+ $('#cancelPick').onclick=()=>{
+   if(read(0,34))edit(1);
+   else edit(0,read(0,37)===2&&read(0,38)>=0?10:2);
+ };
+ $('#minusKey').onclick=()=>edit(-1);
+ $('#plusKey').onclick=()=>edit(1);
  $('#applyPick').onclick=()=>edit(0,1);
  screen.onclick=()=>{if(!picking){zoom=!zoom;fit()}};
  play.onclick=async()=>{
@@ -301,7 +342,7 @@ function fullscreenPlayer(){
  $('#nextPatch').onclick=()=>step(1);
  document.addEventListener('keydown',e=>{
    if(!active()||e.key!=='Escape'||menu.open||help.open||e.defaultPrevented)return;
-   if(picking||read(0,34))edit(0,2);
+   if(picking||read(0,34)||read(0,36))edit(0,2);
    else if(zoom){zoom=false;fit()}
    else close();
  });
@@ -325,7 +366,18 @@ function fullscreenPlayer(){
  });
  entry.onclick=()=>{show(false);maximize()};
  expand.onclick=maximize;
- const param=new URLSearchParams(location.search).get('fullscreen');
+ const params=new URLSearchParams(location.search),param=params.get('fullscreen');
+ // Links to a patch and channel open the same view as a physical key.
+ if(param==='1'){
+   const patch=params.get('patch'),channel=params.get('channel');
+   if([...$('#presets').options].some(o=>o.value===patch))preset(+patch);
+   if(/^[1-4]$/.test(channel)){
+     channelKey('start',+channel-1);
+     channelKey('start');
+   }
+   if(params.get('menu')==='channel')edit(0,8);
+   if(params.get('menu')==='quantizer'){edit(0,8);edit(1,9)}
+ }
  if(param==='1'||(installed&&param!=='0'))show(false);
  else if(param!=='0'){
    const rotate=()=>{

@@ -28,6 +28,88 @@ struct Rig {
     }
 };
 static Screen lcd;
+static void checkMenu(int i, Mode mode) {
+    Rig r;
+    auto &s=r.s;
+    auto &e=s.monitor.editor;
+    auto &c=s.block.controls[i];
+    auto &q=c.pitch;
+    s.arm.armed=true;
+    c.mode=mode;
+    if (i) s.block.controls[i-1].mode=Envelope; // include LINK/START where available
+    c.hold=mode==Processor;
+    q.scale=Minor;
+    q.root=7;
+    r.tap(i);
+    r.click();
+    assert(e.browsing() && e.menu==ChannelMenu && !e.cursor);
+    MenuItems items(e.menu,s.block.controls,i);
+    assert(items.count<=8 && items.item[0]==PickMode && items.item[1]==PickQuantizer);
+    for (int k=0;k<items.count;k++) {
+        assert(e.cursor==k);
+        s.monitor.report(s.block);
+        lcd.draw(s.block);
+        r.turn(1);
+    }
+    assert(!e.cursor && c.mode==mode && q.scale==Minor && !c.muted);
+    r.turn(1); r.click();
+    assert(e.menu==QuantizerMenu && !e.cursor && q.scale==Minor);
+    int other=(i+1)%4;
+    r.tap(other);
+    assert(e.selected==other && e.menu==QuantizerMenu && !e.cursor);
+    r.tap(i);
+    assert(e.selected==i && e.menu==QuantizerMenu && !e.cursor);
+    r.click();
+    assert(!q.scale && q.savedScale==Minor && e.browsing());
+    if (mode==Processor) {
+        r.turn(-2); r.click();
+        assert(e.field==QDelay);
+        r.turn(1); r.click();
+        assert(q.delayMs==2 && e.browsing());
+        r.tap(other);
+        assert(e.selected==other && !e.cursor); // no delay on the other channel
+        r.tap(i);
+    }
+#ifdef RASTOUILLE_ENV10
+    if (mode==Wave || mode==Random) {
+        r.turn(-1); r.click();
+        MenuItems wide(e.menu,s.block.controls,i);
+        assert(wide.count==8 && wide.item[7]==OutputRange);
+        r.turn(-2); r.click();
+        assert(e.field==OutputRange);
+        r.turn(1); r.click();
+        assert(c.wideModulation() && e.cursor==7);
+        r.turn(2); r.click();
+        assert(e.menu==QuantizerMenu && !e.cursor);
+    }
+#endif
+    r.turn(1); r.click(); r.turn(-1);
+    assert(e.field==QScale && !q.scale && q.savedScale==Major);
+    s.monitor.report(s.block);
+    lcd.draw(s.block);
+    r.click();
+    assert(e.browsing() && e.cursor==1);
+    r.turn(1); r.click(); r.turn(1); r.click();
+    assert(!q.scale && q.root==8 && e.cursor==2);
+    r.turn(-2); r.click();
+    assert(q.scale==Major && q.root==8 && e.browsing() && !c.wideModulation());
+    MenuItems pitch(e.menu,s.block.controls,i);
+    assert(pitch.count==(mode==Processor ? 8 : 7));
+    r.turn(-1); r.click();
+    assert(e.menu==ChannelMenu && e.cursor==1);
+    r.tap(other); r.tap(i);
+    assert(e.selected==i && e.menu==ChannelMenu && e.cursor==1);
+    r.turn(1); r.click();
+    assert(e.field==Performance);
+    r.click();
+    assert(e.browsing() && e.cursor==2);
+    r.turn(-2); r.click();
+    assert(e.picker.row==Picker::Modes && e.picker.mode==mode);
+    r.click(); r.click();
+    assert(e.menu==ChannelMenu);
+    r.scan(1000,0,true); r.scan(50);
+    assert(!e.inMenu() && s.arm.armed && !c.muted);
+}
 static void checkMode(int i, Mode mode) {
     Rig r;
     auto &s=r.s;
@@ -103,7 +185,10 @@ static void checkMode(int i, Mode mode) {
     assert(!s.arm.armed);
 }
 int main() {
-    for (int i=0;i<4;i++) for (int m=0;m<ModeCount;m++) checkMode(i,Mode(m));
+    for (int i=0;i<4;i++) for (int m=0;m<ModeCount;m++) {
+        checkMenu(i,Mode(m));
+        checkMode(i,Mode(m));
+    }
     Rig r;
     auto &s=r.s;
     auto &c=s.block.controls[0];
@@ -113,8 +198,13 @@ int main() {
     assert(c.mode==Wave && c.ad.index==Plain);
     r.click();
     assert(c.mode==Envelope && c.model()==Bounce);
-    r.tap(0); r.tap(0); r.turn(-1); r.click();
+    r.scan(10000);
+    s.monitor.report(s.block);
+    assert(s.block.pinned && s.block.focus==0);
+    r.tap(0); r.turn(-1); r.click();
     assert(c.mode==Wave && c.model()==Basic && c.ad.index==Bounce);
+    r.scan(1100,0,true); r.scan(50);
+    assert(!s.monitor.pinned && s.arm.armed);
     r.tap(0); r.tap(0); r.turn(1);
     r.scan(1100,0,true); r.scan(50);
     assert(!s.monitor.editor.picker.row && s.arm.armed && c.mode==Wave);
@@ -125,5 +215,5 @@ int main() {
     r.mute(0,true);
     s.lane(0);
     assert(s.previous[0]!=0 && s.previous[0]==reference.tick(c,false,false));
-    puts("PASS all keys and modes, picker, timeout, Q recall, both mute releases, DAC, EOR, phase, global hold guard");
+    puts("PASS all keys and modes, menus, channel switching, picker, timeout, Q recall, both mute releases, DAC, EOR, phase, global hold guard");
 }

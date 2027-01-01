@@ -86,18 +86,25 @@
 }
 #readout{position:relative;color:var(--gold);font:600 var(--small)/1.3 ui-monospace,Menlo,monospace;white-space:nowrap;letter-spacing:.025em;text-transform:uppercase;text-align:center}
 #readout #reading,#playingValue{display:block;color:inherit;font:inherit;margin:0;min-height:0}
+#deck.picking #reading{white-space:pre}
 #readout:has(output:not([hidden])) #reading{display:none}
 #playingValue{color:var(--mint)}
 #shortcuts{justify-content:center;gap:2%;height:clamp(32px,6.1cqh,61px)}
 #shortcuts>*{flex:1;min-width:0}
 #shortcuts #modeKey{color:var(--mint);flex:1.55}
+#shortcuts #pitchKey{flex:1.35}
+#shortcuts #menuKey{color:var(--gold)}
+#shortcuts #minusKey,#shortcuts #plusKey{font-size:20px;flex:.55}
 #shortcuts #applyPick{color:var(--black);background:var(--gold);border-color:var(--gold)}
-#deck #tiles{position:absolute;z-index:2;pointer-events:none}
-#tiles>div{display:flex;position:absolute;left:3.125%;width:93.75%;height:30.2%}
-#modeTiles{top:19%}
-#shapeTiles{top:50.5%}
-#stage #tiles button{pointer-events:auto;flex:1;min-width:0;background:transparent;border:0;padding:0;cursor:pointer}
-#stage #tiles button:hover{outline:2px solid white;outline-offset:-2px}
+#tiles{position:absolute;z-index:2;pointer-events:none}
+.glass #tiles{inset:3px}
+#tiles>[hidden]{display:none!important}
+#tiles>div{display:flex;position:absolute;left:3.125%;width:93.75%}
+#modeTiles{top:4%;height:21%}
+#shapeTiles{top:75%;height:24%}
+#tiles #menuTiles{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);left:2.5%;width:95%;top:19%;height:79%}
+#stage #tiles button,.glass #tiles button{pointer-events:auto;flex:1;min-width:0;background:transparent;border:0;padding:0;cursor:pointer}
+#tiles button:hover{outline:2px solid white;outline-offset:-2px}
 #stage #deck.picking #screenKey:after{display:none}
 #stage #deck.picking #screenKey{cursor:default}
 #shortcuts button,#shortcuts select{font-size:var(--small);padding:0 3px;white-space:nowrap;letter-spacing:.03em}
@@ -142,6 +149,10 @@
 #stageMenu .patch-head{margin:0 0 8px}
 #stageMenu input{accent-color:var(--gold)}
 @container (max-width:1070px), (max-aspect-ratio:4/3){
+ #modeKey span{display:none}
+ #shortcuts #modeKey{flex:1}
+ #shortcuts #pitchKey{flex:1.58}
+ #shortcuts{gap:1%}
  #stageKeys span{display:none}
  #stageKeys{width:auto}
  #stage #stageKeys button{width:max(5.7cqw,44px)}
