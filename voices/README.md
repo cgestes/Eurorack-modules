@@ -12,6 +12,7 @@ Open [Industrial · Arc weld](prototypes/forge.html#panel) or [Neuro · Cascade]
 
 | Study | What to try | Listen |
 |---|---|---|
+| [Gorge](prototypes/gorge.html) | Turn a creaking hinge into six growls. Compare drive on either side of the vowel filters. [Findings and Bitwig patch](GORGE.md) | [18 seconds](prototypes/media/gorge.wav) |
 | [Forge](prototypes/forge.html) | Patch three oscillators, two modulation paths and two body returns on one 54 HP panel. | [Mod Wave](prototypes/media/forge-pm-wave.wav) · [Four patches](prototypes/media/forge-expanded.wav) · [Original six](prototypes/media/forge-six-patches.wav) |
 | [Wavetable study](prototypes/forge-wavetables.html) | Compare fourteen banks, three signal paths and two scan settings. | [Six comparisons in pairs](prototypes/media/forge-wavetables.wav) |
 | [Modulation study](prototypes/forge-modulation.html) | Switch between eight routes at matched loudness with three carriers and two depths. | [Riddim Growl II · 25.6 seconds](prototypes/media/forge-modulation.wav) |

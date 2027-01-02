@@ -2325,6 +2325,14 @@ window.RACK_CATALOGUE = {
       "preview": "previews/chimere.webp"
     },
     {
+      "id": "gorge",
+      "title": "Gorge · From a creaking hinge to neurobass",
+      "subject": "voices",
+      "href": "prototypes/voices/gorge.html",
+      "modules": [],
+      "preview": "previews/gorge.webp"
+    },
+    {
       "id": "beyond-the-kick",
       "title": "Beyond the kick · Voice comparison",
       "subject": "voices",
